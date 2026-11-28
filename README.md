@@ -65,7 +65,7 @@ Rules are borrowed from the caller. At each input position, custom rules run bef
 
 ## Throughput
 
-The neutral `transliterate` function delivered **2.2–3.4×** the bulk throughput of AnyAscii 0.3.3 and **1.8–2.9×** on short phrases. Both produced byte-for-byte identical output on these five corpora. Values are decimal MB/s of UTF-8 input.
+The neutral `transliterate` function delivered **2.1–3.1×** the bulk throughput of AnyAscii 0.3.3 and **1.7–2.7×** on short phrases. Both produced byte-for-byte identical output on these five corpora. Values are decimal MB/s of UTF-8 input.
 
 ![Bulk transliteration throughput on approximately 32 KiB inputs. Exact values are in the table below.](docs/assets/throughput-bulk.svg)
 
@@ -76,11 +76,11 @@ The neutral `transliterate` function delivered **2.2–3.4×** the bulk throughp
 
 | Sample | Bulk text-transliterate | Bulk AnyAscii | Short text-transliterate | Short AnyAscii |
 | --- | ---: | ---: | ---: | ---: |
-| Latin | 2,289 | 1,025 | 1,444 | 808 |
-| Cyrillic | 1,453 | 466 | 1,079 | 411 |
-| Han | 1,477 | 523 | 1,063 | 409 |
-| Kana | 2,102 | 616 | 1,429 | 499 |
-| Mixed | 1,742 | 583 | 1,178 | 474 |
+| Latin | 2,478 | 1,175 | 1,503 | 865 |
+| Cyrillic | 1,711 | 557 | 1,209 | 461 |
+| Han | 1,478 | 572 | 1,175 | 447 |
+| Kana | 2,285 | 757 | 1,559 | 578 |
+| Mixed | 1,889 | 679 | 1,331 | 532 |
 
 Release builds on one logical CPU of an AMD Ryzen 9 8945HS running Linux, using Rust 1.100.0. Each value is the median of three runs, each with seven interleaved timing samples. The bulk run repeats each phrase to approximately 32 KiB. The short run measures one phrase per call. The harness also measures ASCII and German locale cases and compares other libraries. It flags any output differences.
 

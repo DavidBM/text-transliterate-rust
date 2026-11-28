@@ -810,13 +810,18 @@ fn write_ascii<S: Sink + ?Sized>(output: &mut S, bytes: &[u8]) -> Result<(), S::
 
 /// The first eight bytes of `bytes`. A shorter input is padded with a
 /// non-ASCII byte, so its ASCII prefix ends where the input ends.
+///
+/// The padding must not be 0x80. That word equals the mask in
+/// `padded_ascii_prefix`, and the compiler then keeps the shared constant in
+/// a register that the conversion loop needs, which slows short inputs by a
+/// quarter.
 #[cfg(feature = "all-scripts")]
 #[inline]
 fn leading_word(bytes: &[u8]) -> [u8; 8] {
     match bytes.first_chunk() {
         Some(word) => *word,
         None => {
-            let mut word = [0x80; 8];
+            let mut word = [0xff; 8];
             for (padded, byte) in word.iter_mut().zip(bytes) {
                 *padded = *byte;
             }

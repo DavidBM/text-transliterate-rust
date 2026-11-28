@@ -12,37 +12,39 @@
     <text x="687" y="46" fill="#f6f9fc" font-size="16">AnyAscii</text>
     <path d="M132 91v230" stroke="#334251" stroke-width="1"/>
     <text x="132" y="343" fill="#b7c7d6" font-size="14" text-anchor="middle">0</text>
-    <path d="M323.667 91v230" stroke="#334251" stroke-width="1"/>
-    <text x="323.667" y="343" fill="#b7c7d6" font-size="14" text-anchor="middle">500</text>
-    <path d="M515.333 91v230" stroke="#334251" stroke-width="1"/>
-    <text x="515.333" y="343" fill="#b7c7d6" font-size="14" text-anchor="middle">1,000</text>
+    <path d="M275.75 91v230" stroke="#334251" stroke-width="1"/>
+    <text x="275.75" y="343" fill="#b7c7d6" font-size="14" text-anchor="middle">500</text>
+    <path d="M419.5 91v230" stroke="#334251" stroke-width="1"/>
+    <text x="419.5" y="343" fill="#b7c7d6" font-size="14" text-anchor="middle">1,000</text>
+    <path d="M563.25 91v230" stroke="#334251" stroke-width="1"/>
+    <text x="563.25" y="343" fill="#b7c7d6" font-size="14" text-anchor="middle">1,500</text>
     <path d="M707 91v230" stroke="#334251" stroke-width="1"/>
-    <text x="707" y="343" fill="#b7c7d6" font-size="14" text-anchor="middle">1,500</text>
+    <text x="707" y="343" fill="#b7c7d6" font-size="14" text-anchor="middle">2,000</text>
     <text x="765" y="343" fill="#b7c7d6" font-size="14" text-anchor="end">MB/s</text>
     <text x="29" y="122" fill="#f6f9fc" font-size="17" font-weight="600">Latin</text>
-    <rect x="132" y="100" width="553.5" height="13" rx="3" fill="#64e9db"/>
-    <text x="693.5" y="111" fill="#f6f9fc" font-size="14">1,444</text>
-    <rect x="132" y="118" width="309.7" height="13" rx="3" fill="#ffa872"/>
-    <text x="449.7" y="129" fill="#f6f9fc" font-size="14">808</text>
+    <rect x="132" y="100" width="432.1" height="13" rx="3" fill="#64e9db"/>
+    <text x="572.1" y="111" fill="#f6f9fc" font-size="14">1,503</text>
+    <rect x="132" y="118" width="248.7" height="13" rx="3" fill="#ffa872"/>
+    <text x="388.7" y="129" fill="#f6f9fc" font-size="14">865</text>
     <text x="29" y="167" fill="#f6f9fc" font-size="17" font-weight="600">Cyrillic</text>
-    <rect x="132" y="145" width="413.6" height="13" rx="3" fill="#64e9db"/>
-    <text x="553.6" y="156" fill="#f6f9fc" font-size="14">1,079</text>
-    <rect x="132" y="163" width="157.6" height="13" rx="3" fill="#ffa872"/>
-    <text x="297.6" y="174" fill="#f6f9fc" font-size="14">411</text>
+    <rect x="132" y="145" width="347.6" height="13" rx="3" fill="#64e9db"/>
+    <text x="487.6" y="156" fill="#f6f9fc" font-size="14">1,209</text>
+    <rect x="132" y="163" width="132.5" height="13" rx="3" fill="#ffa872"/>
+    <text x="272.5" y="174" fill="#f6f9fc" font-size="14">461</text>
     <text x="29" y="212" fill="#f6f9fc" font-size="17" font-weight="600">Han</text>
-    <rect x="132" y="190" width="407.5" height="13" rx="3" fill="#64e9db"/>
-    <text x="547.5" y="201" fill="#f6f9fc" font-size="14">1,063</text>
-    <rect x="132" y="208" width="156.8" height="13" rx="3" fill="#ffa872"/>
-    <text x="296.8" y="219" fill="#f6f9fc" font-size="14">409</text>
+    <rect x="132" y="190" width="337.8" height="13" rx="3" fill="#64e9db"/>
+    <text x="477.8" y="201" fill="#f6f9fc" font-size="14">1,175</text>
+    <rect x="132" y="208" width="128.5" height="13" rx="3" fill="#ffa872"/>
+    <text x="268.5" y="219" fill="#f6f9fc" font-size="14">447</text>
     <text x="29" y="257" fill="#f6f9fc" font-size="17" font-weight="600">Kana</text>
-    <rect x="132" y="235" width="547.8" height="13" rx="3" fill="#64e9db"/>
-    <text x="687.8" y="246" fill="#f6f9fc" font-size="14">1,429</text>
-    <rect x="132" y="253" width="191.3" height="13" rx="3" fill="#ffa872"/>
-    <text x="331.3" y="264" fill="#f6f9fc" font-size="14">499</text>
+    <rect x="132" y="235" width="448.2" height="13" rx="3" fill="#64e9db"/>
+    <text x="588.2" y="246" fill="#f6f9fc" font-size="14">1,559</text>
+    <rect x="132" y="253" width="166.2" height="13" rx="3" fill="#ffa872"/>
+    <text x="306.2" y="264" fill="#f6f9fc" font-size="14">578</text>
     <text x="29" y="302" fill="#f6f9fc" font-size="17" font-weight="600">Mixed</text>
-    <rect x="132" y="280" width="451.6" height="13" rx="3" fill="#64e9db"/>
-    <text x="591.6" y="291" fill="#f6f9fc" font-size="14">1,178</text>
-    <rect x="132" y="298" width="181.7" height="13" rx="3" fill="#ffa872"/>
-    <text x="321.7" y="309" fill="#f6f9fc" font-size="14">474</text>
+    <rect x="132" y="280" width="382.7" height="13" rx="3" fill="#64e9db"/>
+    <text x="522.7" y="291" fill="#f6f9fc" font-size="14">1,331</text>
+    <rect x="132" y="298" width="152.9" height="13" rx="3" fill="#ffa872"/>
+    <text x="292.9" y="309" fill="#f6f9fc" font-size="14">532</text>
   </g>
 </svg>

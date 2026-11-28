@@ -24,29 +24,29 @@
     <text x="707" y="343" fill="#b7c7d6" font-size="14" text-anchor="middle">2,500</text>
     <text x="765" y="343" fill="#b7c7d6" font-size="14" text-anchor="end">MB/s</text>
     <text x="29" y="122" fill="#f6f9fc" font-size="17" font-weight="600">Latin</text>
-    <rect x="132" y="100" width="526.5" height="13" rx="3" fill="#64e9db"/>
-    <text x="666.5" y="111" fill="#f6f9fc" font-size="14">2,289</text>
-    <rect x="132" y="118" width="235.8" height="13" rx="3" fill="#ffa872"/>
-    <text x="375.8" y="129" fill="#f6f9fc" font-size="14">1,025</text>
+    <rect x="132" y="100" width="569.9" height="13" rx="3" fill="#64e9db"/>
+    <text x="709.9" y="111" fill="#f6f9fc" font-size="14">2,478</text>
+    <rect x="132" y="118" width="270.2" height="13" rx="3" fill="#ffa872"/>
+    <text x="410.2" y="129" fill="#f6f9fc" font-size="14">1,175</text>
     <text x="29" y="167" fill="#f6f9fc" font-size="17" font-weight="600">Cyrillic</text>
-    <rect x="132" y="145" width="334.2" height="13" rx="3" fill="#64e9db"/>
-    <text x="474.2" y="156" fill="#f6f9fc" font-size="14">1,453</text>
-    <rect x="132" y="163" width="107.2" height="13" rx="3" fill="#ffa872"/>
-    <text x="247.2" y="174" fill="#f6f9fc" font-size="14">466</text>
+    <rect x="132" y="145" width="393.5" height="13" rx="3" fill="#64e9db"/>
+    <text x="533.5" y="156" fill="#f6f9fc" font-size="14">1,711</text>
+    <rect x="132" y="163" width="128.1" height="13" rx="3" fill="#ffa872"/>
+    <text x="268.1" y="174" fill="#f6f9fc" font-size="14">557</text>
     <text x="29" y="212" fill="#f6f9fc" font-size="17" font-weight="600">Han</text>
-    <rect x="132" y="190" width="339.7" height="13" rx="3" fill="#64e9db"/>
-    <text x="479.7" y="201" fill="#f6f9fc" font-size="14">1,477</text>
-    <rect x="132" y="208" width="120.3" height="13" rx="3" fill="#ffa872"/>
-    <text x="260.3" y="219" fill="#f6f9fc" font-size="14">523</text>
+    <rect x="132" y="190" width="339.9" height="13" rx="3" fill="#64e9db"/>
+    <text x="479.9" y="201" fill="#f6f9fc" font-size="14">1,478</text>
+    <rect x="132" y="208" width="131.6" height="13" rx="3" fill="#ffa872"/>
+    <text x="271.6" y="219" fill="#f6f9fc" font-size="14">572</text>
     <text x="29" y="257" fill="#f6f9fc" font-size="17" font-weight="600">Kana</text>
-    <rect x="132" y="235" width="483.5" height="13" rx="3" fill="#64e9db"/>
-    <text x="623.5" y="246" fill="#f6f9fc" font-size="14">2,102</text>
-    <rect x="132" y="253" width="141.7" height="13" rx="3" fill="#ffa872"/>
-    <text x="281.7" y="264" fill="#f6f9fc" font-size="14">616</text>
+    <rect x="132" y="235" width="525.6" height="13" rx="3" fill="#64e9db"/>
+    <text x="665.6" y="246" fill="#f6f9fc" font-size="14">2,285</text>
+    <rect x="132" y="253" width="174.1" height="13" rx="3" fill="#ffa872"/>
+    <text x="314.1" y="264" fill="#f6f9fc" font-size="14">757</text>
     <text x="29" y="302" fill="#f6f9fc" font-size="17" font-weight="600">Mixed</text>
-    <rect x="132" y="280" width="400.7" height="13" rx="3" fill="#64e9db"/>
-    <text x="540.7" y="291" fill="#f6f9fc" font-size="14">1,742</text>
-    <rect x="132" y="298" width="134.1" height="13" rx="3" fill="#ffa872"/>
-    <text x="274.1" y="309" fill="#f6f9fc" font-size="14">583</text>
+    <rect x="132" y="280" width="434.5" height="13" rx="3" fill="#64e9db"/>
+    <text x="574.5" y="291" fill="#f6f9fc" font-size="14">1,889</text>
+    <rect x="132" y="298" width="156.2" height="13" rx="3" fill="#ffa872"/>
+    <text x="296.2" y="309" fill="#f6f9fc" font-size="14">679</text>
   </g>
 </svg>
