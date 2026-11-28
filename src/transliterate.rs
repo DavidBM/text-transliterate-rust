@@ -1,6 +1,6 @@
 use alloc::borrow::Cow;
 use alloc::string::String;
-use core::{error::Error, fmt, str};
+use core::{convert::Infallible, error::Error, fmt, str};
 
 #[rustfmt::skip]
 #[path = "generated_glibc.rs"]
@@ -22,86 +22,101 @@ struct RuleTable {
     ascii_starts: &'static [u8],
 }
 
+/// Returns record `index` of a table packed as `N`-byte records.
+fn record<const N: usize>(table: &[u8], index: usize) -> Option<&[u8; N]> {
+    let start = index.checked_mul(N)?;
+    table.get(start..start.checked_add(N)?)?.try_into().ok()
+}
+
 impl RuleTable {
     fn scalar(&self, scalar: char) -> Option<&'static str> {
-        let key = u32::from(scalar);
         const LATIN_START: u32 = 0x80;
-        const LATIN_COUNT: u32 = 256;
-        const LATIN_BYTES: usize = LATIN_COUNT as usize * 4;
-        if (LATIN_START..LATIN_START + LATIN_COUNT).contains(&key) {
-            let index = ((key - LATIN_START) * 4) as usize;
-            let packed = u32::from_le_bytes(self.records[index..index + 4].try_into().ok()?);
-            return self.replacement(packed);
+        const LATIN_COUNT: usize = 256;
+        const LATIN_BYTES: usize = LATIN_COUNT * 4;
+        let key = u32::from(scalar);
+        let (latin, mut records) = self.records.split_at_checked(LATIN_BYTES)?;
+        let slot = key.checked_sub(LATIN_START).map(|slot| slot as usize);
+        if let Some(slot) = slot.filter(|slot| *slot < LATIN_COUNT) {
+            return self.replacement(u32::from_le_bytes(*record(latin, slot)?));
         }
 
-        let mut records = &self.records[LATIN_BYTES..];
-        while !records.is_empty() {
-            let middle = (records.len() / 16) * 8;
-            let row = &records[middle..middle + 8];
-            let point = u32::from_le_bytes(row[..4].try_into().ok()?);
+        // Binary search over eight-byte rows: a scalar, then its replacement.
+        // Each step drops the probed row, so the search always ends.
+        loop {
+            let middle = (records.len() / 2) & !7;
+            let (lower, rest) = records.split_at_checked(middle)?;
+            let (row, upper) = rest.split_first_chunk::<8>()?;
+            let row = u64::from_le_bytes(*row);
+            let (point, packed) = (row as u32, (row >> 32) as u32);
             if point == key {
-                let packed = u32::from_le_bytes(row[4..].try_into().ok()?);
                 return self.replacement(packed);
             }
-            records = if point < key {
-                &records[middle + 8..]
-            } else {
-                &records[..middle]
-            };
+            records = if point < key { upper } else { lower };
         }
-        None
     }
 
     fn replacement(&self, packed: u32) -> Option<&'static str> {
         let start = (packed >> 8) as usize;
         let length = (packed & 0xff) as usize;
-        self.output.get(start..start + length)
+        self.output.get(start..)?.get(..length)
     }
 
-    fn sequence(&self, first: char, text: &str) -> Option<(&'static str, &'static str)> {
+    /// Finds the first sequence rule that `text` starts with. Returns its
+    /// replacement and the text after the match.
+    fn sequence<'text>(&self, first: char, text: &'text str) -> Option<(&'static str, &'text str)> {
         let (last, _) = self.sequences.last()?;
-        if last.as_bytes()[0] < text.as_bytes()[0] {
+        if last.as_bytes().first()? < text.as_bytes().first()? {
             return None;
         }
         let offset = self
             .sequences
             .partition_point(|(input, _)| input.chars().next() < Some(first));
-        self.sequences[offset..]
+        self.sequences
+            .get(offset..)?
             .iter()
             .take_while(|(input, _)| input.starts_with(first))
-            .find(|(input, _)| text.starts_with(input))
-            .copied()
+            .find_map(|&(input, replacement)| Some((replacement, text.strip_prefix(input)?)))
+    }
+}
+
+/// The packed entry of a scalar without a replacement.
+#[cfg(feature = "all-scripts")]
+static UNMAPPED_ENTRY: [u8; 8] = [0, 0, 0, 0, 0, 0, 0, 0xff];
+
+#[cfg(feature = "all-scripts")]
+#[inline]
+fn packed_scalar(scalar: char) -> &'static [u8; 8] {
+    // The generated tables cover every scalar. A lookup outside them reads
+    // as unmapped.
+    let key = scalar as usize;
+    if key < scalars::DIRECT_LIMIT {
+        record(scalars::PREFIX, key).unwrap_or(&UNMAPPED_ENTRY)
+    } else {
+        record::<2>(scalars::PAGES, key >> 6)
+            .and_then(|page| {
+                let page = usize::from(u16::from_le_bytes(*page));
+                record(scalars::BLOCKS, (page << 6) | (key & 63))
+            })
+            .unwrap_or(&UNMAPPED_ENTRY)
+    }
+}
+
+#[cfg(feature = "all-scripts")]
+fn long_replacement(packed: &[u8; 8]) -> Option<&'static str> {
+    let [low, high, ..] = *packed;
+    match usize::from(u16::from_le_bytes([low, high])) {
+        0 => None,
+        index => scalars::OUTPUTS.get(index).copied(),
     }
 }
 
 #[cfg(feature = "all-scripts")]
 #[inline]
-fn packed_scalar(key: usize) -> &'static [u8; 8] {
-    let entry = if key < scalars::DIRECT_LIMIT {
-        let offset = key * 8;
-        &scalars::PREFIX[offset..offset + 8]
-    } else {
-        let at = (key >> 6) * 2;
-        let page = u16::from_le_bytes([scalars::PAGES[at], scalars::PAGES[at + 1]]);
-        let offset = (usize::from(page) * 64 + (key & 63)) * 8;
-        &scalars::BLOCKS[offset..offset + 8]
-    };
-    entry.try_into().expect("eight-byte packed entry")
-}
-
-#[cfg(feature = "all-scripts")]
-fn long_replacement(packed: &[u8; 8]) -> Option<&'static str> {
-    let index = usize::from(u16::from_le_bytes([packed[0], packed[1]]));
-    (index != 0).then(|| scalars::OUTPUTS[index])
-}
-
-#[cfg(feature = "all-scripts")]
-#[inline]
 fn direct_scalar(scalar: char) -> Option<&'static str> {
-    let packed = packed_scalar(scalar as usize);
-    let length = packed[7] as usize;
+    let packed = packed_scalar(scalar);
+    let [.., length] = *packed;
     if length <= 7 {
-        Some(str::from_utf8(&packed[..length]).expect("ASCII table"))
+        str::from_utf8(packed.get(..usize::from(length))?).ok()
     } else {
         long_replacement(packed)
     }
@@ -127,7 +142,7 @@ fn compact_supplemental(scalar: char) -> Option<&'static str> {
     let position = scripts::RANGES.partition_point(|&(first, _, _)| first <= scalar_value);
     let &(_, end, table) = scripts::RANGES.get(position.checked_sub(1)?)?;
     if scalar_value <= end {
-        scripts::TABLES[table].as_ref()?.scalar(scalar)
+        scripts::TABLES.get(table)?.as_ref()?.scalar(scalar)
     } else {
         None
     }
@@ -206,15 +221,74 @@ impl fmt::Display for CustomRuleError {
 
 impl Error for CustomRuleError {}
 
-#[derive(Debug)]
-enum ConversionError {
-    Unmapped(UnmappedCharacter),
-    Write(fmt::Error),
+/// An output whose error type states how a conversion can fail.
+///
+/// Writing to a `String` cannot fail, so its error is [`Infallible`] and the
+/// compiler checks that no failure is left unhandled.
+trait Sink {
+    type Error;
+    /// A strict sink rejects unmapped input and needs its byte offset.
+    #[cfg(feature = "all-scripts")]
+    const STRICT: bool = false;
+
+    fn write_str(&mut self, text: &str) -> Result<(), Self::Error>;
+    fn write_char(&mut self, character: char) -> Result<(), Self::Error>;
+
+    /// Called for an unmapped scalar before the fallback is written.
+    fn unmapped(&mut self, _: UnmappedCharacter) -> Result<(), Self::Error> {
+        Ok(())
+    }
 }
 
-impl From<fmt::Error> for ConversionError {
-    fn from(error: fmt::Error) -> Self {
-        Self::Write(error)
+impl Sink for String {
+    type Error = Infallible;
+
+    fn write_str(&mut self, text: &str) -> Result<(), Infallible> {
+        self.push_str(text);
+        Ok(())
+    }
+
+    fn write_char(&mut self, character: char) -> Result<(), Infallible> {
+        self.push(character);
+        Ok(())
+    }
+}
+
+/// A `String` that stops at the first unmapped scalar.
+struct Strict<'a>(&'a mut String);
+
+impl Sink for Strict<'_> {
+    type Error = UnmappedCharacter;
+    #[cfg(feature = "all-scripts")]
+    const STRICT: bool = true;
+
+    fn write_str(&mut self, text: &str) -> Result<(), UnmappedCharacter> {
+        self.0.push_str(text);
+        Ok(())
+    }
+
+    fn write_char(&mut self, character: char) -> Result<(), UnmappedCharacter> {
+        self.0.push(character);
+        Ok(())
+    }
+
+    fn unmapped(&mut self, unmapped: UnmappedCharacter) -> Result<(), UnmappedCharacter> {
+        Err(unmapped)
+    }
+}
+
+/// A caller's `fmt::Write` sink, which can refuse any write.
+struct Formatted<'a, W: ?Sized>(&'a mut W);
+
+impl<W: fmt::Write + ?Sized> Sink for Formatted<'_, W> {
+    type Error = fmt::Error;
+
+    fn write_str(&mut self, text: &str) -> fmt::Result {
+        self.0.write_str(text)
+    }
+
+    fn write_char(&mut self, character: char) -> fmt::Result {
+        self.0.write_char(character)
     }
 }
 
@@ -292,11 +366,13 @@ impl Transliterator {
                 } else {
                     byte.to_ascii_lowercase()
                 };
-                length += 1;
+                length = length.saturating_add(1);
             }
         }
-        let normalized =
-            str::from_utf8(&buffer[..length]).map_err(|_| TransliterationError::UnknownLocale)?;
+        let normalized = buffer
+            .get(..length)
+            .and_then(|bytes| str::from_utf8(bytes).ok())
+            .ok_or(TransliterationError::UnknownLocale)?;
         Ok(Self {
             profile: glibc::profile(normalized)?,
             unmapped: Unmapped::Replace,
@@ -331,8 +407,7 @@ impl Transliterator {
 
     /// Transliterate `text`, borrowing it when it is already ASCII.
     pub fn transliterate<'a>(&self, text: &'a str) -> Cow<'a, str> {
-        self.convert::<false>(text, &[])
-            .expect("writing to a String is infallible")
+        self.convert(text, &[])
     }
 
     /// Transliterate and report the first unmapped scalar with its byte offset.
@@ -348,8 +423,10 @@ impl Transliterator {
             output.push_str(text);
         } else {
             output.reserve(text.len());
-            self.append::<false>(text, output, &[])
-                .expect("writing to a String is infallible");
+            match self.append(text, output, &[]) {
+                Ok(()) => {}
+                Err(never) => match never {},
+            }
         }
     }
 
@@ -364,24 +441,15 @@ impl Transliterator {
         self.write_with_rules(text, output, &[])
     }
 
-    fn convert<'a, const STRICT: bool>(
-        &self,
-        text: &'a str,
-        rules: &[(&str, &str)],
-    ) -> Result<Cow<'a, str>, ConversionError> {
+    fn convert<'a>(&self, text: &'a str, rules: &[(&str, &str)]) -> Cow<'a, str> {
         if rules.is_empty() && text.is_ascii() {
-            return Ok(Cow::Borrowed(text));
+            return Cow::Borrowed(text);
         }
-        // A small allowance avoids reallocating after a short expansion.
-        let padding = if cfg!(feature = "all-scripts") && self.profile.is_none() && text.len() < 128
-        {
-            16
-        } else {
-            0
-        };
-        let mut output = String::with_capacity(text.len() + padding);
-        self.append::<STRICT>(text, &mut output, rules)?;
-        Ok(Cow::Owned(output))
+        let mut output = self.output_for(text);
+        match self.append(text, &mut output, rules) {
+            Ok(()) => Cow::Owned(output),
+            Err(never) => match never {},
+        }
     }
 
     fn convert_strict<'a>(
@@ -389,11 +457,23 @@ impl Transliterator {
         text: &'a str,
         rules: &[(&str, &str)],
     ) -> Result<Cow<'a, str>, UnmappedCharacter> {
-        match self.convert::<true>(text, rules) {
-            Ok(output) => Ok(output),
-            Err(ConversionError::Unmapped(error)) => Err(error),
-            Err(ConversionError::Write(_)) => unreachable!("writing to a String is infallible"),
+        if rules.is_empty() && text.is_ascii() {
+            return Ok(Cow::Borrowed(text));
         }
+        let mut output = self.output_for(text);
+        self.append(text, &mut Strict(&mut output), rules)?;
+        Ok(Cow::Owned(output))
+    }
+
+    fn output_for(&self, text: &str) -> String {
+        // A small allowance avoids reallocating after a short expansion.
+        let padding = if cfg!(feature = "all-scripts") && self.profile.is_none() && text.len() < 128
+        {
+            16
+        } else {
+            0
+        };
+        String::with_capacity(text.len().saturating_add(padding))
     }
 
     fn write_with_rules(
@@ -405,13 +485,7 @@ impl Transliterator {
         if rules.is_empty() && text.is_ascii() {
             return output.write_str(text);
         }
-        match self.append::<false>(text, output, rules) {
-            Ok(()) => Ok(()),
-            Err(ConversionError::Write(error)) => Err(error),
-            Err(ConversionError::Unmapped(_)) => {
-                unreachable!("the fallback handles unmapped input")
-            }
-        }
+        self.append(text, &mut Formatted(output), rules)
     }
 
     fn glibc_scalar(&self, scalar: char) -> Option<&'static str> {
@@ -420,113 +494,112 @@ impl Transliterator {
             .or_else(|| glibc::BASE.scalar(scalar))
     }
 
-    fn append<const STRICT: bool>(
+    fn append<S: Sink + ?Sized>(
         &self,
         mut text: &str,
-        output: &mut (impl fmt::Write + ?Sized),
+        output: &mut S,
         rules: &[(&str, &str)],
-    ) -> Result<(), ConversionError> {
+    ) -> Result<(), S::Error> {
         #[cfg(feature = "all-scripts")]
-        if !STRICT && rules.is_empty() && self.profile.is_none() && glibc::BASE.sequences.is_empty()
+        if !S::STRICT
+            && rules.is_empty()
+            && self.profile.is_none()
+            && glibc::BASE.sequences.is_empty()
         {
-            if text.len() < 128 {
-                self.append_default::<128>(text, output)?;
+            return if text.len() < 128 {
+                self.append_default::<128, S>(text, output)
             } else {
-                self.append_default::<512>(text, output)?;
-            }
-            return Ok(());
+                self.append_default::<512, S>(text, output)
+            };
         }
         let input_len = text.len();
         let local_starts = self.profile.map_or(&[][..], |table| table.ascii_starts);
+        // Every pass either stops or continues with a shorter `text`.
         while let Some(first) = text.chars().next() {
-            if let Some((input, replacement)) = matching_rule(rules, text) {
+            if let Some((replacement, rest)) = matching_rule(rules, text) {
                 output.write_str(replacement)?;
-                text = &text[input.len()..];
+                text = rest;
                 continue;
             }
             if rules.is_empty() && first.is_ascii() {
-                let run = text.bytes().take_while(u8::is_ascii).count();
-                if run == text.len() {
-                    output.write_str(text)?;
-                    break;
-                }
+                let bytes = text.as_bytes();
+                let run = bytes.iter().take_while(|byte| byte.is_ascii()).count();
                 // A decomposed rule can start on the final ASCII character,
                 // but only if that character appears in a sequence table.
-                let final_ascii = text.as_bytes()[run - 1];
-                let starts_sequence = local_starts.contains(&final_ascii)
-                    || glibc::BASE.ascii_starts.contains(&final_ascii);
-                let copy = run - usize::from(starts_sequence);
-                output.write_str(&text[..copy])?;
-                text = &text[copy..];
-                if copy == run {
-                    continue;
+                let final_ascii = run.checked_sub(1).and_then(|last| bytes.get(last));
+                let starts_sequence = run < bytes.len()
+                    && final_ascii.is_some_and(|byte| {
+                        local_starts.contains(byte) || glibc::BASE.ascii_starts.contains(byte)
+                    });
+                let copy = run.saturating_sub(usize::from(starts_sequence));
+                if let Some((ascii, rest)) = text.split_at_checked(copy) {
+                    output.write_str(ascii)?;
+                    text = rest;
+                    if !starts_sequence && !ascii.is_empty() {
+                        continue;
+                    }
                 }
             }
 
-            let first = text
-                .chars()
-                .next()
-                .expect("ASCII run ended before non-ASCII");
+            let mut scalars = text.chars();
+            let Some(first) = scalars.next() else { break };
             let sequence = self
                 .profile
                 .and_then(|table| table.sequence(first, text))
                 .or_else(|| glibc::BASE.sequence(first, text));
-            if let Some((source, replacement)) = sequence {
+            if let Some((replacement, rest)) = sequence {
                 if self.append_replacement(replacement, output)? {
-                    text = &text[source.len()..];
+                    text = rest;
                     continue;
                 }
             }
             if first.is_ascii() {
                 output.write_char(first)?;
             } else if !self.append_scalar(first, output)? {
-                if STRICT {
-                    return Err(ConversionError::Unmapped(UnmappedCharacter {
-                        character: first,
-                        byte_offset: input_len - text.len(),
-                    }));
-                }
+                output.unmapped(UnmappedCharacter {
+                    character: first,
+                    byte_offset: input_len.saturating_sub(text.len()),
+                })?;
                 self.write_unmapped(output)?;
             }
-            text = &text[first.len_utf8()..];
+            text = scalars.as_str();
         }
         Ok(())
     }
 
     #[cfg(feature = "all-scripts")]
-    fn append_default<const CHUNK_SIZE: usize>(
+    fn append_default<const CHUNK_SIZE: usize, S: Sink + ?Sized>(
         &self,
         mut text: &str,
-        output: &mut (impl fmt::Write + ?Sized),
-    ) -> fmt::Result {
-        let mut chunk = [0; CHUNK_SIZE];
-        let mut used = 0;
-        while let Some(&first) = text.as_bytes().first() {
+        output: &mut S,
+    ) -> Result<(), S::Error> {
+        let mut bytes = [0; CHUNK_SIZE];
+        let mut chunk = AsciiChunk {
+            bytes: &mut bytes,
+            used: 0,
+        };
+        // Every pass either stops or continues with a shorter `text`.
+        while let Some(first) = text.as_bytes().first() {
             if first.is_ascii() {
-                let bytes = text.as_bytes();
-                let count = if let Some(word) = bytes.first_chunk::<8>() {
-                    let (count, prefix) = padded_ascii_prefix(*word);
-                    chunk[used..used + 8].copy_from_slice(&prefix);
-                    count
-                } else {
-                    let count = bytes.iter().take_while(|byte| byte.is_ascii()).count();
-                    chunk[used..used + count].copy_from_slice(&bytes[..count]);
-                    count
+                let (count, prefix) = padded_ascii_prefix(leading_word(text.as_bytes()));
+                // The prefix holds `first`, so it is not empty. ASCII bytes
+                // are whole scalars, so it ends on a character boundary.
+                let rest = match text.get(count..) {
+                    Some(rest) if count > 0 => rest,
+                    _ => break,
                 };
-                used += count;
-                text = &text[count..];
+                chunk.push(&prefix, count, output)?;
+                text = rest;
             } else {
-                let mut chars = text.chars();
-                let scalar = chars.next().expect("nonempty text");
-                text = chars.as_str();
-                let packed = packed_scalar(scalar as usize);
-                let length = usize::from(packed[7]);
+                let mut scalars = text.chars();
+                let Some(scalar) = scalars.next() else { break };
+                text = scalars.as_str();
+                let packed = packed_scalar(scalar);
+                let [.., length] = *packed;
                 if length <= 7 {
-                    chunk[used..used + 8].copy_from_slice(packed);
-                    used += length;
+                    chunk.push(packed, usize::from(length), output)?;
                 } else {
-                    flush_ascii(output, &chunk[..used])?;
-                    used = 0;
+                    chunk.flush(output)?;
                     if let Some(value) = long_replacement(packed) {
                         output.write_str(value)?;
                     } else if !self.append_indirect(glibc::BASE.scalar(scalar), output)? {
@@ -534,19 +607,15 @@ impl Transliterator {
                     }
                 }
             }
-            if used > chunk.len() - 8 {
-                flush_ascii(output, &chunk[..used])?;
-                used = 0;
-            }
         }
-        flush_ascii(output, &chunk[..used])
+        chunk.flush(output)
     }
 
-    fn append_scalar(
+    fn append_scalar<S: Sink + ?Sized>(
         &self,
         scalar: char,
-        output: &mut (impl fmt::Write + ?Sized),
-    ) -> Result<bool, fmt::Error> {
+        output: &mut S,
+    ) -> Result<bool, S::Error> {
         let local = self.profile.and_then(|table| table.scalar(scalar));
         #[cfg(feature = "all-scripts")]
         if local.is_none() {
@@ -570,29 +639,29 @@ impl Transliterator {
     }
 
     #[cold]
-    fn append_indirect(
+    fn append_indirect<S: Sink + ?Sized>(
         &self,
         candidate: Option<&str>,
-        output: &mut (impl fmt::Write + ?Sized),
-    ) -> Result<bool, fmt::Error> {
+        output: &mut S,
+    ) -> Result<bool, S::Error> {
         match candidate {
             Some(candidate) => self.append_replacement(candidate, output),
             None => Ok(false),
         }
     }
 
-    fn write_unmapped(&self, output: &mut (impl fmt::Write + ?Sized)) -> fmt::Result {
+    fn write_unmapped<S: Sink + ?Sized>(&self, output: &mut S) -> Result<(), S::Error> {
         match self.unmapped {
             Unmapped::Replace => output.write_char('?'),
             Unmapped::Drop => Ok(()),
         }
     }
 
-    fn append_replacement(
+    fn append_replacement<S: Sink + ?Sized>(
         &self,
         replacement: &str,
-        output: &mut (impl fmt::Write + ?Sized),
-    ) -> Result<bool, fmt::Error> {
+        output: &mut S,
+    ) -> Result<bool, S::Error> {
         if replacement.is_ascii() {
             output.write_str(replacement)?;
             return Ok(true);
@@ -608,8 +677,7 @@ impl Transliterator {
         for scalar in replacement.chars() {
             if scalar.is_ascii() {
                 output.write_char(scalar)?;
-            } else {
-                let folded = self.folded_scalar(scalar).expect("validated candidate");
+            } else if let Some(folded) = self.folded_scalar(scalar) {
                 output.write_str(folded)?;
             }
         }
@@ -633,9 +701,7 @@ pub struct CustomTransliterator<'rules> {
 impl CustomTransliterator<'_> {
     /// Transliterate using the custom rules and the selected locale.
     pub fn transliterate<'a>(&self, text: &'a str) -> Cow<'a, str> {
-        self.base
-            .convert::<false>(text, self.rules)
-            .expect("writing to a String is infallible")
+        self.base.convert(text, self.rules)
     }
 
     /// Transliterate and report the first unmapped input scalar.
@@ -653,24 +719,110 @@ impl CustomTransliterator<'_> {
     }
 }
 
-fn matching_rule<'rules>(
+/// Finds the longest rule that `text` starts with. Returns its replacement
+/// and the text after the match, which is always shorter than `text`.
+fn matching_rule<'rules, 'text>(
     rules: &'rules [(&'rules str, &'rules str)],
-    text: &str,
-) -> Option<(&'rules str, &'rules str)> {
+    text: &'text str,
+) -> Option<(&'rules str, &'text str)> {
     let mut matched = None;
     let mut longest = 0;
     for &(input, output) in rules {
-        if input.len() > longest && text.starts_with(input) {
-            matched = Some((input, output));
-            longest = input.len();
+        if input.len() > longest {
+            if let Some(rest) = text.strip_prefix(input) {
+                matched = Some((output, rest));
+                longest = input.len();
+            }
         }
     }
     matched
 }
 
+/// Batches short ASCII writes so that the sink receives larger strings.
+///
+/// The buffer is borrowed so that `used` stays in a register. The sink sees
+/// the buffer's address, and a counter stored beside it would stay in memory.
 #[cfg(feature = "all-scripts")]
-fn flush_ascii(output: &mut (impl fmt::Write + ?Sized), chunk: &[u8]) -> fmt::Result {
-    output.write_str(str::from_utf8(chunk).expect("transliteration tables contain ASCII"))
+struct AsciiChunk<'a, const SIZE: usize> {
+    bytes: &'a mut [u8; SIZE],
+    used: usize,
+}
+
+#[cfg(feature = "all-scripts")]
+impl<const SIZE: usize> AsciiChunk<'_, SIZE> {
+    /// The next eight unused bytes, when that many remain.
+    #[inline(always)]
+    fn window(&mut self) -> Option<&mut [u8; 8]> {
+        self.bytes.get_mut(self.used..)?.first_chunk_mut()
+    }
+
+    /// Appends the first `length` bytes of `word`. The whole word is stored
+    /// and the next write replaces the bytes after `length`.
+    #[inline(always)]
+    fn push<S: Sink + ?Sized>(
+        &mut self,
+        word: &[u8; 8],
+        length: usize,
+        output: &mut S,
+    ) -> Result<(), S::Error> {
+        let length = length.min(word.len());
+        match self.window() {
+            Some(window) => {
+                *window = *word;
+                self.used = self.used.wrapping_add(length);
+            }
+            // Only a chunk smaller than one word gets here.
+            None => {
+                self.flush(output)?;
+                write_ascii(output, word.get(..length).unwrap_or_default())?;
+            }
+        }
+        // Keep room for a whole word, so the next push finds its window.
+        if self.used > SIZE.saturating_sub(word.len()) {
+            self.flush(output)?;
+        }
+        Ok(())
+    }
+
+    #[inline(always)]
+    fn flush<S: Sink + ?Sized>(&mut self, output: &mut S) -> Result<(), S::Error> {
+        let pending = self.bytes.get(..self.used).unwrap_or_default();
+        self.used = 0;
+        write_ascii(output, pending)
+    }
+}
+
+/// Writes bytes that the ASCII scan and the generated tables keep ASCII.
+#[cfg(feature = "all-scripts")]
+fn write_ascii<S: Sink + ?Sized>(output: &mut S, bytes: &[u8]) -> Result<(), S::Error> {
+    match str::from_utf8(bytes) {
+        Ok(text) => output.write_str(text),
+        // Only a corrupt table reaches this arm. The output stays ASCII.
+        Err(_) => bytes.iter().try_for_each(|byte| {
+            output.write_char(if byte.is_ascii() {
+                char::from(*byte)
+            } else {
+                '?'
+            })
+        }),
+    }
+}
+
+/// The first eight bytes of `bytes`. A shorter input is padded with a
+/// non-ASCII byte, so its ASCII prefix ends where the input ends.
+#[cfg(feature = "all-scripts")]
+#[inline]
+fn leading_word(bytes: &[u8]) -> [u8; 8] {
+    match bytes.first_chunk() {
+        Some(word) => *word,
+        None => {
+            let mut word = [0x80; 8];
+            for (padded, byte) in word.iter_mut().zip(bytes) {
+                *padded = *byte;
+            }
+            word
+        }
+    }
 }
 
 /// Returns the length of an ASCII prefix and replaces the following bytes
@@ -683,8 +835,10 @@ fn padded_ascii_prefix(bytes: [u8; 8]) -> (usize, [u8; 8]) {
     if high_bits == 0 {
         return (8, bytes);
     }
+    // The lowest set bit marks the first non-ASCII byte. The XOR selects
+    // that byte and all bytes below it, and the shift drops the byte itself.
     let length = high_bits.trailing_zeros() / 8;
-    let mask = u64::MAX.checked_shr(64 - length * 8).unwrap_or(0);
+    let mask = (high_bits ^ high_bits.wrapping_sub(1)) >> 8;
     (length as usize, (word & mask).to_le_bytes())
 }
 

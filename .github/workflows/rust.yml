@@ -20,6 +20,43 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test ${{ matrix.args }}
 
+  no-panic:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - lint: --all-features
+            proof: ""
+          - lint: --no-default-features
+            proof: --no-default-features
+          - lint: --no-default-features --features de
+            proof: --no-default-features --features text-transliterate/de
+          - lint: --no-default-features --features ru
+            proof: --no-default-features --features text-transliterate/ru
+          - lint: --no-default-features --features all-scripts
+            proof: --no-default-features --features text-transliterate/all-scripts
+          - lint: --no-default-features --features all-glibc
+            proof: --no-default-features --features text-transliterate/all-glibc
+    defaults:
+      run:
+        working-directory: proofs/no-panic
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      # The crate forbids indexing, unwrapping, and unchecked arithmetic.
+      - run: cargo clippy --manifest-path ../../Cargo.toml --lib ${{ matrix.lint }} -- -D warnings
+      # A release build links only if no panic is reachable.
+      - run: cargo build --release --locked ${{ matrix.proof }}
+      - name: The proof rejects a function that can panic
+        run: |
+          if cargo build --release --locked ${{ matrix.proof }} --features canary 2> canary.log; then
+            echo "the canary linked, so the proof is not checking anything"
+            exit 1
+          fi
+          grep -F 'detected panic in function `canary`' canary.log
+
   no-std:
     runs-on: ubuntu-latest
     steps:

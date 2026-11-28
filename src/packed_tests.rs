@@ -1,17 +1,89 @@
 use super::*;
 
+use alloc::{boxed::Box, vec};
+
 #[test]
 fn ascii_prefix_padding_never_copies_a_non_ascii_byte() {
-    for length in 0..=8 {
-        let mut input = [b'A'; 8];
-        input[0] = 0;
-        if length < input.len() {
-            input[length] = 0xc3;
+    // Every placement of non-ASCII bytes within a word.
+    for pattern in 0..=255u8 {
+        let mut input = [0; 8];
+        for (index, byte) in input.iter_mut().enumerate() {
+            let high_bit = (pattern >> index & 1) << 7;
+            *byte = high_bit | (b'A' + index as u8);
         }
+        let length = input.iter().take_while(|byte| byte.is_ascii()).count();
         let (actual, padded) = padded_ascii_prefix(input);
         assert_eq!(actual, length);
         assert_eq!(&padded[..length], &input[..length]);
         assert!(padded[length..].iter().all(|byte| *byte == 0));
+    }
+}
+
+#[test]
+fn a_short_tail_ends_its_ascii_prefix_with_the_input() {
+    let input = b"abcdefghij";
+    for length in 0..=input.len() {
+        let (count, _) = padded_ascii_prefix(leading_word(&input[..length]));
+        assert_eq!(count, length.min(8));
+    }
+}
+
+#[test]
+fn chunks_of_any_size_write_every_byte_in_order() {
+    fn written<const SIZE: usize>() -> String {
+        let mut output = String::new();
+        let mut bytes = [0; SIZE];
+        let mut chunk = AsciiChunk {
+            bytes: &mut bytes,
+            used: 0,
+        };
+        for length in (0..=9).cycle().take(200) {
+            chunk.push(b"abcdefgh", length, &mut output).unwrap();
+        }
+        chunk.flush(&mut output).unwrap();
+        output
+    }
+    let expected: String = (0..=9)
+        .cycle()
+        .take(200)
+        .map(|length: usize| &"abcdefgh"[..length.min(8)])
+        .collect();
+    assert_eq!(written::<0>(), expected);
+    assert_eq!(written::<7>(), expected);
+    assert_eq!(written::<8>(), expected);
+    assert_eq!(written::<9>(), expected);
+    assert_eq!(written::<128>(), expected);
+}
+
+#[test]
+fn corrupt_tables_read_as_unmapped_instead_of_panicking() {
+    let mut output = String::new();
+    write_ascii(&mut output, b"a\xffb\xc3").unwrap();
+    assert_eq!(output, "a?b?");
+    assert_eq!(record::<8>(&[0; 15], 1), None);
+    assert_eq!(record::<8>(&[0; 16], usize::MAX), None);
+
+    // Offsets past the output, inside a scalar, and rows cut short.
+    for fill in [0x00, 0x01, 0x80, 0xff] {
+        for length in [0, 3, 1023, 1024, 1031, 1032, 1047] {
+            let table = RuleTable {
+                records: Box::leak(vec![fill; length].into_boxed_slice()),
+                output: "\u{e9}",
+                sequences: &[("", "empty input")],
+                ascii_starts: &[],
+            };
+            for scalar in [
+                '\u{80}',
+                '\u{81}',
+                '\u{17f}',
+                '\u{180}',
+                '\u{4f60}',
+                '\u{10ffff}',
+            ] {
+                assert_eq!(table.scalar(scalar).unwrap_or_default(), "");
+                assert_eq!(table.sequence(scalar, "\u{4f60}"), None);
+            }
+        }
     }
 }
 

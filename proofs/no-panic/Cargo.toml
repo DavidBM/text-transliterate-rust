@@ -1,0 +1,21 @@
+[package]
+name = "no-panic-proof"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+text-transliterate = { path = "../..", default-features = false }
+no-panic = "0.1"
+
+[features]
+default = ["text-transliterate/default"]
+# Adds a function that can panic. A build with this feature must fail.
+canary = []
+
+# The proof needs the optimizer to see the whole program. Overflow checks stay
+# on so that arithmetic is held to debug-build rules as well.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+overflow-checks = true
