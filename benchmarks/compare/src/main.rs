@@ -36,7 +36,156 @@ fn packed_v1_german(input: &str) -> Cow<'_, str> {
         .get_or_init(|| packed_v1::Transliterator::new("de-DE").unwrap())
         .transliterate(input)
 }
+/// ICU4X ships one transliterator per script and no `Any-Latin`, so each
+/// sample runs the shortest chain that covers its scripts.
+fn icu4x_steps(ids: &[&str]) -> Vec<icu_experimental::transliterate::Transliterator> {
+    ids.iter()
+        .map(|id| {
+            let locale: icu_locale_core::Locale = id.parse().unwrap();
+            icu_experimental::transliterate::Transliterator::try_new(&locale).unwrap()
+        })
+        .collect()
+}
+macro_rules! icu4x {
+    ($name:ident, $($id:literal),+) => {
+        fn $name(input: &str) -> Cow<'_, str> {
+            thread_local! {
+                static STEPS: Vec<icu_experimental::transliterate::Transliterator> =
+                    icu4x_steps(&[$($id),+]);
+            }
+            STEPS.with(|steps| {
+                Cow::Owned(
+                    steps
+                        .iter()
+                        .fold(input.to_owned(), |text, step| step.transliterate(text)),
+                )
+            })
+        }
+    };
+}
+icu4x!(icu4x_latin, "und-t-und-latn-d0-ascii");
+icu4x!(
+    icu4x_cyrillic,
+    "und-Latn-t-und-cyrl",
+    "und-t-und-latn-d0-ascii"
+);
+icu4x!(icu4x_han, "und-Latn-t-und-hans", "und-t-und-latn-d0-ascii");
+icu4x!(
+    icu4x_kana,
+    "und-Latn-t-und-hira",
+    "und-Latn-t-und-kana",
+    "und-t-und-latn-d0-ascii"
+);
+icu4x!(
+    icu4x_mixed,
+    "und-Latn-t-und-cyrl",
+    "und-Latn-t-und-hans",
+    "und-Latn-t-und-hira",
+    "und-Latn-t-und-arab",
+    "und-t-und-latn-d0-ascii"
+);
+icu4x!(icu4x_german, "de-t-de-d0-ascii");
+icu4x!(
+    icu4x_all,
+    "und-Latn-t-und-hira",
+    "und-Latn-t-und-kana",
+    "und-Latn-t-und-hans",
+    "und-Latn-t-und-hang",
+    "und-Latn-t-und-cyrl",
+    "und-Latn-t-und-grek",
+    "und-Latn-t-und-arab",
+    "und-t-und-latn-d0-ascii"
+);
+#[cfg(feature = "icu4c")]
+fn icu4c_engine(id: &str) -> rust_icu_utrans::UTransliterator {
+    let direction = rust_icu_sys::UTransDirection::UTRANS_FORWARD;
+    rust_icu_utrans::UTransliterator::new(id, None, direction).unwrap()
+}
+#[cfg(feature = "icu4c")]
+fn icu4c(input: &str) -> Cow<'_, str> {
+    thread_local! {
+        static ENGINE: rust_icu_utrans::UTransliterator = icu4c_engine("Any-Latin; Latin-ASCII");
+    }
+    ENGINE.with(|engine| Cow::Owned(engine.transliterate(input).unwrap()))
+}
+#[cfg(feature = "icu4c")]
+fn icu4c_german(input: &str) -> Cow<'_, str> {
+    thread_local! {
+        static ENGINE: rust_icu_utrans::UTransliterator = icu4c_engine("de-ASCII");
+    }
+    ENGINE.with(|engine| Cow::Owned(engine.transliterate(input).unwrap()))
+}
+#[cfg(feature = "glibc-iconv")]
+fn glibc(input: &str) -> Cow<'_, str> {
+    Cow::Owned(glibc_iconv::transliterate(input))
+}
+#[cfg(feature = "glibc-iconv")]
+fn glibc_german(input: &str) -> Cow<'_, str> {
+    match glibc_iconv::transliterate_in(c"de_DE.UTF-8", input) {
+        Some(output) => Cow::Owned(output),
+        None => Cow::Borrowed("de_DE.UTF-8 is not installed"),
+    }
+}
 type Convert = for<'a> fn(&'a str) -> Cow<'a, str>;
+
+/// Prints the README table of edge cases: one row per input, one column per
+/// library. The German row uses each library's German rules where it has any.
+fn examples() {
+    let libraries: &[(&str, Convert, Option<Convert>)] = &[
+        ("text-transliterate", current, Some(current_german)),
+        ("AnyAscii", anyascii, None),
+        ("deunicode", deunicode, None),
+        ("unidecode", unidecode, None),
+        #[cfg(feature = "glibc-iconv")]
+        ("glibc iconv", glibc, Some(glibc_german)),
+        #[cfg(feature = "icu4c")]
+        ("ICU4C", icu4c, Some(icu4c_german)),
+        ("ICU4X", icu4x_all, Some(icu4x_german)),
+    ];
+    let rows = [
+        ("Umlauts and `ß`", "Äpfel, Grüße", false),
+        ("The same with German rules", "Äpfel, Grüße", true),
+        ("German rules, decomposed umlaut", "Ma\u{308}dchen", true),
+        ("Letters without a decomposition", "Æther in Łódź", false),
+        ("Cyrillic", "русский", false),
+        ("Han", "北京", false),
+        ("Kana", "こんにちは", false),
+        ("Hangul", "한글", false),
+        ("Arabic", "مرحبا", false),
+        ("Symbols", "½ € ™ …", false),
+        ("Emoji", "🚀", false),
+        ("A character with no mapping", "a\u{10ffff}b", false),
+    ];
+    // Markdown cannot show an escape or a trailing space as they are.
+    let show = |text: &str| {
+        let mut cell = String::new();
+        for scalar in text.chars() {
+            match scalar {
+                '\u{308}' | '\u{10ffff}' => cell.extend(scalar.escape_unicode()),
+                _ => cell.push(scalar),
+            }
+        }
+        match cell.strip_suffix(' ') {
+            _ if cell.is_empty() => String::from("*empty*"),
+            Some(trimmed) => format!("`{trimmed}␣`"),
+            None => format!("`{cell}`"),
+        }
+    };
+    let names: Vec<_> = libraries.iter().map(|library| library.0).collect();
+    println!("| Case | Input | {} |", names.join(" | "));
+    println!("| --- | --- |{}", " --- |".repeat(libraries.len()));
+    for (case, input, german) in rows {
+        let cells: Vec<_> = libraries
+            .iter()
+            .map(|&(_, neutral, localized)| match (german, localized) {
+                (false, _) => show(&neutral(input)),
+                (true, Some(localized)) => show(&localized(input)),
+                (true, None) => String::from("–"),
+            })
+            .collect();
+        println!("| {case} | {} | {} |", show(input), cells.join(" | "));
+    }
+}
 
 fn run(convert: Convert, input: &str, iterations: usize) -> f64 {
     let start = Instant::now();
@@ -103,42 +252,73 @@ fn main() {
         verify_all_scalars();
         return;
     }
+    if std::env::var_os("EXAMPLES").is_some() {
+        examples();
+        return;
+    }
     let short = std::env::var_os("SHORT").is_some();
-    let corpora = [
+    let corpora: [(&str, &str, Convert); 6] = [
         (
             "ascii",
             "All that glitters is not gold. A quick trip to the city. ",
+            icu4x_latin,
         ),
         (
             "latin",
             "Déjà vu à Montréal. São Paulo, Zürich, Straße. À bientôt! ",
+            icu4x_latin,
         ),
-        ("cyrillic", "Привет мир. Москва. Это русский текст. "),
-        ("han", "你好世界北京上海今天明天你好世界北京上海今天明天"),
-        ("kana", "かなひらがなカタカナ こんにちはさようなら。"),
+        (
+            "cyrillic",
+            "Привет мир. Москва. Это русский текст. ",
+            icu4x_cyrillic,
+        ),
+        (
+            "han",
+            "你好世界北京上海今天明天你好世界北京上海今天明天",
+            icu4x_han,
+        ),
+        (
+            "kana",
+            "かなひらがなカタカナ こんにちはさようなら。",
+            icu4x_kana,
+        ),
         (
             "mixed",
             "Déjà vu à Montréal, Привет, 你好世界, かな, مرحبا. ",
+            icu4x_mixed,
         ),
     ];
-    let methods: [(&str, Convert); 7] = [
-        ("current", current),
-        ("baseline", baseline),
-        ("packed-v1", packed_v1),
-        ("AnyAscii", anyascii),
-        ("deunicode", deunicode),
-        ("Unidecode", unidecode),
-        ("disarm", disarm),
-    ];
-    for (name, sample) in corpora {
-        compare(name, sample, short, baseline, &methods);
+    for (name, sample, icu4x) in corpora {
+        let methods: &[(&str, Convert)] = &[
+            ("current", current),
+            ("baseline", baseline),
+            ("packed-v1", packed_v1),
+            ("AnyAscii", anyascii),
+            ("deunicode", deunicode),
+            ("Unidecode", unidecode),
+            ("disarm", disarm),
+            ("ICU4X", icu4x),
+            #[cfg(feature = "icu4c")]
+            ("ICU4C", icu4c),
+            // glibc picks its rules from the process locale; this is C.UTF-8.
+            #[cfg(feature = "glibc-iconv")]
+            ("glibc", glibc),
+        ];
+        compare(name, sample, short, baseline, methods);
     }
     compare(
         "german",
         "Grüße aus Köln. Die Straße endet in einer Sackgasse. Ma\u{0308}dchen und Äpfel. ",
         short,
         packed_v1_german,
-        &[("current", current_german), ("packed-v1", packed_v1_german)],
+        &[
+            ("current", current_german),
+            ("packed-v1", packed_v1_german),
+            ("ICU4X", icu4x_german),
+            #[cfg(feature = "icu4c")]
+            ("ICU4C", icu4c_german),
+        ],
     );
 }
 
@@ -154,7 +334,13 @@ fn compare(name: &str, sample: &str, short: bool, expected: Convert, methods: &[
     }
     let sizes: Vec<_> = methods
         .iter()
-        .map(|&(_, f)| ((0.016 / run(f, &input, 25) * 25.0) as usize).clamp(25, 50_000))
+        .map(|&(_, f)| {
+            // A library that needs a whole sample period for one call runs once per sample.
+            if run(f, &input, 1) > 0.016 {
+                return 1;
+            }
+            ((0.016 / run(f, &input, 25) * 25.0) as usize).clamp(25, 50_000)
+        })
         .collect();
     let mut times: Vec<_> = methods.iter().map(|_| Vec::with_capacity(7)).collect();
     for sample_index in 0..7 {

@@ -1,0 +1,9 @@
+[package]
+name = "glibc-iconv"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "A minimal binding to glibc iconv transliteration for the comparison benchmark"
+
+[dependencies]
+libc = "0.2"
