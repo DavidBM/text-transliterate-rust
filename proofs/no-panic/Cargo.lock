@@ -52,7 +52,7 @@ dependencies = [
 
 [[package]]
 name = "text-transliterate"
-version = "4.0.2"
+version = "5.0.0"
 
 [[package]]
 name = "unicode-ident"
