@@ -57,6 +57,8 @@ use alloc::string::String;
 use context::{Around, Kind, Shape};
 use core::{convert::Infallible, fmt, str};
 
+pub use icao::{Alternative, Icao9303, Practice, Strictness};
+
 #[path = "context.rs"]
 mod context;
 #[rustfmt::skip]
@@ -65,6 +67,8 @@ mod glibc;
 #[cfg(feature = "el")]
 #[path = "greek.rs"]
 mod greek;
+#[path = "icao.rs"]
+mod icao;
 #[cfg(feature = "all-scripts")]
 #[path = "packed.rs"]
 mod packed;

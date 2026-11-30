@@ -38,7 +38,7 @@ jobs:
       - run: cargo check --lib --all-features
       - run: cargo check --lib --no-default-features
       - run: cargo check --lib --no-default-features --target thumbv7em-none-eabi
-      - run: cargo test --test snapshot --test anyascii --test context --test greek
+      - run: cargo test --test snapshot --test anyascii --test context --test greek --test icao --test icao_modes
 
   # The license of the crate and of everything it builds with stays within
   # the list in deny.toml.

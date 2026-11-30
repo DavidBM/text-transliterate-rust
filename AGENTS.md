@@ -26,8 +26,11 @@ loosen a test or a lint to get a change through.
 | --- | --- |
 | `src/engine.rs` | The conversion loop, the output sinks, the public types |
 | `src/packed.rs` | The fast loop for the neutral profile with every script built in |
-| `src/context.rs` | The two rules that look at neighbouring characters: capitals and fractions |
+| `src/context.rs` | The rules that look at neighbouring characters: capitals and fractions. Also the sets of letters, marks, and separators |
 | `src/greek.rs`, `src/ukrainian.rs` | The national standards that are code: ELOT 743 and the Ukrainian standard of 2010 |
+| `src/icao.rs` | `Icao9303`: names by ICAO Doc 9303. Its tables are written by hand, with the reason for each departure from the printed standard |
+| `tests/data/icao-9303.tsv` | Every row of the two ICAO tables, as printed and as the crate writes it. `tests/icao.rs` checks each one |
+| `tests/icao_modes.rs`, `tests/data/icao-digests.tsv` | Every combination of the settings of `Icao9303`, its invariants, and a digest of its output. `UPDATE_SNAPSHOT=1 cargo test --all-features --test icao_modes` records new digests |
 | `src/generated*`, `tests/data/anyascii-differences.tsv` | Written by `tools/generate.py`. Never edit them by hand. |
 | `tools/generate.py` | Builds the tables from `data/source/`. All decisions about spellings live here. |
 | `tests/data/names.tsv` | Real names and addresses with their expected output |

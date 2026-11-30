@@ -401,6 +401,42 @@ def letter_cases():
     return spans(points["Lu"]), spans(points["Ll"])
 
 
+# Sets of characters by general category, for the names of ICAO Doc 9303.
+# LETTER: what a name is written with. Nl holds the Roman numerals, which
+# the standard writes for a number in a name.
+# MARK: what belongs to the letter in front of it, such as an accent or a
+# vowel sign of Devanagari.
+# SEPARATOR: the spaces and the dashes, which stand between two parts of a
+# name.
+CATEGORY_SETS = {
+    "LETTER": ({"Lu", "Ll", "Lt", "Lm", "Lo", "Nl"}, "the letters, which are\n/// the general categories L and Nl"),
+    "MARK": ({"Mn", "Mc", "Me"}, "the marks, which are\n/// the general category M"),
+    "SEPARATOR": ({"Zs", "Zl", "Zp", "Pd"}, "the spaces and the dashes,\n/// which are the general categories Z and Pd"),
+}
+
+
+def category_spans(categories):
+    """Return sorted (first, last) spans of the code points whose general
+    category is one of `categories`."""
+    spans = []
+    with gzip.open(SOURCE / "Unicode-DerivedGeneralCategory.txt.gz", "rt", encoding="utf-8") as stream:
+        for physical_line in stream:
+            line = physical_line.split("#", 1)[0].strip()
+            if not line:
+                continue
+            span, category = (field.strip() for field in line.split(";"))
+            if category in categories:
+                first, _, last = span.partition("..")
+                spans.append((int(first, 16), int(last or first, 16)))
+    merged = []
+    for first, last in sorted(spans):
+        if merged and merged[-1][1] + 1 >= first:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], last))
+        else:
+            merged.append((first, last))
+    return merged
+
+
 def in_spans(spans, point):
     """Whether `point` lies in one of the sorted (first, last) spans."""
     offset = bisect.bisect_right(spans, (point, 0x110000)) - 1
@@ -824,28 +860,33 @@ CASE_BITS_LIMIT = 0x600
 
 
 def emit_cases(uppercase, lowercase):
-    """Write the upper and lower case letters: a bit set for the code points
-    below CASE_BITS_LIMIT, and sorted spans for the rest."""
+    """Write the upper and lower case letters, and the sets of
+    CATEGORY_SETS: a bit set for the code points below CASE_BITS_LIMIT, and
+    sorted spans for the rest."""
     lines = [
         NOTICE,
         "/// Code points below this limit have their case in the bit sets.",
         f"pub(super) const BITS_LIMIT: u32 = 0x{CASE_BITS_LIMIT:X};",
     ]
-    for name, category, spans in (("UPPERCASE", "Lu", uppercase), ("LOWERCASE", "Ll", lowercase)):
-        words = [0] * (CASE_BITS_LIMIT // 64)
+    sets = [
+        ("UPPERCASE", "the letters with\n/// general category Lu, without the scripts that the case rules leave alone", uppercase),
+        ("LOWERCASE", "the letters with\n/// general category Ll, without the scripts that the case rules leave alone", lowercase),
+    ]
+    sets.extend((name, what, category_spans(categories)) for name, (categories, what) in CATEGORY_SETS.items())
+    for name, what, spans in sets:
+        bits = [0] * (CASE_BITS_LIMIT // 64)
         later = []
         for first, last in spans:
             for point in range(first, min(last, CASE_BITS_LIMIT - 1) + 1):
-                words[point // 64] |= 1 << (point % 64)
+                bits[point // 64] |= 1 << (point % 64)
             if last >= CASE_BITS_LIMIT:
                 later.append((max(first, CASE_BITS_LIMIT), last))
-        lines.append(f"/// One bit for each code point below `BITS_LIMIT`: set for the letters with")
-        lines.append(f"/// general category {category}, without the scripts that the case rules leave alone.")
-        lines.append(f"pub(super) static {name}_BITS: [u64; {len(words)}] = [")
-        for index in range(0, len(words), 4):
-            lines.append("    " + " ".join(f"0x{word:016X}," for word in words[index:index + 4]))
+        lines.append(f"/// One bit for each code point below `BITS_LIMIT`: set for {what}.")
+        lines.append(f"pub(super) static {name}_BITS: [u64; {len(bits)}] = [")
+        for index in range(0, len(bits), 4):
+            lines.append("    " + " ".join(f"0x{word:016X}," for word in bits[index:index + 4]))
         lines.append("];")
-        lines.append(f"/// Sorted `(first, last)` spans of the same letters from `BITS_LIMIT` on.")
+        lines.append(f"/// Sorted `(first, last)` spans of the same characters from `BITS_LIMIT` on.")
         lines.append(f"pub(super) static {name}: &[(u32, u32)] = &[")
         for index in range(0, len(later), 6):
             lines.append("    " + " ".join(f"(0x{first:X}, 0x{last:X})," for first, last in later[index:index + 6]))

@@ -88,6 +88,144 @@ assert_eq!(custom.transliterate("ACME™ in Växjö™"), "Acme in Vaexjo");
 
 Rules are borrowed from the caller. At each input position, custom rules run before bundled rules, the longest match wins, and the first rule breaks ties. Replacements must be ASCII and can be empty to delete a match. Each replacement is emitted once. The configured converter supports owned-or-borrowed, strict, and sink output.
 
+## Names as a passport's machine-readable zone has them
+
+`Icao9303` writes a name the way [ICAO Doc 9303](https://www.icao.int/publications/doc-series/doc-9303) puts it in the machine-readable zone (MRZ) of a passport or an identity card: the letters `A` to `Z`, `<` between the parts of a name, and `<<` between the family name and the given names. It is a separate converter, and it does not change what `transliterate` returns.
+
+```rust
+use text_transliterate::icao9303::{Alternative, Icao9303, Practice, Strictness};
+
+let mrz = Icao9303::default();
+assert_eq!(mrz.name("Eriksson", "Anna Maria").unwrap(), "ERIKSSON<<ANNA<MARIA");
+assert_eq!(mrz.name("D’Artagnan", "Marie-Élise").unwrap(), "DARTAGNAN<<MARIE<ELISE");
+
+// The standard has spellings of their own for Belarusian, Bulgarian,
+// Macedonian, Serbian, and Ukrainian.
+let ukrainian = Icao9303::new("uk").unwrap();
+assert_eq!(ukrainian.name("Яременко", "Юлія").unwrap(), "YAREMENKO<<YULIIA");
+
+// A character that the tables do not have is an error, never a `?`.
+assert!(mrz.name("Ito", "博文").is_err());
+```
+
+**Use it to compare** a name that a person typed, or that a register holds, with the name read from an MRZ. It has three settings:
+
+| Setting | Decides | Default |
+| --- | --- | --- |
+| `with_alternative` | which spelling to write for `Ä`, `Å`, `Ñ`, `Ö`, and `Ü`, which the standard gives more than one | the first that the table lists: `AE`, `AA`, `N`, `OE`, `UE` |
+| `with_practice` | the tables as the standard prints them, or the rule of the issuing State where it differs | the tables |
+| `with_strictness` | whether a letter that the tables do not have is an error or is converted | an error |
+
+### Every spelling that a document can hold
+
+The standard leaves the choice among the spellings of `Ä`, `Å`, `Ñ`, `Ö`, and `Ü` to the issuing State. `with_alternative` chooses one, and `name_variants` returns them all:
+
+```rust
+let escaped = mrz.with_alternative(Alternative::Escaped);
+assert_eq!(escaped.name("CAÑON", "Térèsa").unwrap(), "CANXXON<<TERESA");
+
+assert_eq!(
+    mrz.name_variants("Müller", "Jörg").unwrap(),
+    [
+        "MUELLER<<JOERG", "MUELLER<<JORG", "MULLER<<JOERG",
+        "MULLER<<JORG", "MUXXLLER<<JOERG", "MUXXLLER<<JORG",
+    ]
+);
+```
+
+A name can have at most 1024 combinations (`Icao9303::MAX_VARIANTS`). One with more is an error, checked before anything is built.
+
+### Strict or lenient
+
+The tables of the standard hold the letters of the European languages written in Latin and Cyrillic. Vietnamese `ễ`, Kazakh `ұ`, and all of Greek, Arabic, and Chinese are outside them. A converter is strict by default and returns an error for such a letter. A lenient one writes the spelling that `Transliterator` gives the letter, in capitals, and leaves out whatever is not a letter:
+
+```rust
+let lenient = mrz.with_strictness(Strictness::Lenient);
+assert!(mrz.name("Nguyễn", "Văn An").is_err());
+assert_eq!(lenient.name("Nguyễn", "Văn An").unwrap(), "NGUYEN<<VAN<AN");
+assert_eq!(lenient.name("Smith", "John 3rd").unwrap(), "SMITH<<JOHN<RD");
+
+// The locale decides the spelling. Greek follows ELOT 743.
+let greek = Icao9303::new("el").unwrap().with_strictness(Strictness::Lenient);
+assert_eq!(greek.name("Παπαδόπουλος", "Ευάγγελος").unwrap(), "PAPADOPOULOS<<EVANGELOS");
+```
+
+| In the name | Strict | Lenient |
+| --- | --- | --- |
+| A letter of the two tables | its spelling | its spelling |
+| Any other letter | an error that names it | this crate's ordinary spelling, in capitals |
+| A letter that the build has no spelling for | an error that names it | an error that names it |
+| A digit, a symbol, an emoji | an error that names it | nothing |
+| `<` | an error | a separator, as in an MRZ |
+
+- **A lenient converter never drops a letter in silence.** Some thousands of rare ideographs and historic letters have no spelling in this crate, and a build without a script's Cargo feature has none for that script. Such a letter is an error.
+- **A lenient converter needs the rules of its locale.** `Icao9303::new("el")` works in a build without the `el` feature, because the tables of the standard need no feature. That converter does not spell Greek by other rules, since a Cargo feature never changes a spelling: every letter outside the tables is an error for it.
+- **What it writes for a letter outside the tables is not a rule of the standard.** A document can spell that letter otherwise.
+
+### The tables or the State's own rule
+
+The tables are recommendations, and a State can write the names in its documents by a rule of its own. A converter writes what the tables print. `with_practice(Practice::National)` writes the State's rule where the crate has one that differs: Bulgaria's table, Serbian `Г`, and Ukrainian `зг`.
+
+```rust
+let table = Icao9303::new("bg").unwrap();
+let bulgarian = table.with_practice(Practice::National);
+assert_eq!(table.name("Димитров", "Димитър").unwrap(), "DIMITROV<<DIMITIER");
+assert_eq!(bulgarian.name("Димитров", "Димитър").unwrap(), "DIMITROV<<DIMITAR");
+assert_eq!(bulgarian.name("Христова", "Мария").unwrap(), "HRISTOVA<<MARIA");
+
+// Every edition of the standard prints `H` for Serbian `Г`. Serbia writes `G`.
+let serbian = Icao9303::new("sr").unwrap();
+assert_eq!(serbian.identifier("Гордана").unwrap(), "HORDANA");
+assert_eq!(serbian.with_practice(Practice::National).identifier("Гордана").unwrap(), "GORDANA");
+```
+
+Each State's rule was read in its legal text:
+
+| State | Its rule | Against the tables |
+| --- | --- | --- |
+| Ukraine | Resolution 55 of 2010 of the Cabinet of Ministers | The same, but for `зг`: `ZGH`, where the rows of the table give `ZH`. `Practice::National` writes it. |
+| Russia | Order 02 of 2025 of the Ministry of Foreign Affairs | The same; it has no row for `Ь` |
+| North Macedonia | The law on travel documents names Doc 9303; the orthography of 2017, section 353, gives the letters | The same |
+| Serbia | The Law on Travel Documents, article 26: the name is entered in Serbian Latin script. No letter table. | The same, but for `Г`: `G`, where the table prints `H`. `Practice::National` writes it. |
+| Belarus | Resolution 251 of 2024 of the Ministry of Internal Affairs | The same, unless the applicant asks for the instruction of 2008, which is not implemented |
+| Bulgaria | Annex 1 to the Regulation on the issuing of Bulgarian identity documents (decree 13 of 2010) | Different for `Й Х Ъ Ю Я`; `Practice::National` writes it |
+| Kazakhstan | No letter table is published | Unknown; the Kazakh letters are outside the tables |
+
+### How a name is read
+
+The rules are section 4.6 and the tables A (Latin) and B (Cyrillic) of section 6 of Part 3, eighth edition (2021, amended 2022 and 2024). The tables are in every build, whatever the Cargo features.
+
+| In the name | In the output |
+| --- | --- |
+| A letter of the tables, small or capital, composed or as a letter and a combining mark | its spelling in capitals |
+| A space, a dash, or a comma between two parts, or several together | one `<` |
+| An apostrophe, and the other punctuation that the documentation lists | nothing: `O'Connor` is `OCONNOR` |
+| Anything else | an error, unless the converter is lenient |
+
+- **The separators** are every space and dash of Unicode, the controls that break a line, the minus sign, the commas of Latin, Arabic, and East Asian text, and the Japanese middle dot `・`.
+- **A name in one field with a comma**, such as `ERIKSSON, ANNA MARIA`, is yours to split: pass the two halves to `name`. A comma inside an identifier is a separator like any other.
+- **Ukrainian `Є Ї Й Ю Я`** are `YE YI Y YU YA` as the first letter of a part of a name, and `IE I I IU IA` elsewhere. An apostrophe does not start a part: `Мар'яна` is `MARIANA`, whichever apostrophe was typed.
+
+### Know what it is not
+
+- **It is the spelling of the MRZ, not the Latin name printed on the document.** The printed name can keep its accents, and the two can differ.
+- **A document can differ from both the tables and the State's rule.** Bulgaria and Belarus let a citizen ask for another spelling, and Belarus has a second instruction, of 2008, that this crate does not implement.
+- **An older document can predate the rule.** The Ukrainian spellings for the first letter are in the eighth edition, of 2021, and not in the seventh, of 2015.
+- **A name is not cut or padded to the length of an MRZ line**, and the Arabic table of the standard is not implemented. A lenient converter gives Arabic letters this crate's ordinary spelling, which is not the one of that table.
+- **Titles and suffixes are yours to leave out.** The standard keeps `Dr.` and `Jr.` out of the MRZ unless the State counts them as part of the name.
+
+### Where the printed tables have gaps
+
+Where a table prints a spelling, the crate writes it. Where a row is missing, or sits at a code point that the earlier editions show to be wrong, the crate fills it and says so. Each case is listed with its reason in the documentation of `Icao9303` and in [`src/icao.rs`](src/icao.rs), and [`tests/data/icao-9303.tsv`](tests/data/icao-9303.tsv) holds every row as the standard prints it next to what the crate writes:
+
+| Letter | The standard prints | This crate writes |
+| --- | --- | --- |
+| `Ь`, the soft sign | no row | nothing, and `Y` for Bulgarian |
+| `Ѓ` U+0403 | no row; its rule is printed at `Ғ` U+0492 | `G`, and `GJ` for Macedonian |
+| `Ћ` U+040B | no row; its rule is printed at `Һ` U+04BA | `C` |
+| `Һ` U+04BA | `C`, the rule of `Ћ` | an error, and `H` in a lenient conversion. Kazakhstan publishes no table. |
+| `Ș` U+0218, `Ț` U+021A | no row; `Ş` and `Ţ` have one | `S`, `T` |
+
 ## How it compares
 
 The most downloaded Rust crates for this job are [deunicode](https://crates.io/crates/deunicode), [unidecode](https://crates.io/crates/unidecode), and [AnyAscii](https://crates.io/crates/any_ascii). The standards outside Rust are ICU and glibc `iconv`. ICU appears twice: ICU4X is the Rust implementation, whose transliterator is still experimental, and ICU4C is the C++ library, used here through [`rust_icu`](https://crates.io/crates/rust_icu_utrans).
@@ -148,7 +286,7 @@ That prints the columns for the Rust crates. The glibc and ICU4C columns need th
 
 ## Throughput
 
-The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.3–2.7×** the bulk throughput and **1.7–2.5×** on short phrases. Against AnyAscii, whose output it matches byte for byte on the five script samples, that is 1.9–3.2× and 1.7–2.8×. Values are decimal MB/s of UTF-8 input.
+The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.5–2.8×** the bulk throughput and **1.6–2.6×** on short phrases. Against AnyAscii, whose output it matches byte for byte on the five script samples, that is 1.9–2.9× and 1.6–2.8×. Values are decimal MB/s of UTF-8 input.
 
 ![Bulk transliteration throughput of seven libraries on approximately 32 KiB inputs. Exact values are in the table below.](docs/assets/throughput-bulk.svg)
 
@@ -156,18 +294,18 @@ The neutral `transliterate` function was the fastest library on every sample. Ag
 
 | Sample | text-transliterate | AnyAscii | deunicode | unidecode | glibc iconv | ICU4C | ICU4X |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bulk English prose | 5,658 | 2,113 | 306 | 402 | 625 | 6.6 | 0.15 |
-| Bulk Latin | 2,168 | 1,120 | 362 | 468 | 218 | 2.4 | 0.17 |
-| Bulk Cyrillic | 1,294 | 495 | 533 | 653 | 79 | 6.7 | 0.23 |
-| Bulk Han | 1,344 | 540 | 754 | 1,025 | 103 | 0.23 | 0.02 |
-| Bulk Kana | 2,071 | 651 | 856 | 1,118 | 104 | 2.1 | 0.14 |
-| Bulk Mixed | 1,596 | 619 | 460 | 574 | 116 | 0.79 | 0.02 |
-| Short English prose | 3,708 | 1,549 | 515 | 332 | 581 | 6.8 | 0.15 |
-| Short Latin | 1,312 | 783 | 311 | 325 | 193 | 3.5 | 0.17 |
-| Short Cyrillic | 994 | 406 | 465 | 437 | 77 | 7.3 | 0.23 |
-| Short Han | 1,066 | 393 | 524 | 488 | 98 | 0.17 | 0.02 |
-| Short Kana | 1,372 | 493 | 738 | 581 | 97 | 2.3 | 0.14 |
-| Short Mixed | 1,163 | 471 | 446 | 400 | 109 | 0.92 | 0.02 |
+| Bulk English prose | 5,805 | 2,150 | 325 | 378 | 640 | 6.7 | 0.15 |
+| Bulk Latin | 2,150 | 1,160 | 348 | 412 | 222 | 2.4 | 0.17 |
+| Bulk Cyrillic | 1,596 | 548 | 537 | 627 | 81 | 6.7 | 0.23 |
+| Bulk Han | 1,474 | 595 | 787 | 969 | 104 | 0.23 | 0.02 |
+| Bulk Kana | 1,895 | 783 | 849 | 927 | 106 | 2.1 | 0.14 |
+| Bulk Mixed | 1,772 | 639 | 485 | 536 | 118 | 0.79 | 0.02 |
+| Short English prose | 3,746 | 1,567 | 527 | 318 | 583 | 6.8 | 0.15 |
+| Short Latin | 1,322 | 836 | 326 | 315 | 193 | 3.5 | 0.17 |
+| Short Cyrillic | 1,168 | 446 | 469 | 434 | 76 | 7.3 | 0.23 |
+| Short Han | 1,147 | 409 | 543 | 470 | 99 | 0.18 | 0.02 |
+| Short Kana | 1,299 | 563 | 733 | 542 | 98 | 2.3 | 0.14 |
+| Short Mixed | 1,227 | 481 | 426 | 377 | 110 | 0.93 | 0.02 |
 
 English prose is plain text with typographic quotes and dashes, so nearly all of it is ASCII. A run of ASCII that goes on for long enough is copied to the output in one piece, which puts that row far ahead of the others. The charts show the five script samples.
 
@@ -221,7 +359,7 @@ The crate requires `alloc` support. The sink conversion itself performs no heap 
 
 Conversion never panics, whatever the text, locale name, or custom rules. Every table lookup and string split returns an `Option`, and a miss reads as an unmapped character. The crate forbids `unsafe` code, and Clippy rejects indexing, slicing, unwrapping, panicking macros, and unchecked arithmetic in the crate.
 
-CI also checks the compiled code. The [`proofs/no-panic`](proofs/no-panic/src/main.rs) crate marks the entry points with [`#[no_panic]`](https://docs.rs/no-panic), which fails the link when the optimizer cannot rule out a panic. The inputs arrive at run time, so a build that links covers every input. It runs for each feature set in the test matrix.
+CI also checks the compiled code. The [`proofs/no-panic`](proofs/no-panic/src/main.rs) crate marks the entry points, `Icao9303::write_name` among them, with [`#[no_panic]`](https://docs.rs/no-panic), which fails the link when the optimizer cannot rule out a panic. The inputs arrive at run time, so a build that links covers every input. It runs for each feature set in the test matrix.
 
 ```sh
 cargo build --release --manifest-path proofs/no-panic/Cargo.toml
@@ -293,13 +431,14 @@ The code is available under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), 
 | --- | --- |
 | `src/lib.rs` | The crate documentation and the lints that forbid panicking code |
 | `src/engine.rs` | The conversion loop, the output sinks, and the public types |
-| `src/context.rs` | The two rules that look at neighbouring characters: capitals and fractions |
+| `src/context.rs` | The rules that look at neighbouring characters: capitals, fractions, and the start of a word |
 | `src/greek.rs` | ELOT 743 for the Greek locales |
 | `src/ukrainian.rs` | The Ukrainian standard of 2010 for the Ukrainian locales |
+| `src/icao.rs` | `Icao9303`: names by ICAO Doc 9303, with the reason for each departure from its printed tables |
 | `src/packed.rs` | The fast loop for the neutral profile when every script is built in |
 | `src/error.rs` | The error types |
 | `src/generated*` | The tables. `tools/generate.py` writes them, so do not edit them |
-| `tests/data` | The names corpus, the list of differences from AnyAscii, and the output digests |
+| `tests/data` | The names corpus, the list of differences from AnyAscii, the output digests, and the tables of ICAO Doc 9303 |
 | `proofs/no-panic` | The link-time proof that conversion cannot panic |
 | `benchmarks/compare` | The comparison with other libraries. `benchmarks/measure.sh` produces the figures above. |
 | `AGENTS.md` | The working rules of the repository |

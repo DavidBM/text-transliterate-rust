@@ -1,0 +1,164 @@
+# Tables A and B of section 6 of ICAO Doc 9303, Part 3, eighth edition (2021):
+# the Latin and the Cyrillic letters, and how a name in the machine-readable
+# zone spells them. tests/icao.rs checks every line against the crate.
+#
+# Columns: table, code point, printed, decided, decomposition.
+#   printed        What the standard prints for the code point: the spelling,
+#                  or its spellings in the order of the table with `|`
+#                  between them, and then the exceptions of a language as
+#                  `code=SPELLING`. `uk1` is Ukrainian at the start of a
+#                  word. `-` is a code point that the standard has no row for.
+#   decided        Empty where the crate writes what is printed. Otherwise
+#                  what the crate writes, in the same notation. `omitted` is
+#                  a letter that is not written, and `unmapped` is one that
+#                  is an error. src/icao.rs gives the reason for each.
+#   decomposition  The canonical decomposition of the letter in Unicode, if
+#                  it has one.
+A	00C0	A		0041 0300
+A	00C1	A		0041 0301
+A	00C2	A		0041 0302
+A	00C3	A		0041 0303
+A	00C4	AE|A		0041 0308
+A	00C5	AA|A		0041 030A
+A	00C6	AE		
+A	00C7	C		0043 0327
+A	00C8	E		0045 0300
+A	00C9	E		0045 0301
+A	00CA	E		0045 0302
+A	00CB	E		0045 0308
+A	00CC	I		0049 0300
+A	00CD	I		0049 0301
+A	00CE	I		0049 0302
+A	00CF	I		0049 0308
+A	00D0	D		
+A	00D1	N|NXX		004E 0303
+A	00D2	O		004F 0300
+A	00D3	O		004F 0301
+A	00D4	O		004F 0302
+A	00D5	O		004F 0303
+A	00D6	OE|O		004F 0308
+A	00D8	OE		
+A	00D9	U		0055 0300
+A	00DA	U		0055 0301
+A	00DB	U		0055 0302
+A	00DC	UE|UXX|U		0055 0308
+A	00DD	Y		0059 0301
+A	00DE	TH		
+A	0100	A		0041 0304
+A	0102	A		0041 0306
+A	0104	A		0041 0328
+A	0106	C		0043 0301
+A	0108	C		0043 0302
+A	010A	C		0043 0307
+A	010C	C		0043 030C
+A	010E	D		0044 030C
+A	0110	D		
+A	0112	E		0045 0304
+A	0114	E		0045 0306
+A	0116	E		0045 0307
+A	0118	E		0045 0328
+A	011A	E		0045 030C
+A	011C	G		0047 0302
+A	011E	G		0047 0306
+A	0120	G		0047 0307
+A	0122	G		0047 0327
+A	0124	H		0048 0302
+A	0126	H		
+A	0128	I		0049 0303
+A	012A	I		0049 0304
+A	012C	I		0049 0306
+A	012E	I		0049 0328
+A	0130	I		0049 0307
+A	0131	I		
+A	0132	IJ		
+A	0134	J		004A 0302
+A	0136	K		004B 0327
+A	0139	L		004C 0301
+A	013B	L		004C 0327
+A	013D	L		004C 030C
+A	013F	L		
+A	0141	L		
+A	0143	N		004E 0301
+A	0145	N		004E 0327
+A	0147	N		004E 030C
+A	014A	N		
+A	014C	O		004F 0304
+A	014E	O		004F 0306
+A	0150	O		004F 030B
+A	0152	OE		
+A	0154	R		0052 0301
+A	0156	R		0052 0327
+A	0158	R		0052 030C
+A	015A	S		0053 0301
+A	015C	S		0053 0302
+A	015E	S		0053 0327
+A	0160	S		0053 030C
+A	0162	T		0054 0327
+A	0164	T		0054 030C
+A	0166	T		
+A	0168	U		0055 0303
+A	016A	U		0055 0304
+A	016C	U		0055 0306
+A	016E	U		0055 030A
+A	0170	U		0055 030B
+A	0172	U		0055 0328
+A	0174	W		0057 0302
+A	0176	Y		0059 0302
+A	0178	Y		0059 0308
+A	0179	Z		005A 0301
+A	017B	Z		005A 0307
+A	017D	Z		005A 030C
+A	0218	-	S	0053 0326
+A	021A	-	T	0054 0326
+A	1E9E	SS		
+B	0401	E be=IO		0415 0308
+B	0402	D		
+B	0403	-	G mk=GJ	0413 0301
+B	0404	IE uk1=YE		
+B	0405	DZ		
+B	0406	I		
+B	0407	I uk1=YI		0406 0308
+B	0408	J		
+B	0409	LJ		
+B	040A	NJ		
+B	040B	-	C	
+B	040C	K mk=KJ		041A 0301
+B	040E	U		0423 0306
+B	040F	DZ mk=DJ		
+B	0410	A		
+B	0411	B		
+B	0412	V		
+B	0413	G be=H sr=H uk=H		
+B	0414	D		
+B	0415	E		
+B	0416	ZH sr=Z		
+B	0417	Z		
+B	0418	I uk=Y		
+B	0419	I uk1=Y		0418 0306
+B	041A	K		
+B	041B	L		
+B	041C	M		
+B	041D	N		
+B	041E	O		
+B	041F	P		
+B	0420	R		
+B	0421	S		
+B	0422	T		
+B	0423	U		
+B	0424	F		
+B	0425	KH mk=H sr=H		
+B	0426	TS mk=C sr=C		
+B	0427	CH sr=C		
+B	0428	SH sr=S		
+B	0429	SHCH bg=SHT		
+B	042A	IE		
+B	042B	Y		
+B	042C	-	omitted bg=Y	
+B	042D	E		
+B	042E	IU uk1=YU		
+B	042F	IA uk1=YA		
+B	046A	U		
+B	0474	Y		
+B	0490	G		
+B	0492	G mk=GJ		
+B	04BA	C	unmapped	

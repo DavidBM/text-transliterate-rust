@@ -27,6 +27,10 @@ pub enum TransliterationError {
     UnknownLocale,
     /// The locale has its own rules, and the build left them out.
     ///
+    /// [`Transliterator::new`](crate::Transliterator::new) returns this.
+    /// [`Icao9303::new`](crate::Icao9303::new) does not, because the tables
+    /// of the standard are in every build.
+    ///
     /// The value names the Cargo feature that includes them. A build with
     /// `default-features = false` and no `de` feature reports
     /// `LocaleFeatureDisabled("de")` for `de-DE`.
@@ -50,6 +54,9 @@ impl fmt::Display for TransliterationError {
 impl Error for TransliterationError {}
 
 /// The first character that a strict conversion could not map to ASCII.
+///
+/// [`Icao9303`](crate::Icao9303) returns it too, for the first character of
+/// a name that it has no rule for.
 ///
 /// Returned by [`try_transliterate`](crate::try_transliterate) and the
 /// `try_transliterate` methods.
@@ -129,3 +136,57 @@ impl fmt::Display for CustomRuleError {
 }
 
 impl Error for CustomRuleError {}
+
+/// Why [`Icao9303`](crate::Icao9303) could not write a name.
+///
+/// # Examples
+///
+/// ```
+/// use text_transliterate::{Icao9303, Icao9303Error};
+///
+/// let mrz = Icao9303::default();
+/// let error = mrz.name("Smith", "John 3rd").unwrap_err();
+/// let Icao9303Error::Secondary(unmapped) = error else {
+///     unreachable!()
+/// };
+/// assert_eq!((unmapped.character, unmapped.byte_offset), ('3', 5));
+/// assert_eq!(
+///     error.to_string(),
+///     "secondary identifier: unmapped character '3' at byte 5"
+/// );
+/// ```
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[non_exhaustive]
+pub enum Icao9303Error {
+    /// A character of the primary identifier is in neither table of the
+    /// standard. The offset counts from the start of that identifier.
+    Primary(UnmappedCharacter),
+    /// A character of the secondary identifier is in neither table of the
+    /// standard. The offset counts from the start of that identifier.
+    Secondary(UnmappedCharacter),
+    /// The name has more combinations of spellings than
+    /// [`Icao9303::MAX_VARIANTS`](crate::Icao9303::MAX_VARIANTS). Only
+    /// [`Icao9303::name_variants`](crate::Icao9303::name_variants) returns
+    /// this.
+    TooManyVariants,
+    /// The sink refused a write. Only
+    /// [`Icao9303::write_name`](crate::Icao9303::write_name) returns this.
+    Output,
+}
+
+impl fmt::Display for Icao9303Error {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::Primary(unmapped) => write!(formatter, "primary identifier: {unmapped}"),
+            Self::Secondary(unmapped) => write!(formatter, "secondary identifier: {unmapped}"),
+            Self::TooManyVariants => write!(
+                formatter,
+                "the name has more than {} combinations of spellings",
+                crate::Icao9303::MAX_VARIANTS
+            ),
+            Self::Output => formatter.write_str("the output refused a write"),
+        }
+    }
+}
+
+impl Error for Icao9303Error {}

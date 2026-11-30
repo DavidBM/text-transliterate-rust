@@ -62,7 +62,7 @@ if quiet cargo "+$msrv" --version; then
         CARGO_TARGET_DIR=target/msrv quiet cargo "+$msrv" check --lib $features
         report $? "Rust $msrv builds [$features]"
     done
-    CARGO_TARGET_DIR=target/msrv quiet cargo "+$msrv" test --test snapshot --test anyascii --test context --test greek
+    CARGO_TARGET_DIR=target/msrv quiet cargo "+$msrv" test --test snapshot --test anyascii --test context --test greek --test icao --test icao_modes
     report $? "Rust $msrv gives the same output"
 else
     report 1 "Rust $msrv (run: rustup toolchain install $msrv --profile minimal)"

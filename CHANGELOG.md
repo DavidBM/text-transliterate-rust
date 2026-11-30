@@ -22,6 +22,62 @@ table, and fails when one moves.
 Releases are meant to be rare. Each is published from the commit that its
 tag `vX.Y.Z` names.
 
+## Unreleased
+
+### Output
+
+No existing output changes. The digests of `tests/snapshot.rs` are the same.
+
+The output of the new `Icao9303` is part of the API from this release on.
+`tests/data/icao-digests.tsv` holds a digest of it for every Unicode
+character in every combination of its settings.
+
+### Added
+
+- **`Icao9303` writes a name as ICAO Doc 9303 puts it in the
+  machine-readable zone (MRZ) of a passport**: `A` to `Z`, `<` between the
+  parts of a name, and `<<` between the primary and the secondary
+  identifier. It follows Part 3 of the standard, eighth edition (2021,
+  amended 2022 and 2024): section 4.6, and the tables A (Latin) and B
+  (Cyrillic) of section 6. The type and its settings are in the new module
+  `text_transliterate::icao9303`. `Icao9303` and `Icao9303Error` are at the
+  root of the crate too.
+
+  | Method | Result |
+  | --- | --- |
+  | `Icao9303::default()`, `Icao9303::new("uk")` | the tables, or the tables with the spellings of Belarusian, Bulgarian, Macedonian, Serbian, or Ukrainian |
+  | `identifier("Marie-Élise")` | `MARIE<ELISE` |
+  | `name("Eriksson", "Anna Maria")` | `ERIKSSON<<ANNA<MARIA` |
+  | `write_name(primary, secondary, &mut sink)` | the same, written to a `core::fmt::Write` without allocating |
+  | `name_variants("Müller", "Jörg")` | every spelling that the standard allows, from at most `Icao9303::MAX_VARIANTS` (1024) combinations |
+  | `with_alternative(Alternative::Escaped)` | one of the spellings that table A offers for `Ä`, `Å`, `Ñ`, `Ö`, `Ü`: `CAÑON` is `CANXXON` |
+  | `with_practice(Practice::National)` | the rule of the issuing State where it differs from what the tables print: Bulgaria's table (`Димитър` is `DIMITAR`, and `DIMITIER` by the tables), Serbian `Г` as `G`, and Ukrainian `зг` as `ZGH` |
+  | `with_strictness(Strictness::Lenient)` | a letter that the tables do not have gets this crate's ordinary spelling, and what is not a letter is left out: `Nguyễn` is `NGUYEN` |
+
+  - **Strict by default.** A character that the two tables do not have is
+    an error (`UnmappedCharacter`, or `Icao9303Error` with the identifier
+    it is in). Nothing becomes `?`.
+  - **Lenient never drops a letter in silence.** A letter that the build
+    has no spelling for is an error in a lenient conversion too.
+  - **No Cargo feature is needed** for the tables of the standard. A
+    lenient converter uses the rules of its locale, and reports every
+    letter outside the tables as an error in a build without them.
+  - **What it is not.** It gives the spelling of the MRZ, not the Latin
+    name printed on a document, and a document issued before these tables
+    can differ from them. It does not cut or pad a name to the length of
+    an MRZ line, and it does not have the Arabic table of the standard.
+
+- **Where the printed tables have gaps or misprints, the crate says what
+  it writes.** The documentation of `Icao9303` gives the reason for each:
+  the soft sign `Ь` has no row and is not written (`Y` for Bulgarian); `Ѓ`
+  and `Ћ` have no row and get the rules that are printed at `Ғ` and `Һ`;
+  `Һ` itself is an error; and the Romanian `Ș` and `Ț` are `S` and `T`.
+  Where the table prints a spelling, the crate writes it. The rules of
+  Ukraine, Russia, North Macedonia, Serbia, Belarus, and Bulgaria were read
+  in their legal texts, and the documentation names each.
+  `tests/data/icao-9303.tsv` holds every row as printed, next to what the
+  crate writes.
+
 ## 6.0.0 (2026-11-30)
 
 ### Output

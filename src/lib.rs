@@ -28,6 +28,7 @@
 //! | Append to a `String` you already have | [`Transliterator::transliterate_into`] |
 //! | Write to any [`core::fmt::Write`] without allocating | [`Transliterator::write_transliteration`] |
 //! | Replace some text your own way | [`Transliterator::with_rules`] |
+//! | Write a name as the machine-readable zone of a passport has it | [`Icao9303`] |
 //!
 //! # Locales
 //!
@@ -99,6 +100,67 @@
 //! assert_eq!(transliterate("12½ and ½"), "12 1/2 and 1/2");
 //! # }
 //! ```
+//!
+//! # Names in a machine-readable zone
+//!
+//! [`Icao9303`] is a separate converter for one job: to write a name as
+//! ICAO Doc 9303 puts it in the machine-readable zone (MRZ) of a passport
+//! or an identity card. The output has only `A` to `Z`, with `<` between
+//! the parts of a name and `<<` between the family name and the given
+//! names.
+//!
+//! ```
+//! use text_transliterate::icao9303::{Alternative, Icao9303, Practice, Strictness};
+//!
+//! let mrz = Icao9303::default();
+//! assert_eq!(mrz.name("Eriksson", "Anna Maria")?, "ERIKSSON<<ANNA<MARIA");
+//! assert_eq!(mrz.name("D’Artagnan", "Marie-Élise")?, "DARTAGNAN<<MARIE<ELISE");
+//!
+//! // The standard has spellings of their own for Belarusian, Bulgarian,
+//! // Macedonian, Serbian, and Ukrainian.
+//! let ukrainian = Icao9303::new("uk")?;
+//! assert_eq!(ukrainian.name("Яременко", "Юлія")?, "YAREMENKO<<YULIIA");
+//!
+//! // `Ä`, `Å`, `Ñ`, `Ö`, and `Ü` have more than one spelling. Choose one,
+//! // or get every spelling that a document can hold.
+//! let escaped = mrz.with_alternative(Alternative::Escaped);
+//! assert_eq!(escaped.name("CAÑON", "Térèsa")?, "CANXXON<<TERESA");
+//! assert_eq!(
+//!     mrz.name_variants("Cañon", "Zoë")?,
+//!     ["CANON<<ZOE", "CANXXON<<ZOE"]
+//! );
+//!
+//! // A letter that the tables of the standard do not have is an error.
+//! // A lenient converter writes this crate's ordinary spelling for it.
+//! assert!(mrz.name("Nguyễn", "Văn An").is_err());
+//! let lenient = mrz.with_strictness(Strictness::Lenient);
+//! assert_eq!(lenient.name("Nguyễn", "Văn An")?, "NGUYEN<<VAN<AN");
+//!
+//! // The tables are recommendations. Bulgaria writes names by its own rule.
+//! let bulgarian = Icao9303::new("bg")?;
+//! assert_eq!(bulgarian.identifier("Димитър")?, "DIMITIER");
+//! let bulgarian = bulgarian.with_practice(Practice::National);
+//! assert_eq!(bulgarian.identifier("Димитър")?, "DIMITAR");
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
+//!
+//! It is made for comparing a name that a person typed, or that a register
+//! holds, with the name read from an MRZ. Know its limits:
+//!
+//! - It gives the spelling of the MRZ, not the Latin name printed on the
+//!   document.
+//! - It follows the tables of the eighth edition of the standard, of 2021.
+//!   A State can write a name otherwise, and
+//!   [`Icao9303::with_practice`] selects the State's rule where this crate
+//!   has one. A document issued before a rule existed does not follow it.
+//! - It does not cut or pad a name to the length of an MRZ line, and it
+//!   does not have the Arabic table of the standard.
+//! - A character that the two tables do not have is an error, unless you
+//!   ask for a lenient conversion with [`Icao9303::with_strictness`].
+//!   Nothing becomes `?`, and no letter is dropped in silence.
+//!
+//! The tables of the standard have gaps and misprints. [`Icao9303`] lists
+//! each one and what this crate writes for it.
 //!
 //! # How a character is converted
 //!
@@ -176,6 +238,9 @@
 //! | `script-latin`, `script-cyrillic`, `script-greek`, `script-arabic`, `script-hebrew`, `script-han`, `script-kana`, `script-hangul`, `script-indic`, `script-southeast-asian`, `script-ethiopic`, `script-armenian`, `script-georgian`, `script-symbols`, `script-other` | the table of one script |
 //! | `all-scripts` | every script table, and a faster loop for the neutral profile |
 //!
+//! [`Icao9303`] does not depend on a feature: its two tables are in every
+//! build.
+//!
 //! With no features at all, the rules that all locales share are still
 //! there, which is enough for Latin text. A locale whose rules were left
 //! out is reported by name
@@ -186,7 +251,8 @@
 //!
 //! The crate is `no_std` and needs `alloc` for the functions that return or
 //! grow a `String`. [`Transliterator::write_transliteration`] does not
-//! allocate, so it can write into a fixed buffer.
+//! allocate, so it can write into a fixed buffer. Neither does
+//! [`Icao9303::write_name`].
 //!
 //! # Panics and safety
 //!
@@ -229,6 +295,35 @@ mod engine;
 mod error;
 
 pub use engine::{
-    transliterate, try_transliterate, CustomTransliterator, Transliterator, Unmapped,
+    transliterate, try_transliterate, CustomTransliterator, Icao9303, Transliterator, Unmapped,
 };
-pub use error::{CustomRuleError, TransliterationError, UnmappedCharacter};
+pub use error::{CustomRuleError, Icao9303Error, TransliterationError, UnmappedCharacter};
+
+pub mod icao9303 {
+    //! Names as ICAO Doc 9303 writes them in the machine-readable zone of a
+    //! passport or an identity card.
+    //!
+    //! [`Icao9303`] is the converter, and its documentation has the rules.
+    //! The three enums are its settings:
+    //!
+    //! | Setting | Decides |
+    //! | --- | --- |
+    //! | [`Alternative`] | which spelling to write for `Ä`, `Å`, `Ñ`, `Ö`, and `Ü`, which the standard gives more than one |
+    //! | [`Practice`] | the tables as the standard prints them, or the rule of the issuing State where it differs |
+    //! | [`Strictness`] | whether a letter that the tables do not have is an error or is converted |
+    //!
+    //! ```
+    //! use text_transliterate::icao9303::{Icao9303, Practice, Strictness};
+    //!
+    //! let mrz = Icao9303::new("bg")?
+    //!     .with_practice(Practice::National)
+    //!     .with_strictness(Strictness::Lenient);
+    //! assert_eq!(mrz.name("Димитров", "Димитър")?, "DIMITROV<<DIMITAR");
+    //! # Ok::<(), Box<dyn std::error::Error>>(())
+    //! ```
+    //!
+    //! [`Icao9303`] and [`Icao9303Error`] are also at the root of the crate.
+
+    pub use crate::engine::{Alternative, Icao9303, Practice, Strictness};
+    pub use crate::error::Icao9303Error;
+}

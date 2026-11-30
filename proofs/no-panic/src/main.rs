@@ -11,9 +11,16 @@
 //!
 //! The sinks stand in for the caller's output. Conversions that return or
 //! append to a `String` run the same engine and add only allocation.
+//!
+//! The names of ICAO Doc 9303 are proved through `Icao9303::write_name`.
+//! `identifier` and `name` read a name with the same code and push it to a
+//! `String`. `name_variants` reads it the same way too, and then builds its
+//! list with `Vec` and `String`, which the clippy lints cover and this
+//! proof does not.
 
 use no_panic::no_panic;
 use std::fmt::{self, Write};
+use text_transliterate::icao9303::{Alternative, Icao9303, Icao9303Error, Practice, Strictness};
 use text_transliterate::{
     CustomRuleError, CustomTransliterator, TransliterationError, Transliterator, Unmapped,
 };
@@ -95,6 +102,39 @@ fn write_custom_bounded(
     engine.write_transliteration(text, sink)
 }
 
+#[no_panic]
+fn select_names(
+    locale: &str,
+    alternative: Alternative,
+    strictness: Strictness,
+    practice: Practice,
+) -> Result<Icao9303, TransliterationError> {
+    Ok(Icao9303::new(locale)?
+        .with_alternative(alternative)
+        .with_strictness(strictness)
+        .with_practice(practice))
+}
+
+#[no_panic]
+fn write_name_unbounded(
+    names: &Icao9303,
+    primary: &str,
+    secondary: &str,
+    sink: &mut Unbounded,
+) -> Result<(), Icao9303Error> {
+    names.write_name(primary, secondary, sink)
+}
+
+#[no_panic]
+fn write_name_bounded(
+    names: &Icao9303,
+    primary: &str,
+    secondary: &str,
+    sink: &mut Bounded,
+) -> Result<(), Icao9303Error> {
+    names.write_name(primary, secondary, sink)
+}
+
 /// Shows that the proof can fail. Only the `canary` feature compiles it.
 #[cfg(feature = "canary")]
 #[no_panic]
@@ -112,6 +152,11 @@ fn report(name: &str, result: fmt::Result, unbounded: &Unbounded, bounded: &Boun
 }
 
 /// Usage: `no-panic-proof [LOCALE [TEXT [replace|drop [FROM TO]...]]]`
+///
+/// The ICAO name is written for `TEXT` as the primary identifier, the first
+/// `FROM` as the secondary one, and the first `TO` as the alternative
+/// (`plain` or `escaped`). With a second `FROM TO` pair the conversion is
+/// lenient, and with a third it follows the rule of the State.
 fn main() {
     let mut arguments = std::env::args().skip(1);
     let locale = arguments.next().unwrap_or_default();
@@ -145,5 +190,41 @@ fn main() {
             report("custom rules", result, &unbounded, &bounded);
         }
         Err(error) => println!("custom rules: {error}"),
+    }
+
+    // The text is the primary identifier, and the first custom rule, if
+    // there is one, gives the secondary identifier and the alternative.
+    let secondary = pairs.first().map_or("", String::as_str);
+    let alternative = match pairs.get(1).map(String::as_str) {
+        Some("plain") => Alternative::Plain,
+        Some("escaped") => Alternative::Escaped,
+        _ => Alternative::First,
+    };
+    // A second custom rule makes the conversion lenient, so that the proof
+    // covers the letters that the tables do not have.
+    let strictness = if pairs.len() > 2 {
+        Strictness::Lenient
+    } else {
+        Strictness::Strict
+    };
+    // A third one selects the rule of the State where it has its own.
+    let practice = if pairs.len() > 4 {
+        Practice::National
+    } else {
+        Practice::Standard
+    };
+    let names = select_names(&locale, alternative, strictness, practice).unwrap_or_else(|error| {
+        println!("names: {error}, using the tables without a language");
+        Icao9303::default()
+            .with_alternative(alternative)
+            .with_strictness(strictness)
+            .with_practice(practice)
+    });
+    let (mut unbounded, mut bounded) = (Unbounded::default(), Bounded::default());
+    let result = write_name_unbounded(&names, &text, secondary, &mut unbounded);
+    let _ = write_name_bounded(&names, &text, secondary, &mut bounded);
+    match result {
+        Ok(()) => report("ICAO name", Ok(()), &unbounded, &bounded),
+        Err(error) => println!("ICAO name: {error}"),
     }
 }

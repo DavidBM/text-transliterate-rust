@@ -16,6 +16,9 @@
 //!
 //! Case is decided from this crate's own tables, not from the standard
 //! library's, so that the output does not change with the Rust version.
+//!
+//! The module also tells letters, marks, and separators apart for the names
+//! of ICAO Doc 9303, from the same tables.
 
 use super::Sink;
 
@@ -57,6 +60,23 @@ pub(super) fn is_uppercase(scalar: char) -> bool {
 /// cases.
 pub(super) fn is_lowercase(scalar: char) -> bool {
     in_set(&case::LOWERCASE_BITS, case::LOWERCASE, scalar)
+}
+
+/// Whether `scalar` is a letter of any script. The Roman numerals and the
+/// other letters that stand for numbers count, and digits do not.
+pub(super) fn is_letter(scalar: char) -> bool {
+    in_set(&case::LETTER_BITS, case::LETTER, scalar)
+}
+
+/// Whether `scalar` is a mark of any script: an accent, a vowel sign, or
+/// another character that belongs to the letter in front of it.
+pub(super) fn is_any_mark(scalar: char) -> bool {
+    in_set(&case::MARK_BITS, case::MARK, scalar)
+}
+
+/// Whether `scalar` is a space or a dash of any script.
+pub(super) fn is_space_or_dash(scalar: char) -> bool {
+    in_set(&case::SEPARATOR_BITS, case::SEPARATOR, scalar)
 }
 
 /// Whether `scalar` is a combining diacritical mark, U+0300 to U+036F. A
@@ -216,13 +236,17 @@ pub(super) fn write<S: Sink>(
                     return output.write_str(text);
                 }
             }
-            for (index, byte) in replacement.bytes().enumerate() {
+            // The index is counted by hand: `enumerate` checks its counter
+            // for overflow, which the no-panic proof cannot always rule out.
+            let mut index: usize = 0;
+            for byte in replacement.bytes() {
                 // A byte that is not ASCII stays as it is, so the output is
                 // the replacement's own text whatever the table holds.
                 if !byte.is_ascii() {
                     return output.write_str(replacement.get(index..).unwrap_or_default());
                 }
                 output.write_char(char::from(shaped(byte, index, shape)))?;
+                index = index.saturating_add(1);
             }
             Ok(())
         }
@@ -240,11 +264,13 @@ pub(super) fn word(replacement: &str, shape: Shape) -> Option<([u8; 8], usize)> 
         *slots.next()? = b' ';
         length = 1;
     }
-    for (index, byte) in replacement.bytes().enumerate() {
+    let mut index: usize = 0;
+    for byte in replacement.bytes() {
         if !byte.is_ascii() {
             return None;
         }
         *slots.next()? = shaped(byte, index, shape);
+        index = index.saturating_add(1);
         length = length.saturating_add(1);
     }
     Some((word, length))
