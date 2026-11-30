@@ -12,12 +12,19 @@
 //!         +----+----+----+----+----+----+----+-----+
 //! long    |  index  |          unused        | 255 |  index into OUTPUTS
 //!         +----+----+----+----+----+----+----+-----+
+//! cased   | replacement, zero padded    | len | 254 |  len is 2 to 6
+//!         +----+----+----+----+----+----+----+-----+
 //! ```
 //!
 //! An inline entry is written to the output buffer as one eight-byte store,
 //! and only `len` of those bytes count. A length of zero is a rule that
 //! deletes the character. A long entry with index zero is a character with
 //! no replacement.
+//!
+//! A cased entry is a capital that becomes several letters, such as `Ж`,
+//! which is `Zh`. The entry holds the title-case form, and the loop writes
+//! it in capitals where the neighbours are capitals (the `context` module).
+//! Any other replacement that depends on its neighbours has a long entry.
 //!
 //! The entries of characters below `DIRECT_LIMIT` (U+3100) are found by
 //! position in `PREFIX`. That covers Latin, Greek, Cyrillic, and kana. The
@@ -26,9 +33,10 @@
 //!
 //! [`Transliterator::append_neutral`] is the loop built on this table. It
 //! copies ASCII eight bytes at a time, and hands a long run of ASCII to the
-//! sink whole. The rest of its output is gathered in a buffer, a [`Gather`],
+//! sink whole. The rest of its output is gathered in a buffer, an [`AsciiChunk`],
 //! so that the sink receives a few large writes.
 
+use super::context::{self, Around, Shape};
 use super::{glibc, record, RuleTable, Sink, Transliterator, UnmappedCharacter};
 use core::{mem, str};
 
@@ -39,6 +47,9 @@ mod scalars;
 /// The entry of a character without a replacement: a long entry with index
 /// zero.
 static UNMAPPED_ENTRY: [u8; 8] = [0, 0, 0, 0, 0, 0, 0, 0xff];
+
+/// The last byte of a cased entry.
+const CASED: u8 = 254;
 
 /// Returns the entry of one character.
 ///
@@ -74,11 +85,11 @@ fn long_replacement(packed: &[u8; 8]) -> Option<&'static str> {
 #[inline]
 pub(super) fn neutral_scalar(scalar: char) -> Option<&'static str> {
     let packed = packed_scalar(scalar);
-    let [.., length] = *packed;
-    if length <= 7 {
-        str::from_utf8(packed.get(..usize::from(length))?).ok()
-    } else {
-        long_replacement(packed)
+    let [.., cased_length, length] = *packed;
+    match length {
+        0..=7 => str::from_utf8(packed.get(..usize::from(length))?).ok(),
+        CASED => str::from_utf8(packed.get(..usize::from(cased_length))?).ok(),
+        _ => long_replacement(packed),
     }
 }
 
@@ -106,10 +117,6 @@ impl Transliterator {
         text: &str,
         output: &mut S,
     ) -> Result<(), S::Error> {
-        #[cfg(feature = "unsafe-speed")]
-        if output.string().is_some() {
-            return self.append_gathered(text, unchecked::Spare::new(output));
-        }
         // The array is zeroed on entry, which a short text would notice, so
         // short texts get a smaller one.
         if text.len() < 128 {
@@ -125,12 +132,12 @@ impl Transliterator {
     ///
     /// Each pass handles up to eight bytes of ASCII or one other character.
     /// Both end in one eight-byte store into `buffer`.
-    fn append_gathered<G: Gather>(
+    fn append_gathered<const SIZE: usize, S: Sink>(
         &self,
         mut text: &str,
-        mut buffer: G,
-    ) -> Result<(), <G::Sink as Sink>::Error> {
-        let input_len = text.len();
+        mut buffer: AsciiChunk<'_, SIZE, S>,
+    ) -> Result<(), S::Error> {
+        let input = text;
         // Every pass either stops or continues with a shorter `text`.
         while let Some(first) = text.as_bytes().first() {
             if first.is_ascii() {
@@ -150,14 +157,18 @@ impl Transliterator {
             } else {
                 let mut scalars = text.chars();
                 let Some(scalar) = scalars.next() else { break };
-                let byte_offset = input_len.saturating_sub(text.len());
+                let byte_offset = input.len().saturating_sub(text.len());
                 text = scalars.as_str();
                 let packed = packed_scalar(scalar);
                 let [.., length] = *packed;
                 if length <= 7 {
                     buffer.push(packed, usize::from(length))?;
                 } else {
-                    self.append_unpacked(scalar, byte_offset, buffer.sink()?)?;
+                    let around = Around {
+                        before: input.get(..byte_offset).unwrap_or_default(),
+                        after: text,
+                    };
+                    self.append_unpacked(scalar, around, &mut buffer)?;
                 }
             }
         }
@@ -173,10 +184,10 @@ impl Transliterator {
     /// words have gone by, the run is likely to be a long one, and one test
     /// decides whether the rest of it can go to the sink in a single write.
     #[inline(always)]
-    fn append_ascii_words<'text, G: Gather>(
+    fn append_ascii_words<'text, const SIZE: usize, S: Sink>(
         mut text: &'text str,
-        buffer: &mut G,
-    ) -> Result<&'text str, <G::Sink as Sink>::Error> {
+        buffer: &mut AsciiChunk<'_, SIZE, S>,
+    ) -> Result<&'text str, S::Error> {
         let mut words: usize = 1;
         while let Some((word, rest)) = full_ascii_word(text) {
             if words == PROBE_AFTER {
@@ -192,23 +203,41 @@ impl Transliterator {
         Ok(text)
     }
 
-    /// Writes a character whose entry is not inline: a long replacement, a
-    /// candidate, or no mapping at all. `byte_offset` is where the character
-    /// starts in the input.
+    /// Writes a character whose entry is not inline: a long replacement, one
+    /// that depends on its neighbours, a candidate, or no mapping at all.
+    /// `around` is the input on both sides of the character.
     #[inline(never)]
-    fn append_unpacked<S: Sink>(
+    fn append_unpacked<const SIZE: usize, S: Sink>(
         &self,
         scalar: char,
-        byte_offset: usize,
-        output: &mut S,
+        around: Around<'_>,
+        buffer: &mut AsciiChunk<'_, SIZE, S>,
     ) -> Result<(), S::Error> {
-        if let Some(value) = long_replacement(packed_scalar(scalar)) {
-            return output.write_str(value);
+        let packed = packed_scalar(scalar);
+        if let [.., length, CASED] = *packed {
+            // The entry holds the title-case form, which is also the form
+            // for a capital with no letter beside it.
+            let [a, b, c, d, e, f, ..] = *packed;
+            let mut word = [a, b, c, d, e, f, 0, 0];
+            if around.case() == Shape::Upper {
+                word.make_ascii_uppercase();
+            }
+            return buffer.push(&word, usize::from(length));
         }
+        if let Some(value) = long_replacement(packed) {
+            let shape = self.shape(scalar, value, around);
+            // A short replacement goes into the buffer like an inline one,
+            // so capitals in a row do not each cost a write to the sink.
+            return match context::word(value, shape) {
+                Some((word, length)) => buffer.push(&word, length),
+                None => context::write(value, shape, buffer.sink()?),
+            };
+        }
+        let output = buffer.sink()?;
         if !self.append_candidate(scalar, output)? {
             output.unmapped(UnmappedCharacter {
                 character: scalar,
-                byte_offset,
+                byte_offset: around.before.len(),
             })?;
             self.write_unmapped(output)?;
         }
@@ -216,32 +245,13 @@ impl Transliterator {
     }
 }
 
-/// A buffer that gathers the fast loop's output in front of a sink.
+/// A buffer on the stack that gathers the fast loop's output in front of a
+/// sink.
 ///
 /// The loop writes eight bytes at a time, and a write to the sink for each
-/// would be slow. A buffer takes those stores and passes them on in bulk.
+/// would be slow. The buffer takes those stores and passes them on in bulk.
 /// It holds the sink, so the loop reaches the sink only through
 /// [`sink`](Self::sink), after the buffered output has been passed on.
-///
-/// The safe build uses [`AsciiChunk`]. With the `unsafe-speed` feature, a
-/// sink that is a `String` uses `unchecked::Spare` instead.
-trait Gather {
-    type Sink: Sink;
-
-    /// Appends the first `length` bytes of `word`, which the loop keeps
-    /// ASCII.
-    ///
-    /// All eight bytes may be stored, which is cheaper than a store of
-    /// variable length. Only `length` of them count, so the others can hold
-    /// anything.
-    fn push(&mut self, word: &[u8; 8], length: usize) -> Result<(), <Self::Sink as Sink>::Error>;
-
-    /// Passes everything pushed so far on to the sink, then lends the sink
-    /// out for direct writes.
-    fn sink(&mut self) -> Result<&mut Self::Sink, <Self::Sink as Sink>::Error>;
-}
-
-/// A [`Gather`] buffer on the stack, for any sink.
 ///
 /// The array is borrowed, not owned, so that `used` stays in a register.
 /// The sink is handed the array's address, and a counter stored beside the
@@ -267,11 +277,13 @@ impl<'a, const SIZE: usize, S: Sink> AsciiChunk<'a, SIZE, S> {
     fn window(&mut self) -> Option<&mut [u8; 8]> {
         self.bytes.get_mut(self.used..)?.first_chunk_mut()
     }
-}
 
-impl<const SIZE: usize, S: Sink> Gather for AsciiChunk<'_, SIZE, S> {
-    type Sink = S;
-
+    /// Appends the first `length` bytes of `word`, which the loop keeps
+    /// ASCII.
+    ///
+    /// All eight bytes may be stored, which is cheaper than a store of
+    /// variable length. Only `length` of them count, so the others can hold
+    /// anything.
     #[inline(always)]
     fn push(&mut self, word: &[u8; 8], length: usize) -> Result<(), S::Error> {
         let length = length.min(word.len());
@@ -292,6 +304,8 @@ impl<const SIZE: usize, S: Sink> Gather for AsciiChunk<'_, SIZE, S> {
         }
     }
 
+    /// Passes everything pushed so far on to the sink, then lends the sink
+    /// out for direct writes.
     #[inline(always)]
     fn sink(&mut self) -> Result<&mut S, S::Error> {
         let used = mem::take(&mut self.used);
@@ -418,13 +432,6 @@ fn ascii_blocks(mut bytes: &[u8]) -> usize {
     }
     length
 }
-
-// The one module of this crate that contains `unsafe` code. Nothing outside
-// it can break the invariants that its `unsafe` blocks rely on.
-#[cfg(feature = "unsafe-speed")]
-#[allow(unsafe_code)]
-#[path = "unchecked.rs"]
-mod unchecked;
 
 #[cfg(test)]
 #[path = "packed_tests.rs"]

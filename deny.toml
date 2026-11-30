@@ -1,0 +1,7 @@
+# cargo-deny: the licenses that the crate and its build may carry.
+#
+# The crate has no dependencies. Its own expression is
+# `(MIT OR Apache-2.0) AND ISC AND Unicode-3.0`, and the tests use the
+# `any_ascii` crate, which is ISC.
+[licenses]
+allow = ["MIT", "Apache-2.0", "ISC", "Unicode-3.0"]

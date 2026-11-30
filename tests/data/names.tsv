@@ -1,0 +1,251 @@
+# Real names and addresses, with the output this crate gives for each.
+# tests/anyascii.rs checks every line, and compares it with the any_ascii crate.
+#
+# Columns: language, locale, input, output, AnyAscii's output.
+#   locale    `-` is the neutral profile. Any other value is a locale name.
+#   AnyAscii  `=` means AnyAscii gives the same output. Anything else is an
+#             intended difference, and is AnyAscii's output for the input.
+#
+# The intended differences in the neutral profile are of three kinds:
+#   capitals   A capital that becomes several letters is written in capitals
+#              among capitals: `ЖУКОВ` is `ZHUKOV`. AnyAscii writes `ZhUKOV`.
+#   fractions  A fraction gets a space after a digit: `12½` is `12 1/2`.
+#              AnyAscii writes `121/2`.
+#   symbols    The characters listed in anyascii-differences.tsv.
+# A locale line differs wherever the locale has rules of its own. Hungarian,
+# Luxembourgish, Amharic, and Vietnamese have none, and their lines show that.
+Greek	-	Δημήτρης Παπαδόπουλος	Dimitris Papadopoylos	=
+Greek	-	Γεώργιος Σεφέρης	Georgios Seferis	=
+Greek	-	Ελένη Καραΐνδρου	Eleni Karaindroy	=
+Greek	-	Μαρία Κάλλας	Maria Kallas	=
+Greek	-	Θεόδωρος Αγγελόπουλος	Theodoros Aggelopoylos	=
+Greek	-	Χρήστος Ψαρράς	Christos Psarras	=
+Greek	-	Ξενοφών Ζολώτας	Xenofon Zolotas	=
+Greek	-	Αικατερίνη Σακελλαροπούλου	Aikaterini Sakellaropoyloy	=
+Greek	-	Μίκης Θεοδωράκης	Mikis Theodorakis	=
+Greek	-	Οδυσσέας Ελύτης	Odysseas Elytis	=
+Greek, capitals	-	ΘΕΟΔΩΡΟΣ ΨΑΡΡΑΣ	THEODOROS PSARRAS	ThEODOROS PsARRAS
+Greek, capitals	-	ΧΡΗΣΤΟΣ ΧΑΤΖΗΣ	CHRISTOS CHATZIS	ChRISTOS ChATZIS
+Russian	-	Александр Пушкин	Aleksandr Pushkin	=
+Russian	-	Фёдор Достоевский	Fedor Dostoevskiy	=
+Russian	-	Пётр Чайковский	Petr Chaykovskiy	=
+Russian	-	Юрий Гагарин	Yuriy Gagarin	=
+Russian	-	Анна Ахматова	Anna Akhmatova	=
+Russian	-	Дмитрий Шостакович	Dmitriy Shostakovich	=
+Russian	-	Михаил Щепкин	Mikhail Shchepkin	=
+Russian	-	Георгий Жуков	Georgiy Zhukov	=
+Russian	-	Яков Свердлов	Yakov Sverdlov	=
+Russian	-	Сергей Королёв	Sergey Korolev	=
+Russian, capitals	-	ЖУКОВ ГЕОРГИЙ	ZHUKOV GEORGIY	ZhUKOV GEORGIY
+Russian, capitals	-	ЩЕРБАКОВА ЮЛИЯ	SHCHERBAKOVA YULIYA	ShchERBAKOVA YuLIYa
+Russian, capitals	-	ЧАЙКОВСКИЙ П. И.	CHAYKOVSKIY P. I.	ChAYKOVSKIY P. I.
+Ukrainian	-	Тарас Шевченко	Taras Shevchenko	=
+Ukrainian	-	Леся Українка	Lesya Ukrainka	=
+Ukrainian	-	Іван Франко	Ivan Franko	=
+Ukrainian	-	Євген Гребінка	Ievgen Grebinka	=
+Ukrainian	-	Іван Їжакевич	Ivan Izhakevich	=
+Bulgarian	-	Христо Ботев	Khristo Botev	=
+Bulgarian	-	Григор Димитров	Grigor Dimitrov	=
+Serbian	-	Никола Тесла	Nikola Tesla	=
+Serbian	-	Новак Ђоковић	Novak Djokovic	=
+Serbian	-	Петар Петровић Његош	Petar Petrovic Njegosh	=
+Serbian	-	Љубиша Самарџић	Ljubisha Samardzhic	=
+Belarusian	-	Янка Купала	Yanka Kupala	=
+Belarusian	-	Васіль Быкаў	Vasil' Bykau	=
+Macedonian	-	Ѓорге Иванов	Gorge Ivanov	=
+Kazakh	-	Абай Құнанбайұлы	Abay Qunanbayuly	=
+Mongolian	-	Дамдин Сүхбаатар	Damdin Sukhbaatar	=
+Turkish	-	Mustafa Kemal Atatürk	Mustafa Kemal Ataturk	=
+Turkish	-	Orhan Pamuk	Orhan Pamuk	=
+Turkish	-	Şebnem Ferah	Sebnem Ferah	=
+Turkish	-	İsmet İnönü	Ismet Inonu	=
+Turkish	-	Işık Koşaner	Isik Kosaner	=
+Turkish	-	Gökhan Gönül	Gokhan Gonul	=
+Turkish	-	Çağan Irmak	Cagan Irmak	=
+Turkish, capitals	-	İSTANBUL, IŞIK SOKAĞI	ISTANBUL, ISIK SOKAGI	=
+Azerbaijani	-	Heydər Əliyev	Heyder Eliyev	=
+Vietnamese	-	Nguyễn Phú Trọng	Nguyen Phu Trong	=
+Vietnamese	-	Hồ Chí Minh	Ho Chi Minh	=
+Vietnamese	-	Võ Nguyên Giáp	Vo Nguyen Giap	=
+Vietnamese	-	Trần Hưng Đạo	Tran Hung Dao	=
+Vietnamese	-	Phạm Văn Đồng	Pham Van Dong	=
+Vietnamese	-	Đặng Thùy Trâm	Dang Thuy Tram	=
+Vietnamese	-	Lê Lợi	Le Loi	=
+Danish	-	Søren Kierkegaard	Soren Kierkegaard	=
+Danish	-	Mærsk Mc-Kinney Møller	Maersk Mc-Kinney Moller	=
+Norwegian	-	Bjørnstjerne Bjørnson	Bjornstjerne Bjornson	=
+Norwegian	-	Åse Kleveland	Ase Kleveland	=
+Norwegian	-	Øyvind Leonhardsen	Oyvind Leonhardsen	=
+Swedish	-	Björn Borg	Bjorn Borg	=
+Swedish	-	Åsa Larsson	Asa Larsson	=
+Swedish	-	Östen Undén	Osten Unden	=
+Icelandic	-	Þórbergur Þórðarson	Thorbergur Thordarson	=
+Icelandic	-	Björk Guðmundsdóttir	Bjork Gudmundsdottir	=
+Icelandic	-	Halldór Kiljan Laxness	Halldor Kiljan Laxness	=
+Icelandic	-	Ævar Þór Benediktsson	Aevar Thor Benediktsson	=
+Icelandic, capitals	-	ÞÓRBERGUR ÞÓRÐARSON	THORBERGUR THORDARSON	ThORBERGUR ThORDARSON
+Icelandic, capitals	-	ÆVAR ÞÓR	AEVAR THOR	AeVAR ThOR
+Finnish	-	Mika Häkkinen	Mika Hakkinen	=
+Finnish	-	Päivi Räsänen	Paivi Rasanen	=
+Polish	-	Lech Wałęsa	Lech Walesa	=
+Polish	-	Wisława Szymborska	Wislawa Szymborska	=
+Polish	-	Stanisław Żółkiewski	Stanislaw Zolkiewski	=
+Polish	-	Iga Świątek	Iga Swiatek	=
+Polish	-	Ignacy Łukasiewicz	Ignacy Lukasiewicz	=
+Polish	-	Józef Piłsudski	Jozef Pilsudski	=
+Polish	-	Zdzisław Beksiński	Zdzislaw Beksinski	=
+Polish	-	Tadeusz Kościuszko	Tadeusz Kosciuszko	=
+Czech	-	Antonín Dvořák	Antonin Dvorak	=
+Czech	-	Václav Havel	Vaclav Havel	=
+Czech	-	Božena Němcová	Bozena Nemcova	=
+Czech	-	Karel Čapek	Karel Capek	=
+Czech	-	Zdeněk Štybar	Zdenek Stybar	=
+Czech	-	Dan Ťok	Dan Tok	=
+Slovak	-	Ľudovít Štúr	Ludovit Stur	=
+Slovak	-	Michal Ďuriš	Michal Duris	=
+Hungarian	-	Erdős Pál	Erdos Pal	=
+Hungarian	-	Kőrösi Csoma Sándor	Korosi Csoma Sandor	=
+Hungarian	-	Petőfi Sándor	Petofi Sandor	=
+Hungarian	-	Szűcs Lajos	Szucs Lajos	=
+Hungarian	-	Lechner Ödön	Lechner Odon	=
+Romanian	-	Constantin Brâncuși	Constantin Brancusi	=
+Romanian	-	Ștefan cel Mare	Stefan cel Mare	=
+Romanian	-	Ion Țiriac	Ion Tiriac	=
+Romanian	-	Nadia Comăneci	Nadia Comaneci	=
+Croatian	-	Đuro Đaković	Duro Dakovic	=
+Croatian	-	Krešimir Ćosić	Kresimir Cosic	=
+Slovenian	-	France Prešeren	France Preseren	=
+Slovenian	-	Slavoj Žižek	Slavoj Zizek	=
+Lithuanian	-	Dalia Grybauskaitė	Dalia Grybauskaite	=
+Lithuanian	-	Žydrūnas Ilgauskas	Zydrunas Ilgauskas	=
+Latvian	-	Vaira Vīķe-Freiberga	Vaira Vike-Freiberga	=
+Latvian	-	Kārlis Ulmanis	Karlis Ulmanis	=
+Latvian	-	Kristaps Porziņģis	Kristaps Porzingis	=
+Estonian	-	Arvo Pärt	Arvo Part	=
+Estonian	-	Jaan Õunapuu	Jaan Ounapuu	=
+German	-	Jürgen Habermas	Jurgen Habermas	=
+German	-	Günter Grass	Gunter Grass	=
+German	-	Käthe Kollwitz	Kathe Kollwitz	=
+German	-	Heinrich Böll	Heinrich Boll	=
+German, capitals	-	KÄTHE KOLLWITZ	KATHE KOLLWITZ	=
+French	-	François Mitterrand	Francois Mitterrand	=
+French	-	Hélène Carrère d’Encausse	Helene Carrere d'Encausse	=
+French	-	Noël Le Graët	Noel Le Graet	=
+French	-	Anaïs Nin	Anais Nin	=
+French	-	Stéphane Mallarmé	Stephane Mallarme	=
+French	-	Éric Rohmer	Eric Rohmer	=
+Spanish	-	José María Aznar	Jose Maria Aznar	=
+Spanish	-	Íñigo Méndez de Vigo	Inigo Mendez de Vigo	=
+Spanish	-	Gabriel García Márquez	Gabriel Garcia Marquez	=
+Spanish	-	Raúl González	Raul Gonzalez	=
+Portuguese	-	João Gilberto	Joao Gilberto	=
+Portuguese	-	Luís de Camões	Luis de Camoes	=
+Portuguese	-	António Guterres	Antonio Guterres	=
+Portuguese	-	Fernão de Magalhães	Fernao de Magalhaes	=
+Catalan	-	Lluís Companys	Lluis Companys	=
+Catalan	-	Eusebi Güell	Eusebi Guell	=
+Italian	-	Niccolò Machiavelli	Niccolo Machiavelli	=
+Irish	-	Seán Ó Riada	Sean O Riada	=
+Irish	-	Nuala Ní Dhomhnaill	Nuala Ni Dhomhnaill	=
+Welsh	-	Llŷr Gruffydd	Llyr Gruffydd	=
+Dutch	-	Daniël de Ridder	Daniel de Ridder	=
+Maltese	-	Ġorġ Borg Olivier	Gorg Borg Olivier	=
+Albanian	-	Agim Çeku	Agim Ceku	=
+Albanian	-	Skënder Gjinushi	Skender Gjinushi	=
+Hawaiian	-	Liliʻuokalani	Lili`uokalani	=
+Arabic	-	محمد علي	mhmd `ly	=
+Arabic	-	نجيب محفوظ	njyb mhfwdh	=
+Arabic	-	عبد الله بن عبد العزيز	`bd llh bn `bd l`zyz	=
+Arabic	-	فيروز	fyrwz	=
+Arabic, vowel marks	-	مُحَمَّد	muhamad	=
+Persian	-	پروین اعتصامی	prwyn `tsmy	=
+Urdu	-	محمد اقبال	mhmd qbl	=
+Hebrew	-	דוד בן גוריון	dvd vn gvryvn	=
+Hebrew	-	גולדה מאיר	gvldh m'yr	=
+Hebrew	-	יצחק רבין	ytshk rvyn	=
+Armenian	-	Հովհաննես Թումանյան	Hovhannes T'owmanyan	=
+Armenian	-	Շառլ Ազնավուր	Sharrl Aznavowr	=
+Armenian	-	Ժիրայր Ղազարյան	Zhirayr Ghazaryan	=
+Armenian, capitals	-	ԺԻՐԱՅՐ ՂԱԶԱՐՅԱՆ	ZHIRAYR GHAZARYAN	ZhIRAYR GhAZARYAN
+Georgian	-	შოთა რუსთაველი	shota rustaveli	=
+Georgian	-	ილია ჭავჭავაძე	ilia ch'avch'avadze	=
+Hindi	-	महात्मा गांधी	mhatma gamdhi	=
+Hindi	-	लता मंगेशकर	lta mmgeskr	=
+Bengali	-	রবীন্দ্রনাথ ঠাকুর	rbindrnath thakur	=
+Tamil	-	சுப்பிரமணிய பாரதி	cuppirmniy parti	=
+Telugu	-	నందమూరి తారక రామారావు	nmdmuri tark ramaravu	=
+Punjabi	-	ਭਗਤ ਸਿੰਘ	bhgt simgh	=
+Thai	-	ภูมิพลอดุลยเดช	phumiphlodulyedch	=
+Lao	-	ໄກສອນ ພົມວິຫານ	aiksn phomvihan	=
+Khmer	-	នរោត្ដម សីហនុ	nraotdm seihno	=
+Chinese	-	毛泽东	MaoZeDong	=
+Chinese	-	孙中山	SunZhongShan	=
+Chinese	-	李小龙	LiXiaoLong	=
+Japanese, kanji	-	山田太郎	ShanTianTaiLang	=
+Japanese, kana	-	たなか ゆき	tanaka yuki	=
+Japanese, kana	-	サトウ ハナコ	satou hanako	=
+Korean	-	김대중	GimDaeJung	=
+Korean	-	박지성	BagJiSeong	=
+Korean	-	이순신	ISunSin	=
+Amharic	-	ኃይለ ሥላሴ	hayle slase	=
+Address	-	12½ Main St	12 1/2 Main St	121/2 Main St
+Address	-	Flat 3¾, ½ Moon Lane	Flat 3 3/4, 1/2 Moon Lane	Flat 33/4, 1/2 Moon Lane
+Address	-	Straße des 17. Juni 135	Strasse des 17. Juni 135	=
+Address	-	Äußere Sulzbacher Straße 100	Aussere Sulzbacher Strasse 100	=
+Address	-	Ærøskøbingvej 7, 5970 Ærøskøbing	Aeroskobingvej 7, 5970 Aeroskobing	=
+Address	-	ul. Źródłowa 5, Łódź	ul. Zrodlowa 5, Lodz	=
+Address	-	Triq il-Kbira, Ħaż-Żebbuġ	Triq il-Kbira, Haz-Zebbug	=
+Address	-	Plaça de Gal·la Placídia	Placa de Gal-la Placidia	=
+Address	-	Œting, L’Haÿ-les-Roses	Oeting, L'Hay-les-Roses	=
+Address	-	Ĳsselmeerstraat 3, Ĳmuiden	IJsselmeerstraat 3, IJmuiden	=
+Address	-	ул. Щорса, д. 5	ul. Shchorsa, d. 5	=
+Address	-	Λεωφόρος Βασιλίσσης Σοφίας 2	Leoforos Vasilissis Sofias 2	=
+Symbols	-	¥500 → €4 ≠ £3	JPY500 -> EUR4 != GBP3	Y500 > EUR4 = GBP3
+German	de_DE	Jürgen Habermas	Juergen Habermas	Jurgen Habermas
+German	de_DE	Käthe Kollwitz	Kaethe Kollwitz	Kathe Kollwitz
+German	de_DE	Heinrich Böll	Heinrich Boell	Heinrich Boll
+German	de_DE	Äußere Sulzbacher Straße 100	Aeussere Sulzbacher Strasse 100	Aussere Sulzbacher Strasse 100
+German	de_DE	Österreichische Nationalbank	Oesterreichische Nationalbank	Osterreichische Nationalbank
+German	de_DE	Übach-Palenberg	Uebach-Palenberg	Ubach-Palenberg
+German, capitals	de_DE	KÄTHE KOLLWITZ	KAETHE KOLLWITZ	KATHE KOLLWITZ
+German, capitals	de_DE	ÖSTERREICH, ÜBACH	OESTERREICH, UEBACH	OSTERREICH, UBACH
+Danish	da_DK	Søren Kierkegaard	Soeren Kierkegaard	Soren Kierkegaard
+Danish	da_DK	Mærsk Mc-Kinney Møller	Maersk Mc-Kinney Moeller	Maersk Mc-Kinney Moller
+Danish	da_DK	Ærøskøbingvej 7, Århus	Aeroeskoebingvej 7, Aarhus	Aeroskobingvej 7, Arhus
+Danish, capitals	da_DK	ÅRHUS, ÆRØSKØBING	AARHUS, AEROESKOEBING	ARHUS, AeROSKOBING
+Norwegian	nb_NO	Åse Kleveland	Aase Kleveland	Ase Kleveland
+Norwegian	nb_NO	Øyvind Leonhardsen	Oeyvind Leonhardsen	Oyvind Leonhardsen
+Swedish	sv_SE	Åsa Larsson	Aasa Larsson	Asa Larsson
+Swedish	sv_SE	Östen Undén	Oesten Unden	Osten Unden
+Serbian	sr_RS	Новак Ђоковић	Novak Djokovic	=
+Serbian	sr_RS	Љубиша Самарџић	Ljubisa Samardzic	Ljubisha Samardzhic
+Ukrainian	uk_UA	Тарас Шевченко	Taras Shevchenko	=
+Ukrainian	uk_UA	Євген Гребінка	Yevhen Hrebinka	Ievgen Grebinka
+Greek	el_GR	Γεώργιος Παπαδόπουλος	Georgios Papadopoulos	Georgios Papadopoylos
+Greek	el_GR	Ευάγγελος Βενιζέλος	Evangelos Venizelos	Eyaggelos Venizelos
+Greek	el_GR	Ελευθέριος Βενιζέλος	Eleftherios Venizelos	Eleytherios Venizelos
+Greek	el_GR	Παύλος Κουντουριώτης	Pavlos Kountouriotis	Paylos Koyntoyriotis
+Greek	el_GR	Μπάμπης Χαράλαμπος	Bampis Charalampos	Mpampis Charalampos
+Greek	el_GR	Αγγελική Γκίκα	Angeliki Gkika	Aggeliki Gkika
+Greek	el_GR	Γιάννης Αντετοκούνμπο	Giannis Antetokounmpo	Giannis Antetokoynmpo
+Greek	el_GR	Ντόρα Μπακογιάννη	Ntora Bakogianni	Ntora Mpakogianni
+Greek	el_GR	Παπαϊωάννου Καΐρης	Papaioannou Kairis	Papaioannoy Kairis
+Greek	el_GR	Λεωφόρος Βασιλίσσης Σοφίας 2	Leoforos Vasilissis Sofias 2	=
+Greek, capitals	el_GR	ΘΕΟΔΩΡΟΣ ΑΓΓΕΛΟΠΟΥΛΟΣ	THEODOROS ANGELOPOULOS	ThEODOROS AGGELOPOYLOS
+Greek, capitals	el_GR	ΜΠΑΜΠΗΣ ΕΥΑΓΓΕΛΟΥ	BAMPIS EVANGELOU	MPAMPIS EYAGGELOY
+Hungarian	hu_HU	Kőrösi Csoma Sándor	Korosi Csoma Sandor	=
+Hungarian	hu_HU	Petőfi Sándor, Szűcs Lajos	Petofi Sandor, Szucs Lajos	=
+Luxembourgish	lb_LU	Lëtzebuerg, Käerjeng	Letzebuerg, Kaerjeng	=
+Luxembourgish	lb_LU	Schëffleng, Rëmeleng	Scheffleng, Remeleng	=
+Ukrainian	uk_UA	Володимир Зеленський	Volodymyr Zelenskyi	Volodimir Zelens'kiy
+Ukrainian	uk_UA	Львів	Lviv	L'viv
+Ukrainian	uk_UA	Іван Їжакевич, Юрій Гаєвич	Ivan Yizhakevych, Yurii Haievych	Ivan Izhakevich, Yuriy Gaievich
+Ukrainian	uk_UA	Знам'янка, Запоріжжя	Znamianka, Zaporizhzhia	Znam'yanka, Zaporizhzhya
+Ukrainian, capitals	uk_UA	ЩЕРБАК ЮЛІЯ	SHCHERBAK YULIIA	ShchERBAK YuLIYa
+Mongolian	mn_MN	Дамдин Сүхбаатар	Damdin Sukhbaatar	=
+Mongolian	mn_MN	Цахиагийн Элбэгдорж	Tsakhiagiin Elbegdorj	Tsakhiagiyn Elbegdorzh
+Mongolian	mn_MN	Халтмаагийн Баттулга, Өлзий	Khaltmaagiin Battulga, Olzii	Khaltmaagiyn Battulga, Olziy
+Serbian	sr_RS	Чачак, Џон	Cacak, Dzon	Chachak, Dzhon
+Serbian	sr_ME	Подгорица, Ђукановић	Podgorica, Djukanovic	Podgoritsa, Djukanovic
+Amharic	am_ET	ኃይለ ሥላሴ	hayle slase	=
+Vietnamese	vi_VN	Nguyễn Phú Trọng, 100₫	Nguyen Phu Trong, 100Dong	Nguyen Phu Trong, 100d

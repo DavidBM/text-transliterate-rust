@@ -127,7 +127,7 @@ fn appends_and_reuses_an_output_buffer() {
 #[test]
 fn packed_output_handles_chunk_boundaries_and_long_replacements() {
     let neutral = Transliterator::default();
-    let repeats = if cfg!(miri) { 12 } else { 96 };
+    let repeats = 96;
     let text = "1234567ä你好🚀\u{0308}\u{10ffff}abc".repeat(repeats);
     let expected = "1234567aNiHao:rocket:?abc".repeat(repeats);
     assert_eq!(neutral.transliterate(&text), expected);
@@ -149,7 +149,7 @@ fn mixed_widths_and_unmapped_policy_across_output_boundaries() {
         63, 64, 65, 119, 120, 121, 127, 128, 129, 503, 504, 505, 511, 512, 513,
     ]) {
         let prefix = "A".repeat(prefix_len);
-        for suffix_len in (0..=8).step_by(if cfg!(miri) { 4 } else { 1 }) {
+        for suffix_len in 0..=8 {
             let suffix = "z".repeat(suffix_len);
             let input = format!("{prefix}ß你🚀\u{0308}\u{10ffff}\0{suffix}");
             let expected = format!("{prefix}ssNi:rocket:?\0{suffix}");
@@ -279,6 +279,26 @@ fn supplements_romanisable_scripts_without_a_glibc_ascii_rule() {
     assert_eq!(neutral.transliterate("かな"), "kana");
 }
 
+#[test]
+fn greek_mu_is_a_letter_and_the_micro_sign_is_a_unit_prefix() {
+    // glibc spells both of them `u`, which is right only for the micro sign.
+    assert_eq!(transliterate("\u{3bc}"), "m");
+    assert_eq!(transliterate("5 \u{b5}m"), "5 um");
+    #[cfg(feature = "script-greek")]
+    {
+        assert_eq!(transliterate("Μικρό μέρος, 5 μm"), "Mikro meros, 5 mm");
+        assert_eq!(transliterate("Δημήτρης"), "Dimitris");
+    }
+    #[cfg(feature = "el")]
+    {
+        let greek = Transliterator::new("el_GR").unwrap();
+        assert_eq!(
+            greek.transliterate("\u{3bc} \u{b5}, Δημήτρης"),
+            "m u, Dimitris"
+        );
+    }
+}
+
 #[cfg(not(feature = "script-han"))]
 #[test]
 fn unselected_script_data_does_not_affect_output() {
@@ -366,7 +386,7 @@ fn custom_rules_match_at_every_position_of_plain_text() {
         state ^= state << 17;
         (state % limit as u64) as usize
     };
-    for round in 0..if cfg!(miri) { 40 } else { 2000 } {
+    for round in 0..2000 {
         let rules = rule_sets[round % rule_sets.len()];
         let text: String = (0..1 + choose(12))
             .map(|_| pieces[choose(pieces.len())])

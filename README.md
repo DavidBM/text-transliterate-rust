@@ -2,14 +2,16 @@
 
 ![The glyphs ß, ä, Ж, and 東 flow into ASCII letterforms.](docs/assets/transliteration-hero.webp)
 
-**Unicode to ASCII, with locale rules that preserve spellings like `Grüße → Gruesse`.** Convert text in one synchronous call. The tables ship with the crate, so the same build uses the same rules on every platform. Runs in safe Rust with zero runtime dependencies and supports `no_std` with `alloc`. An opt-in [speed mode](#speed-mode) trades the safe-Rust guarantee for faster output.
+**Unicode to ASCII, with locale rules that preserve spellings like `Grüße → Gruesse`.** Convert text in one synchronous call. The tables ship with the crate, so the same build uses the same rules on every platform. Runs in safe Rust with zero runtime dependencies and supports `no_std` with `alloc`.
+
+The output is [stable](#stability): a spelling changes only in a major release, and the [changelog](CHANGELOG.md) lists every one that does.
 
 ## Quick start
 
 ```rust
 use text_transliterate::transliterate;
 
-assert_eq!(transliterate("Straße · Привет · 你好"), "Strasse . Privet . NiHao");
+assert_eq!(transliterate("Straße, Привет, 你好"), "Strasse, Privet, NiHao");
 ```
 
 `transliterate` uses the neutral profile and returns `Cow<str>`. ASCII passes through as a borrowed slice, with zero output allocation. Choose a locale when spelling conventions matter.
@@ -23,6 +25,27 @@ assert_eq!(german.transliterate("a\u{0308}"), "ae");
 ```
 
 The German rules handle both `ä` and the decomposed sequence `a` plus a combining diaeresis. The neutral profile maps both to `a`. Reuse a `Transliterator` to resolve the locale once.
+
+Names keep their capitals. A capital that becomes several letters takes the case of the word around it, and a fraction stays apart from the number before it:
+
+```rust
+assert_eq!(transliterate("Жуков, ЖУКОВ"), "Zhukov, ZHUKOV");
+assert_eq!(transliterate("Þórður Æsir"), "Thordur Aesir");
+assert_eq!(german.transliterate("Äpfel, ÄPFEL"), "Aepfel, AEPFEL");
+assert_eq!(transliterate("12½ Main St"), "12 1/2 Main St");
+```
+
+Greek and Ukrainian follow the standards that their passports use, ELOT 743 and the Ukrainian standard of 2010:
+
+```rust
+let greek = Transliterator::new("el-GR").unwrap();
+assert_eq!(greek.transliterate("Ευάγγελος Παπαδόπουλος"), "Evangelos Papadopoulos");
+assert_eq!(greek.transliterate("Μπάμπης, ΘΕΟΔΩΡΟΣ"), "Bampis, THEODOROS");
+
+let ukrainian = Transliterator::new("uk-UA").unwrap();
+assert_eq!(ukrainian.transliterate("Володимир Зеленський"), "Volodymyr Zelenskyi");
+assert_eq!(ukrainian.transliterate("Юрій Гаєвич, Знам'янка"), "Yurii Haievych, Znamianka");
+```
 
 The [API documentation](https://docs.rs/text-transliterate) has an example for every function, the list of Cargo features, and the order in which rules apply to a character.
 
@@ -81,7 +104,7 @@ The most downloaded Rust crates for this job are [deunicode](https://crates.io/c
 | Borrows input that is already ASCII | ✓ | – | ✓ | – | – | – | – |
 | Writes to a sink without allocating | ✓ | per character | ✓ | per character | ✓ | – | – |
 | `no_std` | ✓ | ✓ | ✓ | – | – | – | ✓ |
-| No `unsafe` code | ✓, unless you opt in | – | – | ✓ | – | – | – |
+| No `unsafe` code | ✓ | – | – | ✓ | – | – | – |
 | No panics, checked in CI | ✓ | – | – | – | – | – | – |
 | Tables selectable at build time | ✓ | – | – | – | – | – | ✓ |
 | Same output on every host | ✓ | ✓ | ✓ | ✓ | varies with the glibc version and installed locales | varies with the ICU version | ✓ |
@@ -96,21 +119,24 @@ Each library's own output for a few edge cases. Every row comes from the benchma
 | Case | Input | text-transliterate | AnyAscii | deunicode | unidecode | glibc iconv | ICU4C | ICU4X |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Umlauts and `ß` | `Äpfel, Grüße` | `Apfel, Grusse` | `Apfel, Grusse` | `Apfel, Grusse` | `Apfel, Grusse` | `Apfel, Grusse` | `Apfel, Grusse` | `Apfel, Grusse` |
-| The same with German rules | `Äpfel, Grüße` | `AEpfel, Gruesse` | – | – | – | `AEpfel, Gruesse` | `Aepfel, Gruesse` | `Aepfel, Gruesse` |
+| The same with German rules | `Äpfel, Grüße` | `Aepfel, Gruesse` | – | – | – | `AEpfel, Gruesse` | `Aepfel, Gruesse` | `Aepfel, Gruesse` |
 | German rules, decomposed umlaut | `Ma\u{308}dchen` | `Maedchen` | – | – | – | `Madchen` | `Maedchen` | `Maedchen` |
-| Letters without a decomposition | `Æther in Łódź` | `AEther in Lodz` | `Aether in Lodz` | `AEther in Lodz` | `AEther in Lodz` | `AEther in Lodz` | `AEther in Lodz` | `AEther in Lodz` |
+| Letters without a decomposition | `Æther in Łódź` | `Aether in Lodz` | `Aether in Lodz` | `AEther in Lodz` | `AEther in Lodz` | `AEther in Lodz` | `AEther in Lodz` | `AEther in Lodz` |
+| Capitals | `ÆTHER, ЖУКОВ` | `AETHER, ZHUKOV` | `AeTHER, ZhUKOV` | `AETHER, ZhUKOV` | `AETHER, ZhUKOV` | `AETHER, ?????` | `AETHER, ZUKOV` | `AETHER, ZUKOV` |
 | Cyrillic | `русский` | `russkiy` | `russkiy` | `russkii` | `russkii` | `???????` | `russkij` | `russkij` |
 | Han | `北京` | `BeiJing` | `BeiJing` | `Bei Jing` | `Bei Jing␣` | `??` | `bei jing` | `bei jing` |
 | Kana | `こんにちは` | `konnichiha` | `konnichiha` | `konnitiha` | `konnitiha` | `?????` | `kon'nichiha` | `kon'nichiha` |
 | Hangul | `한글` | `HanGeul` | `HanGeul` | `hangeul` | `hangeul` | `??` | `hangeul` | `hangeul` |
 | Arabic | `مرحبا` | `mrhb` | `mrhb` | `mrHb` | `mrHb` | `?????` | `mrhba` | `mrhba` |
-| Symbols | `½ € ™ …` | ` 1/2  EUR (TM) ...` | `1/2 EUR TM ...` | `1/2 EUR tm ...` | `1/2 EUR tm ...` | ` 1/2  EUR (TM) ...` | ` 1/2 € ™ ...` | ` 1/2 € ™ ...` |
+| Symbols | `½ € ™ …` | `1/2 EUR TM ...` | `1/2 EUR TM ...` | `1/2 EUR tm ...` | `1/2 EUR tm ...` | ` 1/2  EUR (TM) ...` | ` 1/2 € ™ ...` | ` 1/2 € ™ ...` |
+| A fraction after a digit | `12½ Main St` | `12 1/2 Main St` | `121/2 Main St` | `121/2 Main St` | `121/2 Main St` | `12 1/2  Main St` | `12 1/2 Main St` | `12 1/2 Main St` |
 | Emoji | `🚀` | `:rocket:` | `:rocket:` | `rocket` | *empty* | `?` | `🚀` | `🚀` |
 | A character with no mapping | `a\u{10ffff}b` | `a?b` | `ab` | `a[?]b` | `ab` | `a?b` | `a\u{10ffff}b` | `a\u{10ffff}b` |
 
-`␣` marks a trailing space, and `–` means the library has no German rules. Three differences are easy to miss:
+`␣` marks a trailing space, and `–` means the library has no German rules. Four differences are easy to miss:
 
-- **Capitals.** With German rules, glibc and this crate write `AEpfel`, and ICU writes `Aepfel`.
+- **Capitals.** A capital that becomes several letters has to match the word. AnyAscii writes `AeTHER`, and it, deunicode, and unidecode write `ZhUKOV`. With German rules, glibc writes `AEpfel`.
+- **Fractions.** `12½` reads as `121/2` in AnyAscii, deunicode, and unidecode.
 - **Decomposed input.** `a` followed by a combining diaeresis is the same letter as `ä`. glibc's German rules miss it.
 - **Unmapped input.** AnyAscii and unidecode drop the character silently. ICU passes it through, so the result is no longer ASCII.
 
@@ -122,7 +148,7 @@ That prints the columns for the Rust crates. The glibc and ICU4C columns need th
 
 ## Throughput
 
-The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.3–2.9×** the bulk throughput and **1.8–2.7×** on short phrases. Against AnyAscii, whose output it matches byte for byte on the five script samples, that is 2.0–2.5× and 1.8–2.8×. Values are decimal MB/s of UTF-8 input.
+The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.5–2.8×** the bulk throughput and **1.6–2.5×** on short phrases. Against AnyAscii, whose output it matches byte for byte on the five script samples, that is 1.7–2.8× and 1.6–2.8×. Values are decimal MB/s of UTF-8 input.
 
 ![Bulk transliteration throughput of seven libraries on approximately 32 KiB inputs. Exact values are in the table below.](docs/assets/throughput-bulk.svg)
 
@@ -130,18 +156,18 @@ The neutral `transliterate` function was the fastest library on every sample. Ag
 
 | Sample | text-transliterate | AnyAscii | deunicode | unidecode | glibc iconv | ICU4C | ICU4X |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bulk English prose | 6,092 | 2,117 | 301 | 400 | 629 | 6.5 | 0.14 |
-| Bulk Latin | 2,205 | 1,130 | 338 | 424 | 220 | 2.3 | 0.16 |
-| Bulk Cyrillic | 1,221 | 513 | 516 | 646 | 80 | 6.6 | 0.22 |
-| Bulk Han | 1,326 | 570 | 733 | 1,015 | 103 | 0.22 | 0.02 |
-| Bulk Kana | 1,867 | 737 | 802 | 1,067 | 105 | 2.1 | 0.14 |
-| Bulk Mixed | 1,495 | 622 | 453 | 554 | 116 | 0.75 | 0.02 |
-| Short English prose | 3,950 | 1,568 | 508 | 325 | 575 | 6.7 | 0.14 |
-| Short Latin | 1,430 | 795 | 317 | 301 | 190 | 3.4 | 0.17 |
-| Short Cyrillic | 1,090 | 412 | 469 | 428 | 76 | 7.2 | 0.23 |
-| Short Han | 1,069 | 389 | 465 | 453 | 97 | 0.17 | 0.02 |
-| Short Kana | 1,405 | 535 | 718 | 551 | 97 | 2.3 | 0.14 |
-| Short Mixed | 1,210 | 451 | 410 | 360 | 109 | 0.90 | 0.02 |
+| Bulk English prose | 5,670 | 2,105 | 314 | 371 | 614 | 6.4 | 0.14 |
+| Bulk Latin | 2,019 | 1,163 | 362 | 438 | 219 | 2.3 | 0.16 |
+| Bulk Cyrillic | 1,560 | 555 | 544 | 632 | 79 | 6.5 | 0.22 |
+| Bulk Han | 1,444 | 587 | 775 | 946 | 101 | 0.22 | 0.02 |
+| Bulk Kana | 1,985 | 773 | 884 | 1,009 | 103 | 2.0 | 0.13 |
+| Bulk Mixed | 1,730 | 620 | 476 | 526 | 114 | 0.77 | 0.02 |
+| Short English prose | 3,078 | 1,513 | 530 | 327 | 563 | 6.6 | 0.15 |
+| Short Latin | 1,304 | 805 | 332 | 328 | 187 | 3.4 | 0.17 |
+| Short Cyrillic | 1,159 | 423 | 480 | 447 | 75 | 7.1 | 0.23 |
+| Short Han | 1,137 | 412 | 521 | 469 | 97 | 0.17 | 0.02 |
+| Short Kana | 1,339 | 558 | 742 | 550 | 96 | 2.2 | 0.13 |
+| Short Mixed | 1,208 | 479 | 415 | 378 | 107 | 0.90 | 0.02 |
 
 English prose is plain text with typographic quotes and dashes, so nearly all of it is ASCII. A run of ASCII that goes on for long enough is copied to the output in one piece, which puts that row far ahead of the others. The charts show the five script samples.
 
@@ -161,67 +187,31 @@ The libraries do not agree on spellings. All seven give the same Latin output, a
 ```sh
 cargo run --release --locked --manifest-path benchmarks/compare/Cargo.toml
 SHORT=1 cargo run --release --locked --manifest-path benchmarks/compare/Cargo.toml
-VERIFY=1 cargo run --release --locked --manifest-path benchmarks/compare/Cargo.toml
 ```
 
-Those commands make one build. For the other two alignments, set `RUSTFLAGS="-C llvm-args=-align-all-functions=5"`, or `6`, and a separate `CARGO_TARGET_DIR`.
+Those commands make one build. `benchmarks/measure.sh` makes the three builds, runs each three times, and writes the medians into this section and the charts.
 
-The default build compares the Rust crates. The two system libraries are Cargo features of the harness. `glibc-iconv` needs Linux with glibc. `icu4c` needs the ICU shared libraries and their major version. The harness feature `unsafe-speed` measures the [speed mode](#speed-mode).
+The default build compares the Rust crates. The two system libraries are Cargo features of the harness. `glibc-iconv` needs Linux with glibc. `icu4c` needs the ICU shared libraries and their major version.
 
 ```sh
 RUST_ICU_MAJOR_VERSION_NUMBER=78 cargo run --release --locked \
   --manifest-path benchmarks/compare/Cargo.toml --features icu4c,glibc-iconv
 ```
 
-Verification compares every Unicode scalar against the original v3 engine in all distinct locale profiles, through the return-value, append, and sink APIs. `ONLY=current,AnyAscii` limits a timing run to the named libraries.
+`ONLY=current,AnyAscii` limits a timing run to the named libraries. A timing run also checks that this crate's output for each neutral sample equals AnyAscii's.
 
 </details>
 
-## Speed mode
-
-```toml
-[dependencies]
-text-transliterate = { version = "5", features = ["unsafe-speed"] }
-```
-
-The crate contains no `unsafe` code unless you turn on `unsafe-speed`. With it, the conversion writes straight into the spare capacity of the output `String`. The safe build fills a small array first, checks that it is UTF-8, and copies it over. The output is the same either way.
-
-| Sample | Safe | `unsafe-speed` | Change |
-| --- | ---: | ---: | ---: |
-| Bulk English prose | 6,092 | 5,998 | -2% |
-| Bulk Latin | 2,205 | 2,365 | +7% |
-| Bulk Cyrillic | 1,221 | 1,465 | +20% |
-| Bulk Han | 1,326 | 1,556 | +17% |
-| Bulk Kana | 1,867 | 1,955 | +5% |
-| Bulk Mixed | 1,495 | 1,772 | +19% |
-| Short English prose | 3,950 | 4,637 | +17% |
-| Short Latin | 1,430 | 1,616 | +13% |
-| Short Cyrillic | 1,090 | 1,212 | +11% |
-| Short Han | 1,069 | 1,281 | +20% |
-| Short Kana | 1,405 | 1,495 | +6% |
-| Short Mixed | 1,210 | 1,360 | +12% |
-
-The feature applies to `transliterate`, `try_transliterate`, and `transliterate_into` with the neutral profile, in builds with `all-scripts` (part of the default features). Locale profiles, custom rules, and `write_transliteration` run the safe code in both builds. Bulk English prose does not change, because the safe build already copies long ASCII runs in one piece.
-
-These checks keep the `unsafe` code correct:
-
-- **One file.** All of it is in [`src/unchecked.rs`](src/unchecked.rs), which states why each block is sound. The rest of the crate still denies `unsafe`.
-- **It can only store ASCII.** The buffer clears the high bit of every byte it stores, so no table content and no caller can put invalid UTF-8 into the `String`.
-- **Miri.** CI runs the tests with the feature under [Miri](https://github.com/rust-lang/miri), which reports a store outside the allocation, a stale pointer, or uninitialized output.
-- **Same output.** A test compares the fast loop with the general loop on generated text, through every output path. The parity check covers every Unicode character with the feature on.
-
-Cargo features are shared across a build. If any crate in your dependency tree enables `unsafe-speed`, every user of this crate in that build gets it.
-
 ## Choose your tables
 
-The default build includes all locale profiles and supplementary scripts. With default features off, the shared glibc table remains available. Enable the language and script data you need.
+The default build includes all locale profiles and supplementary scripts. With default features off, the table that all locales share remains available, which covers Latin text. Enable the language and script data you need.
 
 ```toml
 [dependencies]
-text-transliterate = { version = "5", default-features = false, features = ["de", "ru"] }
+text-transliterate = { version = "6", default-features = false, features = ["de", "ru"] }
 ```
 
-`de` enables German spellings, `ru` enables Cyrillic romanization, and `ja` enables Japanese glibc rules plus the kana and Han tables. When a locale needs an omitted override, the error names the required Cargo feature. Locale identifiers include `de-CH`, `de_DE.UTF-8`, and `sr_RS@latin`.
+`de` enables German spellings, `ru` enables Cyrillic romanization, `el` and `uk` enable the Greek and Ukrainian passport spellings, and `ja` enables Japanese glibc rules plus the kana and Han tables. When a locale needs an omitted override, the error names the required Cargo feature. Locale identifiers include `de-CH`, `de_DE.UTF-8`, and `sr_RS@latin`.
 
 You can also select scripts directly with `script-latin`, `script-cyrillic`, `script-greek`, `script-arabic`, `script-hebrew`, `script-han`, `script-kana`, `script-hangul`, `script-indic`, `script-southeast-asian`, `script-ethiopic`, `script-armenian`, `script-georgian`, `script-symbols`, and `script-other`. `all-scripts` enables every supplementary table.
 
@@ -229,7 +219,7 @@ The crate requires `alloc` support. The sink conversion itself performs no heap 
 
 ## No panics
 
-Conversion never panics, whatever the text, locale name, or custom rules. Every table lookup and string split returns an `Option`, and a miss reads as an unmapped character. The default build forbids `unsafe` code, and Clippy rejects indexing, slicing, unwrapping, panicking macros, and unchecked arithmetic in the crate.
+Conversion never panics, whatever the text, locale name, or custom rules. Every table lookup and string split returns an `Option`, and a miss reads as an unmapped character. The crate forbids `unsafe` code, and Clippy rejects indexing, slicing, unwrapping, panicking macros, and unchecked arithmetic in the crate.
 
 CI also checks the compiled code. The [`proofs/no-panic`](proofs/no-panic/src/main.rs) crate marks the entry points with [`#[no_panic]`](https://docs.rs/no-panic), which fails the link when the optimizer cannot rule out a panic. The inputs arrive at run time, so a build that links covers every input. It runs for each feature set in the test matrix.
 
@@ -239,13 +229,63 @@ cargo build --release --manifest-path proofs/no-panic/Cargo.toml
 
 Two failures lie outside the crate. A function that returns or grows a `String` can fail to allocate, and your own `fmt::Write` sink can panic.
 
-## Coverage and table sources
+## Where the spellings come from
 
-The bundled GNU libc 2.43 data includes ordered alternatives, deletion rules, and multi-character sequences such as Ukrainian `зг → zgh`. The generator resolves locale inheritance and prefers the first direct ASCII replacement. It can also fold some non-ASCII replacements using the enabled tables.
+**The neutral profile follows [AnyAscii](https://github.com/anyascii/anyascii) 0.3.3**, character by character. That gives **`Привет → Privet`**, **`你好 → NiHao`**, and **`かな → kana`**. A test compares every Unicode character with the `any_ascii` crate, and only the characters listed in [`tests/data/anyascii-differences.tsv`](tests/data/anyascii-differences.tsv) may differ. There are 39, which keep the spelling of GNU libc:
 
-Supplementary AnyAscii mappings cover scripts with gaps in the glibc rules. They provide per-character approximations, including **`Привет → Privet`**, **`你好 → NiHao`**, and **`かな → kana`**. ASCII output is suitable for tasks such as search indexing, slug generation, and legacy exports. Readings can depend on context, and distinct inputs can have identical output.
+| Characters | This crate | AnyAscii | Why |
+| --- | --- | --- | --- |
+| 15 currency signs | `¥ → JPY`, `₽ → RUB` | `Y`, `Rb` | A letter reads as an initial. |
+| 6 arrows | `→` is `->` | `>` | AnyAscii drops the shaft. |
+| 18 negated signs | `≠` is `!=` | `=` | AnyAscii drops the negation. |
 
-The Rust source is available under MIT or Apache-2.0. The pinned data, upstream notices, and regeneration instructions are documented separately. [Table sources and licenses](data/source/README.md)
+**Two rules look at the neighbours**, which a table of single characters cannot do:
+
+- **Capitals.** A capital that becomes several letters is written in capitals among capitals: `ЖУКОВ → ZHUKOV` and `ÆSIR → AESIR`, where AnyAscii writes `ZhUKOV` and `AeSIR`. `Ĳ` stays `IJ`, as Dutch writes it.
+- **Fractions.** A fraction gets a space after a digit: `12½ → 12 1/2`, where AnyAscii writes `121/2`.
+
+**A locale adds the rules that GNU libc 2.43 gives to that locale alone**, such as German `ä → ae` and Croatian `đ → dj`. These include rules for several characters at once.
+
+**Where glibc is wrong for a language, the crate departs from it.** `tools/generate.py` lists each case with its reason:
+
+| Language | glibc | This crate |
+| --- | --- | --- |
+| Ukrainian | `Щ → Sch`; `Є Ї Й Ю Я` spelled as at the start of a word everywhere | the standard of 2010, below |
+| Mongolian | `Сүхбаатар → Suehbaatar`, `цэцэг → CeCeg` | the standard MNS 5217:2012: `Sukhbaatar`, `tsetseg` |
+| Serbian | `Ч → c`, `Џ → dz` for capitals; rules for `sr_RS` only | `C`, `Dz`; the same rules for every Serbian locale |
+| Hungarian, Luxembourgish | accents drawn in ASCII: `ő → o"`, `è` to an `e` and a backtick | the neutral spelling: `Kőrösi → Korosi` |
+| Amharic, Tigrinya, and other Ethiopic locales | a typing code: `ሥላሴ` to a backtick and `slasE` | the neutral spelling: `slase` |
+| Yiddish, Vietnamese | `װ → ww`, `₫ → dd` | the neutral spelling: `v`, `Dong` |
+
+**The Ukrainian locales follow the Ukrainian standard of 2010**, resolution 55 of the Cabinet of Ministers. `є ї й ю я` are `ye yi y yu ya` at the start of a word and `ie i i iu ia` elsewhere, `зг` is `zgh`, and the soft sign and the apostrophe are not written. The tests hold all 76 examples of the resolution and 19 from other official lists.
+
+**The Greek locales follow ELOT 743** (ISO 843 type 2), which GNU libc does not have. Some pairs of letters are read together: `ου → ou`, `γγ → ng`, `μπ → b` at the start and end of a word, and `αυ → av` or `af` by the letter that follows. Accents and diaereses decide how a pair is read, and are then left out, as the Hellenic Passport Centre's converter does. The tests hold the output of that converter for 51 names and words.
+
+[`tests/data/names.tsv`](tests/data/names.tsv) holds 235 real names and addresses in more than 50 languages, each with this crate's output and AnyAscii's.
+
+Readings can depend on context, and distinct inputs can have identical output. The neutral profile reads Han characters in Mandarin, also in Japanese text.
+
+## Stability
+
+Converted text is stored and searched, so a new spelling for an old input breaks things.
+
+- **A spelling changes only in a major release.** The [changelog](CHANGELOG.md) lists every change of output, release by release.
+- **A minor release** can map characters that had no mapping. A patch release changes no output.
+- **The output is the same on every host and Rust version.** Cargo features decide which characters a build maps, and never how one is spelled.
+
+CI holds a digest of the output for every Unicode character, in the neutral profile and in each locale table, and fails when one moves. The crate builds on Rust 1.81 and later, and CI checks that Rust 1.81 gives the same digest.
+
+Each release is published from the commit that its tag `vX.Y.Z` names, with a clean checkout, so the crate on crates.io records that commit.
+
+## License
+
+The code is available under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. The crate also embeds data, so its license expression is `(MIT OR Apache-2.0) AND ISC AND Unicode-3.0`:
+
+- **AnyAscii**: ISC.
+- **Unicode data files**: Unicode-3.0.
+- **GNU libc locale files**: each bundled file states that the Free Software Foundation claims no copyright interest in its locale data. Nine locale files of the glibc release do not say so and are left out. They hold no transliteration rules.
+
+[Table sources and licenses](data/source/README.md) has the details, the upstream notices, and the regeneration instructions.
 
 ## Development
 
@@ -253,23 +293,50 @@ The Rust source is available under MIT or Apache-2.0. The pinned data, upstream 
 | --- | --- |
 | `src/lib.rs` | The crate documentation and the lints that forbid panicking code |
 | `src/engine.rs` | The conversion loop, the output sinks, and the public types |
+| `src/context.rs` | The two rules that look at neighbouring characters: capitals and fractions |
+| `src/greek.rs` | ELOT 743 for the Greek locales |
+| `src/ukrainian.rs` | The Ukrainian standard of 2010 for the Ukrainian locales |
 | `src/packed.rs` | The fast loop for the neutral profile when every script is built in |
-| `src/unchecked.rs` | The only `unsafe` code, compiled with the `unsafe-speed` feature |
 | `src/error.rs` | The error types |
 | `src/generated*` | The tables. `tools/generate.py` writes them, so do not edit them |
+| `tests/data` | The names corpus, the list of differences from AnyAscii, and the output digests |
 | `proofs/no-panic` | The link-time proof that conversion cannot panic |
-| `benchmarks/compare` | The comparison with other libraries and the all-character parity check |
+| `benchmarks/compare` | The comparison with other libraries. `benchmarks/measure.sh` produces the figures above. |
+| `AGENTS.md` | The working rules of the repository |
 
-CI runs these checks, on several feature sets:
+`tools/check.sh` runs every check that CI runs, on several feature sets. Among them:
 
 ```sh
 cargo test --all-features
 cargo clippy --lib --all-features -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
 cargo build --release --locked --manifest-path proofs/no-panic/Cargo.toml
-cargo +nightly miri test --features unsafe-speed --lib --tests
-python3 tools/generate.py && git diff --exit-code -- Cargo.toml src
+cargo +1.81 check --lib --all-features
+cargo deny check licenses
+python3 tools/generate.py && git diff --exit-code -- Cargo.toml src tests/data
 ```
+
+A change of output fails `tests/snapshot.rs`. If the change is intended, list it in `CHANGELOG.md` and record the new digests:
+
+```sh
+UPDATE_SNAPSHOT=1 cargo test --test snapshot
+```
+
+[`AGENTS.md`](AGENTS.md) has the working rules of the repository for coding agents and people alike, and `.claude/skills/release` has the release procedure.
+
+## Upgrading to 6.0
+
+Version 6.0 changes output. The API is the same, apart from one Cargo feature that is removed. The [changelog](CHANGELOG.md) has the full list. In short:
+
+- **The neutral profile takes AnyAscii's spelling** where GNU libc's differed, for 680 characters: `μ → m`, `Þ → Th`, `ŋ → ng`, `😀 → :grinning:`, and vowel marks keep their letter.
+- **Capitals match the word**: `ЖУКОВ → ZHUKOV`, `Äpfel → Aepfel` in German.
+- **Fractions carry no spaces of their own**: `½ → 1/2`, and `12½ → 12 1/2`.
+- **The Greek locales follow ELOT 743**, and need the `el` feature, which the default build includes.
+- **Ukrainian and Mongolian follow their national standards**, and Serbian capitals are fixed.
+- **Hungarian, Luxembourgish, Yiddish, Vietnamese, and the Ethiopic locales give plain letters**: `Kőrösi → Korosi`, which was `Ko"ro:si`.
+- **The `unsafe-speed` feature is gone.** Remove it from your `Cargo.toml` if you had turned it on.
+
+Text that was converted with an earlier version and stored has to be converted again to match.
 
 ## Upgrading to 5.0
 

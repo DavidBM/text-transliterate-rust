@@ -8,6 +8,7 @@ static ARABIC: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_arabic.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-arabic"))]
 static ARABIC: Option<RuleTable> = None;
@@ -18,6 +19,7 @@ static ARMENIAN: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_armenian.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-armenian"))]
 static ARMENIAN: Option<RuleTable> = None;
@@ -28,6 +30,7 @@ static CYRILLIC: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_cyrillic.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-cyrillic"))]
 static CYRILLIC: Option<RuleTable> = None;
@@ -38,6 +41,7 @@ static ETHIOPIC: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_ethiopic.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-ethiopic"))]
 static ETHIOPIC: Option<RuleTable> = None;
@@ -48,6 +52,7 @@ static GEORGIAN: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_georgian.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-georgian"))]
 static GEORGIAN: Option<RuleTable> = None;
@@ -58,6 +63,7 @@ static GREEK: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_greek.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-greek"))]
 static GREEK: Option<RuleTable> = None;
@@ -68,6 +74,7 @@ static HAN: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_han.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-han"))]
 static HAN: Option<RuleTable> = None;
@@ -78,6 +85,7 @@ static HANGUL: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_hangul.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-hangul"))]
 static HANGUL: Option<RuleTable> = None;
@@ -88,6 +96,7 @@ static HEBREW: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_hebrew.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-hebrew"))]
 static HEBREW: Option<RuleTable> = None;
@@ -98,6 +107,7 @@ static INDIC: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_indic.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-indic"))]
 static INDIC: Option<RuleTable> = None;
@@ -108,6 +118,7 @@ static KANA: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_kana.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-kana"))]
 static KANA: Option<RuleTable> = None;
@@ -118,6 +129,7 @@ static LATIN: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_latin.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-latin"))]
 static LATIN: Option<RuleTable> = None;
@@ -128,6 +140,7 @@ static OTHER: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_other.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-other"))]
 static OTHER: Option<RuleTable> = None;
@@ -138,6 +151,7 @@ static SOUTHEAST_ASIAN: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_southeast_asian.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-southeast-asian"))]
 static SOUTHEAST_ASIAN: Option<RuleTable> = None;
@@ -148,6 +162,7 @@ static SYMBOLS: Option<RuleTable> = Some(RuleTable {
     output: include_str!("generated/script_symbols.values"),
     sequences: &[],
     ascii_starts: &[],
+    standard: crate::engine::Standard::None,
 });
 #[cfg(not(feature = "script-symbols"))]
 static SYMBOLS: Option<RuleTable> = None;

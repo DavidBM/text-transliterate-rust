@@ -7,7 +7,9 @@
 //!
 //! 1. A custom rule, the longest one that matches ([`matching_rule`]).
 //! 2. A sequence rule of the locale, which replaces several characters at
-//!    once, such as German `a` + U+0308 → `ae` ([`RuleTable::sequence`]).
+//!    once, such as German `a` + U+0308 → `ae` ([`RuleTable::sequence`]). A
+//!    profile that follows a [`Standard`] in code reads its letters here:
+//!    Greek by ELOT 743 and Ukrainian by the standard of 2010.
 //! 3. An ASCII character, which is copied unchanged.
 //! 4. The locale's rule for the character, or else the shared glibc rule,
 //!    when its replacement is ASCII.
@@ -21,13 +23,20 @@
 //! [`Transliterator::append`] is that loop. Steps 4 and 5 are
 //! [`Transliterator::folded_scalar`].
 //!
+//! Two kinds of replacement are then fitted to their neighbours (the
+//! `context` module): a capital letter that becomes several letters takes
+//! the case of the letters around it, and a fraction gets a space in front
+//! of it after a digit.
+//!
 //! # The tables
 //!
 //! `tools/generate.py` writes all of them.
 //!
-//! - `glibc::BASE` holds the rules of the glibc `C` locale, which every
-//!   locale shares. `glibc::profile` resolves a locale name to a table of
-//!   the rules that differ from it. Both are [`RuleTable`]s.
+//! - `glibc::BASE` holds the rules that every locale shares. They cover the
+//!   characters of the glibc `C` locale, spelled as AnyAscii spells them
+//!   wherever the two differ, with a few listed exceptions.
+//!   `glibc::profile` resolves a locale name to a table of the rules that
+//!   glibc gives that locale alone. Both are [`RuleTable`]s.
 //! - The script tables hold one ASCII approximation per character, taken
 //!   from AnyAscii. They exist in two layouts. A build that selects some
 //!   scripts gets one [`RuleTable`] per script (`scripts`). A build with
@@ -45,14 +54,23 @@
 use crate::error::{CustomRuleError, TransliterationError, UnmappedCharacter};
 use alloc::borrow::Cow;
 use alloc::string::String;
+use context::{Around, Kind, Shape};
 use core::{convert::Infallible, fmt, str};
 
+#[path = "context.rs"]
+mod context;
 #[rustfmt::skip]
 #[path = "generated_glibc.rs"]
 mod glibc;
+#[cfg(feature = "el")]
+#[path = "greek.rs"]
+mod greek;
 #[cfg(feature = "all-scripts")]
 #[path = "packed.rs"]
 mod packed;
+#[cfg(feature = "uk")]
+#[path = "ukrainian.rs"]
+mod ukrainian;
 // A build with every script uses the packed table instead. Its tests keep
 // these tables to check the packed table against.
 #[cfg(all(feature = "script-data", any(test, not(feature = "all-scripts"))))]
@@ -86,6 +104,23 @@ struct RuleTable {
     /// The ASCII characters that start a rule in `sequences`, such as `a`
     /// for `a` + U+0308.
     ascii_starts: &'static [u8],
+    /// The standard that the profile follows in code, if any.
+    #[cfg_attr(not(any(feature = "el", feature = "uk")), allow(dead_code))]
+    standard: Standard,
+}
+
+/// A national standard that a profile follows in code. Its rules look at
+/// neighbouring letters, which a table cannot hold. The table of such a
+/// profile has no rules, and names the standard.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[allow(dead_code)] // A build without the language never names its standard.
+enum Standard {
+    /// The rules are all in the table.
+    None,
+    /// ELOT 743 for Greek (the `greek` module).
+    Elot743,
+    /// The Ukrainian standard of 2010 (the `ukrainian` module).
+    Ukrainian2010,
 }
 
 /// Returns record `index` of a table packed as `N`-byte records, or `None`
@@ -138,8 +173,8 @@ impl RuleTable {
     ///
     /// `first` is the first character of `text`. Rules that share a first
     /// character are sorted longest first, so the longest match wins: with
-    /// Ukrainian rules, `зг` matches before the single-character rule for
-    /// `з` is tried.
+    /// Sicilian rules, `ḍḍ` matches before the single-character rule for
+    /// `ḍ` is tried.
     fn sequence<'text>(&self, first: char, text: &'text str) -> Option<(&'static str, &'text str)> {
         // Text that sorts after every rule cannot match, which spares the
         // search for scripts the table does not cover.
@@ -226,22 +261,10 @@ trait Sink {
     fn unmapped(&mut self, _: UnmappedCharacter) -> Result<(), Self::Error> {
         Ok(())
     }
-
-    /// The `String` that this sink appends to, when it is one. The
-    /// `unsafe-speed` loop writes into its spare capacity.
-    #[cfg(all(feature = "unsafe-speed", feature = "all-scripts"))]
-    fn string(&mut self) -> Option<&mut String> {
-        None
-    }
 }
 
 impl Sink for String {
     type Error = Infallible;
-
-    #[cfg(all(feature = "unsafe-speed", feature = "all-scripts"))]
-    fn string(&mut self) -> Option<&mut String> {
-        Some(self)
-    }
 
     fn write_str(&mut self, text: &str) -> Result<(), Infallible> {
         self.push_str(text);
@@ -259,11 +282,6 @@ struct Strict<'a>(&'a mut String);
 
 impl Sink for Strict<'_> {
     type Error = UnmappedCharacter;
-
-    #[cfg(all(feature = "unsafe-speed", feature = "all-scripts"))]
-    fn string(&mut self) -> Option<&mut String> {
-        Some(self.0)
-    }
 
     fn write_str(&mut self, text: &str) -> Result<(), UnmappedCharacter> {
         self.0.push_str(text);
@@ -340,7 +358,7 @@ pub enum Unmapped {
 /// use text_transliterate::transliterate;
 ///
 /// assert_eq!(transliterate("Straße in Zürich"), "Strasse in Zurich");
-/// assert_eq!(transliterate("Æsop’s fables … © 2024"), "AEsop's fables ... (C) 2024");
+/// assert_eq!(transliterate("Æsop’s fables … © 2024"), "Aesop's fables ... (C) 2024");
 /// assert!(matches!(transliterate("plain"), Cow::Borrowed("plain")));
 /// ```
 ///
@@ -440,6 +458,11 @@ impl Transliterator {
     /// A known locale without rules of its own, such as `fr_FR`, gives the
     /// neutral profile. Script subtags such as `zh-Hans` are not recognized.
     ///
+    /// The rules of a locale are those of GNU libc 2.43, apart from the
+    /// cases that the README lists. The Greek locales follow ELOT 743 and
+    /// the Ukrainian ones the Ukrainian standard of 2010, the standards of
+    /// their passports.
+    ///
     /// # Errors
     ///
     /// - [`TransliterationError::UnknownLocale`] when the name is not a
@@ -456,7 +479,7 @@ impl Transliterator {
     /// # #[cfg(feature = "de")] {
     /// for name in ["de", "de-DE", "de_AT.UTF-8", "DE-ch"] {
     ///     let german = Transliterator::new(name)?;
-    ///     assert_eq!(german.transliterate("Ärger"), "AErger");
+    ///     assert_eq!(german.transliterate("Ärger"), "Aerger");
     /// }
     /// # }
     ///
@@ -744,7 +767,9 @@ impl Transliterator {
         output: &mut S,
         rules: &[(&str, &str)],
     ) -> Result<(), S::Error> {
-        let input_len = text.len();
+        let input = text;
+        #[cfg(any(feature = "el", feature = "uk"))]
+        let standard = self.profile.map_or(Standard::None, |table| table.standard);
         // Without custom rules, no pass has to think about them.
         let starts = (!rules.is_empty()).then(|| RuleStarts::new(rules));
         // Every pass either returns or continues with a shorter `text`.
@@ -759,6 +784,14 @@ impl Transliterator {
                     continue;
                 }
             }
+            // An apostrophe inside a Ukrainian word is not written.
+            #[cfg(feature = "uk")]
+            if standard == Standard::Ukrainian2010 && *lead == b'\'' {
+                if let Some(rest) = ukrainian::apostrophe(context::before(input, text), text) {
+                    text = rest;
+                    continue;
+                }
+            }
             let (plain, rest) = self.plain_ascii(text, starts.as_ref());
             if !plain.is_empty() {
                 output.write_str(plain)?;
@@ -769,21 +802,51 @@ impl Transliterator {
             let Some(first) = scalars.next() else {
                 return Ok(());
             };
+            #[cfg(any(feature = "el", feature = "uk"))]
+            {
+                let coded = match standard {
+                    #[cfg(feature = "el")]
+                    Standard::Elot743 => greek::convert(context::before(input, text), text),
+                    #[cfg(feature = "uk")]
+                    Standard::Ukrainian2010 => {
+                        ukrainian::convert(context::before(input, text), text)
+                    }
+                    // No standard, or one whose language is not built in.
+                    _ => None,
+                };
+                if let Some((latin, rest)) = coded {
+                    context::write(latin.text, latin.shape, output)?;
+                    text = rest;
+                    continue;
+                }
+            }
             let sequence = self.profile.and_then(|table| table.sequence(first, text));
             if let Some((replacement, rest)) = sequence {
-                if self.append_replacement(replacement, output)? {
+                let shape = self.sequence_shape(first, replacement, input, text, rest);
+                if self.append_replacement(replacement, shape, output)? {
                     text = rest;
                     continue;
                 }
             }
             if first.is_ascii() {
                 output.write_char(first)?;
-            } else if !self.append_scalar(first, output)? {
-                output.unmapped(UnmappedCharacter {
-                    character: first,
-                    byte_offset: input_len.saturating_sub(text.len()),
-                })?;
-                self.write_unmapped(output)?;
+            } else {
+                match self.folded_scalar(first) {
+                    // The few replacements that depend on their neighbours.
+                    Some(value) if context::may_depend(value) => {
+                        self.append_shaped(first, value, input, scalars.as_str(), output)?;
+                    }
+                    Some(value) => output.write_str(value)?,
+                    None => {
+                        if !self.append_candidate(first, output)? {
+                            output.unmapped(UnmappedCharacter {
+                                character: first,
+                                byte_offset: input.len().saturating_sub(text.len()),
+                            })?;
+                            self.write_unmapped(output)?;
+                        }
+                    }
+                }
             }
             text = scalars.as_str();
         }
@@ -828,15 +891,82 @@ impl Transliterator {
             .unwrap_or(("", text))
     }
 
-    /// Writes the replacement of one non-ASCII character. Returns `false`
-    /// when the character has no mapping, and writes nothing in that case.
-    fn append_scalar<S: Sink>(&self, scalar: char, output: &mut S) -> Result<bool, S::Error> {
-        match self.folded_scalar(scalar) {
-            Some(value) => {
-                output.write_str(value)?;
-                Ok(true)
+    /// Writes a replacement that may depend on the neighbours of `scalar`,
+    /// in the shape that fits them. `input` is the whole text and `after` is
+    /// what follows the character.
+    #[inline(never)]
+    fn append_shaped<S: Sink>(
+        &self,
+        scalar: char,
+        value: &str,
+        input: &str,
+        after: &str,
+        output: &mut S,
+    ) -> Result<(), S::Error> {
+        let rest = after.len().saturating_add(scalar.len_utf8());
+        let around = Around {
+            before: input
+                .get(..input.len().saturating_sub(rest))
+                .unwrap_or_default(),
+            after,
+        };
+        context::write(value, self.shape(scalar, value, around), output)
+    }
+
+    /// Chooses the shape for the replacement of a sequence rule. `text`
+    /// starts with the sequence and `rest` follows it.
+    ///
+    /// A letter with combining marks is still one letter, so its replacement
+    /// is fitted to the neighbours like any other: German `A` + U+0308 is
+    /// `Ae` or `AE`. A rule for several letters, such as Ukrainian `ЗГ`,
+    /// states its own case.
+    fn sequence_shape(
+        &self,
+        first: char,
+        replacement: &str,
+        input: &str,
+        text: &str,
+        rest: &str,
+    ) -> Shape {
+        if !context::may_depend(replacement) {
+            return Shape::Plain;
+        }
+        let matched = text.len().saturating_sub(rest.len());
+        let marks = text.get(first.len_utf8()..matched).unwrap_or_default();
+        if !marks.chars().all(context::is_mark) {
+            return Shape::Plain;
+        }
+        let around = Around {
+            before: context::before(input, text),
+            after: rest,
+        };
+        self.shape(first, replacement, around)
+    }
+
+    /// Chooses how the `replacement` of `source` is written between its
+    /// neighbours. Most replacements do not depend on them and are `Plain`.
+    fn shape(&self, source: char, replacement: &str, around: Around<'_>) -> Shape {
+        match context::kind(source, replacement) {
+            None => Shape::Plain,
+            Some(Kind::Cased) => around.case(),
+            Some(Kind::Fraction) => {
+                // `12½` is `12 1/2`. Without the space it would read as
+                // `121/2`. The digit can be one that is itself converted,
+                // such as a full-width `２`.
+                let after_digit = match around.before.chars().next_back() {
+                    Some(previous) if previous.is_ascii() => previous.is_ascii_digit(),
+                    Some(previous) => self
+                        .folded_scalar(previous)
+                        .and_then(|folded| folded.as_bytes().last())
+                        .is_some_and(u8::is_ascii_digit),
+                    None => false,
+                };
+                if after_digit {
+                    Shape::Spaced
+                } else {
+                    Shape::Plain
+                }
             }
-            None => self.append_candidate(scalar, output),
         }
     }
 
@@ -869,7 +999,7 @@ impl Transliterator {
             .and_then(|table| table.scalar(scalar))
             .or_else(|| glibc::BASE.scalar(scalar));
         match candidate {
-            Some(candidate) => self.append_replacement(candidate, output),
+            Some(candidate) => self.append_replacement(candidate, Shape::Plain, output),
             None => Ok(false),
         }
     }
@@ -891,10 +1021,11 @@ impl Transliterator {
     fn append_replacement<S: Sink>(
         &self,
         replacement: &str,
+        shape: Shape,
         output: &mut S,
     ) -> Result<bool, S::Error> {
         if replacement.is_ascii() {
-            output.write_str(replacement)?;
+            context::write(replacement, shape, output)?;
             return Ok(true);
         }
         if replacement

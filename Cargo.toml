@@ -1,25 +1,31 @@
 [package]
 name = "text-transliterate"
 description = "Safe, locale-aware Unicode to ASCII transliteration with embedded tables"
-license-file = "LICENSE"
+# The code is under MIT or Apache-2.0. The embedded tables come from AnyAscii
+# (ISC) and from Unicode data files (Unicode-3.0). The glibc locale files
+# carry no SPDX license: each one states that the Free Software Foundation
+# claims no copyright interest in its locale data. See data/source/README.md.
+license = "(MIT OR Apache-2.0) AND ISC AND Unicode-3.0"
 repository = "https://github.com/DavidBM/text-transliterate-rust"
 documentation = "https://docs.rs/text-transliterate"
 version = "5.0.0"
 authors = ["David Bonet <webbonet@gmail.com>"]
 edition = "2021"
+# What only the repository needs stays out of the published crate.
+exclude = ["/.claude", "/.github", "/AGENTS.md", "/CLAUDE.md", "/benchmarks", "/deny.toml"]
+# The oldest Rust that builds the crate. CI checks it, and checks that the
+# output is the same there.
+rust-version = "1.81"
 
 [features]
 default = ["all-glibc", "all-scripts"]
-# Faster `String` output through `unsafe` code. The crate contains no `unsafe`
-# code without it. It takes effect in builds with `all-scripts`.
-unsafe-speed = []
 # BEGIN GENERATED FEATURES
 aa = []
 ab = []
 af = []
 agr = []
 ak = []
-all-glibc = ["aa", "am", "az", "be", "byn", "ckb", "da", "de", "dsb", "fo", "gez", "hak", "hr", "hsb", "hu", "ja", "kl", "ko", "lb", "lzh", "mfe", "mn", "mnw", "my", "nan", "nb", "nn", "nso", "om", "pa", "ps", "scn", "sid", "so", "sr", "ssy", "sv", "ti", "tig", "tk", "ug", "uk", "ur", "uz", "vi", "wae", "wal", "yi"]
+all-glibc = ["az", "be", "ckb", "da", "de", "dsb", "el", "fo", "hak", "hr", "hsb", "ja", "kl", "ko", "lzh", "mfe", "mn", "mnw", "my", "nan", "nb", "nn", "nso", "pa", "ps", "scn", "sr", "sv", "tk", "ug", "uk", "ur", "uz", "wae"]
 all-scripts = ["script-arabic", "script-armenian", "script-cyrillic", "script-ethiopic", "script-georgian", "script-greek", "script-han", "script-hangul", "script-hebrew", "script-indic", "script-kana", "script-latin", "script-other", "script-southeast-asian", "script-symbols"]
 am = ["script-ethiopic"]
 an = []
@@ -240,3 +246,7 @@ zgh = []
 zh = ["script-han"]
 zu = []
 # END GENERATED FEATURES
+
+[dev-dependencies]
+# The reference for the neutral profile. tests/anyascii.rs compares against it.
+any_ascii = "=0.3.3"

@@ -47,13 +47,58 @@
 //!
 //! # #[cfg(feature = "da")] {
 //! let danish = Transliterator::new("da_DK")?;
-//! assert_eq!(danish.transliterate("Smørrebrød på Ærø"), "Smoerrebroed paa AEroe");
+//! assert_eq!(danish.transliterate("Smørrebrød på Ærø"), "Smoerrebroed paa Aeroe");
+//! # }
+//!
+//! # #[cfg(feature = "el")] {
+//! // Greek follows ELOT 743, the standard of Greek passports.
+//! let greek = Transliterator::new("el_GR")?;
+//! assert_eq!(greek.transliterate("Ευάγγελος Μπάμπης"), "Evangelos Bampis");
+//! # }
+//!
+//! # #[cfg(feature = "uk")] {
+//! // Ukrainian follows the Ukrainian standard of 2010.
+//! let ukrainian = Transliterator::new("uk_UA")?;
+//! assert_eq!(ukrainian.transliterate("Юрій Гаєвич"), "Yurii Haievych");
 //! # }
 //! # Ok::<(), text_transliterate::TransliterationError>(())
 //! ```
 //!
-//! The rules come from the locale files of GNU libc 2.43. See
-//! [`Transliterator::new`] for the names it accepts.
+//! See [`Transliterator::new`] for the names it accepts.
+//!
+//! # Where the spellings come from
+//!
+//! - **The neutral profile** spells every character as
+//!   [AnyAscii](https://github.com/anyascii/anyascii) 0.3.3 does. There are
+//!   39 exceptions, which keep the spelling of GNU libc: currency signs
+//!   (`¥` is `JPY`), arrows (`→` is `->`), and negated signs (`≠` is
+//!   `!=`). A test compares every character with the `any_ascii` crate,
+//!   and `tests/data/anyascii-differences.tsv` lists the exceptions.
+//! - **A locale** adds the rules that the locale files of GNU libc 2.43
+//!   give to that locale alone, such as German `ä` to `ae`. Where those
+//!   rules are wrong for the language, the crate departs from them. The
+//!   README lists the cases: Hungarian `ő` to `o"`, for one.
+//! - **The Greek locales** follow ELOT 743, which GNU libc does not have.
+//!   It reads some pairs of letters together: `ου` is `ou`, `μπ` is `b` at
+//!   the start of a word, and `αυ` is `av` or `af`.
+//! - **The Ukrainian locales** follow the Ukrainian standard of 2010:
+//!   `є ї й ю я` are `ye yi y yu ya` at the start of a word and
+//!   `ie i i iu ia` elsewhere.
+//!
+//! Two kinds of replacement are fitted to their neighbours, in every
+//! profile:
+//!
+//! ```
+//! use text_transliterate::transliterate;
+//!
+//! # #[cfg(feature = "all-scripts")] {
+//! // A capital that becomes several letters takes the case of the word.
+//! assert_eq!(transliterate("Жуков, ЖУКОВ"), "Zhukov, ZHUKOV");
+//! assert_eq!(transliterate("Æsir, ÆSIR"), "Aesir, AESIR");
+//! // A fraction gets a space after a digit, so `12½` does not read `121/2`.
+//! assert_eq!(transliterate("12½ and ½"), "12 1/2 and 1/2");
+//! # }
+//! ```
 //!
 //! # How a character is converted
 //!
@@ -67,10 +112,8 @@
 //! 3. ASCII is copied unchanged.
 //! 4. The locale's rule for the character, or else the rule that all
 //!    locales share.
-//! 5. The table for the character's script. These come from
-//!    [AnyAscii](https://github.com/anyascii/anyascii) and cover what glibc
-//!    leaves out, such as Cyrillic, Greek, Han, kana, Hangul, Arabic, and
-//!    emoji.
+//! 5. The table for the character's script, such as Cyrillic, Greek, Han,
+//!    kana, Hangul, Arabic, or emoji.
 //! 6. Otherwise the character is unmapped.
 //!
 //! # Unmapped characters
@@ -98,14 +141,22 @@
 //!
 //! Transliteration is an approximation, made one character at a time:
 //!
-//! - It does not look at context. `東京` becomes `DongJing`, the Mandarin
-//!   reading, in Japanese text too.
+//! - It does not know the language of the text. `東京` becomes `DongJing`,
+//!   the Mandarin reading, in Japanese text too.
 //! - It loses information. `Müller` and `Muller` give the same neutral
 //!   output, so the result cannot be turned back.
-//! - It is ASCII, not an identifier. `½` becomes ` 1/2 ` and `🚀` becomes
+//! - It is ASCII, not an identifier. `½` becomes `1/2` and `🚀` becomes
 //!   `:rocket:`, so a slug or file name needs its own clean-up afterwards.
 //!
 //! It suits search keys, sorting, slugs, and systems that accept only ASCII.
+//!
+//! # Stability
+//!
+//! The output is part of the API. A release that changes the output for
+//! any input that converted before is a major release, and `CHANGELOG.md`
+//! lists every such change. The output does not depend on the Rust version
+//! or on the host. Cargo features decide which characters a build maps, and
+//! never how one is spelled.
 //!
 //! # Cargo features
 //!
@@ -115,7 +166,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! text-transliterate = { version = "5", default-features = false, features = ["de", "ru"] }
+//! text-transliterate = { version = "6", default-features = false, features = ["de", "ru"] }
 //! ```
 //!
 //! | Feature | Adds |
@@ -124,39 +175,12 @@
 //! | `all-glibc` | the rules of every locale that has its own |
 //! | `script-latin`, `script-cyrillic`, `script-greek`, `script-arabic`, `script-hebrew`, `script-han`, `script-kana`, `script-hangul`, `script-indic`, `script-southeast-asian`, `script-ethiopic`, `script-armenian`, `script-georgian`, `script-symbols`, `script-other` | the table of one script |
 //! | `all-scripts` | every script table, and a faster loop for the neutral profile |
-//! | `unsafe-speed` | faster `String` output through `unsafe` code; off by default |
 //!
 //! With no features at all, the rules that all locales share are still
 //! there, which is enough for Latin text. A locale whose rules were left
 //! out is reported by name
 //! ([`TransliterationError::LocaleFeatureDisabled`]), and a character whose
 //! script table was left out is unmapped.
-//!
-//! ## Speed mode
-//!
-//! The crate contains no `unsafe` code unless you turn on `unsafe-speed`:
-//!
-//! ```toml
-//! [dependencies]
-//! text-transliterate = { version = "5", features = ["unsafe-speed"] }
-//! ```
-//!
-//! The feature changes no output. It makes [`transliterate`],
-//! [`try_transliterate`], and [`Transliterator::transliterate_into`] write
-//! straight into the spare capacity of the output `String`, where the safe
-//! build fills a small array, checks that it is UTF-8, and copies it over.
-//! The README lists the measured gain for each sample. It applies to the
-//! neutral profile in builds with `all-scripts`, which the default features
-//! include, and other conversions run the safe code.
-//!
-//! All of the `unsafe` code is in one file, `src/unchecked.rs`, which
-//! states why each block is sound. That argument does not depend on the
-//! generated tables or on any code outside the file. CI runs the tests
-//! under [Miri](https://github.com/rust-lang/miri) with the feature on.
-//!
-//! Cargo features are shared across a build. If any crate in your
-//! dependency tree turns `unsafe-speed` on, every user of this crate in
-//! that build gets it.
 //!
 //! # `no_std`
 //!
@@ -176,20 +200,10 @@
 //! `proofs/no-panic` crate then checks the compiled code, with a build that
 //! links only when the optimizer finds no reachable panic.
 //!
-//! The default build forbids `unsafe` code. Only the
-//! [`unsafe-speed`](#speed-mode) feature adds any.
+//! The crate contains no `unsafe` code, and the compiler forbids any.
 
 #![no_std]
-// `unsafe` is forbidden unless the `unsafe-speed` feature asks for it. With
-// the feature, it is still denied everywhere but in `src/unchecked.rs`, and
-// every block there has to state why it is sound.
-#![cfg_attr(not(feature = "unsafe-speed"), forbid(unsafe_code))]
-#![cfg_attr(feature = "unsafe-speed", deny(unsafe_code))]
-#![deny(unsafe_op_in_unsafe_fn)]
-#![deny(
-    clippy::undocumented_unsafe_blocks,
-    clippy::multiple_unsafe_ops_per_block
-)]
+#![forbid(unsafe_code)]
 #![warn(missing_docs)]
 // These lints reject the constructs that could panic: indexing, slicing,
 // unwrapping, panicking macros, and unchecked arithmetic. `proofs/no-panic`

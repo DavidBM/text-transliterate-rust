@@ -1,0 +1,19 @@
+# A digest of the output for every character, for each table of rules.
+# tests/snapshot.rs explains how to update it.
+C	c05ba9cb6b613716
+az_AZ	c05ba9cb6b613716
+be_BY@latin	a501f5f3c971c0de
+da_DK	6a52ec29d2e4f898
+de_AT	c2ba9045a898356c
+el_GR	c05ba9cb6b613716
+hr_HR	8ce9cba8cd5088d8
+ja_JP	c05ba9cb6b613716
+ko_KR	c05ba9cb6b613716
+mn_MN	f823072e6358b54a
+pa_PK	c05ba9cb6b613716
+scn_IT	c05ba9cb6b613716
+sr_RS	11f8f9971994bfb2
+tk_TM	f5781ed9ea6ffe66
+uk_UA	3cb10665317ff554
+uz_UZ	c4de383893631fe4
+uz_UZ@cyrillic	fae600585ad9ddb0

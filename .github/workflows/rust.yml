@@ -11,17 +11,44 @@ jobs:
       matrix:
         args:
           - ""
-          # Everything, which includes the `unsafe-speed` feature.
           - --all-features
           - --no-default-features
-          - --no-default-features --features all-scripts,unsafe-speed
           - --no-default-features --features de
           - --no-default-features --features ru
+          # The Greek and Ukrainian profiles, each with its own table alone.
+          - --no-default-features --features el
+          - --no-default-features --features uk
           - --no-default-features --features all-scripts
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test ${{ matrix.args }}
+
+  # The oldest Rust that the manifest promises. It has to build the crate,
+  # and it has to give the same output: the snapshot test compares a digest
+  # of the output for every character with the one recorded on stable.
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.81
+        with:
+          targets: thumbv7em-none-eabi
+      - run: cargo check --lib
+      - run: cargo check --lib --all-features
+      - run: cargo check --lib --no-default-features
+      - run: cargo check --lib --no-default-features --target thumbv7em-none-eabi
+      - run: cargo test --test snapshot --test anyascii --test context --test greek
+
+  # The license of the crate and of everything it builds with stays within
+  # the list in deny.toml.
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check licenses
 
   no-panic:
     runs-on: ubuntu-latest
@@ -30,10 +57,6 @@ jobs:
         include:
           - lint: ""
             proof: ""
-          # With `unsafe-speed`, the proof covers the sinks, which still use
-          # the safe buffer. Miri checks the `String` path instead.
-          - lint: --all-features
-            proof: --features text-transliterate/unsafe-speed
           - lint: --no-default-features
             proof: --no-default-features
           - lint: --no-default-features --features de
@@ -75,20 +98,6 @@ jobs:
       - run: cargo check --target thumbv7em-none-eabi --all-features
       - run: cargo check --target thumbv7em-none-eabi --no-default-features
 
-  # The `unsafe-speed` feature is the only source of `unsafe` code. Miri runs
-  # the tests with it and reports any undefined behaviour: a store outside
-  # the string's allocation, a stale pointer, or uninitialized output.
-  miri:
-    runs-on: ubuntu-latest
-    env:
-      MIRIFLAGS: -Zmiri-strict-provenance
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@nightly
-        with:
-          components: miri
-      - run: cargo miri test --features unsafe-speed --lib --tests
-
   docs:
     runs-on: ubuntu-latest
     env:
@@ -106,4 +115,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 tools/generate.py
-      - run: test -z "$(git status --porcelain -- Cargo.toml src)"
+      - run: test -z "$(git status --porcelain -- Cargo.toml src tests/data)"

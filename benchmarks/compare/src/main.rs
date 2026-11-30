@@ -15,16 +15,14 @@
 //! | `SHORT=1` | time one phrase per call, not about 32 KiB of it |
 //! | `ONLY=current,AnyAscii` | time only the named libraries |
 //! | `SAMPLES=1` | also print each library's output for each phrase |
-//! | `VERIFY=1` | time nothing; check every character against the v3 engine |
 //! | `EXAMPLES=1` | time nothing; print the README's table of edge cases |
 //!
 //! The Cargo features `icu4c` and `glibc-iconv` add the two system
-//! libraries. The README describes their setup. The feature `unsafe-speed`
-//! measures this crate with its feature of that name.
+//! libraries. The README describes their setup.
 //!
-//! `current` is the crate in this repository. `baseline` and `packed-v1`
-//! are two of its earlier revisions, pinned by commit in `Cargo.toml`.
-//! `baseline` is the v3 engine, whose output is the reference.
+//! `current` is the crate in this repository. On the neutral samples its
+//! output must equal AnyAscii's, which is the reference there. The crate's
+//! own tests compare the two for every character.
 
 use std::borrow::Cow;
 use std::hint::black_box;
@@ -35,12 +33,6 @@ use std::time::Instant;
 
 fn current(input: &str) -> Cow<'_, str> {
     current::transliterate(input)
-}
-fn baseline(input: &str) -> Cow<'_, str> {
-    baseline::Transliterator::default().transliterate(input)
-}
-fn packed_v1(input: &str) -> Cow<'_, str> {
-    packed_v1::Transliterator::default().transliterate(input)
 }
 fn anyascii(input: &str) -> Cow<'_, str> {
     Cow::Owned(any_ascii::any_ascii(input))
@@ -58,12 +50,6 @@ fn current_german(input: &str) -> Cow<'_, str> {
     static ENGINE: OnceLock<current::Transliterator> = OnceLock::new();
     ENGINE
         .get_or_init(|| current::Transliterator::new("de-DE").unwrap())
-        .transliterate(input)
-}
-fn packed_v1_german(input: &str) -> Cow<'_, str> {
-    static ENGINE: OnceLock<packed_v1::Transliterator> = OnceLock::new();
-    ENGINE
-        .get_or_init(|| packed_v1::Transliterator::new("de-DE").unwrap())
         .transliterate(input)
 }
 /// ICU4X ships one transliterator per script and no `Any-Latin`, so each
@@ -181,12 +167,14 @@ fn examples() {
         ("The same with German rules", "Äpfel, Grüße", true),
         ("German rules, decomposed umlaut", "Ma\u{308}dchen", true),
         ("Letters without a decomposition", "Æther in Łódź", false),
+        ("Capitals", "ÆTHER, ЖУКОВ", false),
         ("Cyrillic", "русский", false),
         ("Han", "北京", false),
         ("Kana", "こんにちは", false),
         ("Hangul", "한글", false),
         ("Arabic", "مرحبا", false),
         ("Symbols", "½ € ™ …", false),
+        ("A fraction after a digit", "12½ Main St", false),
         ("Emoji", "🚀", false),
         ("A character with no mapping", "a\u{10ffff}b", false),
     ];
@@ -229,70 +217,7 @@ fn run(convert: Convert, input: &str, iterations: usize) -> f64 {
     }
     start.elapsed().as_secs_f64()
 }
-/// Checks that the current engine and the v3 engine agree on every Unicode
-/// character, in each locale with rules of its own, through all three
-/// output paths: the returned value, an appended `String`, and a sink.
-///
-/// Each character is followed by `|`, so that a difference cannot hide
-/// behind its neighbour.
-fn verify_all_scalars() {
-    let locales = [
-        "C",
-        "aa_ER",
-        "az_AZ",
-        "be_BY@latin",
-        "da_DK",
-        "de_AT",
-        "hr_HR",
-        "hu_HU",
-        "ja_JP",
-        "ko_KR",
-        "lb_LU",
-        "mn_MN",
-        "pa_PK",
-        "scn_IT",
-        "sr_RS",
-        "tk_TM",
-        "uk_UA",
-        "uz_UZ",
-        "uz_UZ@cyrillic",
-        "vi_VN",
-        "yi_US",
-    ];
-    for locale in locales {
-        let previous = baseline::Transliterator::new(locale).unwrap();
-        let next = current::Transliterator::new(locale).unwrap();
-        for start in (0..=0x10ffff).step_by(4096) {
-            let mut text = String::new();
-            for scalar in (start..start + 4096).filter_map(char::from_u32) {
-                text.push(scalar);
-                text.push('|');
-            }
-            let expected = previous.transliterate(&text);
-            let actual = next.transliterate(&text);
-            assert!(actual == expected, "{locale}: U+{start:04X} block differs");
-            let mut into = String::from("prefix:");
-            next.transliterate_into(&text, &mut into);
-            assert!(
-                into[7..] == *expected,
-                "{locale}: U+{start:04X} append block differs"
-            );
-            let mut written = String::from("prefix:");
-            next.write_transliteration(&text, &mut written).unwrap();
-            assert_eq!(
-                written, into,
-                "{locale}: U+{start:04X} writer block differs"
-            );
-        }
-        println!("{locale}: exact scalar parity");
-    }
-}
-
 fn main() {
-    if std::env::var_os("VERIFY").is_some() {
-        verify_all_scalars();
-        return;
-    }
     if std::env::var_os("EXAMPLES").is_some() {
         examples();
         return;
@@ -339,8 +264,6 @@ fn main() {
     for (name, sample, icu4x) in corpora {
         let methods: &[(&str, Convert)] = &[
             ("current", current),
-            ("baseline", baseline),
-            ("packed-v1", packed_v1),
             ("AnyAscii", anyascii),
             ("deunicode", deunicode),
             ("Unidecode", unidecode),
@@ -352,16 +275,15 @@ fn main() {
             #[cfg(feature = "glibc-iconv")]
             ("glibc", glibc),
         ];
-        compare(name, sample, short, baseline, methods);
+        compare(name, sample, short, anyascii, methods);
     }
     compare(
         "german",
         "Grüße aus Köln. Die Straße endet in einer Sackgasse. Ma\u{0308}dchen und Äpfel. ",
         short,
-        packed_v1_german,
+        current_german,
         &[
             ("current", current_german),
-            ("packed-v1", packed_v1_german),
             ("ICU4X", icu4x_german),
             #[cfg(feature = "icu4c")]
             ("ICU4C", icu4c_german),

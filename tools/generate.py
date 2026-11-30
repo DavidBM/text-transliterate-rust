@@ -7,12 +7,17 @@ Inputs, all under data/source/:
     glibc-2.43-locales.tar.gz  locale files with the glibc transliteration rules
     AnyAscii-table.tsv.gz      one ASCII approximation per character
     Unicode-Scripts.txt.gz     the script of each code point range
+    Unicode-DerivedGeneralCategory.txt.gz
+                               which characters are upper and lower case letters
 
 Outputs:
     src/generated/*.keys, *.values  binary lookup tables
     src/generated_glibc.rs          locale tables and the locale name resolver
     src/generated_scripts.rs        per-script tables for builds that select scripts
     src/generated_scalars.rs        one merged table for builds with every script
+    src/generated_case.rs           the upper and lower case letters
+    tests/data/anyascii-differences.tsv
+                                    every character that AnyAscii spells differently
     Cargo.toml                      the feature list between the GENERATED markers
 
 The run is deterministic. CI regenerates and fails if any output changes.
@@ -191,22 +196,72 @@ def locale_sources(archive):
         }
 
 
-def create_source_archive(glibc):
-    """Snapshot the locale files of an extracted glibc tree into the archive.
+# The sentence by which a locale file says that its data is free of any
+# copyright claim by the Free Software Foundation. The archive holds only
+# files that say so.
+NO_COPYRIGHT_CLAIM = "claim any copyright interest in the locale data contained in this file"
+# Locale files of glibc that the archive leaves out, because they do not
+# carry that sentence, so that the license of glibc as a whole covers them.
+# `ab_GE` states that license in its header. None of them has a
+# transliteration rule. All they say is recorded here: the locale that each
+# copies, and the shared files that it includes.
+UNVENDORED = {
+    "C": ("i18n_ctype", ["translit_neutral", "translit_combining"]),
+    "ab_GE": ("ka_GE", []),
+    "bi_VU": ("i18n", ["translit_combining"]),
+    "gbm_IN": ("hi_IN", []),
+    "hif_FJ": ("i18n", ["translit_combining"]),
+    "sah_RU": ("ru_RU", []),
+    "sm_WS": ("i18n", ["translit_combining"]),
+    "to_TO": ("i18n", ["translit_combining"]),
+}
+# Files left out because they name a further license. This one is collation
+# data, which the generator does not read.
+OTHER_LICENSE = {"cns11643_stroke"}
 
-    Entries are sorted and carry no timestamps, so the same tree always
-    produces the same bytes.
+
+def disclaims_copyright(text):
+    """Whether a locale file carries the sentence in NO_COPYRIGHT_CLAIM. The
+    sentence is wrapped over comment lines, which start with `%` or `#`."""
+    words = " ".join(line.lstrip("%#").strip() for line in text.splitlines())
+    return NO_COPYRIGHT_CLAIM in " ".join(words.split())
+
+
+def create_source_archive(files):
+    """Write the archive from {file name: bytes} of `localedata/locales`.
+
+    A file goes in only if it disclaims copyright. Every other file must be
+    listed above, and must say about transliteration exactly what is
+    recorded there, so a new glibc release cannot change either unnoticed.
+
+    Entries are sorted and carry no timestamps, so the same files always
+    produce the same bytes.
     """
+    kept = {}
+    for name, source in sorted(files.items()):
+        text = source.decode("utf-8")
+        if name in OTHER_LICENSE:
+            continue
+        if name in UNVENDORED:
+            locale = parse(text, name)
+            found = (locale.parent, locale.includes)
+            if disclaims_copyright(text) or locale.rules or found != UNVENDORED[name]:
+                raise ValueError(f"{name} no longer matches its entry in UNVENDORED: {found}")
+        elif disclaims_copyright(text):
+            kept[name] = source
+        else:
+            raise ValueError(f"{name} does not disclaim copyright; review it and list it in UNVENDORED")
+    absent = (set(UNVENDORED) | OTHER_LICENSE) - set(files)
+    if absent:
+        raise ValueError(f"listed as left out, but not in the release: {sorted(absent)}")
     path = SOURCE / "glibc-2.43-locales.tar.gz"
     with path.open("wb") as compressed, gzip.GzipFile(
         fileobj=compressed, filename="", mode="wb", mtime=0
     ) as stream, tarfile.open(fileobj=stream, mode="w") as output:
-        for path in sorted((glibc / "localedata" / "locales").iterdir()):
-            if path.is_file():
-                source = path.read_bytes()
-                item = tarfile.TarInfo(path.name)
-                item.size = len(source)
-                output.addfile(item, io.BytesIO(source))
+        for name, source in kept.items():
+            item = tarfile.TarInfo(name)
+            item.size = len(source)
+            output.addfile(item, io.BytesIO(source))
 
 
 def replacement_for_ascii(options):
@@ -216,6 +271,169 @@ def replacement_for_ascii(options):
     whichever tables the build includes.
     """
     return next((option for option in options if option.isascii()), options[0])
+
+
+# Where glibc and AnyAscii both give a character an ASCII spelling and the two
+# differ, the shared table takes AnyAscii's. These are the exceptions, as
+# reason -> code points. `tests/data/anyascii-differences.tsv` lists each one
+# with both spellings, and a test compares that file with the AnyAscii crate.
+KEEP_GLIBC = {
+    # glibc writes the ISO 4217 code or the name of the currency. AnyAscii
+    # writes one or two letters, which read as an initial: `¥` -> `Y`.
+    "currency": [
+        0x00A5, 0x058F, 0x20A1, 0x20A3, 0x20A4, 0x20A9, 0x20AA, 0x20AB,
+        0x20AF, 0x20B1, 0x20B4, 0x20B8, 0x20B9, 0x20BD, 0x20BE,
+    ],
+    # AnyAscii drops the shaft of the arrow: `→` -> `>`.
+    "arrow": [0x2190, 0x2192, 0x2194, 0x21D0, 0x21D2, 0x21D4],
+    # AnyAscii drops the stroke that negates the sign, which inverts its
+    # meaning: `≠` -> `=`.
+    "negation": [
+        0x21AE, 0x21CD, 0x21CE, 0x21CF, 0x2241, 0x2244, 0x2247, 0x2249, 0x2260,
+        0x2262, 0x226E, 0x226F, 0x2270, 0x2271, 0x2274, 0x2275, 0x2278, 0x2279,
+    ],
+}
+# Characters that glibc has a rule for and AnyAscii has none.
+ONLY_GLIBC = "no AnyAscii mapping"
+# The reasons as written in the differences file.
+REASONS = {
+    "currency": "glibc writes the ISO 4217 code or the name; AnyAscii writes a letter that reads as an initial",
+    "arrow": "AnyAscii drops the shaft of the arrow",
+    "negation": "AnyAscii drops the stroke that negates the sign",
+    ONLY_GLIBC: "AnyAscii has no mapping for the character",
+}
+# Languages whose glibc rules this crate does not take over, because no
+# reader of the language would write the result. Their letters get the
+# neutral spelling.
+DROPPED_LOCALES = {
+    # Hungarian "flying accents", a way to type accents on keyboards that
+    # lacked them: `á` -> `a'`, `ö` -> `o:`, `ő` -> `o"`. A name came out as
+    # `Ko"ro:si Sa'ndor`. Hungarian without accents is written `Korosi Sandor`.
+    "hu": "ASCII art",
+    # Luxembourgish: accents drawn with ASCII, `è` -> `` e` ``; a capital
+    # for a small letter, `ä` -> `aE`; and `ë` -> `ee`, `ä` -> `ae`, where
+    # `Lëtzebuerg` and `Käerjeng` are written `Letzebuerg` and `Kaerjeng`.
+    "lb": "ASCII art",
+    # A code for typing Ethiopic on an ASCII keyboard, with capitals inside
+    # syllables and backticks: `ሥላሴ` -> `` `slasE ``. All of these languages
+    # share that one table.
+    **dict.fromkeys(["aa", "am", "byn", "gez", "om", "sid", "so", "ssy", "ti", "tig", "wal"], "typing code"),
+    # Yiddish letter pairs spelled letter by letter, `װ` -> `ww` and `ײ` ->
+    # `jj`. The YIVO standard has `v` and `ey`, as the neutral profile does.
+    "yi": "not YIVO",
+    # The dong sign as `dd`, which is how `đ` is typed.
+    "vi": "typing code",
+    # The engine follows the Ukrainian standard of 2010 in code (the
+    # `ukrainian` module). glibc differs from it: `Щ` -> `Sch`, and `Є Ї Й Ю Я`
+    # spelled as at the start of a word wherever they stand.
+    "uk": "coded standard",
+}
+# Locales that take the rules of another locale of their language. glibc
+# gives the Serbian rules to `sr_RS` alone, and Serbian is written the same
+# way in Montenegro and in either script.
+SAME_RULES_AS = {"sr_ME": "sr_RS", "sr_RS@latin": "sr_RS"}
+# Single rules of glibc that are replaced, as language -> {source: (the
+# replacement in glibc, the one used here)}. Both are slips of case in the
+# Serbian file: a capital letter with a small replacement.
+CORRECTED_LOCALE_RULES = {
+    "sr": {"Ч": ("c", "C"), "Џ": ("dz", "Dz")},
+}
+# The Mongolian standard MNS 5217:2012, which replaces the rules of glibc
+# for `mn`. glibc has `ү` -> `ue`, `ө` -> `oe`, `х` -> `h`, `ц` -> `C`, so
+# that `Сүхбаатар` came out as `Suehbaatar`. The standard writes `ö` and `ü`
+# for `ө` and `ү`, which become `o` and `u` here like every `ö` and `ü`.
+# The capitals are derived from the small letters.
+MNS_5217_2012 = {
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "ye", "ё": "yo", "ж": "j", "з": "z",
+    "и": "i", "й": "i", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "ө": "o", "п": "p",
+    "р": "r", "с": "s", "т": "t", "у": "u", "ү": "u", "ф": "f", "х": "kh", "ц": "ts", "ч": "ch",
+    "ш": "sh", "щ": "sh", "ъ": "i", "ы": "y", "ь": "i", "э": "e", "ю": "yu", "я": "ya",
+}
+# Languages whose own rules are code in the engine, with the `Standard` that
+# their table names. The table itself has no rules.
+CODED_STANDARDS = {"el": "Elot743", "uk": "Ukrainian2010"}
+
+# Upper case letters whose replacement keeps its case whatever follows.
+# LATIN CAPITAL LIGATURE IJ: Dutch capitalizes both letters, `IJsselmeer`.
+# OHM SIGN: a unit, which Unicode files under the Greek letters.
+FIXED_CASE = {"\u0132", "\u2126"}
+# Scripts whose capital letters are left out of the case rules. Cherokee
+# text is written in its capitals alone. Common holds symbols, such as the
+# mathematical alphabets, which do not form words.
+CASELESS_SCRIPTS = {"Cherokee", "Common", "Inherited"}
+
+
+def letter_cases():
+    """Return (uppercase, lowercase): sorted (first, last) spans of the
+    letters that take part in the case rules.
+
+    Those are the code points with general category Lu and Ll, without the
+    scripts in CASELESS_SCRIPTS.
+    """
+    def spans_of(name, wanted):
+        """The (first, last, value) lines of a Unicode data file."""
+        with gzip.open(SOURCE / name, "rt", encoding="utf-8") as stream:
+            for physical_line in stream:
+                line = physical_line.split("#", 1)[0].strip()
+                if not line:
+                    continue
+                span, value = (field.strip() for field in line.split(";"))
+                if value in wanted:
+                    first, _, last = span.partition("..")
+                    yield int(first, 16), int(last or first, 16), value
+
+    caseless = set()
+    for first, last, _ in spans_of("Unicode-Scripts.txt.gz", CASELESS_SCRIPTS):
+        caseless.update(range(first, last + 1))
+    points = {"Lu": [], "Ll": []}
+    for first, last, category in spans_of("Unicode-DerivedGeneralCategory.txt.gz", points):
+        points[category].extend(point for point in range(first, last + 1) if point not in caseless)
+
+    def spans(values):
+        merged = []
+        for point in sorted(values):
+            if merged and merged[-1][1] + 1 == point:
+                merged[-1] = (merged[-1][0], point)
+            else:
+                merged.append((point, point))
+        return merged
+
+    return spans(points["Lu"]), spans(points["Ll"])
+
+
+def in_spans(spans, point):
+    """Whether `point` lies in one of the sorted (first, last) spans."""
+    offset = bisect.bisect_right(spans, (point, 0x110000)) - 1
+    return offset >= 0 and spans[offset][0] <= point <= spans[offset][1]
+
+
+def context_sensitive(source, replacement, uppercase):
+    """Whether the engine shapes `replacement` by the characters around
+    `source`. `context::kind` in the engine is the same test.
+
+    A fraction, such as `1/2`, gets a space in front of it after a digit. An
+    upper case letter that becomes several letters, such as `Ж` -> `Zh`,
+    takes the case of the letters around it.
+    """
+    return re.fullmatch(r"[0-9]+/[0-9]*", replacement) is not None or cased(source, replacement, uppercase)
+
+
+def cased(source, replacement, uppercase):
+    """Whether `replacement` takes the case of the letters around `source`:
+    a capital letter that becomes two or more letters."""
+    letters = sum(character.isalpha() for character in replacement)
+    return (
+        letters >= 2
+        and replacement[0].isupper()
+        and source not in FIXED_CASE
+        and in_spans(uppercase, ord(source))
+    )
+
+
+def title_case(replacement):
+    """`AE` -> `Ae`: the form a table holds for a capital letter that becomes
+    several letters. The engine writes `AE` where capitals surround it."""
+    return replacement[:1] + replacement[1:].lower()
 
 
 # The script tables that each language feature turns on.
@@ -238,7 +456,7 @@ SCRIPT_LANGUAGES = {
 NO_TABLE = ""
 
 
-def compile_glibc(locales, fallback):
+def compile_glibc(locales, fallback, uppercase):
     """Reduce the locales to one shared table plus one table of overrides each.
 
     Returns (tables, profiles, names):
@@ -269,20 +487,49 @@ def compile_glibc(locales, fallback):
     rule_count = sum(len(locale.rules) for locale in locales.values())
     # All locale data are read. Locale layers are represented as deltas from the
     # shared table so selectors embed each shared rule just once.
-    for key, options in base.items():
-        tables["base"][key] = replacement_for_ascii(options)
+    # `shared` is what glibc says. A locale's own rules are those that differ
+    # from it. The table that is written takes AnyAscii's spelling instead
+    # wherever the two disagree, unless KEEP_GLIBC lists the character.
+    anyascii = {source: value for table in fallback.values() for source, value in table.items()}
+    kept = {point for points in KEEP_GLIBC.values() for point in points}
+    glibc_base = {key: replacement_for_ascii(options) for key, options in base.items()}
+    for key, replacement in glibc_base.items():
+        differs = replacement.isascii() and anyascii.get(key, replacement) != replacement
+        if differs and ord(key) not in kept:
+            replacement = anyascii[key]
+        elif not differs and len(key) == 1 and ord(key) in kept:
+            raise ValueError(f"U+{ord(key):04X} is in KEEP_GLIBC, but AnyAscii does not differ from glibc")
+        tables["base"][key] = replacement
+    absent = sorted(point for point in kept if chr(point) not in glibc_base)
+    if absent:
+        raise ValueError(f"KEEP_GLIBC lists characters without a glibc rule: {absent}")
 
     # The locales that share each set of rules, before any rule is dropped.
     shared = {}
+    corrected = set()
     for name in names:
-        full = resolved(name)
+        full = resolved(SAME_RULES_AS.get(name, name))
         # Most profiles inherit the same combining data. Use the shared table
         # for neutral behavior and keep only each locale's distinct rules.
         differences = {
             key: replacement
             for key, options in full.items()
-            if (replacement := replacement_for_ascii(options)) != tables["base"].get(key)
+            if (replacement := replacement_for_ascii(options)) != glibc_base.get(key)
         }
+        language = name.split("_", 1)[0]
+        if language in DROPPED_LOCALES:
+            if differences:
+                corrected.add(language)
+            continue
+        if language == "mn":
+            capitals = {source.upper(): title_case(value.upper()) for source, value in MNS_5217_2012.items()}
+            differences = {**MNS_5217_2012, **capitals}
+            corrected.add(language)
+        # Not every locale of the language has the slip.
+        for source, (upstream, replacement) in CORRECTED_LOCALE_RULES.get(language, {}).items():
+            if differences.get(source) == upstream:
+                differences[source] = replacement
+                corrected.add(language)
         # A rule for a precomposed letter also applies to its decomposed form
         # when glibc lists that form as an alternative: `ä` and `a` + U+0308.
         for key, replacement in list(differences.items()):
@@ -312,12 +559,28 @@ def compile_glibc(locales, fallback):
                 and any(key in script for script in scripts)
             )
         }
+        # A capital letter, alone or with combining marks, that becomes
+        # several letters: `Ä` -> `AE`.
+        for key, replacement in differences.items():
+            marks = all(0x300 <= ord(character) <= 0x36F for character in key[1:])
+            if marks and replacement.isascii() and context_sensitive(key[0], replacement, uppercase):
+                differences[key] = title_case(replacement)
         table = NO_TABLE
         if differences:
             table = locale_names[0].lower().replace("@", "_").replace("-", "_")
             tables[table] = differences
         for name in locale_names:
             profiles[name.split("_", 1)[0]][name] = table
+    missing = (set(DROPPED_LOCALES) | set(CORRECTED_LOCALE_RULES) | {"mn"}) - corrected
+    if missing:
+        raise ValueError(f"corrections name languages without rules of their own: {sorted(missing)}")
+    # A language whose standard is code gets a table without rules, which
+    # names the standard.
+    for language in CODED_STANDARDS:
+        table = f"{language}_standard"
+        assert language not in profiles and table not in tables
+        tables[table] = {}
+        profiles[language] = {name: table for name in names if name.split("_", 1)[0] == language}
     print(f"glibc: {rule_count} source rules, {len(names)} locale names, {len(tables)} distinct lookup tables")
     return tables, profiles, names
 
@@ -396,7 +659,7 @@ def rust_string(value):
     return re.sub(r"\\u([0-9a-f]{4})", r"\\u{\1}", escaped)
 
 
-def emit_table(name, mapping):
+def emit_table(name, mapping, standard="None"):
     """Write one lookup table and return its `RuleTable` literal.
 
     `<name>.values` holds every distinct replacement, concatenated.
@@ -446,17 +709,25 @@ def emit_table(name, mapping):
         f'    output: include_str!("generated/{name}.values"),',
         f"    sequences: &[{', '.join(entries)}],",
         f"    ascii_starts: &{ascii_starts},",
+        f"    standard: crate::engine::Standard::{standard},",
         "}",
     ])
 
 
-def emit_default_scalars(base, fallback):
+def emit_default_scalars(base, fallback, uppercase):
     """Merge the neutral rules and every script table for the default build.
 
     Each code point gets an 8-byte entry, so one lookup yields the bytes to
     write. Seven bytes hold the replacement and the last holds its length:
         length 0..7  that many ASCII bytes, stored inline, zero padded
         length 255   the first two bytes index OUTPUTS; index 0 is unmapped
+
+    A replacement that depends on its neighbours (`context_sensitive`) never
+    gets an inline entry, because the fast loop writes those without a look
+    at anything else. A capital that becomes several letters gets a cased
+    entry when its replacement is in title case and fits:
+        length 254   six bytes of replacement, zero padded, then its length
+    Everything else that depends on its neighbours gets a long entry.
 
     scalar_prefix.keys  entries for U+0000..U+30FF, indexed directly
     scalar_pages.keys   for each 64-code-point block, a `u16` block number
@@ -493,8 +764,10 @@ def emit_default_scalars(base, fallback):
     indexes = {}
     for source, replacement in sorted(effective.items()):
         data = replacement.encode("ascii")
-        if len(data) <= 7:
+        if len(data) <= 7 and not context_sensitive(source, replacement, uppercase):
             packed = data.ljust(7, b"\0") + bytes([len(data)])
+        elif len(data) <= 6 and replacement == title_case(replacement) and cased(source, replacement, uppercase):
+            packed = data.ljust(6, b"\0") + bytes([len(data), 254])
         else:
             if replacement not in indexes:
                 indexes[replacement] = len(outputs)
@@ -530,7 +803,8 @@ def emit_default_scalars(base, fallback):
         f'pub(super) static PAGES: &[u8; {len(directory) * 2}] = include_bytes!("generated/scalar_pages.keys");',
         "/// The distinct blocks of 64 entries. Block 0 is entirely unmapped.",
         'pub(super) static BLOCKS: &[u8] = include_bytes!("generated/scalar_blocks.keys");',
-        "/// Replacements longer than seven bytes. Index 0 marks an unmapped code point.",
+        "/// Replacements that are longer than seven bytes or depend on their",
+        "/// neighbours. Index 0 marks an unmapped code point.",
         "pub(super) static OUTPUTS: &[&str] = &[",
     ]
     # Most strings are short. Group literals to keep the generated source compact.
@@ -544,17 +818,89 @@ def emit_default_scalars(base, fallback):
     (ROOT / "src" / "generated_scalars.rs").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+# Code points below this limit have their case in a bit set, which covers
+# Latin, Greek, Cyrillic, and Armenian with one test.
+CASE_BITS_LIMIT = 0x600
+
+
+def emit_cases(uppercase, lowercase):
+    """Write the upper and lower case letters: a bit set for the code points
+    below CASE_BITS_LIMIT, and sorted spans for the rest."""
+    lines = [
+        NOTICE,
+        "/// Code points below this limit have their case in the bit sets.",
+        f"pub(super) const BITS_LIMIT: u32 = 0x{CASE_BITS_LIMIT:X};",
+    ]
+    for name, category, spans in (("UPPERCASE", "Lu", uppercase), ("LOWERCASE", "Ll", lowercase)):
+        words = [0] * (CASE_BITS_LIMIT // 64)
+        later = []
+        for first, last in spans:
+            for point in range(first, min(last, CASE_BITS_LIMIT - 1) + 1):
+                words[point // 64] |= 1 << (point % 64)
+            if last >= CASE_BITS_LIMIT:
+                later.append((max(first, CASE_BITS_LIMIT), last))
+        lines.append(f"/// One bit for each code point below `BITS_LIMIT`: set for the letters with")
+        lines.append(f"/// general category {category}, without the scripts that the case rules leave alone.")
+        lines.append(f"pub(super) static {name}_BITS: [u64; {len(words)}] = [")
+        for index in range(0, len(words), 4):
+            lines.append("    " + " ".join(f"0x{word:016X}," for word in words[index:index + 4]))
+        lines.append("];")
+        lines.append(f"/// Sorted `(first, last)` spans of the same letters from `BITS_LIMIT` on.")
+        lines.append(f"pub(super) static {name}: &[(u32, u32)] = &[")
+        for index in range(0, len(later), 6):
+            lines.append("    " + " ".join(f"(0x{first:X}, 0x{last:X})," for first, last in later[index:index + 6]))
+        lines.append("];")
+    (ROOT / "src" / "generated_case.rs").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def emit_differences(base, fallback):
+    """Write every character that the neutral profile spells differently
+    from AnyAscii, with both spellings and the reason."""
+    anyascii = {source: value for table in fallback.values() for source, value in table.items()}
+    reasons = {point: reason for reason, points in KEEP_GLIBC.items() for point in points}
+    lines = [
+        "# Generated by tools/generate.py. Do not edit.",
+        "#",
+        "# Every character that the neutral profile spells differently from AnyAscii 0.3.3.",
+        "# tests/anyascii.rs checks that this list is exact, against the any_ascii crate.",
+        "#",
+        "# Columns: code point, character, this crate, AnyAscii, reason.",
+    ]
+    lines.extend(f"#   {reason}: {text}" for reason, text in REASONS.items())
+    for source, replacement in sorted(base.items()):
+        if not replacement.isascii():
+            continue
+        point = ord(source)
+        if source not in anyascii:
+            reason = ONLY_GLIBC
+            # AnyAscii writes nothing for a character it does not know, so a
+            # rule that deletes the character is no difference.
+            if not replacement:
+                continue
+        elif anyascii[source] != replacement:
+            reason = reasons[point]
+        else:
+            continue
+        lines.append(f"U+{point:04X}\t{source}\t{replacement}\t{anyascii.get(source, '')}\t{reason}")
+    path = ROOT / "tests" / "data" / "anyascii-differences.tsv"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def generate(locales, fallback, ranges):
     """Write every generated file from the parsed locales and script tables."""
     # Start from an empty directory, so that a table no longer generated
     # does not stay behind.
     for stale in GENERATED.iterdir():
         stale.unlink()
-    tables, profiles, names = compile_glibc(locales, fallback)
+    uppercase, lowercase = letter_cases()
+    tables, profiles, names = compile_glibc(locales, fallback, uppercase)
     # The engine looks up the neutral profile one character at a time.
     if any(len(source) != 1 for source in tables["base"]):
         raise ValueError("the C locale gained a multi-character rule, which the engine does not apply")
-    emit_default_scalars(tables["base"], fallback)
+    emit_cases(uppercase, lowercase)
+    emit_differences(tables["base"], fallback)
+    emit_default_scalars(tables["base"], fallback, uppercase)
     files = [NOTICE, "use super::RuleTable;"]
     features = {"all-glibc": [], "all-scripts": []}
     for table, mapping in tables.items():
@@ -565,7 +911,8 @@ def generate(locales, fallback, ranges):
             predicates = ", ".join(f'feature = "{language}"' for language in languages)
             cfg = f"any({predicates})" if len(languages) > 1 else predicates
             files.append(f"#[cfg({cfg})]")
-        literal = emit_table(f"glibc_{table}", mapping)
+        standard = CODED_STANDARDS.get(table.removesuffix("_standard"), "None") if table.endswith("_standard") else "None"
+        literal = emit_table(f"glibc_{table}", mapping, standard)
         files.append(f"pub(super) static {table.upper()}: RuleTable = {literal};")
 
     aliases = {}
@@ -660,13 +1007,20 @@ def main():
     parser.add_argument("--vendor-glibc", type=Path, help="snapshot an extracted glibc-2.43 source tree")
     options = parser.parse_args()
     if options.vendor_glibc:
-        create_source_archive(options.vendor_glibc)
+        directory = options.vendor_glibc / "localedata" / "locales"
+        create_source_archive({
+            path.name: path.read_bytes() for path in directory.iterdir() if path.is_file()
+        })
     locale_files = locale_sources(SOURCE / "glibc-2.43-locales.tar.gz")
     locales = {
         name: locale
         for name, content in locale_files.items()
         if (locale := parse(content, name)) is not None
     }
+    for name, (parent, includes) in UNVENDORED.items():
+        if name in locale_files or not all(disclaims_copyright(text) for text in locale_files.values()):
+            raise ValueError("the archive holds a file that it is meant to leave out")
+        locales[name] = Locale(parent=parent, includes=list(includes))
     fallback, ranges = compile_supplement()
     generate(locales, fallback, ranges)
 
