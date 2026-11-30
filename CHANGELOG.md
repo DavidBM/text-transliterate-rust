@@ -22,11 +22,12 @@ table, and fails when one moves.
 Releases are meant to be rare. Each is published from the commit that its
 tag `vX.Y.Z` names.
 
-## Unreleased
+## 6.1.0 (2026-11-30)
 
 ### Output
 
-No existing output changes. The digests of `tests/snapshot.rs` are the same.
+No change. Every character converts as in 6.0.0, in every profile, and the
+digests of `tests/snapshot.rs` are the same.
 
 The output of the new `Icao9303` is part of the API from this release on.
 `tests/data/icao-digests.tsv` holds a digest of it for every Unicode
