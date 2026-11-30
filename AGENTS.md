@@ -1,0 +1,114 @@
+# Working in this repository
+
+`text-transliterate` converts Unicode text to ASCII. People store its output
+and search by it, so the crate makes a few promises that every change has to
+keep. This file says what they are, how the repository checks them, and how
+to make the common kinds of change. It is written for coding agents and
+reads the same for people.
+
+## The promises
+
+| Promise | What keeps it |
+| --- | --- |
+| **The output does not change** for an input that converted before, except in a major release. | `tests/snapshot.rs` holds a digest of the output for every Unicode character in every profile. |
+| **The neutral profile spells as AnyAscii 0.3.3 does**, apart from a listed set of characters. | `tests/anyascii.rs` compares every character with the `any_ascii` crate. `tests/data/anyascii-differences.tsv` is the list. |
+| **Conversion never panics.** | Clippy lints in `src/lib.rs` forbid indexing, slicing, unwrapping, and unchecked arithmetic. `proofs/no-panic` fails to link if a panic is reachable. |
+| **No `unsafe` code.** | `#![forbid(unsafe_code)]`. |
+| **No dependencies**, and `no_std` with `alloc`. | CI builds for a bare-metal target. `any_ascii` is a dev-dependency only. |
+| **The same output on every host and Rust version.** | Case and tables come from the crate's own data, never from `std` or the system. CI runs the digest on the oldest supported Rust. |
+
+If a change would break one of these, stop and ask the maintainer. Do not
+loosen a test or a lint to get a change through.
+
+## Where things are
+
+| Path | Contents |
+| --- | --- |
+| `src/engine.rs` | The conversion loop, the output sinks, the public types |
+| `src/packed.rs` | The fast loop for the neutral profile with every script built in |
+| `src/context.rs` | The two rules that look at neighbouring characters: capitals and fractions |
+| `src/greek.rs`, `src/ukrainian.rs` | The national standards that are code: ELOT 743 and the Ukrainian standard of 2010 |
+| `src/generated*`, `tests/data/anyascii-differences.tsv` | Written by `tools/generate.py`. Never edit them by hand. |
+| `tools/generate.py` | Builds the tables from `data/source/`. All decisions about spellings live here. |
+| `tests/data/names.tsv` | Real names and addresses with their expected output |
+| `tests/data/output-digests.tsv` | The digests of `tests/snapshot.rs` |
+| `proofs/no-panic` | The link-time proof |
+| `benchmarks/` | The comparison with other libraries, and the README's figures |
+| `CHANGELOG.md` | Every change a user can observe, with an Output section per release |
+
+## Run the checks
+
+```sh
+tools/check.sh
+```
+
+It runs everything CI runs and prints one line per check. Run it before you
+say a change is done, and report its lines, including any that failed or
+could not run.
+
+## Changing a spelling
+
+Any change to what some input converts to is a change of output. It needs
+all of these, in one commit:
+
+1. **Change the generator**, not the generated files. The lists at the top
+   of `tools/generate.py` (`KEEP_GLIBC`, `DROPPED_LOCALES`,
+   `CORRECTED_LOCALE_RULES`, `FIXED_CASE`) each carry the reason for every
+   entry. Add yours with its reason. Then run `python3 tools/generate.py`.
+2. **Add the case to `tests/data/names.tsv`** or to a test, so the reason
+   for the change is on record as an example.
+3. **List it in `CHANGELOG.md`** under `## Unreleased`, in the Output
+   section, with the spelling before and after.
+4. **Record the new digests**: `UPDATE_SNAPSHOT=1 cargo test --test snapshot`.
+   To see exactly which characters moved, run
+   `DUMP_OUTPUT=<directory> cargo test --test snapshot` on the old and the
+   new checkout and compare the files.
+
+The next release is then a major one. Say so to the maintainer.
+
+When two sources disagree on a spelling, AnyAscii wins. The exceptions are
+few and each has a stated reason. Prefer no new exception.
+
+A locale has to read right to someone who writes the language. A rule from
+glibc that does not is a bug here too: check it against the language's own
+standard, cite the source in the generator or the module, and test the
+standard's published examples, as `tests/greek.rs` and `tests/ukrainian.rs`
+do.
+
+## Changing the conversion code
+
+- The lints reject anything that can panic. Use `get`, `checked_*`, and
+  `split_at_checked`, and treat a miss as an unmapped character.
+- Arithmetic that the standard library checks in debug builds counts too.
+  `Iterator::count` and `sum` failed the proof once. Run `tools/check.sh`
+  to find out.
+- The fast loop and the general loop must give the same output.
+  `src/packed_tests.rs` compares them on generated text. A replacement that
+  depends on its neighbours must be decided by the same test in the
+  generator (`context_sensitive`) and in `src/context.rs` (`kind`).
+- Every public item has documentation and a tested example. Internal
+  functions say what they do and why.
+
+## Measuring speed
+
+A single build is not evidence. The same source placed differently in memory
+moves a result by up to 20%, in either direction.
+
+- Compare old and new code as the median of builds at three function
+  alignments, `RUSTFLAGS="-C llvm-args=-align-all-functions=4"`, `5`, and
+  `6`, each in its own `CARGO_TARGET_DIR`, on one pinned CPU.
+- A difference under about 10% between such medians is still noise.
+- Do not add `#[inline]` or `#[cold]` to win one measurement.
+- `benchmarks/measure.sh` produces the README's table and charts this way.
+  Run it again when the conversion loop or the tables change, and never
+  edit those figures by hand.
+
+## Commits and releases
+
+Commit, push, and publish only when the maintainer asks for it. The release
+procedure is the `release` skill in `.claude/skills/release/SKILL.md`. Read
+it before you touch a version number.
+
+Users pin exact versions and re-convert stored data when the output changes,
+so releases should be rare. Collect changes under `## Unreleased` and do not
+suggest a release for each one.
