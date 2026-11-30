@@ -148,7 +148,7 @@ That prints the columns for the Rust crates. The glibc and ICU4C columns need th
 
 ## Throughput
 
-The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.5–2.8×** the bulk throughput and **1.6–2.5×** on short phrases. Against AnyAscii, whose output it matches byte for byte on the five script samples, that is 1.7–2.8× and 1.6–2.8×. Values are decimal MB/s of UTF-8 input.
+The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.3–2.7×** the bulk throughput and **1.7–2.5×** on short phrases. Against AnyAscii, whose output it matches byte for byte on the five script samples, that is 1.9–3.2× and 1.7–2.8×. Values are decimal MB/s of UTF-8 input.
 
 ![Bulk transliteration throughput of seven libraries on approximately 32 KiB inputs. Exact values are in the table below.](docs/assets/throughput-bulk.svg)
 
@@ -156,18 +156,18 @@ The neutral `transliterate` function was the fastest library on every sample. Ag
 
 | Sample | text-transliterate | AnyAscii | deunicode | unidecode | glibc iconv | ICU4C | ICU4X |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bulk English prose | 5,670 | 2,105 | 314 | 371 | 614 | 6.4 | 0.14 |
-| Bulk Latin | 2,019 | 1,163 | 362 | 438 | 219 | 2.3 | 0.16 |
-| Bulk Cyrillic | 1,560 | 555 | 544 | 632 | 79 | 6.5 | 0.22 |
-| Bulk Han | 1,444 | 587 | 775 | 946 | 101 | 0.22 | 0.02 |
-| Bulk Kana | 1,985 | 773 | 884 | 1,009 | 103 | 2.0 | 0.13 |
-| Bulk Mixed | 1,730 | 620 | 476 | 526 | 114 | 0.77 | 0.02 |
-| Short English prose | 3,078 | 1,513 | 530 | 327 | 563 | 6.6 | 0.15 |
-| Short Latin | 1,304 | 805 | 332 | 328 | 187 | 3.4 | 0.17 |
-| Short Cyrillic | 1,159 | 423 | 480 | 447 | 75 | 7.1 | 0.23 |
-| Short Han | 1,137 | 412 | 521 | 469 | 97 | 0.17 | 0.02 |
-| Short Kana | 1,339 | 558 | 742 | 550 | 96 | 2.2 | 0.13 |
-| Short Mixed | 1,208 | 479 | 415 | 378 | 107 | 0.90 | 0.02 |
+| Bulk English prose | 5,658 | 2,113 | 306 | 402 | 625 | 6.6 | 0.15 |
+| Bulk Latin | 2,168 | 1,120 | 362 | 468 | 218 | 2.4 | 0.17 |
+| Bulk Cyrillic | 1,294 | 495 | 533 | 653 | 79 | 6.7 | 0.23 |
+| Bulk Han | 1,344 | 540 | 754 | 1,025 | 103 | 0.23 | 0.02 |
+| Bulk Kana | 2,071 | 651 | 856 | 1,118 | 104 | 2.1 | 0.14 |
+| Bulk Mixed | 1,596 | 619 | 460 | 574 | 116 | 0.79 | 0.02 |
+| Short English prose | 3,708 | 1,549 | 515 | 332 | 581 | 6.8 | 0.15 |
+| Short Latin | 1,312 | 783 | 311 | 325 | 193 | 3.5 | 0.17 |
+| Short Cyrillic | 994 | 406 | 465 | 437 | 77 | 7.3 | 0.23 |
+| Short Han | 1,066 | 393 | 524 | 488 | 98 | 0.17 | 0.02 |
+| Short Kana | 1,372 | 493 | 738 | 581 | 97 | 2.3 | 0.14 |
+| Short Mixed | 1,163 | 471 | 446 | 400 | 109 | 0.92 | 0.02 |
 
 English prose is plain text with typographic quotes and dashes, so nearly all of it is ASCII. A run of ASCII that goes on for long enough is copied to the output in one piece, which puts that row far ahead of the others. The charts show the five script samples.
 
@@ -176,7 +176,7 @@ English prose is plain text with typographic quotes and dashes, so nearly all of
 
 Release builds on one logical CPU of an AMD Ryzen 9 8945HS running Linux, using Rust 1.100.1. Each value is the median of nine runs: three builds, with functions aligned to 16, 32, and 64 bytes, and three runs of each. Every run takes seven interleaved timing samples. The bulk run repeats each phrase to approximately 32 KiB. The short run measures one phrase per call. The harness also measures ASCII and German locale cases and flags any output differences.
 
-One build is a poor estimate, which is why there are three. The conversion loop is small, and its speed depends on where the compiler places it in memory. The same source at another alignment changed single results by up to 20%. Release 4.0.2 published the figures of one build, so they do not compare with these. Even between these medians, read a difference of less than about 10% as noise.
+One build is a poor estimate, which is why there are three. The conversion loop is small, and its speed depends on where the compiler places it in memory. The same source at another alignment changed single results by up to 20%. Release 4.0.2 published the figures of one build, so they do not compare with these. The medians still carry that effect. Two measurements of this release, a few commits apart and with the conversion loop unchanged, differed by up to 20% in single figures, for the other libraries too. Read a difference of less than about 20% as noise.
 
 The libraries do not agree on spellings. All seven give the same Latin output, and only AnyAscii matches on the other four script samples. For `你好`, the results are `NiHao`, `Ni Hao`, `ni hao`, and `??`. The two standards need some setup:
 

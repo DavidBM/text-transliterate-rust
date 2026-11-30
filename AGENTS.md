@@ -97,7 +97,9 @@ moves a result by up to 20%, in either direction.
 - Compare old and new code as the median of builds at three function
   alignments, `RUSTFLAGS="-C llvm-args=-align-all-functions=4"`, `5`, and
   `6`, each in its own `CARGO_TARGET_DIR`, on one pinned CPU.
-- A difference under about 10% between such medians is still noise.
+- A difference under about 20% between such medians is still noise. Two
+  runs of `benchmarks/measure.sh` on the same conversion loop differed by
+  that much in single figures.
 - Do not add `#[inline]` or `#[cold]` to win one measurement.
 - `benchmarks/measure.sh` produces the README's table and charts this way.
   Run it again when the conversion loop or the tables change, and never
