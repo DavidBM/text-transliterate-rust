@@ -11,6 +11,8 @@ unsafe_code = "forbid"
 # ICU4C through its shared libraries. Set RUST_ICU_MAJOR_VERSION_NUMBER, and
 # RUST_ICU_LINK_SEARCH_DIR when the libraries are outside the linker's path.
 icu4c = ["dep:rust_icu_sys", "dep:rust_icu_utrans"]
+# Measures this crate with its `unsafe-speed` feature.
+unsafe-speed = ["current/unsafe-speed"]
 # iconv from the host's GNU libc. Needs Linux with the C.UTF-8 locale.
 glibc-iconv = ["dep:glibc-iconv"]
 

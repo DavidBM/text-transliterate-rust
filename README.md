@@ -2,7 +2,7 @@
 
 ![The glyphs ß, ä, Ж, and 東 flow into ASCII letterforms.](docs/assets/transliteration-hero.webp)
 
-**Unicode to ASCII, with locale rules that preserve spellings like `Grüße → Gruesse`.** Convert text in one synchronous call. The tables ship with the crate, so the same build uses the same rules on every platform. Runs in safe Rust with zero runtime dependencies and supports `no_std` with `alloc`.
+**Unicode to ASCII, with locale rules that preserve spellings like `Grüße → Gruesse`.** Convert text in one synchronous call. The tables ship with the crate, so the same build uses the same rules on every platform. Runs in safe Rust with zero runtime dependencies and supports `no_std` with `alloc`. An opt-in [speed mode](#speed-mode) trades the safe-Rust guarantee for faster output.
 
 ## Quick start
 
@@ -23,6 +23,8 @@ assert_eq!(german.transliterate("a\u{0308}"), "ae");
 ```
 
 The German rules handle both `ä` and the decomposed sequence `a` plus a combining diaeresis. The neutral profile maps both to `a`. Reuse a `Transliterator` to resolve the locale once.
+
+The [API documentation](https://docs.rs/text-transliterate) has an example for every function, the list of Cargo features, and the order in which rules apply to a character.
 
 ## Choose how to convert
 
@@ -79,7 +81,7 @@ The most downloaded Rust crates for this job are [deunicode](https://crates.io/c
 | Borrows input that is already ASCII | ✓ | – | ✓ | – | – | – | – |
 | Writes to a sink without allocating | ✓ | per character | ✓ | per character | ✓ | – | – |
 | `no_std` | ✓ | ✓ | ✓ | – | – | – | ✓ |
-| No `unsafe` code | ✓ | – | – | ✓ | – | – | – |
+| No `unsafe` code | ✓, unless you opt in | – | – | ✓ | – | – | – |
 | No panics, checked in CI | ✓ | – | – | – | – | – | – |
 | Tables selectable at build time | ✓ | – | – | – | – | – | ✓ |
 | Same output on every host | ✓ | ✓ | ✓ | ✓ | varies with the glibc version and installed locales | varies with the ICU version | ✓ |
@@ -120,7 +122,7 @@ That prints the columns for the Rust crates. The glibc and ICU4C columns need th
 
 ## Throughput
 
-The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.3–2.8×** the bulk throughput and **1.7–2.8×** on short phrases. Against AnyAscii, whose output it matches byte for byte on these samples, that is 2.0–3.0× and 1.7–2.9×. Values are decimal MB/s of UTF-8 input.
+The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.3–2.9×** the bulk throughput and **1.8–2.7×** on short phrases. Against AnyAscii, whose output it matches byte for byte on the five script samples, that is 2.0–2.5× and 1.8–2.8×. Values are decimal MB/s of UTF-8 input.
 
 ![Bulk transliteration throughput of seven libraries on approximately 32 KiB inputs. Exact values are in the table below.](docs/assets/throughput-bulk.svg)
 
@@ -128,23 +130,29 @@ The neutral `transliterate` function was the fastest library on every sample. Ag
 
 | Sample | text-transliterate | AnyAscii | deunicode | unidecode | glibc iconv | ICU4C | ICU4X |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bulk Latin | 2,373 | 1,175 | 351 | 473 | 217 | 2.3 | 0.17 |
-| Bulk Cyrillic | 1,648 | 543 | 554 | 693 | 80 | 6.6 | 0.23 |
-| Bulk Han | 1,444 | 562 | 713 | 1,069 | 104 | 0.23 | 0.02 |
-| Bulk Kana | 2,233 | 736 | 810 | 1,146 | 105 | 2.1 | 0.14 |
-| Bulk Mixed | 1,849 | 667 | 456 | 560 | 116 | 0.78 | 0.02 |
-| Short Latin | 1,463 | 837 | 322 | 337 | 189 | 3.4 | 0.15 |
-| Short Cyrillic | 1,161 | 431 | 482 | 451 | 77 | 7.3 | 0.20 |
-| Short Han | 1,127 | 386 | 461 | 443 | 98 | 0.17 | 0.02 |
-| Short Kana | 1,401 | 531 | 697 | 581 | 96 | 2.2 | 0.13 |
-| Short Mixed | 1,277 | 457 | 423 | 385 | 108 | 0.93 | 0.02 |
+| Bulk English prose | 6,092 | 2,117 | 301 | 400 | 629 | 6.5 | 0.14 |
+| Bulk Latin | 2,205 | 1,130 | 338 | 424 | 220 | 2.3 | 0.16 |
+| Bulk Cyrillic | 1,221 | 513 | 516 | 646 | 80 | 6.6 | 0.22 |
+| Bulk Han | 1,326 | 570 | 733 | 1,015 | 103 | 0.22 | 0.02 |
+| Bulk Kana | 1,867 | 737 | 802 | 1,067 | 105 | 2.1 | 0.14 |
+| Bulk Mixed | 1,495 | 622 | 453 | 554 | 116 | 0.75 | 0.02 |
+| Short English prose | 3,950 | 1,568 | 508 | 325 | 575 | 6.7 | 0.14 |
+| Short Latin | 1,430 | 795 | 317 | 301 | 190 | 3.4 | 0.17 |
+| Short Cyrillic | 1,090 | 412 | 469 | 428 | 76 | 7.2 | 0.23 |
+| Short Han | 1,069 | 389 | 465 | 453 | 97 | 0.17 | 0.02 |
+| Short Kana | 1,405 | 535 | 718 | 551 | 97 | 2.3 | 0.14 |
+| Short Mixed | 1,210 | 451 | 410 | 360 | 109 | 0.90 | 0.02 |
+
+English prose is plain text with typographic quotes and dashes, so nearly all of it is ASCII. A run of ASCII that goes on for long enough is copied to the output in one piece, which puts that row far ahead of the others. The charts show the five script samples.
 
 <details>
 <summary>Benchmark method and reproduction commands</summary>
 
-Release builds on one logical CPU of an AMD Ryzen 9 8945HS running Linux, using Rust 1.100.0. Each value is the median of three runs, each with seven interleaved timing samples. The bulk run repeats each phrase to approximately 32 KiB. The short run measures one phrase per call. The harness also measures ASCII and German locale cases and flags any output differences.
+Release builds on one logical CPU of an AMD Ryzen 9 8945HS running Linux, using Rust 1.100.1. Each value is the median of nine runs: three builds, with functions aligned to 16, 32, and 64 bytes, and three runs of each. Every run takes seven interleaved timing samples. The bulk run repeats each phrase to approximately 32 KiB. The short run measures one phrase per call. The harness also measures ASCII and German locale cases and flags any output differences.
 
-The libraries do not agree on spellings. All seven give the same Latin output, and only AnyAscii matches on the other four samples. For `你好`, the results are `NiHao`, `Ni Hao`, `ni hao`, and `??`. The two standards need some setup:
+One build is a poor estimate, which is why there are three. The conversion loop is small, and its speed depends on where the compiler places it in memory. The same source at another alignment changed single results by up to 20%. Release 4.0.2 published the figures of one build, so they do not compare with these. Even between these medians, read a difference of less than about 10% as noise.
+
+The libraries do not agree on spellings. All seven give the same Latin output, and only AnyAscii matches on the other four script samples. For `你好`, the results are `NiHao`, `Ni Hao`, `ni hao`, and `??`. The two standards need some setup:
 
 - **ICU4C** uses one `Any-Latin; Latin-ASCII` transliterator. `rust_icu` converts the text to UTF-16 and back on each call.
 - **ICU4X** has no `Any-Latin`, so each sample chains the transliterators for its own scripts and ends with `Latin-ASCII`.
@@ -156,16 +164,53 @@ SHORT=1 cargo run --release --locked --manifest-path benchmarks/compare/Cargo.to
 VERIFY=1 cargo run --release --locked --manifest-path benchmarks/compare/Cargo.toml
 ```
 
-The default build compares the Rust crates. The two system libraries are Cargo features of the harness. `glibc-iconv` needs Linux with glibc. `icu4c` needs the ICU shared libraries and their major version.
+Those commands make one build. For the other two alignments, set `RUSTFLAGS="-C llvm-args=-align-all-functions=5"`, or `6`, and a separate `CARGO_TARGET_DIR`.
+
+The default build compares the Rust crates. The two system libraries are Cargo features of the harness. `glibc-iconv` needs Linux with glibc. `icu4c` needs the ICU shared libraries and their major version. The harness feature `unsafe-speed` measures the [speed mode](#speed-mode).
 
 ```sh
 RUST_ICU_MAJOR_VERSION_NUMBER=78 cargo run --release --locked \
   --manifest-path benchmarks/compare/Cargo.toml --features icu4c,glibc-iconv
 ```
 
-Verification compares every Unicode scalar against the original v3 engine in all distinct locale profiles, through the return-value, append, and sink APIs.
+Verification compares every Unicode scalar against the original v3 engine in all distinct locale profiles, through the return-value, append, and sink APIs. `ONLY=current,AnyAscii` limits a timing run to the named libraries.
 
 </details>
+
+## Speed mode
+
+```toml
+[dependencies]
+text-transliterate = { version = "5", features = ["unsafe-speed"] }
+```
+
+The crate contains no `unsafe` code unless you turn on `unsafe-speed`. With it, the conversion writes straight into the spare capacity of the output `String`. The safe build fills a small array first, checks that it is UTF-8, and copies it over. The output is the same either way.
+
+| Sample | Safe | `unsafe-speed` | Change |
+| --- | ---: | ---: | ---: |
+| Bulk English prose | 6,092 | 5,998 | -2% |
+| Bulk Latin | 2,205 | 2,365 | +7% |
+| Bulk Cyrillic | 1,221 | 1,465 | +20% |
+| Bulk Han | 1,326 | 1,556 | +17% |
+| Bulk Kana | 1,867 | 1,955 | +5% |
+| Bulk Mixed | 1,495 | 1,772 | +19% |
+| Short English prose | 3,950 | 4,637 | +17% |
+| Short Latin | 1,430 | 1,616 | +13% |
+| Short Cyrillic | 1,090 | 1,212 | +11% |
+| Short Han | 1,069 | 1,281 | +20% |
+| Short Kana | 1,405 | 1,495 | +6% |
+| Short Mixed | 1,210 | 1,360 | +12% |
+
+The feature applies to `transliterate`, `try_transliterate`, and `transliterate_into` with the neutral profile, in builds with `all-scripts` (part of the default features). Locale profiles, custom rules, and `write_transliteration` run the safe code in both builds. Bulk English prose does not change, because the safe build already copies long ASCII runs in one piece.
+
+These checks keep the `unsafe` code correct:
+
+- **One file.** All of it is in [`src/unchecked.rs`](src/unchecked.rs), which states why each block is sound. The rest of the crate still denies `unsafe`.
+- **It can only store ASCII.** The buffer clears the high bit of every byte it stores, so no table content and no caller can put invalid UTF-8 into the `String`.
+- **Miri.** CI runs the tests with the feature under [Miri](https://github.com/rust-lang/miri), which reports a store outside the allocation, a stale pointer, or uninitialized output.
+- **Same output.** A test compares the fast loop with the general loop on generated text, through every output path. The parity check covers every Unicode character with the feature on.
+
+Cargo features are shared across a build. If any crate in your dependency tree enables `unsafe-speed`, every user of this crate in that build gets it.
 
 ## Choose your tables
 
@@ -173,7 +218,7 @@ The default build includes all locale profiles and supplementary scripts. With d
 
 ```toml
 [dependencies]
-text-transliterate = { version = "4", default-features = false, features = ["de", "ru"] }
+text-transliterate = { version = "5", default-features = false, features = ["de", "ru"] }
 ```
 
 `de` enables German spellings, `ru` enables Cyrillic romanization, and `ja` enables Japanese glibc rules plus the kana and Han tables. When a locale needs an omitted override, the error names the required Cargo feature. Locale identifiers include `de-CH`, `de_DE.UTF-8`, and `sr_RS@latin`.
@@ -184,7 +229,7 @@ The crate requires `alloc` support. The sink conversion itself performs no heap 
 
 ## No panics
 
-Conversion never panics, whatever the text, locale name, or custom rules. Every table lookup and string split returns an `Option`, and a miss reads as an unmapped character. The crate forbids `unsafe` code, and Clippy rejects indexing, slicing, unwrapping, panicking macros, and unchecked arithmetic in it.
+Conversion never panics, whatever the text, locale name, or custom rules. Every table lookup and string split returns an `Option`, and a miss reads as an unmapped character. The default build forbids `unsafe` code, and Clippy rejects indexing, slicing, unwrapping, panicking macros, and unchecked arithmetic in the crate.
 
 CI also checks the compiled code. The [`proofs/no-panic`](proofs/no-panic/src/main.rs) crate marks the entry points with [`#[no_panic]`](https://docs.rs/no-panic), which fails the link when the optimizer cannot rule out a panic. The inputs arrive at run time, so a build that links covers every input. It runs for each feature set in the test matrix.
 
@@ -202,6 +247,43 @@ Supplementary AnyAscii mappings cover scripts with gaps in the glibc rules. They
 
 The Rust source is available under MIT or Apache-2.0. The pinned data, upstream notices, and regeneration instructions are documented separately. [Table sources and licenses](data/source/README.md)
 
-## Upgrading from 2.x
+## Development
 
-`TextTransliterate::new().transliterate(text, locale)` still returns an owned `String`. The off-thread API and Cargo feature were removed in this release. Errors describe locale selection, and supplementary script data can produce different output from a host’s glibc.
+| Path | Contents |
+| --- | --- |
+| `src/lib.rs` | The crate documentation and the lints that forbid panicking code |
+| `src/engine.rs` | The conversion loop, the output sinks, and the public types |
+| `src/packed.rs` | The fast loop for the neutral profile when every script is built in |
+| `src/unchecked.rs` | The only `unsafe` code, compiled with the `unsafe-speed` feature |
+| `src/error.rs` | The error types |
+| `src/generated*` | The tables. `tools/generate.py` writes them, so do not edit them |
+| `proofs/no-panic` | The link-time proof that conversion cannot panic |
+| `benchmarks/compare` | The comparison with other libraries and the all-character parity check |
+
+CI runs these checks, on several feature sets:
+
+```sh
+cargo test --all-features
+cargo clippy --lib --all-features -- -D warnings
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
+cargo build --release --locked --manifest-path proofs/no-panic/Cargo.toml
+cargo +nightly miri test --features unsafe-speed --lib --tests
+python3 tools/generate.py && git diff --exit-code -- Cargo.toml src
+```
+
+## Upgrading to 5.0
+
+Version 5.0 removes the `TextTransliterate` type, the 2.x interface that the 3.x and 4.x releases kept for old code. No other public item changed, and no output changed. Build a `Transliterator` for the locale once, then convert with it:
+
+```rust
+use text_transliterate::Transliterator;
+
+// Before: TextTransliterate::new().transliterate("Grüße", "de_DE")?
+let german = Transliterator::new("de_DE")?;
+let output = german.transliterate("Grüße").into_owned();
+assert_eq!(output, "Gruesse");
+```
+
+`transliterate` returns a `Cow<str>` that borrows the input when nothing changes; `into_owned()` gives the `String` that `TextTransliterate` returned.
+
+If you come from 2.x, the off-thread API and its Cargo feature are also gone. Errors describe locale selection, and supplementary script data can produce different output from a host’s glibc.

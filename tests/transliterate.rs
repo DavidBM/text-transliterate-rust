@@ -1,8 +1,8 @@
 use std::borrow::Cow;
 use std::fmt;
 use text_transliterate::{
-    transliterate, try_transliterate, CustomRuleError, TextTransliterate, TransliterationError,
-    Transliterator, Unmapped, UnmappedCharacter,
+    transliterate, try_transliterate, CustomRuleError, TransliterationError, Transliterator,
+    Unmapped, UnmappedCharacter,
 };
 
 #[test]
@@ -127,8 +127,9 @@ fn appends_and_reuses_an_output_buffer() {
 #[test]
 fn packed_output_handles_chunk_boundaries_and_long_replacements() {
     let neutral = Transliterator::default();
-    let text = "1234567ä你好🚀\u{0308}\u{10ffff}abc".repeat(96);
-    let expected = "1234567aNiHao:rocket:?abc".repeat(96);
+    let repeats = if cfg!(miri) { 12 } else { 96 };
+    let text = "1234567ä你好🚀\u{0308}\u{10ffff}abc".repeat(repeats);
+    let expected = "1234567aNiHao:rocket:?abc".repeat(repeats);
     assert_eq!(neutral.transliterate(&text), expected);
 
     let mut appended = String::from("prefix:");
@@ -148,13 +149,23 @@ fn mixed_widths_and_unmapped_policy_across_output_boundaries() {
         63, 64, 65, 119, 120, 121, 127, 128, 129, 503, 504, 505, 511, 512, 513,
     ]) {
         let prefix = "A".repeat(prefix_len);
-        for suffix_len in 0..=8 {
+        for suffix_len in (0..=8).step_by(if cfg!(miri) { 4 } else { 1 }) {
             let suffix = "z".repeat(suffix_len);
             let input = format!("{prefix}ß你🚀\u{0308}\u{10ffff}\0{suffix}");
             let expected = format!("{prefix}ssNi:rocket:?\0{suffix}");
             let expected_drop = format!("{prefix}ssNi:rocket:\0{suffix}");
             assert_eq!(neutral.transliterate(&input), expected);
             assert_eq!(dropping.transliterate(&input), expected_drop);
+            // Strict conversion reports the offset from any position in a chunk.
+            assert_eq!(
+                neutral.try_transliterate(&input),
+                Err(UnmappedCharacter {
+                    character: '\u{10ffff}',
+                    byte_offset: prefix_len + "ß你🚀\u{0308}".len(),
+                })
+            );
+            let mapped = input.replace('\u{10ffff}', "");
+            assert_eq!(neutral.try_transliterate(&mapped).unwrap(), expected_drop);
 
             let mut output = String::from("existing\0");
             dropping.transliterate_into(&input, &mut output);
@@ -198,9 +209,8 @@ fn locale_overrides_handle_composed_and_decomposed_german() {
             "AEOEUE aeoeue ss AEOEUE aeoeue"
         );
     }
-    let converter = TextTransliterate::new();
-    assert_eq!(converter.transliterate("Grüße", "de").unwrap(), "Gruesse");
     let german = Transliterator::new("de-DE").unwrap();
+    assert_eq!(german.transliterate("Grüße"), "Gruesse");
     assert_eq!(
         german.transliterate("Das Ma\u{0308}dchen antwortet. x\u{0308} a\u{0308} Straße"),
         "Das Maedchen antwortet. x ae Strasse"
@@ -217,8 +227,8 @@ fn locale_overrides_handle_composed_and_decomposed_german() {
 #[test]
 fn an_omitted_locale_override_reports_its_feature() {
     assert_eq!(
-        TextTransliterate::new().transliterate("ä", "de"),
-        Err(TransliterationError::LocaleFeatureDisabled("de"))
+        Transliterator::new("de").err(),
+        Some(TransliterationError::LocaleFeatureDisabled("de"))
     );
 }
 
@@ -286,4 +296,121 @@ fn cyrillic_script_can_be_enabled_independently() {
 #[test]
 fn an_omitted_cyrillic_script_is_not_romanized_by_the_neutral_profile() {
     assert_eq!(Transliterator::default().transliterate("Ж"), "?");
+}
+
+/// Applies custom rules the slow way: at each position the longest rule, or
+/// else the neutral conversion of one character.
+fn reference_with_rules(rules: &[(&str, &str)], mut text: &str) -> String {
+    let mut output = String::new();
+    while let Some(first) = text.chars().next() {
+        let mut matched: Option<(&str, &str)> = None;
+        for &(input, replacement) in rules {
+            let longer = matched.is_none_or(|(longest, _)| input.len() > longest.len());
+            if longer && text.starts_with(input) {
+                matched = Some((input, replacement));
+            }
+        }
+        let consumed = match matched {
+            Some((input, replacement)) => {
+                output.push_str(replacement);
+                input.len()
+            }
+            None => {
+                output.push_str(&transliterate(first.encode_utf8(&mut [0; 4])));
+                first.len_utf8()
+            }
+        };
+        text = &text[consumed..];
+    }
+    output
+}
+
+#[test]
+fn custom_rules_match_at_every_position_of_plain_text() {
+    let rule_sets: [&[(&str, &str)]; 5] = [
+        &[("--", "-"), ("TM", "(tm)"), ("é", "E")],
+        &[("a", "1"), ("ab", "2"), ("ab", "3"), ("abc", "")],
+        &[(" ", "_"), ("  ", "__2"), ("ß", "sz")],
+        &[("z", "")],
+        &[("\u{10ffff}", "end"), ("x\u{308}", "X")],
+    ];
+    let pieces = [
+        "a",
+        "b",
+        "c",
+        "ab",
+        "abc",
+        "-",
+        "--",
+        "---",
+        "T",
+        "M",
+        "TM",
+        " ",
+        "  ",
+        "z",
+        "x",
+        "é",
+        "ß",
+        "\u{308}",
+        "\u{10ffff}",
+        "你",
+        "plain text without a match",
+        "0123456789",
+    ];
+    // A fixed sequence of choices, so that a failure can be reproduced.
+    let mut state = 0x2545_f491_4f6c_dd1du64;
+    let mut choose = |limit: usize| {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        (state % limit as u64) as usize
+    };
+    for round in 0..if cfg!(miri) { 40 } else { 2000 } {
+        let rules = rule_sets[round % rule_sets.len()];
+        let text: String = (0..1 + choose(12))
+            .map(|_| pieces[choose(pieces.len())])
+            .collect();
+        let custom = Transliterator::default().with_rules(rules).unwrap();
+        let expected = reference_with_rules(rules, &text);
+        assert_eq!(
+            custom.transliterate(&text),
+            expected,
+            "{rules:?} on {text:?}"
+        );
+        let mut written = String::new();
+        custom.write_transliteration(&text, &mut written).unwrap();
+        assert_eq!(written, expected, "{rules:?} on {text:?}");
+    }
+}
+
+#[cfg(feature = "de")]
+#[test]
+fn custom_rules_leave_locale_sequences_in_plain_text_alone() {
+    let german = Transliterator::new("de").unwrap();
+    let rules = [("x", "X"), ("sch", "SCH")];
+    let custom = german.with_rules(&rules).unwrap();
+    assert_eq!(
+        custom.transliterate("Max\u{308} scho\u{308}n Ma\u{308}dchen a\u{308}x Straße"),
+        "MaX SCHoen Maedchen aeX Strasse"
+    );
+}
+
+#[test]
+fn long_ascii_runs_keep_their_place_between_other_characters() {
+    let neutral = Transliterator::default();
+    let run = "The quick brown fox jumps over the lazy dog. ".repeat(8);
+    let input = format!("é{run}ß{run}{run}\u{10ffff}{run}");
+    let expected = format!("e{run}ss{run}{run}?{run}");
+    assert_eq!(neutral.transliterate(&input), expected);
+    let mut appended = String::from("prefix:");
+    neutral.transliterate_into(&input, &mut appended);
+    assert_eq!(&appended[7..], expected);
+    let mut written = String::new();
+    neutral.write_transliteration(&input, &mut written).unwrap();
+    assert_eq!(written, expected);
+    assert_eq!(
+        neutral.try_transliterate(&input).unwrap_err().byte_offset,
+        2 + 2 + 3 * run.len()
+    );
 }

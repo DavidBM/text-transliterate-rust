@@ -8,11 +8,11 @@ version = "4.0.2"
 authors = ["David Bonet <webbonet@gmail.com>"]
 edition = "2021"
 
-[lints.rust]
-unsafe_code = "forbid"
-
 [features]
 default = ["all-glibc", "all-scripts"]
+# Faster `String` output through `unsafe` code. The crate contains no `unsafe`
+# code without it. It takes effect in builds with `all-scripts`.
+unsafe-speed = []
 # BEGIN GENERATED FEATURES
 aa = []
 ab = []

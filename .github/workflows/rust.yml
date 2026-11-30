@@ -10,8 +10,11 @@ jobs:
     strategy:
       matrix:
         args:
+          - ""
+          # Everything, which includes the `unsafe-speed` feature.
           - --all-features
           - --no-default-features
+          - --no-default-features --features all-scripts,unsafe-speed
           - --no-default-features --features de
           - --no-default-features --features ru
           - --no-default-features --features all-scripts
@@ -25,8 +28,12 @@ jobs:
     strategy:
       matrix:
         include:
-          - lint: --all-features
+          - lint: ""
             proof: ""
+          # With `unsafe-speed`, the proof covers the sinks, which still use
+          # the safe buffer. Miri checks the `String` path instead.
+          - lint: --all-features
+            proof: --features text-transliterate/unsafe-speed
           - lint: --no-default-features
             proof: --no-default-features
           - lint: --no-default-features --features de
@@ -64,8 +71,35 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: thumbv7em-none-eabi
+      - run: cargo check --target thumbv7em-none-eabi
       - run: cargo check --target thumbv7em-none-eabi --all-features
       - run: cargo check --target thumbv7em-none-eabi --no-default-features
+
+  # The `unsafe-speed` feature is the only source of `unsafe` code. Miri runs
+  # the tests with it and reports any undefined behaviour: a store outside
+  # the string's allocation, a stale pointer, or uninitialized output.
+  miri:
+    runs-on: ubuntu-latest
+    env:
+      MIRIFLAGS: -Zmiri-strict-provenance
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: miri
+      - run: cargo miri test --features unsafe-speed --lib --tests
+
+  docs:
+    runs-on: ubuntu-latest
+    env:
+      RUSTDOCFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      # Every public item has documentation, and every link resolves.
+      - run: cargo doc --no-deps --all-features
+      # The same for the internal documentation.
+      - run: cargo doc --no-deps --all-features --document-private-items
 
   generated-data:
     runs-on: ubuntu-latest

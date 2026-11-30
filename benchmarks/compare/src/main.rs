@@ -1,7 +1,37 @@
+//! Compares `text-transliterate` with other transliteration libraries.
+//!
+//! A timing run prints one tab-separated line per sample and library: the
+//! sample, the library, MiB of input per second, and whether the output
+//! equals the reference output.
+//!
+//! ```sh
+//! cargo run --release --locked --manifest-path benchmarks/compare/Cargo.toml
+//! ```
+//!
+//! Environment variables change what a run does:
+//!
+//! | Variable | Effect |
+//! | --- | --- |
+//! | `SHORT=1` | time one phrase per call, not about 32 KiB of it |
+//! | `ONLY=current,AnyAscii` | time only the named libraries |
+//! | `SAMPLES=1` | also print each library's output for each phrase |
+//! | `VERIFY=1` | time nothing; check every character against the v3 engine |
+//! | `EXAMPLES=1` | time nothing; print the README's table of edge cases |
+//!
+//! The Cargo features `icu4c` and `glibc-iconv` add the two system
+//! libraries. The README describes their setup. The feature `unsafe-speed`
+//! measures this crate with its feature of that name.
+//!
+//! `current` is the crate in this repository. `baseline` and `packed-v1`
+//! are two of its earlier revisions, pinned by commit in `Cargo.toml`.
+//! `baseline` is the v3 engine, whose output is the reference.
+
 use std::borrow::Cow;
 use std::hint::black_box;
 use std::sync::OnceLock;
 use std::time::Instant;
+
+// One function per library, all with the signature of `Convert`.
 
 fn current(input: &str) -> Cow<'_, str> {
     current::transliterate(input)
@@ -46,6 +76,8 @@ fn icu4x_steps(ids: &[&str]) -> Vec<icu_experimental::transliterate::Translitera
         })
         .collect()
 }
+/// Defines a `Convert` function that runs the ICU4X transliterators `$id`
+/// one after another. They are built once per thread.
 macro_rules! icu4x {
     ($name:ident, $($id:literal),+) => {
         fn $name(input: &str) -> Cow<'_, str> {
@@ -96,6 +128,7 @@ icu4x!(
     "und-Latn-t-und-arab",
     "und-t-und-latn-d0-ascii"
 );
+/// Builds an ICU4C transliterator from an ICU transform id.
 #[cfg(feature = "icu4c")]
 fn icu4c_engine(id: &str) -> rust_icu_utrans::UTransliterator {
     let direction = rust_icu_sys::UTransDirection::UTRANS_FORWARD;
@@ -126,6 +159,7 @@ fn glibc_german(input: &str) -> Cow<'_, str> {
         None => Cow::Borrowed("de_DE.UTF-8 is not installed"),
     }
 }
+/// What every library is wrapped as: text in, converted text out.
 type Convert = for<'a> fn(&'a str) -> Cow<'a, str>;
 
 /// Prints the README table of edge cases: one row per input, one column per
@@ -187,6 +221,7 @@ fn examples() {
     }
 }
 
+/// Times `iterations` conversions of `input` and returns the seconds taken.
 fn run(convert: Convert, input: &str, iterations: usize) -> f64 {
     let start = Instant::now();
     for _ in 0..iterations {
@@ -194,6 +229,12 @@ fn run(convert: Convert, input: &str, iterations: usize) -> f64 {
     }
     start.elapsed().as_secs_f64()
 }
+/// Checks that the current engine and the v3 engine agree on every Unicode
+/// character, in each locale with rules of its own, through all three
+/// output paths: the returned value, an appended `String`, and a sink.
+///
+/// Each character is followed by `|`, so that a difference cannot hide
+/// behind its neighbour.
 fn verify_all_scalars() {
     let locales = [
         "C",
@@ -257,10 +298,16 @@ fn main() {
         return;
     }
     let short = std::env::var_os("SHORT").is_some();
-    let corpora: [(&str, &str, Convert); 6] = [
+    let corpora: [(&str, &str, Convert); 7] = [
         (
             "ascii",
             "All that glitters is not gold. A quick trip to the city. ",
+            icu4x_latin,
+        ),
+        // Prose with typographic punctuation: long runs of ASCII.
+        (
+            "english",
+            "It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness — it was the epoch of belief, it was the epoch of incredulity. ‘We had everything before us, we had nothing before us,’ in short. ",
             icu4x_latin,
         ),
         (
@@ -322,7 +369,28 @@ fn main() {
     );
 }
 
+/// Times every library in `methods` on one sample and prints a line each.
+///
+/// The first method must produce the output of `expected`. The others are
+/// only reported as equal or different, because libraries disagree on
+/// spellings.
+///
+/// Each library gets an iteration count that fills about 16 ms, and seven
+/// timing samples. The samples are interleaved across the libraries, in a
+/// rotating order, so that a burst of noise does not land on one of them.
+/// The reported speed is the median sample.
 fn compare(name: &str, sample: &str, short: bool, expected: Convert, methods: &[(&str, Convert)]) {
+    // `ONLY=current,AnyAscii` times just those libraries.
+    let only = std::env::var("ONLY").ok();
+    let methods: Vec<(&str, Convert)> = methods
+        .iter()
+        .copied()
+        .filter(|(library, _)| {
+            only.as_deref()
+                .is_none_or(|names| names.split(',').any(|listed| listed == *library))
+        })
+        .collect();
+    let methods = methods.as_slice();
     let input = sample.repeat(if short { 1 } else { 32768 / sample.len() });
     let expected = expected(&input);
     assert_eq!(methods[0].1(&input), expected, "{name}");
