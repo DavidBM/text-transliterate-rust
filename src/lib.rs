@@ -323,7 +323,7 @@
 //!
 //! ```toml
 //! [dependencies]
-//! text-transliterate = { version = "6", default-features = false, features = ["de", "ru"] }
+//! text-transliterate = { version = "7", default-features = false, features = ["de", "ru"] }
 //! ```
 //!
 //! | Feature | Adds |

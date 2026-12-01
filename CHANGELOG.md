@@ -22,15 +22,14 @@ table, and fails when one moves.
 Releases are meant to be rare. Each is published from the commit that its
 tag `vX.Y.Z` names.
 
-## Unreleased
+## 7.0.0 (2026-12-01)
 
-The next release is a major one, 7.0.0: it changes the spelling of text in
-Japanese, Korean, Chinese, Arabic, Persian, Hebrew, Thai, Armenian, and the
-scripts of India, and of several locales. Re-convert stored text in those
-scripts when you upgrade.
+This release changes the spelling of text in Japanese, Korean, Chinese,
+Arabic, Persian, Hebrew, Thai, Armenian, and the scripts of India, and of
+several locales. Re-convert stored text in those scripts when you upgrade.
 
-Until now the crate spelled these scripts one character at a time, from the
-table of AnyAscii. That is wrong where a character is spelled by its
+Before this release the crate spelled these scripts one character at a
+time, from the table of AnyAscii. That is wrong where a character is spelled by its
 neighbours, and it gave `kiyouko` for `きょうこ`, `Bag` for `박`, and `vijy`
 for `विजय`. The rule from this release on: the neutral profile departs from
 AnyAscii where AnyAscii is wrong for every language that writes the script,

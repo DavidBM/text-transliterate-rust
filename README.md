@@ -502,7 +502,7 @@ The default build includes all locale profiles and supplementary scripts: `all-l
 
 ```toml
 [dependencies]
-text-transliterate = { version = "6", default-features = false, features = ["de", "ru"] }
+text-transliterate = { version = "7", default-features = false, features = ["de", "ru"] }
 ```
 
 `de` enables German spellings, `ru` enables the Russian rules and the Cyrillic table, `el` and `uk` enable the Greek and Ukrainian passport spellings, `ja` enables the Japanese rules plus the kana and Han tables, and `ko` the Korean readings of Han characters. `all-locales` enables the rules of every locale. When a locale needs an omitted override, the error names the required Cargo feature. Locale identifiers include `de-CH`, `de_DE.UTF-8`, and `sr_RS@latin`.
@@ -642,6 +642,19 @@ UPDATE_SNAPSHOT=1 cargo test --test snapshot
 ```
 
 [`AGENTS.md`](AGENTS.md) has the working rules of the repository for coding agents and people alike, and `.claude/skills/release` has the release procedure.
+
+## Upgrading to 7.0
+
+Version 7.0 changes output. No public item is removed or changed. The [changelog](CHANGELOG.md) has the full list. In short:
+
+- **Scripts whose characters are spelled by their neighbours are read by rules**, in every profile: `きょうこ → kyouko`, `박 → Bak`, `مُحَمَّد → muhammad`, `שָׁלוֹם → shalom`, `विजय → vijay`, `สมชาย → somchai`. Before, each character was looked up on its own.
+- **Mandarin `lü` and `nü` are `Lyu` and `Nyu`**, as on a Chinese passport.
+- **More locales have rules of their own**: `ko` and `zh-HK` read Han characters in Korean and Cantonese, `fa` reads the Arabic script as Persian does, and `ru`, `bg`, `mk`, `ka`, `hy`, `mr`, and `sa` follow their country's practice. `ja` leaves a kanji unmapped, because no rule can tell its reading.
+- **These locales need their Cargo feature** in a build without the default features, where they gave the neutral profile before.
+- **`NameTransliterator` is new**: the names of people, with letters only and every spelling in use.
+- **The Cargo feature `all-locales`** is the new name of `all-glibc`, which still works.
+
+Text in Latin, Greek, and Cyrillic outside the locales above converts as in 6.1. Text in the other scripts that was converted with an earlier version and stored has to be converted again to match.
 
 ## Upgrading to 6.0
 
