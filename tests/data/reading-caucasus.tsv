@@ -1,0 +1,43 @@
+# Armenian and Georgian names, with the output this crate gives.
+# tests/reading.rs checks every line.
+#
+# Columns: locale, input, output, what the line shows.
+#   locale    `-` is the neutral profile. Any other value is a locale name.
+-	Արտուր	Artur	Armenian: ու is one vowel
+-	ԱՐՏՈՒՐ	ARTUR	Armenian: the same in capitals
+-	Ուրարտու	Urartu	Armenian: ու at the start of a word, with a capital
+-	ՈՒՐԱՐՏՈՒ	URARTU	Armenian: the same in capitals
+-	ու	u	Armenian: the two letters alone
+-	Ո	O	Armenian: the first of the two letters alone
+-	Երևան	Erevan	Armenian: the neutral profile does not add y
+-	Թումանյան	T'umanyan	Armenian: the neutral profile keeps the apostrophe of BGN/PCGN
+hy	Արտուր	Artur	Armenian locale: ու is one vowel
+hy	Երևան	Yerevan	Armenian locale: ե at the start of a word
+hy	ԵՐԵՎԱՆ	YEREVAN	Armenian locale: the same in capitals
+hy	Եղիազարյան	Yeghiazaryan	Armenian locale: a family name
+hy	Հերմինե	Hermine	Armenian locale: ե inside a word
+hy	Մարիետա	Marieta	Armenian locale: ե after a vowel stays e
+hy	Ոսկան	Voskan	Armenian locale: ո at the start of a word
+hy	ՈՍԿԱՆ	VOSKAN	Armenian locale: the same in capitals
+hy	Ովսեփ	Ovsep	Armenian locale: ով is ov
+hy	Հովհաննես	Hovhannes	Armenian locale: ո inside a word
+hy	Ուրարտու	Urartu	Armenian locale: ու at the start of a word is not vo
+hy	Թումանյան	Tumanyan	Armenian locale: no apostrophe
+hy	Չարենց	Charents	Armenian locale: no apostrophe
+hy	Փաշինյան	Pashinyan	Armenian locale: no apostrophe
+hy	Քոչարյան	Kocharyan	Armenian locale: no apostrophe
+hy	Ռուբեն	Ruben	Armenian locale: one r
+hy	Խաչատրյան	Khachatryan	Armenian locale
+hy	Հարություն	Harutyun	Armenian locale
+hy	Անի Եղիազարյան	Ani Yeghiazaryan	Armenian locale: a word after a space
+hy	և	yev	Armenian locale: the word for and
+hy	Սևան	Sevan	Armenian locale: և inside a word
+-	წერეთელი	ts'ereteli	Georgian: the neutral profile keeps the apostrophe of the national system
+ka	წერეთელი	tsereteli	Georgian locale: no apostrophe
+ka	ჭავჭავაძე	chavchavadze	Georgian locale
+ka	გიორგი	giorgi	Georgian locale
+ka	ყაზბეგი	qazbegi	Georgian locale: q without its apostrophe
+ka	კახა კალაძე	kakha kaladze	Georgian locale
+ka	პეტრე	petre	Georgian locale
+ka	ტატიშვილი	tatishvili	Georgian locale
+ka	თბილისი	tbilisi	Georgian locale

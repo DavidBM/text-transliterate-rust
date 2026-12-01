@@ -11,7 +11,8 @@ reads the same for people.
 | Promise | What keeps it |
 | --- | --- |
 | **The output does not change** for an input that converted before, except in a major release. | `tests/snapshot.rs` holds a digest of the output for every Unicode character in every profile. |
-| **The neutral profile spells as AnyAscii 0.3.3 does**, apart from a listed set of characters. | `tests/anyascii.rs` compares every character with the `any_ascii` crate. `tests/data/anyascii-differences.tsv` is the list. |
+| **The neutral profile spells a character as AnyAscii 0.3.3 does**, unless that is wrong for every language that writes the character. Each difference is listed with its reason. | `tests/anyascii.rs` compares every character with the `any_ascii` crate. `tests/data/anyascii-differences.tsv` is the list. |
+| **A locale writes what a reader of its language expects**: the country's standard where there is one, and common practice otherwise. | `tests/data/reading-*.tsv` hold the examples of each standard, and `tests/reading.rs` checks every line. |
 | **Conversion never panics.** | Clippy lints in `src/lib.rs` forbid indexing, slicing, unwrapping, and unchecked arithmetic. `proofs/no-panic` fails to link if a panic is reachable. |
 | **No `unsafe` code.** | `#![forbid(unsafe_code)]`. |
 | **No dependencies**, and `no_std` with `alloc`. | CI builds for a bare-metal target. `any_ascii` is a dev-dependency only. |
@@ -28,6 +29,13 @@ loosen a test or a lint to get a change through.
 | `src/packed.rs` | The fast loop for the neutral profile with every script built in |
 | `src/context.rs` | The rules that look at neighbouring characters: capitals and fractions. Also the sets of letters, marks, and separators |
 | `src/greek.rs`, `src/ukrainian.rs` | The national standards that are code: ELOT 743 and the Ukrainian standard of 2010 |
+| `src/reading.rs` | Scripts whose characters are spelled by their neighbours. It says how to add one. Its modules: `kana.rs`, `hangul.rs`, `arabic.rs`, `hebrew.rs`, `indic.rs`, `thai.rs`, `armenian.rs`, and for single locales `hanja.rs` (Korean), `cantonese.rs` (Hong Kong), `bulgarian.rs`, `han.rs` |
+| `src/name.rs` | `NameTransliterator`: names of people. Its data: `chinese_names.rs`, `wade_giles.rs`, `generated_korean_names.rs` |
+| `tests/data/reading-*.tsv`, `tests/reading.rs` | Inputs of each script with their output, and what each line shows |
+| `tests/data/names-people.tsv`, `tests/name.rs` | Names with every spelling that `NameTransliterator` gives |
+| `tests/data/measured-*.tsv`, `tests/measured.rs` | Real names with their official spelling, and how many the crate gets right. A change of a rule shows here what it does to real names |
+| `tools/hangul.py`, `hanja.py`, `cantonese.py`, `pinyin_u.py`, `korean_names.py` | Parts of the generator: each builds one table from `data/source/` and says how it chooses |
+| `tools/wade_giles.py`, `family_names.py`, `hk_counts.py` | Checks and one-time counts behind hand-written tables. Each says how to run it |
 | `src/icao.rs` | `Icao9303`: names by ICAO Doc 9303. Its tables are written by hand, with the reason for each departure from the printed standard |
 | `tests/data/icao-9303.tsv` | Every row of the two ICAO tables, as printed and as the crate writes it. `tests/icao.rs` checks each one |
 | `tests/icao_modes.rs`, `tests/data/icao-digests.tsv` | Every combination of the settings of `Icao9303`, its invariants, and a digest of its output. `UPDATE_SNAPSHOT=1 cargo test --all-features --test icao_modes` records new digests |
@@ -55,22 +63,39 @@ Any change to what some input converts to is a change of output. It needs
 all of these, in one commit:
 
 1. **Change the generator**, not the generated files. The lists at the top
-   of `tools/generate.py` (`KEEP_GLIBC`, `DROPPED_LOCALES`,
-   `CORRECTED_LOCALE_RULES`, `FIXED_CASE`) each carry the reason for every
-   entry. Add yours with its reason. Then run `python3 tools/generate.py`.
-2. **Add the case to `tests/data/names.tsv`** or to a test, so the reason
-   for the change is on record as an example.
+   of `tools/generate.py` (`KEEP_GLIBC`, `RESPELLED`, `LOCALE_RULES`,
+   `STANDARDS`, `DROPPED_LOCALES`, `CORRECTED_LOCALE_RULES`, `FIXED_CASE`)
+   each carry the reason for every entry. Add yours with its reason. Then
+   run `python3 tools/generate.py`. A rule that looks at neighbouring
+   characters is code: a module of `src/reading.rs`.
+2. **Add the case to `tests/data/names.tsv`**, to the `reading-*.tsv` file
+   of its script, or to a test, so the reason for the change is on record
+   as an example.
 3. **List it in `CHANGELOG.md`** under `## Unreleased`, in the Output
    section, with the spelling before and after.
-4. **Record the new digests**: `UPDATE_SNAPSHOT=1 cargo test --test snapshot`.
+4. **Record the new digests**: `UPDATE_SNAPSHOT=1 cargo test --test snapshot`,
+   and `UPDATE_SNAPSHOT=1 cargo test --all-features --test icao_modes` if
+   the change reaches a lenient `Icao9303`.
    To see exactly which characters moved, run
    `DUMP_OUTPUT=<directory> cargo test --test snapshot` on the old and the
    new checkout and compare the files.
 
 The next release is then a major one. Say so to the maintainer.
 
-When two sources disagree on a spelling, AnyAscii wins. The exceptions are
-few and each has a stated reason. Prefer no new exception.
+The maintainer's rule for a spelling: write what is natural and correct
+for the language. Where a strict standard applies, as in `Icao9303`, follow
+the standard. Where none does, write what people of that country expect.
+
+For the neutral profile that means AnyAscii's spelling, unless it is wrong
+for every language that writes the character. Then correct it, with the
+reason in `RESPELLED`. A spelling that is right for one language and not
+for another belongs in a locale. Between glibc and AnyAscii, AnyAscii
+wins.
+
+A rule has to be right for the great majority of real names, and the same
+on every run. Where no rule can decide, such as the vowels that Arabic does
+not write, do the simple thing and say so in the module. Measure a rule on
+real names before you add it, and keep the sample in `tests/data`.
 
 A locale has to read right to someone who writes the language. A rule from
 glibc that does not is a bug here too: check it against the language's own
@@ -89,6 +114,10 @@ do.
   `src/packed_tests.rs` compares them on generated text. A replacement that
   depends on its neighbours must be decided by the same test in the
   generator (`context_sensitive`) and in `src/context.rs` (`kind`).
+- A character that is read in code (`src/reading.rs`) costs twenty to forty
+  times a table lookup. The lists `PLAIN` and `JOINERS` in the generator
+  let the fast loop skip the module where the table's spelling is certain.
+  Read "Speed" in `src/reading.rs` before you add to them.
 - Every public item has documentation and a tested example. Internal
   functions say what they do and why.
 

@@ -730,7 +730,7 @@ fn compose(letter: char, mark: char) -> Option<char> {
 
 /// What a character that is not a letter does to a name.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-enum Sign {
+pub(super) enum Sign {
     /// It ends a name component: a space, a hyphen, or a comma.
     Separator,
     /// It is left out: an apostrophe or other punctuation.
@@ -753,7 +753,7 @@ enum Sign {
 /// So is `<` for a strict converter, so that a string which already is an
 /// MRZ line is rejected instead of losing its fillers. A `lenient`
 /// converter reads `<` as the filler that it is.
-fn sign(scalar: char, lenient: bool) -> Option<Sign> {
+pub(super) fn sign(scalar: char, lenient: bool) -> Option<Sign> {
     Some(match scalar {
         // The space, and the controls that break a line or a page.
         ' ' | '\t' | '\n' | '\u{B}' | '\u{C}' | '\r' | '\u{85}' => Sign::Separator,

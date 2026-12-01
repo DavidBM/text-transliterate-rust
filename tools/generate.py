@@ -38,6 +38,12 @@ import struct
 import tarfile
 import unicodedata
 
+import cantonese
+import hangul
+import hanja
+import korean_names
+import pinyin_u
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "source"
 GENERATED = ROOT / "src" / "generated"
@@ -301,6 +307,24 @@ REASONS = {
     "arrow": "AnyAscii drops the shaft of the arrow",
     "negation": "AnyAscii drops the stroke that negates the sign",
     ONLY_GLIBC: "AnyAscii has no mapping for the character",
+    "indic: inherent a": "a consonant of the scripts of India on its own is spoken with the vowel `a`; AnyAscii writes the consonant alone",
+    "indic: hunterian": "the letters of the Hunterian system, in which India writes names: `ch chh sh ng ny`, and `ri` for the vowel; AnyAscii writes `c ch s n n` and `r`",
+    "indic: nasal sign": "the nasal signs are `n` (`ng` for the Bengali one); AnyAscii writes `m`",
+    "indic: f": "the letter is `f` in names, as in Faridabad; AnyAscii writes `ph`",
+    "indic: bengali": "the spelling of Bengal for the letter",
+    "indic: odia": "the spelling of Odisha for the letter",
+    "indic: tamil": "the spelling of Tamil Nadu for the letter",
+    "indic: telugu": "the spelling of Andhra Pradesh and Telangana for the letter",
+    "indic: malayalam": "the spelling of Kerala for the letter",
+    "arabic alif": "alif is the long vowel `a`; AnyAscii leaves the letter out",
+    "arabic hamza": "a hamza at the start of a word is not written, and its seat tells the vowel; AnyAscii writes an apostrophe",
+    "hebrew shin": "a shin without its dot is `sh`, which it is far more often than `s`; AnyAscii writes `s`",
+    "thai word": "the Thai letter on its own is the word `na` of family names; AnyAscii writes `n`",
+    "hangul": "a syllable is spelled as it sounds, by the Revised Romanization of Korean: its final consonant as at the end of a word, and an initial `ㄹ` as `r`; AnyAscii spells it letter by letter",
+    "hangul letter": "the Hangul letter ieung on its own is `ng`, its spelling in the Revised Romanization of Korean; AnyAscii writes nothing",
+    "pinyin yu": "a Han character that Mandarin reads `lü` or `nü` is `Lyu` or `Nyu`, as a Chinese passport prints it (GB/T 28039-2011, section 6.2); AnyAscii writes `Lu` and `Nu`, the spellings of `lu` and `nu`",
+    "kana mark": "a kana mark with nothing beside it to act on is not written; AnyAscii draws it with punctuation",
+    "kana separator": "the dot between two katakana words is a space; AnyAscii joins the words with a hyphen",
 }
 # Languages whose glibc rules this crate does not take over, because no
 # reader of the language would write the result. Their letters get the
@@ -349,9 +373,204 @@ MNS_5217_2012 = {
     "р": "r", "с": "s", "т": "t", "у": "u", "ү": "u", "ф": "f", "х": "kh", "ц": "ts", "ч": "ch",
     "ш": "sh", "щ": "sh", "ъ": "i", "ы": "y", "ь": "i", "э": "e", "ю": "yu", "я": "ya",
 }
-# Languages whose own rules are code in the engine, with the `Standard` that
-# their table names. The table itself has no rules.
-CODED_STANDARDS = {"el": "Elot743", "uk": "Ukrainian2010"}
+# Languages and single locales whose rules are code in the engine, with the
+# `Standard` that their table names. A key is a language, such as `el`, or
+# one locale, such as `zh_HK`, which then differs from the others of its
+# language.
+STANDARDS = {
+    "el": "Elot743",
+    "uk": "Ukrainian2010",
+    # Kanji have no reading that a rule can tell, so they are unmapped.
+    "ja": "Japanese",
+    # A Han character is read in Cantonese, as Hong Kong spells names (the
+    # `cantonese` module).
+    "zh_HK": "Cantonese",
+    "yue": "Cantonese",
+    # The scripts of India as Marathi and as Sanskrit read them (the `indic`
+    # module).
+    "mr": "Marathi",
+    "sa": "Sanskrit",
+    # The Arabic script as Persian reads it (the `arabic` module).
+    "fa": "Persian",
+    # A Han character is read in Korean (the `hanja` module).
+    "ko": "Korean",
+    # `ия` at the end of a word, and the name of the country. The letters
+    # are in LOCALE_RULES.
+    "bg": "Bulgarian",
+    # `ե` and `ո` at the start of a word. The letters are in LOCALE_RULES.
+    "hy": "Armenian",
+}
+# Rules that this crate gives a language itself, as language -> {small
+# letter: spelling}. They are added to the rules of glibc for the language,
+# and win over them. The rule for a capital letter is derived from its small
+# letter. Each language says where its spellings come from.
+LOCALE_RULES = {
+    # Russian as it is commonly written in Latin letters: the neutral
+    # spelling, which is that of BGN/PCGN, without an apostrophe for the soft
+    # and the hard sign. `Наталья` is `Natalya`, not `Natal'ya`. The spelling
+    # of a Russian passport, `Natalia`, is that of ICAO Doc 9303 (`Icao9303`).
+    "ru": {"ь": "", "ъ": ""},
+    # The Bulgarian Transliteration Act of 2009 (State Gazette 19 of 2009),
+    # and the same table in Annex 1 to the Regulation on the issuing of
+    # Bulgarian identity documents (decree 13 of 2010). These are the
+    # letters that differ from the neutral spelling: `Христо` is `Hristo`,
+    # `Щерев` is `Shterev`, and `Търново` is `Tarnovo`. The engine adds the
+    # act's two rules for whole words (the `bulgarian` module).
+    "bg": {"х": "h", "щ": "sht", "ъ": "a", "ь": "y"},
+    # Macedonian as its passports write it: the orthography of 2017 (Правопис
+    # на македонскиот јазик, section 353) and the Macedonian rows of ICAO
+    # Doc 9303, part 3, table B. `Ѓорѓи` is `Gjorgji` and `Ќосе` is `Kjose`.
+    # The other letters have the neutral spelling.
+    "mk": {"ѓ": "gj", "ќ": "kj", "х": "h", "ц": "c", "џ": "dj"},
+    # Georgian by the national system of romanization (adopted in 2002, and
+    # the rule for geographic names by decree 109 of the President of Georgia
+    # of 2011), without the apostrophe that it puts after the six ejective
+    # consonants. Georgians leave it out of their names: `წერეთელი` is
+    # `Tsereteli`. No published table of the passport office was found. The
+    # neutral spelling keeps the apostrophes of the system.
+    "ka": {"კ": "k", "პ": "p", "ტ": "t", "ყ": "q", "წ": "ts", "ჭ": "ch"},
+    # Armenian as Armenians write their names: the neutral spelling, which
+    # is that of BGN/PCGN 1981, without the apostrophe of the aspirated
+    # consonants, and with one `r` for `ռ`. `Թադևոսյան` is `Tadevosyan` and
+    # `Ռուբեն` is `Ruben`. No published table of the passport office was
+    # found: government decision 725-N of 2017 names a national standard
+    # without saying which. The engine adds `ye` and `vo` at the start of a
+    # word (the `armenian` module).
+    "hy": {"թ": "t", "չ": "ch", "ց": "ts", "փ": "p", "ք": "k", "ռ": "r"},
+}
+
+# Characters that the engine reads together with their neighbours, in code,
+# as module of `src/reading.rs` -> spans of code points. A table holds one
+# spelling for a character, and these need more than one: `き` is `ki`, and
+# `ky` before a small `ょ`. Each gets a `scripted` entry in the packed table,
+# which sends the fast loop to the module. `reading::reads` in the engine
+# names the same characters, and a test compares the two.
+READ_IN_CODE = {
+    # Hiragana, katakana, and half-width katakana, with their voicing marks
+    # and iteration marks.
+    "kana": [
+        (0x3041, 0x3096), (0x3099, 0x309E), (0x30A1, 0x30FA), (0x30FD, 0x30FE),
+        (0xFF66, 0xFF6F), (0xFF71, 0xFF9F),
+    ],
+    # The letters of the Arabic block, each read with the marks after it and
+    # by its place in the word.
+    # The vowel marks and the doubling mark are among them, so that a
+    # letter in front of one is known to need its module (see PLAIN).
+    "arabic": [
+        (0x0620, 0x063F), (0x0641, 0x0655), (0x066E, 0x066F), (0x0670, 0x06D3), (0x06D5, 0x06D5),
+        (0x06EE, 0x06EF), (0x06FA, 0x06FC), (0x06FF, 0x06FF),
+    ],
+    # The letters and signs of the nine scripts of India that share a
+    # layout, without their digits and punctuation.
+    "indic": [
+        (0x0900, 0x0963), (0x0972, 0x097F), (0x0980, 0x09E3), (0x09F0, 0x09F1), (0x0A00, 0x0A63),
+        (0x0A70, 0x0A75), (0x0A80, 0x0AE3), (0x0AF9, 0x0AF9), (0x0B00, 0x0B63), (0x0B71, 0x0B71),
+        (0x0B80, 0x0BE3), (0x0C00, 0x0C63), (0x0C80, 0x0CE3), (0x0D00, 0x0D63), (0x0D7A, 0x0D7F),
+    ],
+    # The Hebrew letters, each read with its points, and the Yiddish double
+    # yod.
+    "hebrew": [(0x05D0, 0x05EA), (0x05F2, 0x05F2)],
+    # The consonants, the vowels, and the marks of Thai, which are read a
+    # syllable at a time.
+    "thai": [(0x0E01, 0x0E3A), (0x0E40, 0x0E4E)],
+    # `ո`, which is `u` together with the `ւ` after it.
+    "armenian": [(0x0548, 0x0548), (0x0578, 0x0578)],
+    # The letters of Hangul that make a syllable together, in text that is
+    # in normalization form D: an initial with its vowel, and a final.
+    "hangul": [(0x1100, 0x1112), (0x11A8, 0x11C2)],
+    # The mark that repeats the Han character before it.
+    "han": [(0x3005, 0x3005), (0x303B, 0x303B)],
+}
+# Characters of READ_IN_CODE that their module spells as the table does,
+# and reads alone, unless the next character is one of JOINERS: `か` is `ka`
+# before anything but a small kana or a voicing mark. The fast loop writes the table's spelling for such a character
+# without a call to its module, which is what keeps Japanese and Arabic text
+# fast. A test tries every listed character in every surrounding (`a plain
+# character is spelled by the tables` in `src/packed_tests.rs`), so a wrong
+# entry fails there and cannot change any output.
+PLAIN = {
+    # Every kana of full size, and `ん`. Not the small kana, the doubling
+    # mark, the voicing marks, and the iteration marks.
+    "kana": [
+        (0x3042, 0x3042), (0x3044, 0x3044), (0x3046, 0x3046), (0x3048, 0x3048), (0x304A, 0x3062),
+        (0x3064, 0x3082), (0x3084, 0x3084), (0x3086, 0x3086), (0x3088, 0x308D), (0x308F, 0x3096),
+        (0x30A2, 0x30A2), (0x30A4, 0x30A4), (0x30A6, 0x30A6), (0x30A8, 0x30A8), (0x30AA, 0x30C2),
+        (0x30C4, 0x30E2), (0x30E4, 0x30E4), (0x30E6, 0x30E6), (0x30E8, 0x30ED), (0x30EF, 0x30FA),
+        (0xFF66, 0xFF66), (0xFF71, 0xFF9D),
+    ],
+    # The consonants of Arabic, which `arabic::read` spells from their own
+    # marks alone. Not alif, the hamza and its seats, ta marbuta, `و`, `ي`,
+    # and the marks. Not `ل` either: it is read with the letters after it in
+    # `الله`, and is silent in the article where the next letter is doubled.
+    # A letter belongs here only if the module has no rule for it that looks
+    # at another letter: the test cannot try every word.
+    "arabic": [
+        (0x0620, 0x0620), (0x0622, 0x0622), (0x0628, 0x0628), (0x062A, 0x063F), (0x0641, 0x0643),
+        (0x0645, 0x0647),
+        (0x066E, 0x066F), (0x0672, 0x06CB), (0x06CD, 0x06D3), (0x06D5, 0x06D5), (0x06EE, 0x06EF),
+        (0x06FA, 0x06FC), (0x06FF, 0x06FF),
+    ],
+}
+# The number of each module of READ_IN_CODE, which a character's entry in
+# the packed table holds, so that the fast loop goes to the module without
+# a search. `read_numbered` in `src/reading.rs` takes the same numbers, and
+# a test compares the two.
+MODULE_NUMBERS = {
+    "arabic": 1, "armenian": 2, "han": 3, "hangul": 4, "hebrew": 5, "indic": 6, "kana": 7, "thai": 8,
+}
+# Characters of READ_IN_CODE that change the reading of the character in
+# front of them. A character of PLAIN needs its module in front of one of
+# these, and nowhere else.
+JOINERS = {
+    # The small kana, in their three forms, and the voicing marks.
+    "kana": [
+        (0x3041, 0x3041), (0x3043, 0x3043), (0x3045, 0x3045), (0x3047, 0x3047), (0x3049, 0x3049),
+        (0x3083, 0x3083), (0x3085, 0x3085), (0x3087, 0x3087), (0x308E, 0x308E), (0x3099, 0x309C),
+        (0x30A1, 0x30A1), (0x30A3, 0x30A3), (0x30A5, 0x30A5), (0x30A7, 0x30A7), (0x30A9, 0x30A9),
+        (0x30E3, 0x30E3), (0x30E5, 0x30E5), (0x30E7, 0x30E7), (0x30EE, 0x30EE), (0xFF67, 0xFF6E),
+        (0xFF9E, 0xFF9F),
+    ],
+    # The marks that `arabic::read` reads with the letter in front of them.
+    "arabic": [(0x064B, 0x0655), (0x0670, 0x0670)],
+}
+# Spellings of the script tables that differ from AnyAscii's, as reason ->
+# {character: spelling}. `REASONS` says what each reason means. These are the
+# spellings of a character on its own. What a module of `src/reading.rs`
+# writes for characters it reads together is in that module.
+RESPELLED = {
+    "kana mark": {
+        # A voicing mark with no kana in front of it to voice. AnyAscii
+        # draws the marks: `'` and `` ` ``.
+        **dict.fromkeys("\u3099\u309A\u309B\u309C\uFF9E\uFF9F", ""),
+        # A doubling mark with no consonant after it to double. AnyAscii
+        # writes `t`, so that `あっ` came out as `at`.
+        **dict.fromkeys("っッｯ", ""),
+        # An iteration mark with nothing in front of it to repeat. AnyAscii
+        # writes `-`.
+        **dict.fromkeys("ゝゞヽヾ々〻", ""),
+    },
+    # Alif is the long vowel `a`, and at the start of a word it carries a
+    # short vowel that is not written. AnyAscii leaves the letter out, so
+    # that `فاطمة` came out as `ftmh`.
+    "arabic alif": {"ا": "a", "ٱ": "a"},
+    # A hamza at the start of a word is not written (the United Nations
+    # system of 2017, note A), and its seat tells the vowel: `أحمد` is `ahmd`
+    # and `إبراهيم` is `ibrahim`. AnyAscii writes an apostrophe for both.
+    "arabic hamza": {"أ": "a", "إ": "i"},
+    # A shin without the dot that tells it from sin is `sh`: in unpointed
+    # Hebrew the letter is shin far more often. AnyAscii writes `s`.
+    "hebrew shin": {"ש": "sh"},
+    # The Thai letter `ณ` on its own is the word `na`, which stands in
+    # family names such as `ณ อยุธยา`, Na Ayutthaya. AnyAscii writes `n`.
+    "thai word": {"ณ": "na"},
+    # The Hangul letter `ㅇ` on its own, and its half-width form. The
+    # Revised Romanization of Korean spells the letter `ng`. AnyAscii
+    # writes nothing for it, which loses the letter.
+    "hangul letter": {"ㅇ": "ng", "ﾷ": "ng"},
+    # The dot between the parts of a name written in katakana: `ジョン・スミス`.
+    # AnyAscii writes a hyphen, which joins what the dot separates.
+    "kana separator": {"・": " ", "･": " "},
+}
 
 # Upper case letters whose replacement keeps its case whatever follows.
 # LATIN CAPITAL LIGATURE IJ: Dutch capitalizes both letters, `IJsselmeer`.
@@ -495,12 +714,13 @@ NO_TABLE = ""
 def compile_glibc(locales, fallback, uppercase):
     """Reduce the locales to one shared table plus one table of overrides each.
 
-    Returns (tables, profiles, names):
+    Returns (tables, profiles, names, standards):
         tables    table name -> {source text: replacement}; "base" is the C locale
         profiles  language -> {locale name: table name}, only for locales that
                   differ from the base. The table name is NO_TABLE when none
                   of the locale's rules can apply.
         names     every locale name, such as "de_DE" or "sr_RS@latin"
+        standards table name -> the `Standard` that the table names
 
     Locales with identical overrides share a table, named after the first.
     """
@@ -553,10 +773,11 @@ def compile_glibc(locales, fallback, uppercase):
             if (replacement := replacement_for_ascii(options)) != glibc_base.get(key)
         }
         language = name.split("_", 1)[0]
+        standard = STANDARDS.get(name, STANDARDS.get(language, "None"))
         if language in DROPPED_LOCALES:
             if differences:
                 corrected.add(language)
-            continue
+            differences = {}
         if language == "mn":
             capitals = {source.upper(): title_case(value.upper()) for source, value in MNS_5217_2012.items()}
             differences = {**MNS_5217_2012, **capitals}
@@ -566,18 +787,24 @@ def compile_glibc(locales, fallback, uppercase):
             if differences.get(source) == upstream:
                 differences[source] = replacement
                 corrected.add(language)
+        for source, replacement in LOCALE_RULES.get(language, {}).items():
+            differences[source] = replacement
+            if source.upper() != source:
+                differences[source.upper()] = title_case(replacement.upper())
+            corrected.add(language)
         # A rule for a precomposed letter also applies to its decomposed form
         # when glibc lists that form as an alternative: `ä` and `a` + U+0308.
         for key, replacement in list(differences.items()):
             if not replacement.isascii() or len(key) != 1:
                 continue
             decomposed = unicodedata.normalize("NFD", key)
-            if decomposed != key and decomposed in full[key]:
+            if decomposed != key and decomposed in full.get(key, ()):
                 differences.setdefault(decomposed, replacement)
-        if differences:
-            shared.setdefault(tuple(sorted(differences.items())), []).append(name)
+        if differences or standard != "None":
+            shared.setdefault((tuple(sorted(differences.items())), standard), []).append(name)
 
-    for identity, locale_names in shared.items():
+    standards = {}
+    for (identity, standard), locale_names in shared.items():
         # The engine prefers a script table's replacement to a rule whose
         # replacement is not ASCII. Such a rule is dead when every language
         # that uses the table turns that script table on, and when the shared
@@ -602,23 +829,22 @@ def compile_glibc(locales, fallback, uppercase):
             if marks and replacement.isascii() and context_sensitive(key[0], replacement, uppercase):
                 differences[key] = title_case(replacement)
         table = NO_TABLE
-        if differences:
+        # A profile whose rules are all code gets a table without rules,
+        # which names the standard.
+        if differences or standard != "None":
             table = locale_names[0].lower().replace("@", "_").replace("-", "_")
             tables[table] = differences
+            standards[table] = standard
         for name in locale_names:
             profiles[name.split("_", 1)[0]][name] = table
-    missing = (set(DROPPED_LOCALES) | set(CORRECTED_LOCALE_RULES) | {"mn"}) - corrected
+    missing = (set(DROPPED_LOCALES) | set(CORRECTED_LOCALE_RULES) | set(LOCALE_RULES) | {"mn"}) - corrected
     if missing:
         raise ValueError(f"corrections name languages without rules of their own: {sorted(missing)}")
-    # A language whose standard is code gets a table without rules, which
-    # names the standard.
-    for language in CODED_STANDARDS:
-        table = f"{language}_standard"
-        assert language not in profiles and table not in tables
-        tables[table] = {}
-        profiles[language] = {name: table for name in names if name.split("_", 1)[0] == language}
+    unused = {key for key in STANDARDS if key not in names and not any(name.startswith(f"{key}_") for name in names)}
+    if unused:
+        raise ValueError(f"STANDARDS names what is no locale: {sorted(unused)}")
     print(f"glibc: {rule_count} source rules, {len(names)} locale names, {len(tables)} distinct lookup tables")
-    return tables, profiles, names
+    return tables, profiles, names, standards
 
 
 SCRIPT_GROUPS = {
@@ -645,10 +871,13 @@ SCRIPT_GROUPS = {
 def compile_supplement():
     """Group the AnyAscii mappings by script, so a build can select scripts.
 
-    Returns (tables, ranges):
-        tables  group -> {character: ASCII replacement}
-        ranges  sorted (first, last, group) spans of code points that have a
-                mapping, with adjacent spans of one group merged
+    Returns (tables, ranges, anyascii):
+        tables    group -> {character: ASCII replacement}, with the spellings
+                  of RESPELLED in place of AnyAscii's
+        ranges    sorted (first, last, group) spans of code points that have
+                  a mapping, with adjacent spans of one group merged
+        anyascii  {character: AnyAscii's replacement}, for the list of
+                  differences
     """
     groups = {script: group for group, scripts in SCRIPT_GROUPS.items() for script in scripts}
     ranges = []
@@ -663,6 +892,7 @@ def compile_supplement():
     ranges.sort()
     starts = [first for first, _, _ in ranges]
     tables = defaultdict(dict)
+    anyascii = {}
     covered_ranges = {}
     with gzip.open(SOURCE / "AnyAscii-table.tsv.gz", "rt", encoding="utf-8") as stream:
         for line in stream:
@@ -679,6 +909,32 @@ def compile_supplement():
                 group = "symbols"
                 covered_ranges[point] = (point, point, group)
             tables[group][source] = value
+            anyascii[source] = value
+    # The precomposed syllables of Hangul, which `hangul.py` spells.
+    problems = [line for line in hangul.check_examples() if not line.startswith("#") and line.split("\t")[0] in ("yes", "hyphen")]
+    if problems:
+        raise ValueError(f"hangul.py does not reproduce the standard's examples: {problems}")
+    RESPELLED["hangul"] = {
+        chr(point): hangul.syllable(point)
+        for point in range(hangul.FIRST, hangul.LAST + 1)
+        if hangul.syllable(point) != anyascii[chr(point)]
+    }
+    # The single characters of the scripts of India, as `src/indic.rs` spells
+    # them. The list is long, so it is a file: tools/data/respelled-indic.tsv.
+    for line in (ROOT / "tools" / "data" / "respelled-indic.tsv").read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            source, value, reason = line.split("\t")
+            RESPELLED.setdefault(f"indic: {reason}", {})[source] = value
+    # The Han characters that Mandarin reads with `ü`.
+    RESPELLED["pinyin yu"] = pinyin_u.respelled(anyascii)
+    for reason, spellings in RESPELLED.items():
+        for source, value in spellings.items():
+            group = next((group for group, table in tables.items() if source in table), None)
+            if group is None:
+                raise ValueError(f"RESPELLED[{reason!r}] names U+{ord(source):04X}, which AnyAscii does not map")
+            if tables[group][source] == value:
+                raise ValueError(f"RESPELLED[{reason!r}] gives U+{ord(source):04X} the spelling AnyAscii has")
+            tables[group][source] = value
     combined = []
     for first, last, group in sorted(covered_ranges.values()):
         if combined and first == combined[-1][1] + 1 and group == combined[-1][2]:
@@ -686,7 +942,7 @@ def compile_supplement():
         else:
             combined.append((first, last, group))
     print(f"AnyAscii: {sum(map(len, tables.values()))} mappings across {len(tables)} script groups")
-    return dict(tables), combined
+    return dict(tables), combined, anyascii
 
 
 def rust_string(value):
@@ -758,6 +1014,18 @@ def emit_default_scalars(base, fallback, uppercase):
         length 0..7  that many ASCII bytes, stored inline, zero padded
         length 255   the first two bytes index OUTPUTS; index 0 is unmapped
 
+    A character that the engine reads in code (READ_IN_CODE) gets a scripted
+    entry, which sends the fast loop to the module that reads it. The entry
+    holds the spelling of the character on its own, for the places where the
+    module does not apply:
+        length 253   six bytes of replacement, zero padded, then one byte
+                     with the number of the module in its high five bits
+                     (MODULE_NUMBERS) and the length in its low three, which
+                     is 7 for a character without a replacement
+        length 252   the same, for a character of PLAIN: the module is only
+                     needed when the next character has an entry of 251
+        length 251   the same as 253, for a character of JOINERS
+
     A replacement that depends on its neighbours (`context_sensitive`) never
     gets an inline entry, because the fast loop writes those without a look
     at anything else. A capital that becomes several letters gets a cased
@@ -796,11 +1064,38 @@ def emit_default_scalars(base, fallback, uppercase):
     # inline value is a deliberate deletion.
     missing = b"\0" * 7 + b"\xff"
     blocks = defaultdict(lambda: [missing] * block_size)
+    # The number of the module that reads each character, which the entry
+    # holds beside the length of its spelling.
+    scripted = {
+        point: MODULE_NUMBERS[module]
+        for module, spans in READ_IN_CODE.items() for first, last in spans for point in range(first, last + 1)
+    }
+    plain = {
+        point for spans in PLAIN.values() for first, last in spans for point in range(first, last + 1)
+    }
+    if not plain <= scripted.keys() or any(chr(point) not in effective for point in plain):
+        raise ValueError("PLAIN lists a character that is not read in code, or that the tables do not spell")
+    joiners = {
+        point for spans in JOINERS.values() for first, last in spans for point in range(first, last + 1)
+    }
+    if not joiners <= scripted.keys() or joiners & plain:
+        raise ValueError("JOINERS lists a character that is not read in code, or that is in PLAIN")
+    # A character that is read in code and has no spelling of its own still
+    # gets a read entry: a length of 255 says that the tables have nothing.
+    for point in scripted:
+        if chr(point) not in effective:
+            block, position = divmod(point, block_size)
+            blocks[block][position] = b"\0" * 6 + bytes([scripted[point] << 3 | 7, 251 if point in joiners else 253])
     outputs = [""]
     indexes = {}
     for source, replacement in sorted(effective.items()):
         data = replacement.encode("ascii")
-        if len(data) <= 7 and not context_sensitive(source, replacement, uppercase):
+        if ord(source) in scripted:
+            if len(data) > 6:
+                raise ValueError(f"U+{ord(source):04X} is read in code, and its spelling does not fit a scripted entry")
+            kind = 252 if ord(source) in plain else 251 if ord(source) in joiners else 253
+            packed = data.ljust(6, b"\0") + bytes([scripted[ord(source)] << 3 | len(data), kind])
+        elif len(data) <= 7 and not context_sensitive(source, replacement, uppercase):
             packed = data.ljust(7, b"\0") + bytes([len(data)])
         elif len(data) <= 6 and replacement == title_case(replacement) and cased(source, replacement, uppercase):
             packed = data.ljust(6, b"\0") + bytes([len(data), 254])
@@ -894,11 +1189,15 @@ def emit_cases(uppercase, lowercase):
     (ROOT / "src" / "generated_case.rs").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def emit_differences(base, fallback):
+def emit_differences(base, fallback, anyascii):
     """Write every character that the neutral profile spells differently
-    from AnyAscii, with both spellings and the reason."""
-    anyascii = {source: value for table in fallback.values() for source, value in table.items()}
+    from AnyAscii, with both spellings and the reason.
+
+    `anyascii` is AnyAscii's own table. `fallback` is the script tables,
+    which hold the spellings of RESPELLED instead.
+    """
     reasons = {point: reason for reason, points in KEEP_GLIBC.items() for point in points}
+    reasons.update((ord(source), reason) for reason, spellings in RESPELLED.items() for source in spellings)
     lines = [
         "# Generated by tools/generate.py. Do not edit.",
         "#",
@@ -908,9 +1207,9 @@ def emit_differences(base, fallback):
         "# Columns: code point, character, this crate, AnyAscii, reason.",
     ]
     lines.extend(f"#   {reason}: {text}" for reason, text in REASONS.items())
-    for source, replacement in sorted(base.items()):
-        if not replacement.isascii():
-            continue
+    effective = {source: value for table in fallback.values() for source, value in table.items()}
+    effective.update((source, value) for source, value in base.items() if value.isascii())
+    for source, replacement in sorted(effective.items()):
         point = ord(source)
         if source not in anyascii:
             reason = ONLY_GLIBC
@@ -928,22 +1227,30 @@ def emit_differences(base, fallback):
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def generate(locales, fallback, ranges):
+def generate(locales, fallback, ranges, anyascii):
     """Write every generated file from the parsed locales and script tables."""
     # Start from an empty directory, so that a table no longer generated
     # does not stay behind.
     for stale in GENERATED.iterdir():
         stale.unlink()
     uppercase, lowercase = letter_cases()
-    tables, profiles, names = compile_glibc(locales, fallback, uppercase)
+    tables, profiles, names, standards = compile_glibc(locales, fallback, uppercase)
     # The engine looks up the neutral profile one character at a time.
     if any(len(source) != 1 for source in tables["base"]):
         raise ValueError("the C locale gained a multi-character rule, which the engine does not apply")
     emit_cases(uppercase, lowercase)
-    emit_differences(tables["base"], fallback)
+    emit_differences(tables["base"], fallback, anyascii)
+    # The Korean readings of Han characters, and the family names of Korea.
+    (GENERATED / "hanja_ko.readings").write_bytes(hanja.hanja_table())
+    # The Cantonese readings of Han characters, as Hong Kong spells them.
+    table, digest = cantonese.table_and_digest()
+    (GENERATED / "cantonese.bin").write_bytes(table)
+    (ROOT / "tests" / "data" / "cantonese-digest.tsv").write_text(digest, encoding="utf-8")
+    korean_names.main()
     emit_default_scalars(tables["base"], fallback, uppercase)
     files = [NOTICE, "use super::RuleTable;"]
-    features = {"all-glibc": [], "all-scripts": []}
+    # `all-glibc` is the name that `all-locales` had before version 7.
+    features = {"all-locales": [], "all-glibc": ["all-locales"], "all-scripts": []}
     for table, mapping in tables.items():
         if table == "base":
             files.append("/// The rules of the glibc `C` locale, which every profile shares.")
@@ -952,8 +1259,7 @@ def generate(locales, fallback, ranges):
             predicates = ", ".join(f'feature = "{language}"' for language in languages)
             cfg = f"any({predicates})" if len(languages) > 1 else predicates
             files.append(f"#[cfg({cfg})]")
-        standard = CODED_STANDARDS.get(table.removesuffix("_standard"), "None") if table.endswith("_standard") else "None"
-        literal = emit_table(f"glibc_{table}", mapping, standard)
+        literal = emit_table(f"glibc_{table}", mapping, standards.get(table, "None"))
         files.append(f"pub(super) static {table.upper()}: RuleTable = {literal};")
 
     aliases = {}
@@ -963,7 +1269,7 @@ def generate(locales, fallback, ranges):
     grouped = defaultdict(list)
     for alias, (language, table) in aliases.items():
         grouped[(language, table)].append(alias)
-    features["all-glibc"].extend(profiles)
+    features["all-locales"].extend(profiles)
     files.extend([
         "",
         "use super::TransliterationError;",
@@ -1062,8 +1368,8 @@ def main():
         if name in locale_files or not all(disclaims_copyright(text) for text in locale_files.values()):
             raise ValueError("the archive holds a file that it is meant to leave out")
         locales[name] = Locale(parent=parent, includes=list(includes))
-    fallback, ranges = compile_supplement()
-    generate(locales, fallback, ranges)
+    fallback, ranges, anyascii = compile_supplement()
+    generate(locales, fallback, ranges, anyascii)
 
 
 if __name__ == "__main__":

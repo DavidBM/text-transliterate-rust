@@ -47,6 +47,26 @@ assert_eq!(ukrainian.transliterate("Володимир Зеленський"), "
 assert_eq!(ukrainian.transliterate("Юрій Гаєвич, Знам'янка"), "Yurii Haievych, Znamianka");
 ```
 
+Scripts that spell a character by its neighbours are read that way. A small kana changes the syllable before it, a Korean syllable is spelled as it sounds, and an Indian consonant carries a vowel that is not written:
+
+```rust
+assert_eq!(transliterate("きょうこ, がっこう"), "kyouko, gakkou");
+assert_eq!(transliterate("박, 한복남"), "Bak, HanBokNam");
+assert_eq!(transliterate("विजय शर्मा"), "vijay sharma");
+assert_eq!(transliterate("مُحَمَّد, שָׁלוֹם"), "muhammad, shalom");
+```
+
+For the name of a person, `NameTransliterator` gives letters only, with capitals, and every spelling in use:
+
+```rust
+use text_transliterate::NameTransliterator;
+
+let names = NameTransliterator::default();
+assert_eq!(names.given("きょうこ").unwrap(), "Kyouko");
+assert_eq!(names.family_variants("さとう").unwrap(), ["Satou", "Sato", "Satoh"]);
+assert_eq!(names.family_variants("김").unwrap(), ["Gim", "Kim"]);
+```
+
 The [API documentation](https://docs.rs/text-transliterate) has an example for every function, the list of Cargo features, and the order in which rules apply to a character.
 
 ## Choose how to convert
@@ -87,6 +107,125 @@ assert_eq!(custom.transliterate("ACME™ in Växjö™"), "Acme in Vaexjo");
 ```
 
 Rules are borrowed from the caller. At each input position, custom rules run before bundled rules, the longest match wins, and the first rule breaks ties. Replacements must be ASCII and can be empty to delete a match. Each replacement is emitted once. The configured converter supports owned-or-borrowed, strict, and sink output.
+
+## Scripts that are read in context
+
+A table gives one spelling per character. That is wrong for a script where a character is spelled by what stands beside it, so the crate reads these scripts in code, in every profile. Each module names the standard it follows and what it cannot do.
+
+| Script | Follows | Examples |
+| --- | --- | --- |
+| Japanese kana | Hepburn, with long vowels as the kana write them | `きょうこ → kyouko`, `ファミリー → famiri`, `がっこう → gakkou`, `ﾔﾏﾀﾞ → yamada`, `いすゞ → isuzu`, `ジョン・スミス → jon sumisu` |
+| Hangul | the Revised Romanization of Korean, each syllable on its own | `박 → Bak`, `옷 → Ot`, `한복남 → HanBokNam`, also for text in decomposed letters |
+| Arabic | the United Nations system of 2017 | `مُحَمَّد → muhammad`, `فاطمة → fatmah`, `إبراهيم → ibrahim`, `يوسف → yusf` |
+| Hebrew | the Academy of the Hebrew Language, 2006 | `שָׁלוֹם → shalom`, `יוֹסֵף → yosef`, `בּ → b` |
+| Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam | the Hunterian system, in which India writes names | `विजय शर्मा → vijay sharma`, `कृष्ण → krishna`, `রবীন্দ্রনাথ → rabindranath`, `தமிழ் → tamil` |
+| Thai | the Royal Thai General System of Transcription (1999), a syllable at a time | `สมชาย → somchai`, `เทพ → thep`, `ประยุทธ์ → prayut`, `กรุงเทพ → krungthep` |
+| Armenian | BGN/PCGN 1981 | `Արտուր → Artur` |
+| Han | Mandarin, as the tables have it | `吕 → Lyu` as on a Chinese passport, and `佐々木 → ZuoZuoMu` |
+
+A locale changes the reading where its language differs:
+
+| Locale | What changes | Examples |
+| --- | --- | --- |
+| `ja` | A kanji is unmapped. Its reading depends on the name, and no rule can tell it. Supply readings with `with_rules`. | `山田 → ??`, and an error from `try_transliterate` |
+| `ko` | Han characters are read in Korean, with the initial sound rule. | `金敏俊 → GimMinJun`, `李 → I`, `林 → Im` |
+| `zh-HK`, `yue` | Han characters are read in Cantonese, as the Hong Kong government spells names. | `陳大文 → ChanTaiMan`, `黃 → Wong`, `吳 → Ng` |
+| `fa` | The Arabic script as Persian reads it. | `رضا → rza`, `پرویز → prviz` |
+| `bg` | The Bulgarian Transliteration Act of 2009. | `Христо → Hristo`, `Мария → Maria`, `България → Bulgaria` |
+| `mk` | The Macedonian orthography of 2017, as in passports. | `Ѓорѓи → Gjorgji`, `Ќосе → Kjose` |
+| `ru` | No apostrophe for the soft and the hard sign. | `Наталья → Natalya` |
+| `ka` | The national system without its apostrophes. | `წერეთელი → tsereteli` |
+| `hy` | `ye` and `vo` at the start of a word, and no apostrophes. | `Երևան → Yerevan`, `Թումանյան → Tumanyan` |
+| `mr`, `sa` | The scripts of India as Marathi and Sanskrit read them. | `राम → rama` in Sanskrit |
+
+### What a rule cannot do
+
+Writing leaves things out, and a rule cannot put them back. Know these before you store the output:
+
+- **Arabic and Hebrew are written without their short vowels.** `محمد` is `mhmd` and `דוד` is `dvd`. With vowel marks, the reading is complete: `مُحَمَّد` is `muhammad`.
+- **Korean is spelled syllable by syllable**, which is the standard's rule for names: `한복남` is `HanBokNam`. Sound changes between syllables are not applied, so the place name `종로` is `JongRo` where the standard has `Jongno`. A family name and a given name are written without a space, and a rule across syllables would turn `박민수` into `Bangminsu`.
+- **Thai does not mark where a syllable or a word ends**, or which vowel stands between two consonants. The rules guess from the letters, and are right for most names. No space is added: `กรุงเทพ` is `krungthep`. A compound of Pali or Sanskrit words has a vowel between its parts that is not written. The crate knows 36 such word parts, so that `เพชรบุรี` is `phetchaburi`, and reads any other compound without that vowel.
+- **Japanese long vowels are written as the kana write them**: `さとう` is `satou`. A passport has `SATO`, and `NameTransliterator` gives that spelling as a variant.
+- **A name is spelled as its bearer likes.** The rules give the regular spelling. `tests/data/measured-*.tsv` hold real names with their official spelling, and the tests count how many come out the same:
+
+| Sample | Same spelling |
+| --- | --- |
+| Korean family names and given names, by the standard | 236 of 236 |
+| The standard's own Korean examples, which include place names with sound changes | 60 of 83 |
+| Names of India: districts and members of parliament, 2,108 words in six languages | 1,496 (71%), from 494 before |
+| The provinces and districts of Thailand, by the official list | 899 of 918 (98%), all 77 provinces, from 145 before |
+| Thai names the rules were not fitted to: 1,527 given and family names, with the spelling of Wikipedia's editors | 1,247 (82%) |
+| The 100 most common family names of Hong Kong, as the government spells them | 96 |
+| The 100 most common family names of Taiwan in Wade-Giles (`NameTransliterator`) | 100 |
+
+## Names of people
+
+`NameTransliterator` converts a family name or the given names of a person, for a record or a search:
+
+```rust
+use text_transliterate::NameTransliterator;
+
+let names = NameTransliterator::default();
+// Letters only: no apostrophe, no full stop, no digit. A hyphen stays.
+assert_eq!(names.family("O’Brien-Müller").unwrap(), "OBrien-Muller");
+// A capital for a script that has none.
+assert_eq!(names.family("წერეთელი").unwrap(), "Tsereteli");
+assert_eq!(names.given("ジョン・スミス").unwrap(), "Jon Sumisu");
+// A letter without a mapping is an error, never a `?`.
+assert!(NameTransliterator::new("ja").unwrap().family("山田").is_err());
+```
+
+The family name and the given names are converted apart, because some rules hold for one of them only:
+
+```rust
+let chinese = NameTransliterator::new("zh-CN").unwrap();
+assert_eq!(chinese.family("曾").unwrap(), "Zeng"); // the reading of the family name
+assert_eq!(chinese.given("曾").unwrap(), "Ceng");  // the reading in other words
+
+let korean = NameTransliterator::new("ko").unwrap();
+assert_eq!(korean.family("金").unwrap(), "Gim");
+assert_eq!(korean.given("敏俊").unwrap(), "Minjun");
+```
+
+### Every spelling in use
+
+One name has several Latin spellings where the documents of a country have followed different rules over time, or let the holder choose. `family_variants` and `given_variants` return them all, with the spelling of `family` or `given` first. Store the first, and search with all of them.
+
+```rust
+let names = NameTransliterator::default();
+assert_eq!(names.family_variants("さとう").unwrap(), ["Satou", "Sato", "Satoh"]);
+assert_eq!(names.family_variants("박").unwrap(), ["Bak", "Park", "Pak"]);
+
+let taiwanese = NameTransliterator::new("zh-TW").unwrap();
+assert_eq!(taiwanese.family_variants("張").unwrap(), ["Chang", "Zhang"]);
+assert_eq!(taiwanese.given_variants("英文").unwrap(), ["Ying-wen", "Yingwen"]);
+
+let russian = NameTransliterator::new("ru").unwrap();
+assert_eq!(russian.given_variants("Юлия").unwrap(), ["Yuliya", "Iuliia"]);
+```
+
+| Names | First spelling | Further spellings |
+| --- | --- | --- |
+| Japanese in kana | as the kana write it: `Satou`, `Nanba` | a long vowel without its second letter or with `h`, and `m` before `b m p`, as on passports: `Sato`, `Satoh`, `Namba` |
+| Korean | the Revised Romanization: `Gim`, `Minjun` | what passports show for 164 family names, most common first: `Kim`. The standard leaves family names open, and 99 of 100 people named `김` write `Kim` |
+| Chinese | Hanyu Pinyin, with the reading that a family name has as a name: `Zeng`, `Yuchi`, `Xiaoming` | `Lu` for `Lyu`, as passports had it before 2012, and the second reading of the few family names that have two |
+| Chinese, locale `zh-TW` | Wade-Giles as on most passports of Taiwan: `Chang`, `Ying-wen` | Hanyu Pinyin, which a citizen may choose |
+| Chinese, locales `zh-HK` and `yue` | Cantonese as the Hong Kong government spells it, one word per syllable: `Chan`, `Tai Man` | the other spellings in use for the same sound: `Dai Man` |
+| Cyrillic | the spelling of the locale: `Yuliya` | the two spellings of ICAO Doc 9303 that a passport can have: `Iuliia` |
+
+### Names that no rule can read
+
+A Japanese name in kanji has a reading that only its bearer knows. With the locale `ja`, a kanji is an error, and you supply the readings you have:
+
+```rust
+let readings = [("山田", "yamada"), ("太郎", "tarou")];
+let japanese = NameTransliterator::new("ja").unwrap().with_rules(&readings).unwrap();
+assert_eq!(japanese.family("山田").unwrap(), "Yamada");
+assert_eq!(japanese.given("太郎").unwrap(), "Tarou");
+assert!(japanese.family("佐藤").is_err());
+```
+
+`Transliterator::with_rules` takes the same rules for ordinary text.
 
 ## Names as a passport's machine-readable zone has them
 
@@ -234,6 +373,8 @@ The most downloaded Rust crates for this job are [deunicode](https://crates.io/c
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Locale spellings such as `ü → ue` | ✓ | – | – | – | ✓, chosen with `setlocale` | ✓ | ✓ |
 | Cyrillic, Han, kana, and Arabic | ✓ | ✓ | ✓ | ✓ | in a few locales | ✓ | ✓, one script per pass |
+| Characters read by their neighbours: kana, Hangul, Arabic, Hebrew, Thai, the scripts of India | ✓ | – | – | – | – | in part | in part |
+| Names of people: letters only, capitals, every spelling in use | ✓ | – | – | – | – | – | – |
 | Rules that match several characters | ✓ | – | – | – | ✓ | ✓ | ✓ |
 | Emoji names | ✓ | ✓ | ✓ | – | – | – | – |
 | Output is always ASCII | ✓ | ✓ | ✓ | ✓ | ✓ | – | – |
@@ -263,16 +404,20 @@ Each library's own output for a few edge cases. Every row comes from the benchma
 | Capitals | `ÆTHER, ЖУКОВ` | `AETHER, ZHUKOV` | `AeTHER, ZhUKOV` | `AETHER, ZhUKOV` | `AETHER, ZhUKOV` | `AETHER, ?????` | `AETHER, ZUKOV` | `AETHER, ZUKOV` |
 | Cyrillic | `русский` | `russkiy` | `russkiy` | `russkii` | `russkii` | `???????` | `russkij` | `russkij` |
 | Han | `北京` | `BeiJing` | `BeiJing` | `Bei Jing` | `Bei Jing␣` | `??` | `bei jing` | `bei jing` |
-| Kana | `こんにちは` | `konnichiha` | `konnichiha` | `konnitiha` | `konnitiha` | `?????` | `kon'nichiha` | `kon'nichiha` |
-| Hangul | `한글` | `HanGeul` | `HanGeul` | `hangeul` | `hangeul` | `??` | `hangeul` | `hangeul` |
-| Arabic | `مرحبا` | `mrhb` | `mrhb` | `mrHb` | `mrHb` | `?????` | `mrhba` | `mrhba` |
+| Kana | `きょうと` | `kyouto` | `kiyouto` | `kiyouto` | `kiyouto` | `????` | `kyouto` | `kyouto` |
+| Hangul | `박지성` | `BakJiSeong` | `BagJiSeong` | `bagjiseong` | `bagjiseong` | `???` | `bagjiseong` | `bagjiseong` |
+| Arabic | `مرحبا` | `mrhba` | `mrhb` | `mrHb` | `mrHb` | `?????` | `mrhba` | `mrhba` |
+| Arabic with vowel marks | `مُحَمَّد` | `muhammad` | `muhamad` | `muHamaWd` | `muHamaWd` | `????` | `muhamad` | `muhamad` |
+| Devanagari | `विजय शर्मा` | `vijay sharma` | `vijy srma` | `vijy shrmaa` | `vijy shrmaa` | `???? ?????` | `vijaya sarma` | `विजय शर्मा` |
+| Thai | `สมชาย` | `somchai` | `smchay` | `smchaay` | `smchaay` | `?????` | `smchay` | `สมชาย` |
 | Symbols | `½ € ™ …` | `1/2 EUR TM ...` | `1/2 EUR TM ...` | `1/2 EUR tm ...` | `1/2 EUR tm ...` | ` 1/2  EUR (TM) ...` | ` 1/2 € ™ ...` | ` 1/2 € ™ ...` |
 | A fraction after a digit | `12½ Main St` | `12 1/2 Main St` | `121/2 Main St` | `121/2 Main St` | `121/2 Main St` | `12 1/2  Main St` | `12 1/2 Main St` | `12 1/2 Main St` |
 | Emoji | `🚀` | `:rocket:` | `:rocket:` | `rocket` | *empty* | `?` | `🚀` | `🚀` |
 | A character with no mapping | `a\u{10ffff}b` | `a?b` | `ab` | `a[?]b` | `ab` | `a?b` | `a\u{10ffff}b` | `a\u{10ffff}b` |
 
-`␣` marks a trailing space, and `–` means the library has no German rules. Four differences are easy to miss:
+`␣` marks a trailing space, and `–` means the library has no German rules. The ICU4X column runs the transliterators of Latin, kana, Han, Hangul, Cyrillic, Greek, and Arabic, so it leaves Devanagari and Thai as they are. Five differences are easy to miss:
 
+- **Characters that are read together.** `きょ` is one syllable, `kyo`, a Korean final consonant is spelled as it sounds, and an Indian consonant carries a vowel. The libraries that convert one character at a time write `kiyouto`, `BagJiSeong`, and `vijy srma`.
 - **Capitals.** A capital that becomes several letters has to match the word. AnyAscii writes `AeTHER`, and it, deunicode, and unidecode write `ZhUKOV`. With German rules, glibc writes `AEpfel`.
 - **Fractions.** `12½` reads as `121/2` in AnyAscii, deunicode, and unidecode.
 - **Decomposed input.** `a` followed by a combining diaeresis is the same letter as `ä`. glibc's German rules miss it.
@@ -286,7 +431,7 @@ That prints the columns for the Rust crates. The glibc and ICU4C columns need th
 
 ## Throughput
 
-The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.5–2.8×** the bulk throughput and **1.6–2.6×** on short phrases. Against AnyAscii, whose output it matches byte for byte on the five script samples, that is 1.9–2.9× and 1.6–2.8×. Values are decimal MB/s of UTF-8 input.
+The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.4–2.6×** the bulk throughput and **1.4–2.4×** on short phrases. Against AnyAscii, whose table of single characters it starts from, that is 1.8–2.9× and 1.6–2.8×. Values are decimal MB/s of UTF-8 input.
 
 ![Bulk transliteration throughput of seven libraries on approximately 32 KiB inputs. Exact values are in the table below.](docs/assets/throughput-bulk.svg)
 
@@ -294,20 +439,31 @@ The neutral `transliterate` function was the fastest library on every sample. Ag
 
 | Sample | text-transliterate | AnyAscii | deunicode | unidecode | glibc iconv | ICU4C | ICU4X |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bulk English prose | 5,805 | 2,150 | 325 | 378 | 640 | 6.7 | 0.15 |
-| Bulk Latin | 2,150 | 1,160 | 348 | 412 | 222 | 2.4 | 0.17 |
-| Bulk Cyrillic | 1,596 | 548 | 537 | 627 | 81 | 6.7 | 0.23 |
-| Bulk Han | 1,474 | 595 | 787 | 969 | 104 | 0.23 | 0.02 |
-| Bulk Kana | 1,895 | 783 | 849 | 927 | 106 | 2.1 | 0.14 |
-| Bulk Mixed | 1,772 | 639 | 485 | 536 | 118 | 0.79 | 0.02 |
-| Short English prose | 3,746 | 1,567 | 527 | 318 | 583 | 6.8 | 0.15 |
-| Short Latin | 1,322 | 836 | 326 | 315 | 193 | 3.5 | 0.17 |
-| Short Cyrillic | 1,168 | 446 | 469 | 434 | 76 | 7.3 | 0.23 |
-| Short Han | 1,147 | 409 | 543 | 470 | 99 | 0.18 | 0.02 |
-| Short Kana | 1,299 | 563 | 733 | 542 | 98 | 2.3 | 0.14 |
-| Short Mixed | 1,227 | 481 | 426 | 377 | 110 | 0.93 | 0.02 |
+| Bulk English prose | 5,521 | 2,150 | 329 | 401 | 639 | 6.6 | 0.15 |
+| Bulk Latin | 2,159 | 1,180 | 372 | 441 | 221 | 2.4 | 0.17 |
+| Bulk Cyrillic | 1,590 | 555 | 563 | 675 | 80 | 6.7 | 0.23 |
+| Bulk Han | 1,469 | 587 | 758 | 1,058 | 103 | 0.23 | 0.02 |
+| Bulk Kana | 1,483 | 805 | 891 | 1,088 | 106 | 2.1 | 0.14 |
+| Bulk Mixed | 1,234 | 641 | 490 | 555 | 118 | 0.79 | 0.02 |
+| Short English prose | 3,393 | 1,567 | 548 | 335 | 580 | 6.7 | 0.15 |
+| Short Latin | 1,301 | 794 | 345 | 327 | 191 | 3.4 | 0.17 |
+| Short Cyrillic | 1,136 | 458 | 496 | 456 | 77 | 7.3 | 0.23 |
+| Short Han | 1,154 | 418 | 491 | 479 | 97 | 0.18 | 0.02 |
+| Short Kana | 1,076 | 570 | 755 | 580 | 98 | 2.3 | 0.14 |
+| Short Mixed | 906 | 480 | 462 | 404 | 110 | 0.92 | 0.02 |
 
 English prose is plain text with typographic quotes and dashes, so nearly all of it is ASCII. A run of ASCII that goes on for long enough is copied to the output in one piece, which puts that row far ahead of the others. The charts show the five script samples.
+
+**Scripts that are read by rules are slower.** In Arabic, Hebrew, Thai, and the scripts of India, a character is spelled by its neighbours, and the crate reads each one with the rules of its script. A library that looks up one character at a time is faster there, and writes `smchay` for `สมชาย`. Most kana and Arabic consonants need no rule and take the fast way, which is why the Kana and Mixed rows above stay ahead.
+
+| Sample | text-transliterate | AnyAscii | deunicode | unidecode | ICU4C |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Bulk Arabic | 264 | 548 | 548 | 705 | 4.2 |
+| Bulk Devanagari | 222 | 788 | 814 | 941 | 2.6 |
+| Bulk Thai | 137 | 810 | 834 | 949 | 2.7 |
+| Short Arabic | 233 | 524 | 547 | 534 | 6.6 |
+| Short Devanagari | 213 | 739 | 752 | 646 | 3.4 |
+| Short Thai | 127 | 755 | 752 | 542 | 3.4 |
 
 <details>
 <summary>Benchmark method and reproduction commands</summary>
@@ -342,14 +498,14 @@ RUST_ICU_MAJOR_VERSION_NUMBER=78 cargo run --release --locked \
 
 ## Choose your tables
 
-The default build includes all locale profiles and supplementary scripts. With default features off, the table that all locales share remains available, which covers Latin text. Enable the language and script data you need.
+The default build includes all locale profiles and supplementary scripts: `all-locales` and `all-scripts`. With default features off, the table that all locales share remains available, which covers Latin text. Enable the language and script data you need.
 
 ```toml
 [dependencies]
 text-transliterate = { version = "6", default-features = false, features = ["de", "ru"] }
 ```
 
-`de` enables German spellings, `ru` enables Cyrillic romanization, `el` and `uk` enable the Greek and Ukrainian passport spellings, and `ja` enables Japanese glibc rules plus the kana and Han tables. When a locale needs an omitted override, the error names the required Cargo feature. Locale identifiers include `de-CH`, `de_DE.UTF-8`, and `sr_RS@latin`.
+`de` enables German spellings, `ru` enables the Russian rules and the Cyrillic table, `el` and `uk` enable the Greek and Ukrainian passport spellings, `ja` enables the Japanese rules plus the kana and Han tables, and `ko` the Korean readings of Han characters. `all-locales` enables the rules of every locale. When a locale needs an omitted override, the error names the required Cargo feature. Locale identifiers include `de-CH`, `de_DE.UTF-8`, and `sr_RS@latin`.
 
 You can also select scripts directly with `script-latin`, `script-cyrillic`, `script-greek`, `script-arabic`, `script-hebrew`, `script-han`, `script-kana`, `script-hangul`, `script-indic`, `script-southeast-asian`, `script-ethiopic`, `script-armenian`, `script-georgian`, `script-symbols`, and `script-other`. `all-scripts` enables every supplementary table.
 
@@ -369,20 +525,44 @@ Two failures lie outside the crate. A function that returns or grows a `String` 
 
 ## Where the spellings come from
 
-**The neutral profile follows [AnyAscii](https://github.com/anyascii/anyascii) 0.3.3**, character by character. That gives **`Привет → Privet`**, **`你好 → NiHao`**, and **`かな → kana`**. A test compares every Unicode character with the `any_ascii` crate, and only the characters listed in [`tests/data/anyascii-differences.tsv`](tests/data/anyascii-differences.tsv) may differ. There are 39, which keep the spelling of GNU libc:
+**The rule for a spelling: write what is natural and correct for the language.** Where a strict standard applies, as in a passport's machine-readable zone, the crate follows the standard. Where none does, it writes what people of that country expect.
+
+**The neutral profile takes the spelling of [AnyAscii](https://github.com/anyascii/anyascii) 0.3.3 for a character on its own**, unless that spelling is wrong for every language that writes the character. That gives **`Привет → Privet`** and **`你好 → NiHao`**. A test compares every Unicode character with the `any_ascii` crate, and only the characters listed in [`tests/data/anyascii-differences.tsv`](tests/data/anyascii-differences.tsv) may differ. Each line has both spellings and the reason:
 
 | Characters | This crate | AnyAscii | Why |
 | --- | --- | --- | --- |
 | 15 currency signs | `¥ → JPY`, `₽ → RUB` | `Y`, `Rb` | A letter reads as an initial. |
 | 6 arrows | `→` is `->` | `>` | AnyAscii drops the shaft. |
 | 18 negated signs | `≠` is `!=` | `=` | AnyAscii drops the negation. |
+| 8,148 Hangul syllables | `박 → Bak`, `라 → Ra` | `Bag`, `La` | A syllable is spelled as it sounds, by the Revised Romanization. |
+| 131 Han characters | `吕 → Lyu`, `女 → Nyu` | `Lu`, `Nu` | Mandarin `lü` is not `lu`. A Chinese passport prints `LYU`. |
+| The consonants of nine scripts of India | `क → ka`, `श → sha` | `k`, `s` | A consonant on its own is spoken with `a`, and India writes `sh`. |
+| A few letters and marks of Arabic, Hebrew, Thai, kana, and Hangul | `ا → a`, `ש → sh`, `・` is a space | *nothing*, `s`, `-` | Each is in the list with its reason. |
+
+**Characters that are spelled by their neighbours are read in code**, as [Scripts that are read in context](#scripts-that-are-read-in-context) describes. AnyAscii converts one character at a time, so its output differs there by design: `きょうこ` is `kyouko` here and `kiyouko` in AnyAscii.
 
 **Two rules look at the neighbours**, which a table of single characters cannot do:
 
 - **Capitals.** A capital that becomes several letters is written in capitals among capitals: `ЖУКОВ → ZHUKOV` and `ÆSIR → AESIR`, where AnyAscii writes `ZhUKOV` and `AeSIR`. `Ĳ` stays `IJ`, as Dutch writes it.
 - **Fractions.** A fraction gets a space after a digit: `12½ → 12 1/2`, where AnyAscii writes `121/2`.
 
-**A locale adds the rules that GNU libc 2.43 gives to that locale alone**, such as German `ä → ae` and Croatian `đ → dj`. These include rules for several characters at once.
+**A locale writes what a reader of its language expects.** The rules come from the country's own standard where there is one. The others are the rules that GNU libc 2.43 gives to that locale alone, such as German `ä → ae` and Croatian `đ → dj`. These include rules for several characters at once.
+
+| Locale | Source |
+| --- | --- |
+| `el` | ELOT 743, below |
+| `uk` | the Ukrainian standard of 2010, below |
+| `bg` | the Transliteration Act of 2009 (State Gazette 19 of 2009), which has the letters of Bulgarian passports |
+| `mk` | the Macedonian orthography of 2017, section 353, and the Macedonian rows of ICAO Doc 9303 |
+| `mn` | the Mongolian standard MNS 5217:2012 |
+| `ko` | the Revised Romanization of Korean (2000, amended 2014), the Korean orthography for the initial sound rule, and the readings of the Unicode Han database |
+| `zh-HK`, `yue` | the Cantonese readings of the Unicode Han database, spelled as the Hong Kong government spells names. The government publishes no rule, so each sound has the spelling most frequent among 9,744 names in its own lists |
+| `fa` | the United Nations system for Persian of 2012, with the digraphs of BGN/PCGN 1958 |
+| `ka` | the national system of romanization (decree 109 of 2011), without its apostrophes. No table of the passport office is published |
+| `hy` | BGN/PCGN 1981, without its apostrophes. No table of the passport office is published |
+| `ru` | the neutral spelling without an apostrophe for `ь` and `ъ`. The spelling of a Russian passport is that of `Icao9303`, and `NameTransliterator` gives it as a variant |
+
+Kazakh (`kk`) has no rules of its own. Kazakhstan publishes no table for its passports, and its Latin alphabet is not settled.
 
 **Where glibc is wrong for a language, the crate departs from it.** `tools/generate.py` lists each case with its reason:
 
@@ -401,7 +581,7 @@ Two failures lie outside the crate. A function that returns or grows a `String` 
 
 [`tests/data/names.tsv`](tests/data/names.tsv) holds 235 real names and addresses in more than 50 languages, each with this crate's output and AnyAscii's.
 
-Readings can depend on context, and distinct inputs can have identical output. The neutral profile reads Han characters in Mandarin, also in Japanese text.
+Distinct inputs can have identical output. The neutral profile reads Han characters in Mandarin, also in Japanese and Korean text: choose the locale `ja`, `ko`, or `zh-HK` where you know the language.
 
 ## Stability
 

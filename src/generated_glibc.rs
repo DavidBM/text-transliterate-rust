@@ -25,6 +25,14 @@ pub(super) static BE_BY_LATIN: RuleTable = RuleTable {
     ascii_starts: &[],
     standard: crate::engine::Standard::None,
 };
+#[cfg(feature = "bg")]
+pub(super) static BG_BG: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_bg_bg.keys"),
+    output: include_str!("generated/glibc_bg_bg.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::Bulgarian,
+};
 #[cfg(any(feature = "da", feature = "fo", feature = "kl", feature = "nb", feature = "nn", feature = "sv"))]
 pub(super) static DA_DK: RuleTable = RuleTable {
     records: include_bytes!("generated/glibc_da_dk.keys"),
@@ -41,6 +49,22 @@ pub(super) static DE_AT: RuleTable = RuleTable {
     ascii_starts: &[65, 79, 85, 97, 111, 117],
     standard: crate::engine::Standard::None,
 };
+#[cfg(feature = "el")]
+pub(super) static EL_CY: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_el_cy.keys"),
+    output: include_str!("generated/glibc_el_cy.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::Elot743,
+};
+#[cfg(feature = "fa")]
+pub(super) static FA_IR: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_fa_ir.keys"),
+    output: include_str!("generated/glibc_fa_ir.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::Persian,
+};
 #[cfg(feature = "hr")]
 pub(super) static HR_HR: RuleTable = RuleTable {
     records: include_bytes!("generated/glibc_hr_hr.keys"),
@@ -49,10 +73,42 @@ pub(super) static HR_HR: RuleTable = RuleTable {
     ascii_starts: &[],
     standard: crate::engine::Standard::None,
 };
+#[cfg(feature = "hy")]
+pub(super) static HY_AM: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_hy_am.keys"),
+    output: include_str!("generated/glibc_hy_am.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::Armenian,
+};
 #[cfg(feature = "ja")]
 pub(super) static JA_JP: RuleTable = RuleTable {
     records: include_bytes!("generated/glibc_ja_jp.keys"),
     output: include_str!("generated/glibc_ja_jp.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::Japanese,
+};
+#[cfg(feature = "ka")]
+pub(super) static KA_GE: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_ka_ge.keys"),
+    output: include_str!("generated/glibc_ka_ge.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::None,
+};
+#[cfg(feature = "ko")]
+pub(super) static KO_KR: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_ko_kr.keys"),
+    output: include_str!("generated/glibc_ko_kr.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::Korean,
+};
+#[cfg(feature = "mk")]
+pub(super) static MK_MK: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_mk_mk.keys"),
+    output: include_str!("generated/glibc_mk_mk.values"),
     sequences: &[],
     ascii_starts: &[],
     standard: crate::engine::Standard::None,
@@ -65,6 +121,14 @@ pub(super) static MN_MN: RuleTable = RuleTable {
     ascii_starts: &[],
     standard: crate::engine::Standard::None,
 };
+#[cfg(feature = "mr")]
+pub(super) static MR_IN: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_mr_in.keys"),
+    output: include_str!("generated/glibc_mr_in.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::Marathi,
+};
 #[cfg(any(feature = "pa", feature = "ur"))]
 pub(super) static PA_PK: RuleTable = RuleTable {
     records: include_bytes!("generated/glibc_pa_pk.keys"),
@@ -72,6 +136,22 @@ pub(super) static PA_PK: RuleTable = RuleTable {
     sequences: &[],
     ascii_starts: &[],
     standard: crate::engine::Standard::None,
+};
+#[cfg(feature = "ru")]
+pub(super) static RU_RU: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_ru_ru.keys"),
+    output: include_str!("generated/glibc_ru_ru.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::None,
+};
+#[cfg(feature = "sa")]
+pub(super) static SA_IN: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_sa_in.keys"),
+    output: include_str!("generated/glibc_sa_in.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::Sanskrit,
 };
 #[cfg(feature = "scn")]
 pub(super) static SCN_IT: RuleTable = RuleTable {
@@ -97,6 +177,14 @@ pub(super) static TK_TM: RuleTable = RuleTable {
     ascii_starts: &[],
     standard: crate::engine::Standard::None,
 };
+#[cfg(feature = "uk")]
+pub(super) static UK_UA: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_uk_ua.keys"),
+    output: include_str!("generated/glibc_uk_ua.values"),
+    sequences: &[],
+    ascii_starts: &[],
+    standard: crate::engine::Standard::Ukrainian2010,
+};
 #[cfg(feature = "uz")]
 pub(super) static UZ_UZ: RuleTable = RuleTable {
     records: include_bytes!("generated/glibc_uz_uz.keys"),
@@ -113,21 +201,13 @@ pub(super) static UZ_UZ_CYRILLIC: RuleTable = RuleTable {
     ascii_starts: &[],
     standard: crate::engine::Standard::None,
 };
-#[cfg(feature = "el")]
-pub(super) static EL_STANDARD: RuleTable = RuleTable {
-    records: include_bytes!("generated/glibc_el_standard.keys"),
-    output: include_str!("generated/glibc_el_standard.values"),
+#[cfg(any(feature = "yue", feature = "zh"))]
+pub(super) static YUE_HK: RuleTable = RuleTable {
+    records: include_bytes!("generated/glibc_yue_hk.keys"),
+    output: include_str!("generated/glibc_yue_hk.values"),
     sequences: &[],
     ascii_starts: &[],
-    standard: crate::engine::Standard::Elot743,
-};
-#[cfg(feature = "uk")]
-pub(super) static UK_STANDARD: RuleTable = RuleTable {
-    records: include_bytes!("generated/glibc_uk_standard.keys"),
-    output: include_str!("generated/glibc_uk_standard.values"),
-    sequences: &[],
-    ascii_starts: &[],
-    standard: crate::engine::Standard::Ukrainian2010,
+    standard: crate::engine::Standard::Cantonese,
 };
 
 use super::TransliterationError;
@@ -161,7 +241,10 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         "be_by@latin" => Err(TransliterationError::LocaleFeatureDisabled("be")),
         "bem" | "bem_zm" => Ok(None),
         "ber" | "ber_dz" | "ber_ma" => Ok(None),
-        "bg" | "bg_bg" => Ok(None),
+        #[cfg(feature = "bg")]
+        "bg" | "bg_bg" => Ok(Some(&BG_BG)),
+        #[cfg(not(feature = "bg"))]
+        "bg" | "bg_bg" => Err(TransliterationError::LocaleFeatureDisabled("bg")),
         "bhb" | "bhb_in" => Ok(None),
         "bho" | "bho_in" | "bho_np" => Ok(None),
         "bi" | "bi_vu" => Ok(None),
@@ -200,14 +283,17 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         "dv" | "dv_mv" => Ok(None),
         "dz" | "dz_bt" => Ok(None),
         #[cfg(feature = "el")]
-        "el" | "el_cy" | "el_gr" | "el_gr@euro" => Ok(Some(&EL_STANDARD)),
+        "el" | "el_cy" | "el_gr" | "el_gr@euro" => Ok(Some(&EL_CY)),
         #[cfg(not(feature = "el"))]
         "el" | "el_cy" | "el_gr" | "el_gr@euro" => Err(TransliterationError::LocaleFeatureDisabled("el")),
         "en" | "en_ag" | "en_au" | "en_bw" | "en_ca" | "en_dk" | "en_gb" | "en_hk" | "en_ie" | "en_ie@euro" | "en_il" | "en_in" | "en_ng" | "en_nz" | "en_ph" | "en_sc" | "en_se" | "en_sg" | "en_us" | "en_za" | "en_zm" | "en_zw" => Ok(None),
         "es" | "es_ar" | "es_bo" | "es_cl" | "es_co" | "es_cr" | "es_cu" | "es_do" | "es_ec" | "es_es" | "es_es@euro" | "es_gt" | "es_hn" | "es_mx" | "es_ni" | "es_pa" | "es_pe" | "es_pr" | "es_py" | "es_sv" | "es_us" | "es_uy" | "es_ve" => Ok(None),
         "et" | "et_ee" => Ok(None),
         "eu" | "eu_es" | "eu_es@euro" => Ok(None),
-        "fa" | "fa_ir" => Ok(None),
+        #[cfg(feature = "fa")]
+        "fa" | "fa_ir" => Ok(Some(&FA_IR)),
+        #[cfg(not(feature = "fa"))]
+        "fa" | "fa_ir" => Err(TransliterationError::LocaleFeatureDisabled("fa")),
         "ff" | "ff_sn" => Ok(None),
         "fi" | "fi_fi" | "fi_fi@euro" => Ok(None),
         "fil" | "fil_ph" => Ok(None),
@@ -244,7 +330,10 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         "hsb" | "hsb_de" => Err(TransliterationError::LocaleFeatureDisabled("hsb")),
         "ht" | "ht_ht" => Ok(None),
         "hu" | "hu_hu" => Ok(None),
-        "hy" | "hy_am" => Ok(None),
+        #[cfg(feature = "hy")]
+        "hy" | "hy_am" => Ok(Some(&HY_AM)),
+        #[cfg(not(feature = "hy"))]
+        "hy" | "hy_am" => Err(TransliterationError::LocaleFeatureDisabled("hy")),
         "ia" | "ia_fr" => Ok(None),
         "id" | "id_id" => Ok(None),
         "ig" | "ig_ng" => Ok(None),
@@ -256,7 +345,10 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         "ja" | "ja_jp" => Ok(Some(&JA_JP)),
         #[cfg(not(feature = "ja"))]
         "ja" | "ja_jp" => Err(TransliterationError::LocaleFeatureDisabled("ja")),
-        "ka" | "ka_ge" => Ok(None),
+        #[cfg(feature = "ka")]
+        "ka" | "ka_ge" => Ok(Some(&KA_GE)),
+        #[cfg(not(feature = "ka"))]
+        "ka" | "ka_ge" => Err(TransliterationError::LocaleFeatureDisabled("ka")),
         "kab" | "kab_dz" => Ok(None),
         "kk" | "kk_kz" => Ok(None),
         #[cfg(feature = "kl")]
@@ -266,7 +358,7 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         "km" | "km_kh" => Ok(None),
         "kn" | "kn_in" => Ok(None),
         #[cfg(feature = "ko")]
-        "ko" | "ko_kr" => Ok(None),
+        "ko" | "ko_kr" => Ok(Some(&KO_KR)),
         #[cfg(not(feature = "ko"))]
         "ko" | "ko_kr" => Err(TransliterationError::LocaleFeatureDisabled("ko")),
         "kok" | "kok_in" => Ok(None),
@@ -300,7 +392,10 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         "mi" | "mi_nz" => Ok(None),
         "miq" | "miq_ni" => Ok(None),
         "mjw" | "mjw_in" => Ok(None),
-        "mk" | "mk_mk" => Ok(None),
+        #[cfg(feature = "mk")]
+        "mk" | "mk_mk" => Ok(Some(&MK_MK)),
+        #[cfg(not(feature = "mk"))]
+        "mk" | "mk_mk" => Err(TransliterationError::LocaleFeatureDisabled("mk")),
         "ml" | "ml_in" => Ok(None),
         #[cfg(feature = "mn")]
         "mn" | "mn_mn" => Ok(Some(&MN_MN)),
@@ -311,7 +406,10 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         "mnw" | "mnw_mm" => Ok(Some(&BE_BY_LATIN)),
         #[cfg(not(feature = "mnw"))]
         "mnw" | "mnw_mm" => Err(TransliterationError::LocaleFeatureDisabled("mnw")),
-        "mr" | "mr_in" => Ok(None),
+        #[cfg(feature = "mr")]
+        "mr" | "mr_in" => Ok(Some(&MR_IN)),
+        #[cfg(not(feature = "mr"))]
+        "mr" | "mr_in" => Err(TransliterationError::LocaleFeatureDisabled("mr")),
         "ms" | "ms_my" => Ok(None),
         "mt" | "mt_mt" => Ok(None),
         #[cfg(feature = "my")]
@@ -361,9 +459,15 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         "raj" | "raj_in" => Ok(None),
         "rif" | "rif_ma" => Ok(None),
         "ro" | "ro_ro" => Ok(None),
-        "ru" | "ru_ru" | "ru_ua" => Ok(None),
+        #[cfg(feature = "ru")]
+        "ru" | "ru_ru" | "ru_ua" => Ok(Some(&RU_RU)),
+        #[cfg(not(feature = "ru"))]
+        "ru" | "ru_ru" | "ru_ua" => Err(TransliterationError::LocaleFeatureDisabled("ru")),
         "rw" | "rw_rw" => Ok(None),
-        "sa" | "sa_in" => Ok(None),
+        #[cfg(feature = "sa")]
+        "sa" | "sa_in" => Ok(Some(&SA_IN)),
+        #[cfg(not(feature = "sa"))]
+        "sa" | "sa_in" => Err(TransliterationError::LocaleFeatureDisabled("sa")),
         "sah" | "sah_ru" => Ok(None),
         "sat" | "sat_in" => Ok(None),
         "sc" | "sc_it" => Ok(None),
@@ -421,7 +525,7 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         #[cfg(not(feature = "ug"))]
         "ug" | "ug_cn" => Err(TransliterationError::LocaleFeatureDisabled("ug")),
         #[cfg(feature = "uk")]
-        "uk" | "uk_ua" => Ok(Some(&UK_STANDARD)),
+        "uk" | "uk_ua" => Ok(Some(&UK_UA)),
         #[cfg(not(feature = "uk"))]
         "uk" | "uk_ua" => Err(TransliterationError::LocaleFeatureDisabled("uk")),
         "unm" | "unm_us" => Ok(None),
@@ -450,10 +554,17 @@ pub(super) fn profile(locale: &str) -> Result<Option<&'static RuleTable>, Transl
         "xh" | "xh_za" => Ok(None),
         "yi" | "yi_us" => Ok(None),
         "yo" | "yo_ng" => Ok(None),
-        "yue" | "yue_hk" => Ok(None),
+        #[cfg(feature = "yue")]
+        "yue" | "yue_hk" => Ok(Some(&YUE_HK)),
+        #[cfg(not(feature = "yue"))]
+        "yue" | "yue_hk" => Err(TransliterationError::LocaleFeatureDisabled("yue")),
         "yuw" | "yuw_pg" => Ok(None),
         "zgh" | "zgh_ma" => Ok(None),
-        "zh" | "zh_cn" | "zh_hk" | "zh_sg" | "zh_tw" => Ok(None),
+        "zh" | "zh_cn" | "zh_sg" | "zh_tw" => Ok(None),
+        #[cfg(feature = "zh")]
+        "zh_hk" => Ok(Some(&YUE_HK)),
+        #[cfg(not(feature = "zh"))]
+        "zh_hk" => Err(TransliterationError::LocaleFeatureDisabled("zh")),
         "zu" | "zu_za" => Ok(None),
         "c" | "posix" | "und" | "i18n" => Ok(None),
         _ => Err(TransliterationError::UnknownLocale),

@@ -18,14 +18,15 @@ exclude = ["/.claude", "/.github", "/AGENTS.md", "/CLAUDE.md", "/benchmarks", "/
 rust-version = "1.81"
 
 [features]
-default = ["all-glibc", "all-scripts"]
+default = ["all-locales", "all-scripts"]
 # BEGIN GENERATED FEATURES
 aa = []
 ab = []
 af = []
 agr = []
 ak = []
-all-glibc = ["az", "be", "ckb", "da", "de", "dsb", "el", "fo", "hak", "hr", "hsb", "ja", "kl", "ko", "lzh", "mfe", "mn", "mnw", "my", "nan", "nb", "nn", "nso", "pa", "ps", "scn", "sr", "sv", "tk", "ug", "uk", "ur", "uz", "wae"]
+all-glibc = ["all-locales"]
+all-locales = ["az", "be", "bg", "ckb", "da", "de", "dsb", "el", "fa", "fo", "hak", "hr", "hsb", "hy", "ja", "ka", "kl", "ko", "lzh", "mfe", "mk", "mn", "mnw", "mr", "my", "nan", "nb", "nn", "nso", "pa", "ps", "ru", "sa", "scn", "sr", "sv", "tk", "ug", "uk", "ur", "uz", "wae", "yue", "zh"]
 all-scripts = ["script-arabic", "script-armenian", "script-cyrillic", "script-ethiopic", "script-georgian", "script-greek", "script-han", "script-hangul", "script-hebrew", "script-indic", "script-kana", "script-latin", "script-other", "script-southeast-asian", "script-symbols"]
 am = ["script-ethiopic"]
 an = []

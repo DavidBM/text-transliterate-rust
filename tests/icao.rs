@@ -1146,7 +1146,7 @@ fn lenient_writes_the_ordinary_spelling_of_other_scripts() {
         ("C", "王", "小明", "WANG<<XIAOMING"),
         ("C", "김", "정은", "GIM<<JEONGEUN"),
         ("C", "राम", "कुमार", "RAM<<KUMAR"),
-        ("C", "محمد", "عبد الله", "MHMD<<BD<LLH"),
+        ("C", "محمد", "عبد الله", "MHMD<<BD<ALLAH"),
     ] {
         assert_eq!(lenient_name(language, primary, secondary), expected);
     }

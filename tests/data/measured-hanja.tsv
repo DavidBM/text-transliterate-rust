@@ -1,0 +1,177 @@
+# Korean names and words in Han characters with their Hangul, and whether
+# src/hanja.rs reads the characters as that Hangul, each taken as one word. tests/korean.rs checks every line.
+#
+# Columns: Hangul, Han characters, source, result.
+#   result  `same`: the reading is the name.
+#           `no reading`: a character has no Korean reading in Unihan.
+#           any other value: the reading that the crate gives instead.
+#
+# Sources:
+#   presidents, prime ministers: English Wikipedia, "List of presidents of
+#       South Korea" and "List of prime ministers of South Korea" (read 1
+#       December 2026): every holder and acting holder of the two offices,
+#       each name once.
+#   한글 맞춤법 §10 to §12: every example with Han characters in the text of
+#       the three clauses and their notes (not in the commentary), from
+#       https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0001.
+#       "exception" marks the examples under "다만".
+이승만	李承晩	presidents and acting presidents	same
+허정	許政	presidents and acting presidents	same
+곽상훈	郭尙勳	presidents and acting presidents	same
+백낙준	白樂濬	presidents and acting presidents	백락준
+윤보선	尹潽善	presidents and acting presidents	same
+박정희	朴正熙	presidents and acting presidents	same
+최규하	崔圭夏	presidents and acting presidents	same
+박충훈	朴忠勳	presidents and acting presidents	same
+전두환	全斗煥	presidents and acting presidents	same
+노태우	盧泰愚	presidents and acting presidents	same
+김영삼	金泳三	presidents and acting presidents	same
+김대중	金大中	presidents and acting presidents	same
+노무현	盧武鉉	presidents and acting presidents	same
+고건	高建	presidents and acting presidents	same
+이명박	李明博	presidents and acting presidents	same
+박근혜	朴槿惠	presidents and acting presidents	same
+황교안	黃敎安	presidents and acting presidents	same
+문재인	文在寅	presidents and acting presidents	same
+윤석열	尹錫悅	presidents and acting presidents	same
+한덕수	韓悳洙	presidents and acting presidents	same
+최상목	崔相穆	presidents and acting presidents	same
+이주호	李周浩	presidents and acting presidents	same
+이재명	李在明	presidents and acting presidents	same
+이범석	李範奭	prime ministers	same
+신성모	申性模	prime ministers	same
+장면	張勉	prime ministers	same
+이윤영	李允榮	prime ministers	same
+장택상	張澤相	prime ministers	same
+백두진	白斗鎭	prime ministers	same
+변영태	卞榮泰	prime ministers	same
+백한성	白汉成	prime ministers	no reading
+장도영	張都暎	prime ministers	same
+송요찬	宋堯讚	prime ministers	same
+김현철	金顯哲	prime ministers	same
+최두선	崔斗善	prime ministers	same
+정일권	丁一權	prime ministers	same
+김종필	金鍾泌	prime ministers	same
+신현확	申鉉碻	prime ministers	same
+이한빈	李漢彬	prime ministers	same
+남덕우	南德祐	prime ministers	same
+유창순	劉彰順	prime ministers	same
+김상협	金相浹	prime ministers	same
+진의종	陳懿鍾	prime ministers	same
+신병현	申秉鉉	prime ministers	same
+노신영	盧信永	prime ministers	same
+이한기	李漢基	prime ministers	same
+김정렬	金貞烈	prime ministers	same
+이현재	李賢宰	prime ministers	same
+강영훈	姜英勛	prime ministers	same
+노재봉	盧在鳳	prime ministers	same
+정원식	鄭元植	prime ministers	same
+현승종	玄勝鍾	prime ministers	same
+황인성	黃寅性	prime ministers	same
+이회창	李會昌	prime ministers	same
+이영덕	李榮徳	prime ministers	same
+이홍구	李洪九	prime ministers	same
+이수성	李壽成	prime ministers	same
+박태준	朴泰俊	prime ministers	same
+이헌재	李憲宰	prime ministers	same
+이한동	李漢東	prime ministers	same
+장상	張裳	prime ministers	same
+전윤철	田允喆	prime ministers	same
+장대환	張大煥	prime ministers	same
+김석수	金碩洙	prime ministers	same
+이해찬	李海瓚	prime ministers	same
+한명숙	韓明淑	prime ministers	same
+권오규	權五奎	prime ministers	same
+한승수	韓昇洙	prime ministers	same
+정운찬	鄭雲燦	prime ministers	same
+윤증현	尹增鉉	prime ministers	same
+김황식	金滉植	prime ministers	same
+정홍원	鄭烘原	prime ministers	same
+이완구	李完九	prime ministers	same
+최경환	崔炅煥	prime ministers	same
+유일호	柳一鎬	prime ministers	same
+이낙연	李洛淵	prime ministers	이락연
+정세균	丁世均	prime ministers	same
+홍남기	洪楠基	prime ministers	same
+김부겸	金富謙	prime ministers	same
+추경호	秋慶鎬	prime ministers	same
+김민석	金民錫	prime ministers	same
+한성숙	韓聖淑	prime ministers	same
+여자	女子	한글 맞춤법 §10, rule	same
+유대	紐帶	한글 맞춤법 §10, rule	same
+연세	年歲	한글 맞춤법 §10, rule	same
+이토	泥土	한글 맞춤법 §10, rule	same
+요소	尿素	한글 맞춤법 §10, rule	same
+익명	匿名	한글 맞춤법 §10, rule	same
+냥	兩	한글 맞춤법 §10, rule, exception	양
+년	年	한글 맞춤법 §10, rule, exception	연
+남녀	男女	한글 맞춤법 §10, note 1	same
+당뇨	糖尿	한글 맞춤법 §10, note 1	same
+결뉴	結紐	한글 맞춤법 §10, note 1	same
+은닉	隱匿	한글 맞춤법 §10, note 1	same
+신여성	新女性	한글 맞춤법 §10, note 2	신녀성
+공염불	空念佛	한글 맞춤법 §10, note 2	공념불
+남존여비	男尊女卑	한글 맞춤법 §10, note 2	남존녀비
+양심	良心	한글 맞춤법 §11, rule	same
+용궁	龍宮	한글 맞춤법 §11, rule	same
+역사	歷史	한글 맞춤법 §11, rule	same
+유행	流行	한글 맞춤법 §11, rule	same
+예의	禮儀	한글 맞춤법 §11, rule	same
+이발	理髮	한글 맞춤법 §11, rule	same
+리	里	한글 맞춤법 §11, rule, exception	이
+리	理	한글 맞춤법 §11, rule, exception	이
+개량	改良	한글 맞춤법 §11, note 1	same
+선량	善良	한글 맞춤법 §11, note 1	same
+수력	水力	한글 맞춤법 §11, note 1	same
+협력	協力	한글 맞춤법 §11, note 1	same
+사례	謝禮	한글 맞춤법 §11, note 1	same
+혼례	婚禮	한글 맞춤법 §11, note 1	same
+와룡	臥龍	한글 맞춤법 §11, note 1	same
+쌍룡	雙龍	한글 맞춤법 §11, note 1	same
+하류	下流	한글 맞춤법 §11, note 1	same
+급류	急流	한글 맞춤법 §11, note 1	same
+도리	道理	한글 맞춤법 §11, note 1	same
+진리	眞理	한글 맞춤법 §11, note 1	same
+나열	羅列	한글 맞춤법 §11, note 1, exception	same
+분열	分裂	한글 맞춤법 §11, note 1, exception	same
+치열	齒列	한글 맞춤법 §11, note 1, exception	same
+선열	先烈	한글 맞춤법 §11, note 1, exception	same
+비열	卑劣	한글 맞춤법 §11, note 1, exception	same
+진열	陳列	한글 맞춤법 §11, note 1, exception	same
+규율	規律	한글 맞춤법 §11, note 1, exception	same
+선율	旋律	한글 맞춤법 §11, note 1, exception	same
+비율	比率	한글 맞춤법 §11, note 1, exception	same
+전율	戰慄	한글 맞춤법 §11, note 1, exception	same
+실패율	失敗率	한글 맞춤법 §11, note 1, exception	same
+백분율	百分率	한글 맞춤법 §11, note 1, exception	same
+신립	申砬	한글 맞춤법 §11, note 2	same
+최린	崔麟	한글 맞춤법 §11, note 2	same
+채륜	蔡倫	한글 맞춤법 §11, note 2	same
+하륜	河崙	한글 맞춤법 §11, note 2	same
+역이용	逆利用	한글 맞춤법 §11, note 4	역리용
+연이율	年利率	한글 맞춤법 §11, note 4	연리율
+열역학	熱力學	한글 맞춤법 §11, note 4	열력학
+해외여행	海外旅行	한글 맞춤법 §11, note 4	해외려행
+육천육백육십육	六千六百六十六	한글 맞춤법 §11, note 5	육천륙백륙십륙
+낙원	樂園	한글 맞춤법 §12, rule	same
+뇌성	雷聲	한글 맞춤법 §12, rule	same
+내일	來日	한글 맞춤법 §12, rule	same
+누각	樓閣	한글 맞춤법 §12, rule	same
+노인	老人	한글 맞춤법 §12, rule	same
+능묘	陵墓	한글 맞춤법 §12, rule	same
+쾌락	快樂	한글 맞춤법 §12, note 1	same
+극락	極樂	한글 맞춤법 §12, note 1	same
+거래	去來	한글 맞춤법 §12, note 1	same
+왕래	往來	한글 맞춤법 §12, note 1	same
+부로	父老	한글 맞춤법 §12, note 1	same
+연로	年老	한글 맞춤법 §12, note 1	same
+지뢰	地雷	한글 맞춤법 §12, note 1	same
+낙뢰	落雷	한글 맞춤법 §12, note 1	same
+고루	高樓	한글 맞춤법 §12, note 1	same
+광한루	廣寒樓	한글 맞춤법 §12, note 1	same
+동구릉	東九陵	한글 맞춤법 §12, note 1	same
+가정란	家庭欄	한글 맞춤법 §12, note 1	same
+내내월	來來月	한글 맞춤법 §12, note 2	내래월
+상노인	上老人	한글 맞춤법 §12, note 2	상로인
+중노동	重勞動	한글 맞춤법 §12, note 2	중로동
+비논리적	非論理的	한글 맞춤법 §12, note 2	비론리적

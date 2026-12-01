@@ -22,6 +22,135 @@ table, and fails when one moves.
 Releases are meant to be rare. Each is published from the commit that its
 tag `vX.Y.Z` names.
 
+## Unreleased
+
+The next release is a major one, 7.0.0: it changes the spelling of text in
+Japanese, Korean, Chinese, Arabic, Persian, Hebrew, Thai, Armenian, and the
+scripts of India, and of several locales. Re-convert stored text in those
+scripts when you upgrade.
+
+Until now the crate spelled these scripts one character at a time, from the
+table of AnyAscii. That is wrong where a character is spelled by its
+neighbours, and it gave `kiyouko` for `きょうこ`, `Bag` for `박`, and `vijy`
+for `विजय`. The rule from this release on: the neutral profile departs from
+AnyAscii where AnyAscii is wrong for every language that writes the script,
+and a locale writes what a reader of its language expects.
+
+### Output
+
+Every change below is in `tests/data/reading-*.tsv` with examples, which
+`tests/reading.rs` checks line by line. `tests/data/anyascii-differences.tsv`
+lists every single character that the neutral profile now spells
+differently from AnyAscii, with the reason.
+
+**In every profile**
+
+| Script | Before | Now | Rule |
+| --- | --- | --- | --- |
+| Japanese kana | `きょうこ` `kiyouko`, `ジョン` `jiyon` | `kyouko`, `jon` | a small `ゃ ゅ ょ` after a kana in `i` |
+| | `ファ` `fua`, `ティ` `tei`, `ヴァ` `vua` | `fa`, `ti`, `va` | a small vowel in the pairs that write foreign sounds |
+| | `がっこう` `gatkou`, `あっ` `at` | `gakkou`, `a` | `っ` doubles the consonant after it, and is not written where none follows |
+| | `ﾔﾏﾀﾞ` `yamata'`, `か` + U+3099 `ka'` | `yamada`, `ga` | a voicing mark changes the kana before it |
+| | `いすゞ` `isu-'`, `こゝろ` `ko-ro` | `isuzu`, `kokoro` | an iteration mark repeats the kana before it |
+| | `ジョン・スミス` `jiyon-sumisu` | `jon sumisu` | the dot between two words is a space |
+| Han | `佐々木` `Zuo-Mu` | `ZuoZuoMu` | `々` repeats the character before it |
+| | `吕` `Lu`, `女` `Nu` (131 characters) | `Lyu`, `Nyu` | Mandarin `lü` and `nü` are written with `yu`, as on a Chinese passport (GB/T 28039-2011). `lüe` and `nüe` stay `Lue` and `Nue`, as the passport rule of 2021 has them |
+| Hangul | `박` `Bag`, `옷` `Os`, `꽃` `Kkoch`, `라` `La` (8,148 of the 11,172 syllables) | `Bak`, `Ot`, `Kkot`, `Ra` | a syllable is spelled as it sounds, by the Revised Romanization: its final consonant as at the end of a word, and an initial `ㄹ` as `r` |
+| | `ᄇ` `ᅡ` `ᆨ` (the letters of `박` in normalization form D) `bag` | `Bak` | letters that make a syllable are read as that syllable |
+| | `ㅇ` *nothing* | `ng` | the letter on its own |
+| Arabic | `فاطمة` `ftmh`, `رضا` `rd` | `fatmah`, `rda` | alif is the long vowel `a`, and a last `ة` is `ah` |
+| | `مُحَمَّد` `muhamad` | `muhammad` | shadda doubles its consonant |
+| | `أحمد` `'hmd`, `إبراهيم` `'brhym` | `ahmd`, `ibrahim` | a hamza at the start of a word is not written, and its seat tells the vowel |
+| | `يوسف` `ywsf` | `yusf` | without vowel marks, `و` and `ي` between consonants are the long vowels `u` and `i` |
+| Hebrew | `בּ` `v`, `כּ` `kh`, `פּ` `f` | `b`, `k`, `p` | the dot that hardens a letter is read |
+| | `שָׁלוֹם` `sahlvom`, `יוֹסֵף` `yvosef` | `shalom`, `yosef` | a letter is read with all of its points, in any order |
+| | `ש` `s`, `דוד כהן` `dvd khhn`, `פרץ` `frts` | `sh`, `dvd k'hn`, `prts` | without points: `ש` is `sh`, and `ב כ פ` at the start of a word are `b k p` |
+| The scripts of India | `विजय` `vijy`, `शर्मा` `srma`, `लक्ष्मी` `lksmi` | `vijay`, `sharma`, `lakshmi` | a consonant carries the vowel `a` unless a sign says otherwise; the letters are those of the Hunterian system |
+| | `राम` `ram`, `कृष्ण` `krsn`, `सिंह` `simh` | `ram`, `krishna`, `singh` | the vowel that is written by no sign is silent at the end of a word, and in some places inside one |
+| | `রবীন্দ্রনাথ` `rbindrnath`, `தமிழ்` `tmil` | `rabindranath`, `tamil` | the same for Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, and Malayalam, each with its own habits |
+| Thai | `เทพ` `ethph`, `ไทย` `aithy`, `โชค` `ochkh` | `thep`, `thai`, `chok` | a vowel that is written in front of its consonant is read after it |
+| | `สมชาย` `smchay`, `ประยุทธ์` `prayuthth`, `สุวรรณ` `suwrrn` | `somchai`, `prayut`, `suwan` | the Royal Thai General System: a consonant is spelled by its place in the syllable, a vowel that is not written is `a` or `o`, and the silencing mark is obeyed. A hyphen stands where the system needs one: `สะอาด` is `sa-at`. Thirty-six word parts of Pali and Sanskrit are read as words, with the vowel that joins them to the next part: `เพชรบุรี` is `phetchaburi` |
+| Armenian | `Արտուր` `Artowr` | `Artur` | `ու` is one vowel |
+
+**In a locale**
+
+| Locale | Before | Now | Source |
+| --- | --- | --- | --- |
+| `ja` | `山田` `ShanTian` | unmapped: `??`, and an error from `try_transliterate` | no rule can tell the reading of a kanji; the neutral profile still gives the Mandarin reading |
+| `ko` | `金敏俊` `JinMinJun`, `李` `Li`, `林` `Lin` | `GimMinJun`, `I`, `Im` | Han characters in their Korean reading (Unihan, kHangul), with the initial sound rule of the Korean orthography. A character without a Korean reading is unmapped |
+| `zh-HK`, `yue` | `陳` `Chen`, `黃` `Huang`, `吳` `Wu` | `Chan`, `Wong`, `Ng` | Han characters in Cantonese (Unihan, kCantonese), as the Hong Kong government spells names. A character without a Cantonese reading is unmapped |
+| `fa` | `رضا` `rd`, `وحيد` `whyd`, `ثامر` `thmr` | `rza`, `vhid`, `samr` | the Arabic script as Persian reads it: `ض ذ ظ` are `z`, `ث` is `s`, `و` is `v` |
+| `ru` | `Наталья` `Natal'ya`, `Подъячев` `Pod'yachev` | `Natalya`, `Podyachev` | no apostrophe for the soft and the hard sign |
+| `bg` | `Христо` `Khristo`, `Щерев` `Shcherev`, `Мария` `Mariya`, `България` `B'lgariya` | `Hristo`, `Shterev`, `Maria`, `Bulgaria` | the Transliteration Act of 2009 |
+| `mk` | `Ѓорѓи` `Gorgi`, `Ќосе` `Kose`, `Христов` `Khristov` | `Gjorgji`, `Kjose`, `Hristov` | the Macedonian orthography of 2017, as in passports |
+| `ka` | `წერეთელი` `ts'ereteli` | `tsereteli` | the national system of romanization without its apostrophes |
+| `hy` | `Երևան` `Erevan`, `Ոսկան` `Oskan`, `Թումանյան` `T'umanyan` | `Yerevan`, `Voskan`, `Tumanyan` | `ye` and `vo` at the start of a word (BGN/PCGN 1981), no apostrophes, and one `r` for `ռ` |
+| `mr`, `sa` | as the neutral profile | `ज्ञ` is `dny` in Marathi; Sanskrit keeps every vowel: `राम` is `rama` | the habits of the language |
+
+The other locales spell these scripts as the neutral profile does. Kazakh
+(`kk`) has no rules of its own: Kazakhstan publishes no table for its
+passports, and its Latin alphabet is not settled.
+
+**`Icao9303`** writes the tables of the standard as before. A lenient
+converter spells a letter that the tables do not have as the locale does,
+so it follows the changes above: `Icao9303::default()` with
+`Strictness::Lenient` gives `KYOUKO` for `きょうこ`, and `KIYOUKO` before.
+
+### Added
+
+- **`NameTransliterator` converts the names of people.** It takes the
+  family name and the given names apart, and gives letters only, with a
+  capital where a reader expects one.
+
+  | Method | Result |
+  | --- | --- |
+  | `NameTransliterator::default()`, `NameTransliterator::new("ko")` | the neutral profile, or the rules of a locale |
+  | `family("წერეთელი")`, `given("きょうこ")` | `Tsereteli`, `Kyouko`: one spelling, or the first letter that has no mapping |
+  | `family("O'Brien-Müller")` | `OBrien-Muller`: what is not a letter is left out, and a hyphen stays |
+  | `family_variants("さとう")` | `Satou`, `Sato`, `Satoh`: every spelling in use, the one of `family` first, at most `MAX_VARIANTS` (256) |
+  | `with_rules(&[("山田", "yamada")])` | your own readings first, for the names that no rule can read |
+
+  What it knows about names:
+
+  | Names | `family` and `given` | Further spellings |
+  | --- | --- | --- |
+  | Japanese in kana | `Satou`, `Nanba` | a long vowel without its second letter or with `h`, and `m` before `b m p`: `Sato`, `Satoh`, `Namba` |
+  | Korean | `Gim`, `Minjun` | the spellings of 164 family names in passports, most common first: `Kim` |
+  | Korean in Han characters, locale `ko` | `金` is `Gim` as a family name and `Geum` in a given name | as above |
+  | Chinese | a family name has its own reading: `曾` is `Zeng`, `尉迟` is `Yuchi` | `Lu` for `Lyu`, and the second reading of the few names that have two |
+  | Chinese, locale `zh-TW` | Wade-Giles as on Taiwan's passports: `Chang`, `Ying-wen` | Hanyu Pinyin: `Zhang`, `Yingwen` |
+  | Chinese, locales `zh-HK` and `yue` | Cantonese, one word per syllable: `Chan`, `Tai Man` | the other spellings in use for a sound: `Dai Man` |
+  | Cyrillic | the spelling of the locale: `Yuliya` | the two of ICAO Doc 9303: `Iuliia` |
+
+- **The Cargo feature `all-locales`** holds the rules of every locale, and
+  is in the default features. It is the feature `all-glibc` under a name
+  that fits: the rules are no longer those of GNU libc alone. `all-glibc`
+  still works.
+
+### Changed
+
+- **More locales have rules of their own**, so more locale names need their
+  Cargo feature in a build without the default features. `Transliterator::new`
+  returns `LocaleFeatureDisabled` there for `bg`, `fa`, `hy`, `ka`, `mk`,
+  `mr`, `ru`, `sa`, `yue`, and `zh-HK`, where it returned the neutral
+  profile before.
+- **A lenient `Icao9303` for `ru`, `bg`, or `mk` needs the Cargo feature of
+  its locale** to convert a letter outside the tables, as the other locales
+  with rules of their own do. Without it, such a letter is an error.
+- **A rule that reads several characters together takes them all.** A
+  custom rule for the second of them does not match then: with a rule for
+  `ょ`, `きょ` is still `kyo`. A custom rule that starts at the first
+  character comes first, as before.
+
+### Sources
+
+The crate now also embeds data from the Unicode Han database (Unihan
+18.0.0): the Korean and Cantonese readings of Han characters, and the
+Mandarin readings with `ü`. `data/source/README.md` has the details. The
+family names of Korea come from counts of passports that the Korean
+government published, and the Hong Kong spellings from names in lists of
+the Hong Kong government. Each module names its sources.
+
 ## 6.1.0 (2026-11-30)
 
 ### Output

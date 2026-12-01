@@ -1,0 +1,181 @@
+# Arabic script read in code, with the output this crate gives.
+# tests/reading.rs checks every line.
+#
+# Columns: locale, input, output, what the line shows.
+#   locale    `-` is the neutral profile, which reads Arabic. `fa` is Persian.
+# "UNGEGN" is the report on the United Nations system that src/arabic.rs
+# names, and "ICAO" is Doc 9303 part 3. Their examples are given here in the
+# letters of this crate: without the marks on the letters, in small letters,
+# and with the article joined to its word.
+-	فاطمة	fatmah	the company's example: alif is the long a, and ta marbuta is ah
+-	رضا	rda	the company's example: alif at the end
+-	مُحَمَّد	muhammad	the company's example: shadda doubles, here after the vowel mark (the order of Unicode)
+-	مُحَمَّد	muhammad	shadda before the vowel mark, as it is typed
+-	أحمد	ahmd	the company's example: hamza on an alif at the start is a
+-	إبراهيم	ibrahim	the company's example: hamza under an alif is i; yeh between consonants is a long i
+-	عائشة	`a'ishah	the company's example: hamza on a yeh after an alif is 'i
+-	عبد الله	`bd allah	the company's example: the word Allah
+-	عبدالله	`bdallah	Allah joined to the word before
+-	يوسف	yusf	the task's example: waw between consonants is a long u
+-	محمد	mhmd	no short vowel is guessed
+-	محمد علي	mhmd `li	names.tsv: a last yeh is a long i
+-	نجيب محفوظ	njib mhfudh	names.tsv
+-	عبد الله بن عبد العزيز	`bd allah bn `bd al`ziz	names.tsv
+-	فيروز	firuz	names.tsv
+-	پروین اعتصامی	prwin a`tsami	names.tsv: Persian text in the neutral profile; the Persian yeh is read as the Arabic one
+-	ابو بكر محمد بن زكريا الرازي	abu bkr mhmd bn zkrya alrazi	ICAO Doc 9303 part 3, B.2.1: its name without marks
+-	هاري الشماع	hari alshma`	ICAO Doc 9303 part 3, B.5.9
+-	سمير	smir	ICAO Doc 9303 part 3, B.5.9
+-	جمال عبد الناصر	jmal `bd alnasr	ICAO Doc 9303 part 3, B.5.9
+-	عبدالعزيز بن متعب	`bdal`ziz bn mt`b	ICAO Doc 9303 part 3, B.5.9
+-	إسماعيل عز الدين	isma`il `z aldin	ICAO Doc 9303 part 3, B.5.9
+-	عباس	`bas	ICAO Doc 9303 part 3: a shadda that is not written doubles nothing
+-	عبّاس	`bbas	ICAO Doc 9303 part 3, note 3: shadda doubles
+-	فضّة	fddah	ICAO Doc 9303 part 3, note 3: shadda and ta marbuta
+-	اَلشَّارِقَة	ashshariqah	UNGEGN note 1, Ash Shāriqah: the l of the article is assimilated
+-	الزَّيْتُون	azzaytun	UNGEGN note 2, Az Zaytūn
+-	الْبَلَد	albalad	UNGEGN note 2, Al Balad: no assimilation before a moon letter
+-	الضِّنِّيَّة	addinniyyah	UNGEGN note 2, Aḏ Ḏinniyyah
+-	جَبَلٌ	jabal	UNGEGN note 3, Jabal: dammatan is not written
+-	شَيْلَة	shaylah	UNGEGN note 4, Shaylah
+-	ذَيْب	dhayb	UNGEGN note 4, Dhayb
+-	مَا	ma	UNGEGN vowels 7: fatha and alif
+-	مَوْ	maw	UNGEGN vowels 2: aw
+-	مَيْ	may	UNGEGN vowels 3: ay
+-	مِي	mi	UNGEGN vowels 9: a long i
+-	مُو	mu	UNGEGN vowels 10: a long u
+-	مَى	ma	UNGEGN vowels 11: alif maqsura
+-	آ	a	UNGEGN vowels 8: alif with madda
+-	مْ	m	UNGEGN vowels 6: sukun
+-	مّ	mm	UNGEGN vowels 12: shadda
+-	فَاطِمَة	fatimah	a name with every mark
+-	خَدِيجَة	khadijah	a name with every mark
+-	عَائِشَة	`a'ishah	the seat of the hamza is not spelled where the vowels are written
+-	يُوسُف	yusuf	waw after damma
+-	حُسَيْن	husayn	yeh after fatha is y
+-	عَلِيّ	`ali	a last yeh with shadda after kasra is a long i
+-	زَكَرِيَّا	zakariyya	yeh with shadda is yy
+-	مُصْطَفَى	mustafa	alif maqsura after fatha
+-	مُوسَى	musa	alif maqsura
+-	هُدًى	hudan	fathatan before alif maqsura
+-	شُكْرًا	shukran	fathatan before its alif
+-	شُكْراً	shukran	fathatan on its alif
+-	مَدِينَةُ	madinatu	ta marbuta with a vowel is t
+-	مَدِينَةٌ	madinah	ta marbuta before a case ending that is not read
+-	مَكَّة	makkah	ta marbuta after a written a
+-	مكة	mkah	ta marbuta after a consonant
+-	حياة	hyah	ta marbuta after an alif
+-	رَحْمٰن	rahman	the dagger alif
+-	عَبْدُ الرَّحْمٰن	`abdu arrahman	the article with an assimilated l
+-	عَبْدُ ٱللَّٰهِ	`abdu allahi	Allah with every mark and an alif wasla
+-	نُور الدِّين	nur addin	the article before a sun letter with shadda
+-	اللَّيْل	allayl	the article before lam
+-	الشمس	alshms	without a shadda the article is al
+-	الله	allah	the word Allah
+-	بالله	ballah	Allah after a joined word
+-	نصرالله	nsrallah	Allah at the end of a name
+-	وليد	wlid	waw at the start of a word
+-	ياسر	yasr	yeh at the start of a word
+-	الوليد	alwlid	waw after the article
+-	اليمن	alymn	yeh after the article
+-	جواد	jwad	waw before an alif
+-	رياض	ryad	yeh before an alif
+-	مروان	mrwan	waw before an alif
+-	مروة	mrwah	waw before a ta marbuta
+-	نادية	nadyah	yeh before a ta marbuta
+-	يحيى	yhya	yeh before an alif maqsura
+-	سلوى	slwa	waw before an alif maqsura
+-	نايف	nayf	yeh after an alif
+-	داود	dawd	waw after an alif
+-	داوود	dawud	two waw: a consonant and a long vowel
+-	عيون	`yun	yeh before waw is a consonant
+-	قوي	qwi	waw before yeh is a consonant
+-	ديوان	diwan	yeh before a waw that leads an alif is a vowel
+-	أيمن	aymn	yeh after a hamza on an alif
+-	أيوب	ayub	yeh after a hamza on an alif, and a long u
+-	إيمان	iman	hamza under an alif and yeh are a long i
+-	إياد	iyad	the yeh after it leads an alif
+-	أبو	abu	a last waw is a long u
+-	علي	`li	a last yeh is a long i
+-	محمود	mhmud	a long u
+-	سعيد	s`id	a long i
+-	كريم	krim	a long i
+-	منصور	mnsur	a long u
+-	هارون	harun	alif and waw
+-	الأمين	alamin	hamza on an alif after the article
+-	الإسلام	alislam	hamza under an alif after the article
+-	سأل	s'l	hamza on an alif inside a word
+-	فؤاد	fu'ad	hamza on a waw: the u comes before
+-	مؤمن	mu'mn	hamza on a waw
+-	رؤوف	r'uf	hamza on a waw before a waw
+-	تفاؤل	tfa'ul	hamza on a waw after an alif
+-	بئر	bi'r	hamza on a yeh: the i comes before
+-	رئيس	r'is	hamza on a yeh before a yeh
+-	فائز	fa'iz	hamza on a yeh after an alif
+-	وائل	wa'il	hamza on a yeh after an alif
+-	إسرائيل	isra'il	hamza on a yeh after an alif, before a yeh
+-	علاء	`la'	a last hamza
+-	أسماء	asma'	a last hamza
+-	مُؤْمِن	mu'min	hamza on a waw with the vowels written
+-	سُؤَال	su'al	hamza on a waw with the vowels written
+-	سُئِلَ	su'ila	hamza on a yeh with the vowels written
+-	قُرْآن	quran	alif with madda inside a word
+-	آمنة	amnah	alif with madda at the start
+-	آمنة	amnah	alif and the combining madda mark
+-	أحمد	ahmd	alif and the combining hamza above (the decomposed form)
+-	إبراهيم	ibrahim	alif and the combining hamza below
+-	مـحـمـد	mhmd	tatweel is not written
+-	عـلـي	`li	tatweel between the letters does not hide the last yeh
+-	مَـا	ma	tatweel between a consonant and its alif
+-	حشّاش	hshshash	a double sh
+-	ٹّ	tt	a letter of Urdu is doubled as any other
+-	پاکستان	pakstan	Urdu in the neutral profile: the table's letters, and alif
+-	کابل	kabl	Pashto and Dari
+-	خان	khan	a family name of South Asia
+-	١٢٣	123	digits are left to the tables
+-	محمد، علي	mhmd, `li	the comma is left to the tables
+fa	رضا	rza	the company's example
+fa	وحيد	vhid	the company's example, with the Arabic yeh
+fa	ثامر	samr	the company's example
+fa	ظريف	zrif	the company's example
+fa	پرویز	prviz	the company's example
+fa	پروین اعتصامی	prvin a'tsami	names.tsv, as Persian
+fa	ذبیح	zbih	zal is z
+fa	ثریا	srya	theh is s; yeh before alif
+fa	فاطمه	fatmeh	a last heh is eh
+fa	کاوه	kaveh	a last heh after a waw that is a consonant
+fa	ژاله	zhaleh	jeh
+fa	چمران	chmran	tcheh
+fa	گلناز	glnaz	gaf
+fa	شاه	shah	heh after alif is h
+fa	کوه	kuh	heh after a long u is h
+fa	مرضیه	mrziyeh	the ending iyeh
+fa	سایه	sayeh	heh after a yeh that is a consonant
+fa	خانه‌ها	khanehha	the non-joiner ends a word and is not written
+fa	سعید	s'id	ain inside a word is '
+fa	علی	li	ain is not written at the start of a word
+fa	شجاع	shja'	ain at the end
+fa	ایران	iran	alif and yeh at the start are a long i
+fa	ایوب	ayub	the yeh leads a waw
+fa	او	u	alif and waw at the start are a long u
+fa	آرش	arsh	alif with madda
+fa	روح‌الله	ruhollah	Allah after the non-joiner
+fa	نصرالله	nsrollah	Allah at the end of a name
+fa	الله	allah	Allah on its own
+fa	رضایی	rzayi	two yeh after an alif
+fa	موسوی	musvi	waw as a vowel and as a consonant
+fa	خمینی	khmini	a long i twice
+fa	قائم	qa'em	UNGEGN Persian note E, Qā'emšahr
+fa	مأمونیه	m'muniyeh	UNGEGN Persian note E, Ma'muniye
+fa	ضیاء	zya'	UNGEGN Persian note E, Ziyā'
+fa	ساوه	saveh	UNGEGN Persian note C, Sāve
+fa	رئیسی	r'isi	hamza on a yeh before a yeh
+fa	مُحَمَّد	mohammad	BGN/PCGN note 5, Moḩammad
+fa	حُسَین	hoseyn	fatha before yeh is ey
+fa	فِردُوس	ferdows	BGN/PCGN table 1, Ferdows
+fa	اِصفَهان	esfahan	BGN/PCGN table 1, Eşfahān
+fa	کِرمانشاه	kermanshah	BGN/PCGN table 2, Kermānshāh
+fa	هَمَدان	hamadan	BGN/PCGN table 2, Hamadān
+fa	خواجه	khvajeh	BGN/PCGN special rule 5, Khvājeh
+fa	سرویس	srvis	a loan word
+fa	علی‌رضا	lirza	the non-joiner inside a name

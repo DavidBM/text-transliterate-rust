@@ -14,6 +14,12 @@
 //!         +----+----+----+----+----+----+----+-----+
 //! cased   | replacement, zero padded    | len | 254 |  len is 2 to 6
 //!         +----+----+----+----+----+----+----+-----+
+//! read    | replacement, zero padded    | m:l | 253 |  module and len
+//!         +----+----+----+----+----+----+----+-----+
+//! plain   | replacement, zero padded    | m:l | 252 |  module and len
+//!         +----+----+----+----+----+----+----+-----+
+//! joining | replacement, zero padded    | m:l | 251 |  module and len
+//!         +----+----+----+----+----+----+----+-----+
 //! ```
 //!
 //! An inline entry is written to the output buffer as one eight-byte store,
@@ -26,6 +32,24 @@
 //! it in capitals where the neighbours are capitals (the `context` module).
 //! Any other replacement that depends on its neighbours has a long entry.
 //!
+//! A read entry is a character that a module of the `reading` module reads
+//! together with its neighbours, such as a Japanese kana. The entry holds
+//! the spelling of the character on its own, which is written where the
+//! module leaves the character to the tables. Its seventh byte has the
+//! number of the module in the high five bits, and the length of the
+//! spelling in the low three: 0 to 6, or 7 for a character that the tables
+//! do not spell.
+//!
+//! A plain entry is such a character whose module writes the entry's
+//! spelling, and reads the character alone, unless the next character has a
+//! joining entry: `か` is `ka` before anything but a small kana or a voicing
+//! mark. The loop writes it like an inline entry after one look at the next
+//! character, and so most Japanese and Arabic text never calls a module.
+//!
+//! A joining entry is a read entry of a character that changes the reading
+//! of the one in front of it: a small kana, a voicing mark, an Arabic vowel
+//! mark.
+//!
 //! The entries of characters below `DIRECT_LIMIT` (U+3100) are found by
 //! position in `PREFIX`. That covers Latin, Greek, Cyrillic, and kana. The
 //! rest are found in two steps: `PAGES` names the block of 64 entries that a
@@ -37,6 +61,7 @@
 //! so that the sink receives a few large writes.
 
 use super::context::{self, Around, Shape};
+use super::reading;
 use super::{glibc, record, RuleTable, Sink, Transliterator, UnmappedCharacter};
 use core::{mem, str};
 
@@ -50,6 +75,15 @@ static UNMAPPED_ENTRY: [u8; 8] = [0, 0, 0, 0, 0, 0, 0, 0xff];
 
 /// The last byte of a cased entry.
 const CASED: u8 = 254;
+
+/// The last byte of a read entry.
+const READ: u8 = 253;
+
+/// The last byte of a plain entry.
+const PLAIN: u8 = 252;
+
+/// The last byte of a joining entry.
+const JOINS: u8 = 251;
 
 /// Returns the entry of one character.
 ///
@@ -89,6 +123,10 @@ pub(super) fn neutral_scalar(scalar: char) -> Option<&'static str> {
     match length {
         0..=7 => str::from_utf8(packed.get(..usize::from(length))?).ok(),
         CASED => str::from_utf8(packed.get(..usize::from(cased_length))?).ok(),
+        READ | PLAIN | JOINS => match usize::from(cased_length & 7) {
+            7 => None,
+            read_length => str::from_utf8(packed.get(..read_length)?).ok(),
+        },
         _ => long_replacement(packed),
     }
 }
@@ -157,23 +195,67 @@ impl Transliterator {
             } else {
                 let mut scalars = text.chars();
                 let Some(scalar) = scalars.next() else { break };
-                let byte_offset = input.len().saturating_sub(text.len());
-                text = scalars.as_str();
                 let packed = packed_scalar(scalar);
                 let [.., length] = *packed;
                 if length <= 7 {
                     buffer.push(packed, usize::from(length))?;
-                } else {
-                    let around = Around {
-                        before: input.get(..byte_offset).unwrap_or_default(),
-                        after: text,
-                    };
-                    self.append_unpacked(scalar, around, &mut buffer)?;
+                    text = scalars.as_str();
+                    continue;
                 }
+                if length == PLAIN {
+                    if let Some(rest) = Self::append_plain(packed, scalars.as_str(), &mut buffer)? {
+                        text = rest;
+                        continue;
+                    }
+                }
+                let before = context::before(input, text);
+                text = if (JOINS..=READ).contains(&length) {
+                    self.append_read(scalar, packed, before, text, &mut buffer)?
+                } else {
+                    self.append_unpacked(scalar, before, text, &mut buffer)?
+                };
             }
         }
         buffer.sink()?;
         Ok(())
+    }
+
+    /// Writes a run of characters with plain entries from their entries,
+    /// without a call to a module. `packed` is the entry of the first, and
+    /// `after` is the text that follows that character.
+    ///
+    /// Returns the text to go on with. `None` says that nothing was
+    /// written: a joining character follows the first, which therefore
+    /// needs its module.
+    ///
+    /// The entry of each next character is looked up once, here, and is the
+    /// entry that the next pass writes.
+    #[inline(always)]
+    fn append_plain<'text, const SIZE: usize, S: Sink>(
+        mut packed: &'static [u8; 8],
+        mut after: &'text str,
+        buffer: &mut AsciiChunk<'_, SIZE, S>,
+    ) -> Result<Option<&'text str>, S::Error> {
+        // The text at the character of `packed`, from the second one on.
+        let mut at = None;
+        // Each pass ends the run or goes on with a shorter `after`.
+        loop {
+            let mut following = after.chars();
+            let next = following.next().map(packed_scalar);
+            if let Some([.., JOINS]) = next {
+                return Ok(at);
+            }
+            let [.., length, _] = *packed;
+            buffer.push(packed, usize::from(length & 7).min(6))?;
+            match next {
+                Some(entry @ [.., PLAIN]) => {
+                    at = Some(after);
+                    packed = entry;
+                    after = following.as_str();
+                }
+                _ => return Ok(Some(after)),
+            }
+        }
     }
 
     /// Continues a run of ASCII after its first eight bytes, and returns the
@@ -203,16 +285,77 @@ impl Transliterator {
         Ok(text)
     }
 
-    /// Writes a character whose entry is not inline: a long replacement, one
-    /// that depends on its neighbours, a candidate, or no mapping at all.
-    /// `around` is the input on both sides of the character.
+    /// Writes a character that a module of the `reading` module reads, and
+    /// perhaps the characters after it that are read with it. `text` starts
+    /// with the character, whose entry is `packed`, and `before` is the
+    /// input up to it. Returns the text after what was read.
+    ///
+    /// Where the module leaves the character to the tables, the entry's own
+    /// spelling is written, like any other entry that is not inline.
     #[inline(never)]
-    fn append_unpacked<const SIZE: usize, S: Sink>(
+    fn append_read<'text, const SIZE: usize, S: Sink>(
         &self,
         scalar: char,
-        around: Around<'_>,
+        packed: &[u8; 8],
+        before: &str,
+        text: &'text str,
         buffer: &mut AsciiChunk<'_, SIZE, S>,
-    ) -> Result<(), S::Error> {
+    ) -> Result<&'text str, S::Error> {
+        // The entry names the module.
+        let [.., module, _] = *packed;
+        let Some(spelled) = reading::read_numbered(module >> 3, before, text) else {
+            // The module leaves the character to the tables, and the entry
+            // holds their spelling. Most such spellings are written as they
+            // are. One that takes its shape from the neighbours goes the
+            // long way, like any other entry that is not inline.
+            let length = usize::from(module & 7);
+            let plain = packed
+                .get(..length)
+                .and_then(|bytes| str::from_utf8(bytes).ok())
+                .filter(|value| length <= 6 && !context::may_depend(value));
+            return match plain {
+                Some(_) => {
+                    buffer.push(packed, length)?;
+                    Ok(text.get(scalar.len_utf8()..).unwrap_or_default())
+                }
+                None => self.append_unpacked(scalar, before, text, buffer),
+            };
+        };
+        if spelled.shape == Shape::Plain {
+            // The letters go into the buffer a word at a time. A spelling
+            // is ASCII, and nearly always shorter than one word.
+            let (words, length) = spelled.spelling.words();
+            let mut written: usize = 0;
+            for word in &words {
+                let count = length.saturating_sub(written).min(8);
+                buffer.push(word, count)?;
+                written = written.saturating_add(count);
+                if written >= length {
+                    break;
+                }
+            }
+        } else {
+            buffer.write(spelled.spelling.letters().as_str(), spelled.shape)?;
+        }
+        Ok(spelled.rest)
+    }
+
+    /// Writes a character whose entry is not inline: a long replacement, one
+    /// that depends on its neighbours, a candidate, or no mapping at all.
+    /// `text` starts with the character and `before` is the input up to it.
+    ///
+    /// Returns the text after what was written for. That is the text after
+    /// the character, or after several characters that were read together.
+    #[inline(never)]
+    fn append_unpacked<'text, const SIZE: usize, S: Sink>(
+        &self,
+        scalar: char,
+        before: &str,
+        text: &'text str,
+        buffer: &mut AsciiChunk<'_, SIZE, S>,
+    ) -> Result<&'text str, S::Error> {
+        let after = text.get(scalar.len_utf8()..).unwrap_or_default();
+        let around = Around { before, after };
         let packed = packed_scalar(scalar);
         if let [.., length, CASED] = *packed {
             // The entry holds the title-case form, which is also the form
@@ -222,26 +365,33 @@ impl Transliterator {
             if around.case() == Shape::Upper {
                 word.make_ascii_uppercase();
             }
-            return buffer.push(&word, usize::from(length));
+            buffer.push(&word, usize::from(length))?;
+            return Ok(after);
         }
-        if let Some(value) = long_replacement(packed) {
-            let shape = self.shape(scalar, value, around);
-            // A short replacement goes into the buffer like an inline one,
-            // so capitals in a row do not each cost a write to the sink.
-            return match context::word(value, shape) {
-                Some((word, length)) => buffer.push(&word, length),
-                None => context::write(value, shape, buffer.sink()?),
-            };
+        if let Some(value) = neutral_scalar(scalar) {
+            buffer.write(value, self.shape(scalar, value, around))?;
+            return Ok(after);
         }
         let output = buffer.sink()?;
         if !self.append_candidate(scalar, output)? {
-            output.unmapped(UnmappedCharacter {
-                character: scalar,
-                byte_offset: around.before.len(),
-            })?;
-            self.write_unmapped(output)?;
+            self.append_unmapped(scalar, before, output)?;
         }
-        Ok(())
+        Ok(after)
+    }
+
+    /// Reports `scalar`, which comes after `before`, as a character without
+    /// a mapping, and writes the fallback for it.
+    fn append_unmapped<S: Sink>(
+        &self,
+        scalar: char,
+        before: &str,
+        output: &mut S,
+    ) -> Result<(), S::Error> {
+        output.unmapped(UnmappedCharacter {
+            character: scalar,
+            byte_offset: before.len(),
+        })?;
+        self.write_unmapped(output)
     }
 }
 
@@ -301,6 +451,17 @@ impl<'a, const SIZE: usize, S: Sink> AsciiChunk<'a, SIZE, S> {
             }
             // Only an array smaller than one word gets here.
             None => write_ascii(self.output, word.get(..length).unwrap_or_default()),
+        }
+    }
+
+    /// Appends an ASCII `replacement` in `shape`.
+    ///
+    /// A short one goes into the buffer like an inline entry, so that
+    /// capitals in a row do not each cost a write to the sink.
+    fn write(&mut self, replacement: &str, shape: Shape) -> Result<(), S::Error> {
+        match context::word(replacement, shape) {
+            Some((word, length)) => self.push(&word, length),
+            None => context::write(replacement, shape, self.sink()?),
         }
     }
 

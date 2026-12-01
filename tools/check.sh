@@ -23,7 +23,7 @@ FEATURES=(
     "--no-default-features --features el"
     "--no-default-features --features uk"
     "--no-default-features --features all-scripts"
-    "--no-default-features --features all-glibc"
+    "--no-default-features --features all-locales"
 )
 
 quiet cargo fmt --check; report $? "format"
@@ -62,7 +62,7 @@ if quiet cargo "+$msrv" --version; then
         CARGO_TARGET_DIR=target/msrv quiet cargo "+$msrv" check --lib $features
         report $? "Rust $msrv builds [$features]"
     done
-    CARGO_TARGET_DIR=target/msrv quiet cargo "+$msrv" test --test snapshot --test anyascii --test context --test greek --test icao --test icao_modes
+    CARGO_TARGET_DIR=target/msrv quiet cargo "+$msrv" test --test snapshot --test anyascii --test context --test greek --test icao --test icao_modes --test reading --test name --test measured
     report $? "Rust $msrv gives the same output"
 else
     report 1 "Rust $msrv (run: rustup toolchain install $msrv --profile minimal)"
@@ -80,6 +80,10 @@ quiet python3 -B tools/generate.py
 after="$(cat Cargo.toml src/generated_*.rs src/generated/* tests/data/* | sha256sum)"
 [ "$before" = "$after" ]; report $? "generated files are up to date"
 
+# The Wade-Giles table in src/wade_giles.rs is the one that its script
+# derives, and agrees with the table of Taiwan's Bureau of Consular Affairs.
+quiet python3 -B tools/wade_giles.py; report $? "the Wade-Giles table matches its source"
+
 # A release build of the proof links only if no panic is reachable.
 PROOFS=(
     ""
@@ -87,7 +91,7 @@ PROOFS=(
     "--no-default-features --features text-transliterate/de"
     "--no-default-features --features text-transliterate/ru"
     "--no-default-features --features text-transliterate/all-scripts"
-    "--no-default-features --features text-transliterate/all-glibc"
+    "--no-default-features --features text-transliterate/all-locales"
 )
 for features in "${PROOFS[@]}"; do
     # shellcheck disable=SC2086

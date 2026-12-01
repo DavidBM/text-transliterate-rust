@@ -1,7 +1,8 @@
 //! Tests of the packed table and the fast loop. The compact script tables
 //! serve as the reference for every character.
 
-use super::super::{compact_supplemental, Strict, Unmapped};
+use super::super::reading::Reading;
+use super::super::{compact_supplemental, Standard, Strict, Unmapped};
 use super::*;
 
 use alloc::{boxed::Box, format, string::String, vec};
@@ -51,7 +52,7 @@ impl Random {
     /// three, and four bytes, deletions, long replacements, characters
     /// without a mapping, and replacements that depend on their neighbours.
     fn text(&mut self, pieces: usize) -> String {
-        const OTHER: [&str; 22] = [
+        const OTHER: [&str; 30] = [
             "Æ",
             "Щ",
             "ЩУКА",
@@ -74,6 +75,15 @@ impl Random {
             "\u{e000}",
             "…",
             "한글",
+            // Characters that are read together (the `reading` module).
+            "きょ",
+            "ッ",
+            "ジ",
+            "ﾊﾟ",
+            "\u{3099}",
+            "ゞ",
+            "々",
+            "ァ",
         ];
         const RUNS: [usize; 16] = [0, 1, 2, 7, 8, 9, 15, 16, 17, 31, 32, 33, 63, 64, 65, 200];
         let mut text = String::new();
@@ -298,6 +308,16 @@ fn packed_tables_have_valid_pages_and_ascii_replacements() {
             assert!(entry[..cased].is_ascii() && entry[0].is_ascii_uppercase());
             // The title-case form: no capital after the first letter.
             assert!(!entry[1..cased].iter().any(u8::is_ascii_uppercase));
+        } else if length == 253 || length == 251 {
+            // A length of 7 is a character that the tables do not spell.
+            let read = usize::from(entry[6] & 7);
+            assert!(entry[..read.min(6)].is_ascii());
+            assert!((1..=8).contains(&(entry[6] >> 3)));
+        } else if length == 252 {
+            let plain = usize::from(entry[6] & 7);
+            assert!(plain <= 6);
+            assert!(entry[..plain].is_ascii());
+            assert!((1..=8).contains(&(entry[6] >> 3)));
         } else {
             assert!(length <= 7);
             assert!(entry[..length].is_ascii());
@@ -319,6 +339,10 @@ fn an_entry_is_long_exactly_when_it_is_too_long_or_depends_on_its_neighbours() {
         };
         let kind = context::kind(scalar, value);
         dependent += usize::from(kind.is_some());
+        // A character that is read in code has its own kind of entry.
+        if (251..=253).contains(&entry[7]) {
+            continue;
+        }
         assert_eq!(
             entry[7] > 7,
             value.len() > 7 || kind.is_some(),
@@ -350,5 +374,170 @@ fn packed_lookup_matches_compact_tables_for_every_scalar() {
             script,
             "script mapping for {scalar:?}"
         );
+    }
+}
+
+/// The fast loop goes to a module of the `reading` module for a character
+/// with a read entry. The generator therefore has to give one to every
+/// character that a module reads, and to no other.
+#[test]
+fn an_entry_is_a_read_entry_exactly_when_a_module_reads_the_character() {
+    let mut read = 0;
+    for scalar in (0..=0x10ffff).filter_map(char::from_u32) {
+        let reads = reading::reads(Standard::None, scalar);
+        read += usize::from(reads);
+        let kind = packed_scalar(scalar)[7];
+        assert_eq!((251..=253).contains(&kind), reads, "{scalar:?}");
+        // The entry names the module that reads the character.
+        if reads {
+            assert_eq!(
+                packed_scalar(scalar)[6] >> 3,
+                reading::number(scalar),
+                "{scalar:?}"
+            );
+        }
+    }
+    assert!(read > 200, "only {read} characters are read in code");
+}
+
+/// A module spells a character on its own as the tables do, so that the two
+/// ways to ask for a character's spelling agree.
+#[test]
+fn a_module_spells_a_character_on_its_own_as_the_tables_do() {
+    for scalar in (0..=0x10ffff).filter_map(char::from_u32) {
+        if !reading::reads(Standard::None, scalar) {
+            continue;
+        }
+        let text = String::from(scalar);
+        match reading::read(Standard::None, "", &text) {
+            Reading::Spelled(spelled) => {
+                assert_eq!(spelled.rest, "", "{scalar:?}");
+                assert_eq!(
+                    Some(spelled.spelling.letters().as_str()),
+                    neutral_scalar(scalar),
+                    "{scalar:?}"
+                );
+            }
+            Reading::Table => {}
+            Reading::Unmapped => panic!("{scalar:?} is unmapped in the neutral profile"),
+        }
+    }
+}
+
+/// A small generator of numbers, the same on every run.
+fn numbers(seed: u64) -> impl FnMut(usize) -> usize {
+    let mut state = seed;
+    move |limit| {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        (state % limit as u64) as usize
+    }
+}
+
+/// The characters with a read entry or a plain entry, and a few others that
+/// stand between them in real text.
+fn read_characters() -> alloc::vec::Vec<char> {
+    let mut characters: alloc::vec::Vec<char> = (0x80..=0x10ffff)
+        .filter_map(char::from_u32)
+        .filter(|scalar| (251..=253).contains(&packed_scalar(*scalar)[7]))
+        .collect();
+    characters.extend([
+        ' ', 'a', 'B', '\'', '-', '1', '\u{200c}', '\u{200d}', 'é', '你',
+    ]);
+    characters
+}
+
+/// The fast loop writes a plain entry without a call to the module of the
+/// character, when the next character has no joining entry. That is only right
+/// if the module would write the same, and read the character alone,
+/// whatever stands around it. The generator's list `PLAIN` claims so for
+/// each of these characters, and this test tries every one of them with
+/// every next character and many surroundings.
+#[test]
+fn a_plain_character_is_spelled_by_the_tables_in_every_surrounding() {
+    let all = read_characters();
+    let mut below = numbers(0x9e37_79b9_7f4a_7c15);
+    let mut plain = 0;
+    for &scalar in all
+        .iter()
+        .filter(|scalar| packed_scalar(**scalar)[7] == 252)
+    {
+        plain += 1;
+        let expected = neutral_scalar(scalar).unwrap();
+        // The characters of the same script, which are the ones that its
+        // module looks at, and the others of the list.
+        let near = |other: &char| {
+            (*other as u32).abs_diff(scalar as u32) < 0x200
+                || !reading::reads(Standard::None, *other)
+        };
+        let neighbours: alloc::vec::Vec<char> = all.iter().copied().filter(near).collect();
+        let nexts = neighbours
+            .iter()
+            .copied()
+            .filter(|next| packed_scalar(*next)[7] != 251)
+            .map(Some)
+            .chain([None]);
+        for next in nexts {
+            for _ in 0..12 {
+                let mut text = String::new();
+                for _ in 0..below(4) {
+                    text.push(neighbours[below(neighbours.len())]);
+                }
+                let before = text.len();
+                text.push(scalar);
+                let after = text.len();
+                if let Some(next) = next {
+                    text.push(next);
+                    for _ in 0..below(4) {
+                        text.push(neighbours[below(neighbours.len())]);
+                    }
+                }
+                match reading::read(Standard::None, &text[..before], &text[before..]) {
+                    Reading::Table => {}
+                    Reading::Spelled(spelled) => {
+                        assert_eq!(spelled.rest, &text[after..], "{text:?} at {before}");
+                        assert_eq!(
+                            spelled.spelling.letters().as_str(),
+                            expected,
+                            "{text:?} at {before}"
+                        );
+                        assert_eq!(spelled.shape, Shape::Plain, "{text:?} at {before}");
+                    }
+                    Reading::Unmapped => panic!("{text:?} at {before} is unmapped"),
+                }
+            }
+        }
+    }
+    assert!(plain > 300, "only {plain} characters have a plain entry");
+}
+
+/// The two loops agree on text made of the characters that are read in
+/// code, in any order. The fast loop takes its own way for a plain entry,
+/// and the general loop asks the module every time.
+#[test]
+fn the_fast_loop_matches_the_general_loop_on_characters_read_in_code() {
+    let all = read_characters();
+    let mut below = numbers(0x2545_f491_4f6c_dd1d);
+    let engine = Transliterator::default();
+    for round in 0..400_000 {
+        // Half of the texts stay within one script, where the rules meet.
+        let centre = all[below(all.len())];
+        let mut text = String::new();
+        for _ in 0..1 + below(7) {
+            let mut scalar = all[below(all.len())];
+            if round % 2 == 0 {
+                for _ in 0..20 {
+                    if (scalar as u32).abs_diff(centre as u32) < 0x100 || scalar.is_ascii() {
+                        break;
+                    }
+                    scalar = all[below(all.len())];
+                }
+            }
+            text.push(scalar);
+        }
+        let mut expected = String::new();
+        let Ok(()) = general(&engine, &text, &mut expected);
+        assert_eq!(engine.transliterate(&text), expected, "{text:?}");
     }
 }

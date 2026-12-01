@@ -1,0 +1,1091 @@
+# Thai names and words with the RTGS spelling that an article of the English
+# Wikipedia gives for them, for names that the module was not fitted to.
+# tests/measure_thai.rs counts how many the module spells as listed. Case,
+# spaces, and hyphens are not compared.
+#
+# Source: every article of the English Wikipedia that uses the template
+# {{RTGS}} (2,774 articles, read 2026-12-01 through the MediaWiki API,
+# generator=embeddedin, geititle=Template:RTGS). A line is the Thai text of a
+# {{langx|th|...}} template and the text of the {{RTGS|...}} template that
+# follows it, in the first section of an article that is not about a person.
+# Left out: text with other characters than Thai letters and spaces, and every
+# name that measured-thai.tsv, measured-thai-tambon.tsv, or reading-thai.tsv
+# holds. The names of people of the same articles are in
+# measured-thai-people.tsv.
+#
+# These spellings are the editors', not an official list. Some are wrong, some
+# are not RTGS, and some lines pair a Thai name with a different one.
+# Nobody read this file to choose the word parts of the module. It was
+# measured after the list was written.
+#
+# Columns: Thai text, RTGS spelling, kind.
+#   name  every word of the spelling starts with a capital
+#   word  the others: common nouns, phrases, titles of works
+กฎมณเฑียรบาล	kot monthianban	word
+กบฏพระยาทรงสุรเดช	Kabot Phraya Songsuradet	name
+กบฏมักกะสัน	kabot makkasan	word
+กรมท่าอากาศยาน	krok tha akatsayan	word
+กรมประมง	krom pramong	word
+กรมป่าไม้	Krom Pa Mai	name
+กรมราชทัณฑ์	krom ratchathan	word
+กรมศิลปากร	Krom Sinlapakon	name
+กรมโขลน	Kromma Khlon	name
+กระทรวงกลาโหม	Krasuang Kalahom	name
+กระทรวงการคลัง	Krasuang Kan Khlang	name
+กระทรวงการต่างประเทศ	Krasuang Kan Tang Prathet	name
+กระทรวงการท่องเที่ยวและกีฬา	Krasuang Kan Thongthiao Lae Kila	name
+กระทรวงการพัฒนาสังคมและความมั่นคงของมนุษย์	Krasuang Kan Phatthana Sangkhom Lae Khwam Mankhong Khong Manut	name
+กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม	Krasuang Kan Udommasueksa Witthayasat Wichai Lae Nawattakam	name
+กระทรวงคมนาคม	Krasuang Khamanakhom	name
+กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม	Krasuang Dichithan Phuea Setthakit Lae Sangkhom	name
+กระทรวงทรัพยากรธรรมชาติและสิ่งแวดล้อม	Krasuang Sapphayakon Thammachat Lae Sing Waetlom	name
+กระทรวงพลังงาน	Krasuang Phalangngan	name
+กระทรวงพาณิชย์	Krasuang Phanit	name
+กระทรวงมหาดไทย	Krasuang Mahatthai	name
+กระทรวงมุรธาธร	Krasuang Murathathon	name
+กระทรวงยุติธรรม	Krasuang Yutti Tham	name
+กระทรวงวัฒนธรรม	Krasuang Watthanatham	name
+กระทรวงวิทยาศาสตร์และเทคโนโลยี	krasuang witthaya sat lae theknoloyi	word
+กระทรวงศึกษาธิการ	Krasuang Sueksathikan	name
+กระทรวงสาธารณสุข	Krasuang Satharanasuk	name
+กระทรวงอุตสาหกรรม	Krasuang Utsahakam	name
+กระทรวงเกษตรและสหกรณ์	Krasuang Kaset Lae Sahakon	name
+กระทรวงแรงงาน	Krasuang Raengngan	name
+กระเจียวบัว	krachiao bua	word
+กระเบนราหู	Kraben Rahu	name
+กระโห้	kraho	word
+กฤษดา กฤตยากีรณ	Kritsada Krittayakirana	name
+กฤษดาพาราไดซ์	Kritsada Pharadai	name
+กลรักรุ่นพี่	Kon Rak Run Phi	name
+กลีบลำดวน	klip lamduan	word
+กว๊านพะเยา	Kwan Phayao	name
+กองทัพบกไทย	kong thap bok thai	word
+กองทัพพายัพ	Kong Thap Phayap	name
+กองทัพหลวง	Kong Thap Luang	name
+กองทัพอากาศไทย	Kong Thap Akat Thai	name
+กองทัพเรือไทย	kong thap ruea thai	word
+กองทัพไทย	Kong Thap Thai	name
+กองอำนวยการรักษาความมั่นคงภายในราชอาณาจักร	kong amnuaikan raksa khwam mankhong phainai ratcha-anachak	word
+กะมัน	kaman	word
+กะหรี่ปั๊บ	karipap	word
+กะเทย	kathoei	word
+กัณฑรีย์ บุญประกอบ	Kansi Bunprakop	name
+กัลยาณิวัฒนา	Kanlayaniwatthana	name
+กางเกงช้าง	kangkeng chang	word
+กางเกงเล	kangkeng le	word
+การท่าเรือแห่งประเทศไทย	Kan Tha Ruea Haeng Prathet Thai	name
+การบุกครองไทยของญี่ปุ่น	Kan Buk Khrong Thai Khong Yipun	name
+การประปานครหลวง	kan prapa nakhon luang	word
+การิน ปริศนาคดีอาถรรพ์	Karin Pritsana Khadi Athan	name
+การไฟฟ้ากรุงเทพฯ	Kan Faifa Krungthep	name
+การไฟฟ้าส่วนภูมิภาค	Kan Faifa Suan Phumiphak	name
+กาเหว่าที่บางเพลง	Ka Wao Thi Bang Phleng	name
+กำลังเสือโคร่ง	kamlang suea khrong	word
+กิตติคุณ สดประเสริฐ	Kittikhun Sotprasoet	name
+กิ้งก่ากายสิทธิ์	Kingka Kai Sit	name
+กี่หมื่นฟ้า	Gi Muen Fa	name
+กี่เพ้า	Ki-phao	name
+ก้านกล้วย	Kan Kluai	name
+ก้าวไปข้างหน้าไม่หยุดยั้ง	Kaopai Khangna Mai Yutyang	name
+ก๋วยเตี๋ยวเรือ	kuaitiao ruea	word
+ขนมจาก	khanom chak	word
+ขนมโตเกียว	khanom tokiao	word
+ขมิ้นโคก	khamin khok	word
+ของขวัญเพื่อคนที่คุณเกลียด	Khongkhwan Phuea Khon Thi Khun Kliat	name
+ขั้วฟ้าของผม	Khuafah Khong Phom	name
+ขายหัวเราะ	Khai Hua Ro	name
+ขาวมณี	Khao Mani	name
+ขี่ม้าก้านกล้วย	khi ma kan kluai	word
+ข่าวสด	Khao Sot	name
+ข้าวผัด	khao phat	word
+ข้าวผัดอเมริกัน	khao phat amerikan	word
+คณะกรรมการการเลือกตั้ง	Khana Kammakan Kan Lueaktang	name
+คณะกรรมการสิทธิมนุษยชนแห่งชาติ	Khana Kammakan Sitthi Manutsayachon Haeng Chat	name
+คณะนิติศาสตร์ มหาวิทยาลัยธรรมศาสตร์	Khana Nitisat Mahawitthayalai Thammasat	name
+คณะมนตรีความมั่นคงแห่งชาติ	Khana Montri Khwam Man Khong Haeng Chat	name
+คณะรักษาความสงบแห่งชาติ	khana raksa khwam sangop haeng chat	word
+คณะลูกเสือแห่งชาติ	Khana Luk Suea Haeng Chat	name
+คตินิยมเชื้อชาติ	khotti-niyom chuea chat	word
+คน ผี ปีศาจ	Khon Phi Pisat	name
+คนอวดผี	Khon Uat Phi	name
+คนอีสาน	Khon Isan	name
+คนเลี้ยงช้าง	Khon liang chang	word
+คมแฝก	Khom Faek	name
+ครั้งเดียวก็เกินพอ	Khrang Diao Ko Koen Pho	name
+คลองพระโขนง	Khlong Phra Khanong	name
+คลองพิทยาลงกรณ์	Khlong Phitthaya Longkhon	name
+คลองรังสิต	khlong rangsit	word
+ความจำสั้น แต่รักฉันยาว	Khwam Cham San Tae Rak Chan Yao	name
+ความลับในบทเพลงที่บรรเลงไม่รู้จบ	Khwam Lap Nai Botphleng Thi Banleng Mai Ru Jop	name
+คำเมือง	kham mueang	word
+คิดถึงวิทยา	Khit Thueng Witthaya	name
+คืนของฉันฝันของเธอ	Khuen Khong Chan Fan Khong Thoe	name
+คือเรารักกัน	Khue Rao Rak Kan	name
+คุณยายวรนาฏ	Khun Yai Woranat	name
+คุณแฟนบ้านนอก	Khun Faen Ban Nok	name
+งูเก็งกอง	Ngu-kengkong	name
+จตุรมิตรสามัคคี	Chaturamit Samakkhi	name
+จอมทัพไทย	Chom Thap Thai	name
+จอมเทียน	Chom Thian	name
+จักรพันธ์	Chakkraphan	name
+จักรี	Chakkri	name
+จังหวัดบุรีรัมย์	Changwat Buri Ram	name
+จัดการงานนอกสั่ง	chat kan ngan nok sang	word
+จารึกครหิ	kharahi	word
+จาฤกรติชา	Charuek Raticha	name
+จำเลยจุ๊บ	Cham Loei Chup	name
+จิรภัทรจะเป็นเด็กดี	Chiraphat Cha Pen Dek Di	name
+จิรายุ	Chirayu	name
+จิรายุ นพวงศ์	Chirayu Nopphawong	name
+จีนฮ่อ	Chin Ho	name
+จุดจีบสายมู	Chut Chip Sai Mu	name
+จุนใจไอดาว	Chunchai Aidao	name
+จุลศักราช	Chunlasakkarat	name
+จุฬาลงกรณ์มหาวิทยาลัย	Chulalongkon Mahawitthayalai	name
+จ่าเฉย	Cha Choei	name
+ฉลาด วรฉัตร	Chalat Worachat	name
+ชมรมวิจารณ์บันเทิง	Chomrom Wichan Banthoeng	name
+ชลูด นิ่มเสมอ	Chalut Nimsamoe	name
+ชามแกง	Chamkaeng	name
+ชาไทย	cha thai	word
+ชินกาลมาลีปกรณ์	Chinnakanmalipakon	name
+ชุดไทย	Chut Thai	name
+ซอยคาวบอย	Soi Khaoboi	name
+ซอยอาหรับ	Soi Arap	name
+ซักอบร้ายนายสะอาด	Sak Op Rai Nai Sa-at	name
+ซิวแก้ว	siu kaew	word
+ซิ่น	sin	word
+ฐานทัพเรือพังงา	Than Thap Ruea Phang-nga	name
+ฐิตินันท์ พงษ์สุทธิรักษ์	Thitinan Phongsutthirak	name
+ณ จัมปาศักดิ์	Na Champasak	name
+ณัชชา พันธุ์เจริญ	Natcha Phancharoen	name
+ณัฐชา ทวีแสงสกุลไทย	Natcha Thawisaengsakunthai	name
+ณิรัฐชา ตังติสานนท์	Niratcha Tangtisanon	name
+ดวงใจอัคนี	Duang Chai Akkhani	name
+ดวงใจเทวพรหม	Duangjai Thewaphrom	name
+ดับแสงรวี	Dap Saengrawi	name
+ดั่งแสงที่หายไป	Dang Saeng Thi Hai Pai	name
+ดาวพระศุกร์	Dao Phra Suk	name
+ด่านเจดีย์สามองค์	Dan Chedi Sam Ong	name
+ด้วงกับเธอ	Duang Kap Thoe	name
+ด้วยรักและหักหลัง	Duai Rak Lae Haklang	name
+ด้ายแดง	Dai daeng	word
+ตกอยู่ในสถานะติ่งแฟน	Tok Yu Nai Sathana Ting Faen	name
+ตรอกวิสูตร	Trok Wisut	name
+ตรอกเฟื่องทอง	Trok Fueang Thong	name
+ตลาดคลองเตย	Talat Khlong Toei	name
+ตลาดตรอกหม้อ	Talat Trok Mo	name
+ตลาดท่าเตียน	Talat Tha Tian	name
+ตลาดธนบุรี	Talat Thon Buri	name
+ตลาดน้ำดำเนินสะดวก	Talat Nam Damnoen Saduak	name
+ตลาดน้ำท่าคา	Talat Nam Tha Kha	name
+ตลาดน้ำอัมพวา	Talat Nam Amphawa	name
+ตลาดบางแค	Talat Bang Khae	name
+ตลาดร่มหุบ	Talat Rom Hup	name
+ตลาดวังหลัง	Talat Wang Lang	name
+ตลาดหลักทรัพย์แห่งประเทศไทย	Talard Lagsap Haeng Prathet Thai	name
+ตลาดเทศา	Talat Thesa	name
+ตลาดโบ๊เบ๊	Talat Bobe	name
+ตะวันตัดบูรพา	Tawan Tat Burapha	name
+ตักบาตรเทโว	Tak Bat Thewo	name
+ตามไปดู	Tam Pai Du	name
+ตำนานสมเด็จพระนเรศวรมหาราช	Tamnan Somdet Phra Naresuan Maha Rat	name
+ตำนานสมเด็จพระนเรศวรมหาราช เดอะซีรีส์	Tamnan Somdet Phra Naresuan Maharat The Series	name
+ตำราแมว	Tamra Maeo	name
+ตำหนักปลายเนิน	Tamnak Plai Noen	name
+ตึกช้าง	tuek chang	word
+ต้นส้มบ้านเขา แต่ผลส้มหล่นมาบ้านเราตลอดเลย	Ton Som Ban Khao Tae Phon Som Lon Ma Ban Rao Talot Loei	name
+ต้นหนชลธี	Tonhon Chonlathi	name
+ต้มยำ	tom yam	word
+ต้มยำกุ้ง	tom yam kung	word
+ถนนกำแพงเพชร	Thanon Kamphaeng Phet	name
+ถนนจันทน์	Thanon Chan	name
+ถนนดินสอ	Thanon Dinso	name
+ถนนตะนาว	Thanon Tanao	name
+ถนนตีทอง	Thanon Ti Thong	name
+ถนนทรงวาด	Thanon Song Wat	name
+ถนนนราธิวาสราชนครินทร์	Thanon Narathiwat Ratchanakharin	name
+ถนนบรมราชชนนี	Thanon Borommaratchachonnani	name
+ถนนประชาชื่น	Thanon Pracha Chuen	name
+ถนนประชาธิปก	Thanon Prachathipok	name
+ถนนประดิพัทธ์	Thanon Pradiphat	name
+ถนนประเสริฐมนูกิจ	Thanon Prasert Manukit	name
+ถนนผดุงด้าว	Thanon Phadung Dao	name
+ถนนพระสุเมรุ	Thanon Phra Sumen	name
+ถนนพระอาทิตย์	Thanon Phra Athit	name
+ถนนพหลโยธิน	Thanon Phahon Yothin	name
+ถนนมหรรณพ	Thanon Mahannop	name
+ถนนมหาราช	Thanon Maha Rat	name
+ถนนมิตรภาพ	Thanon Mittraphap	name
+ถนนมไหสวรรย์	Thanon Mahai Sawan	name
+ถนนราชดำริ	Thanon Ratchadamri	name
+ถนนราชดำเนิน	Thanon Ratchadamnoen	name
+ถนนราชวงศ์	Thanon Ratchawong	name
+ถนนราชวิถี	Thanon Ratchawithi	name
+ถนนรามบุตรี	Thanon Ram Buttri	name
+ถนนลาดพร้าว	Thanon Lat Phrao	name
+ถนนลาดหญ้า	Thanon Lat Ya	name
+ถนนวรจักร	Thanon Worachak	name
+ถนนวังประจัน	Thanon Wang Prachan	name
+ถนนวิทยุ	Thanon Witthayu	name
+ถนนวิภาวดีรังสิต	Thanon Wiphawadi Rangsit	name
+ถนนศรีนครินทร์	Thanon Si Nakharin	name
+ถนนศรีอยุธยา	Thanon Si Ayutthaya	name
+ถนนสนามไชย	Thanon Sanam Chai	name
+ถนนสาทร	Thanon Sathon	name
+ถนนสุขุมวิท	Thanon Sukhumwit	name
+ถนนสุรนารายณ์	Thanon Suranarai	name
+ถนนหลวง	Thanon Luang	name
+ถนนหลานหลวง	Thanon Lan Luang	name
+ถนนอัษฎางค์	Thanon Atsadang	name
+ถนนอุณากรรณ	Thanon Unakan	name
+ถนนอโศกมนตรี	Thanon Asok Montri	name
+ถนนเจริญรัถ	Thanon Charoen Rat	name
+ถนนเฉลิมบูรพาชลทิต	Thanon Chaloem Burapha Chonlathit	name
+ถนนเทพรัตน	Thanon Theppharat	name
+ถนนเพชรเกษม	Thanon Phet Kasem	name
+ถนนเสือป่า	Thanon Suea Pa	name
+ถนนเอกมัย	Thanon Ekkamai	name
+ถ้ำมรกต	Tham Morakot	name
+ทวาย	Thawai	name
+ทวารยังหวานอยู่	Thawan yang wan yu	word
+ทวีศิลป์	Thawisin	name
+ทวีเกียรติ มีนะกนิษฐ	Thawikiat Minakanit	name
+ทหารรักษาพระองค์	Thahan Raksa Phra Ong	name
+ทะเลสาบสงขลา	Thale Sap Songkhla	name
+ทางหลวงพิเศษ	thang luang phiset	word
+ทายาทอสูร	Thayat Asun	name
+ทำนายทายทัพ	Thamnai Thai Thap	name
+ทำเนียบรัฐบาล	thamniap ratthaban	word
+ทิวลิปทอง	Tulip Tong	name
+ทิวเขาตะนาวศรี	Thio Khao Tanao Si	name
+ทิวเขานครศรีธรรมราช	Thio Khao Nakhon Si Thammarat	name
+ทิวเขาพนมดงรัก	Thio Khao Phanom Dongrak	name
+ทิวเขาภูพาน	Thio Khao Phu Phan	name
+ทิวเขาสันกำแพง	Thio Khao San Kamphaeng	name
+ทิวเขาเพชรบูรณ์	Thio Khao Phetchabun	name
+ที่รักสารวัตรเธียร์	Thirak Sarawat Thia	name
+ที่สามของเธอ	Thi Sam Khong Thoe	name
+ที่หยุดรถบ้านทรัพย์สมบูรณ์	Thi Yut Rot Ban Sap Sombun	name
+ที่หยุดรถโรงพยาบาลรามาธิบดี	Thi Yut Rot Rong Phayaban Ramathibodi	name
+ที่หยุดรถโรงเรียนการบิน	Thi Yut Rot Rong Rian Kanbin	name
+ทูลกระหม่อม	Thun Kramom	name
+ท่าขี้เหล็ก	Tha Khilek	name
+ท่าราชินี	Tha Rachini	name
+ท้องฟ้าจำลองกรุงเทพ	Thong Fa Chamlong Krung Thep	name
+ธนบุรี	Thonburi	name
+ธนาคารกรุงไทย	Thanakhan Krung Thai	name
+ธนาคารกสิกรไทย	Thanakhan Kasikon Thai	name
+ธนาคารนครหลวงไทย	Thanakhan Nakhon Luang Thai	name
+ธนาคารแห่งประเทศไทย	thanakhan haeng prathet thai	word
+ธนาคารไทยพาณิชย์	Thanakhan Thai Phanit	name
+ธรณีนี่นี้ใครครอง	Thorani Ni Ni Khrai Khrong	name
+ธรรมยุติกนิกาย	Thammayuttika Nikai	name
+ธาราหิมาลัย	Thara Himalai	name
+นครจัมปาศักดิ์	Nakhon Champasak	name
+นักศึกษาวิชาทหาร	nak sueksa wicha thahan	word
+นักเรียนลับ บัญชีดำ	Nakrian Lap Banchi Dam	name
+นางทาส	Nang That	name
+นางทาสหัวทอง	Nang That Hua Thong	name
+นางสาวสยาม	Nang Sao Sayam	name
+นางสาวสุวรรณ	Nang Sao Suwan	name
+นางสาวไทย	Nang Sao Thai	name
+นาบี ฉันจะไม่รักเธอ	Nabi Chan Ja Mai Rak Thoe	name
+นายกรัฐมนตรี	Nayok Ratthamontri	name
+นายคะอย่ามาอ่อย	Nai Kha Ya Ma Oi	name
+นิธิทัศน์ โปรโมชั่น	Nithithat	name
+น้องสาวหายนะ	Nong Sao Haiyana	name
+น้ำตกทีลอซู	Namtok Thi Lo Su	name
+น้ำตกนางรอง	Nam Tok Nang Rong	name
+น้ำแม่ลาว	Nam Mae Lao	name
+น้ำแม่อิง	Nam Mae Ing	name
+น้ำแม่แตง	Nam Mae Taeng	name
+บกเปี้ยน	Bok Pian	name
+บทกวีของปีแสง	Botkawi Khong Pisaeng	name
+บรรจง อารีพรรค	Banchong Ariphak	name
+บริษัทลดรักเลิก	Borisat Lot Rak Loek	name
+บังเอิญรัก	Bang-oen Rak	name
+บั้งไฟพญานาค	bang fai phaya nak	word
+บายศรี	bai si	word
+บินหลา สันกาลาคีรี	Binla Sankalakhiri	name
+บุญผ่อง สิริเวชชะพันธ์	Bunphong Siriwetchaphan	name
+บุนนาค	Bunnak	name
+บุพการี	bupphakari	word
+บุพเพสันนิวาส	Bupphesanniwat	name
+บุหงาหมื่นภมร	Bu-nga Muen Phamon	name
+บูดู	budu	word
+บ้านวรรณโกวิท	Ban Wankowit	name
+บ้านหินแตก	Ban Hin Taek	name
+บ้านเก่าเล่าเรื่อง	Ban Kao Lao Rueang	name
+บ้านเทอดไทย	Ban Thoet Thai	name
+บ้านเมือง	Ban Mueang	name
+ปฏิทินจันทรคติ	patithin chanthrakhati	word
+ปฏิทินสุริยคติไทย	patithin suriyakhati thai	word
+ปฐพีเล่ห์รัก	Pa-tha-phi Le Rak	name
+ปทุมมา	pathumma	word
+ประธานรัฐสภา	Prathan Ratthasapha	name
+ประธานสภาผู้แทนราษฎร	Prathan Sapha Phuthaen Ratsadon	name
+ประยูร ยมเยี่ยม	Prayun Yomyiam	name
+ประวัติพระพุทธเจ้า	Prawat Phra Phutthachao	name
+ประสพ รัตนากร	Prasop Rattanakon	name
+ประเจียด	prachiat	word
+ประเวศ วะสี	Prawet Wasi	name
+ปรางค์	prang	word
+ปราสาทตาเมือนธม	Prasat Ta Muean Thom	name
+ปราสาทเมืองต่ำ	Prasat Mueang Tam	name
+ปรีชา ศิริ	Pricha Siri	name
+ปลาบนฟ้า	Pla Bon Fa	name
+ปลาบึก	pla buek	word
+ปอบผีฟ้า	Pop Phi Fa	name
+ปังปอนด์	Pangpon	name
+ปางนาคปรก	pang nak prok	word
+ปาฏิหาริย์ข้ามกาลเวลา	Patihan Kham Kanwela	name
+ปิดเทอมใหญ่ หัวใจว้าวุ่น	Pit Thoem Yai Hua Chai Wa Wun	name
+ปู่เย็น	Pu Yen	name
+ปู่โสมเฝ้าทรัพย์	Pu Som Fao Sap	name
+ผมหลงรักฆาตกร	Phom Long Rak Khattakon	name
+ผมเจอเจ้าชายบนชายหาด	Phom Choe Chao Chai Bon Chaihat	name
+ผัดขี้เมา	phat khi mao	word
+ผัดไทย	phat thai	word
+ผาช่อ	Pha Cho	name
+ผีเสื้อและดอกไม้	Phisuea Lae Dokmai	name
+ผู้นำฝ่ายค้านในสภาผู้แทนราษฎร	Phu Nam Fai Khan Nai Sapha Phuthaen Ratsadon	name
+ผู้ว่าราชการกรุงเทพมหานคร	phu wa ratchakan krung thep maha nakhon	word
+ผ้าขิด	pha khit	word
+ผ้าซิ่น	pha sin	word
+ผ้านุ่ง	pha nung	word
+ผ้าไหมไทย	pha mai thai	word
+ฝ่ายตุลาการไทย	Fai Tulakan Thai	name
+พงศกร	Phongsakon	name
+พจนานุกรม ฉบับราชบัณฑิตยสถาน	Photchananukrom Chabap Ratchabandittayasathan	name
+พนมนาคา	Phanom Nakha	name
+พยอม วลัยพัชรา	Phayom Walaiphatchara	name
+พรจากฟ้า	Phon Chak Fa	name
+พรรคการเมืองใหม่	Phak Kan Mueang Mai	name
+พรรคกิจสังคม	Phak Kit Sangkhom	name
+พรรคก้าวหน้า	Phak Kao Na	name
+พรรคชาติพัฒนา	Phak Chat Pattana	name
+พรรคชาติสังคม	Phak Chat Sangkhom	name
+พรรคชาติไทย	Phak Chat Thai	name
+พรรคทางเลือกใหม่	Phak Thang Lueak Mai	name
+พรรคธรรมสังคม	Phak Tham Sangkhom	name
+พรรคประชากรไทย	Phak Prachakon Thai	name
+พรรคประชาธิปัตย์	Phak Prachathipat	name
+พรรคประชาราช	Phak Phracharat	name
+พรรคพลังท้องถิ่นไท	Phak Phalang Thongthin Thai	name
+พรรคพลังธรรม	Phak Phalang Tham	name
+พรรคพลังประชาชน	Phak Phalang Prachachon	name
+พรรคพลังประชารัฐ	Phak Phalang Pracharat	name
+พรรคพลังใหม่	Phak Phalang Mai	name
+พรรคภูมิใจไทย	Phak Phumchaithai	name
+พรรคมวลชน	Phak Muanchon	name
+พรรคมหาชน	Phak Mahachon	name
+พรรครวมพลัง	Phak Ruam Phalang	name
+พรรคสามัคคีธรรม	Phak Samakkhi Tham	name
+พรรคอนาคตใหม่	Phak Anakhot Mai	name
+พรรคเทิดไท	Phak Thoet Thai	name
+พรรคเสรีนิยม	Phak Seriniyom	name
+พรรคเสรีมนังคศิลา	Phak Seri Manangkhasila	name
+พรรคไทยรักษาชาติ	Phak Thai Raksa Chat	name
+พรรคไทยรักไทย	Phak Thai Rak Thai	name
+พรรคไทรวมพลัง	Thai Ruamphalang	name
+พรหมไม่ได้ลิขิต	Prom Mai Dai Likit	name
+พระจันทร์มันไก่	Phra Chan Man Kai	name
+พระตำหนักคำหยาด	Phra Tamnak Kham Yat	name
+พระตำหนักจิตรลดารโหฐาน	Chit Lada Raho-than	name
+พระตำหนักภูพิงคราชนิเวศน์	Phu Phing Ratcha Niwet	name
+พระที่นั่งวิมานเมฆ	phra thi nang wimanmek	word
+พระที่นั่งอภิเศกดุสิต	Aphisek Dusit	name
+พระที่นั่งอัมพรสถาน	Phra Thinang Amphon Sathan	name
+พระที่นั่งไอศวรรย์ทิพยอาสน์	Aisawan Thipphaya-at	name
+พระนารายณ์ราชนิเวศน์	Phra Narai Ratchaniwet	name
+พระบรมราชานุสรณ์ดอนเดจีย์	Phra Boromma Rachanuson Don Chedi	name
+พระพุทธมหานวมินทรศากยมุนีศรีวิเศษชัยชาญ	Phra Phuttha Maha Nawaminthara Sakkayamuni Si Wiset Chai Chan	name
+พระพุทธมิ่งมงคลเอกนาคคีรี	phra phuttha ming mongkhon eknakhakhiri	word
+พระพุทธรัตนมงคลมหามุนี	Phra Phuttharattanamongkhon Maha Muni	name
+พระมหาพิชัยมงกุฎ	Phra Maha Phichai Mongkut	name
+พระยาอรรถการประสิทธิ	Phraya Atthakan Prasit	name
+พระราชนิเวศน์มฤคทายวัน	phra ratcha niwet maruekkhathayawan	word
+พระราชบัญญัติสมรสเท่าเทียม	phraratchabanyat somrot thaothiam	word
+พระราชพิธีตรียัมปวาย	phra ratcha phithi triyampawai	word
+พระราชพิธีสิบสองเดือน	phraratchaphithi sip song duean	word
+พระราชวัง	phra ratcha wang	word
+พระราชวังจันทน์	phra ratchawang chan	word
+พระราชวังเดิม	Phraratchawang Doem	name
+พระสยามเทวาธิราช	Phra Sayam Thewathirat	name
+พระเจ้าช้างเผือก	Phra Chao Chang Phueak	name
+พราหมณ์ขายเมีย	Phram Khai Mia	name
+พฤฒสภา	Phruetthasapha	name
+พฤษภาทมิฬ	Phruetsapha Thamin	name
+พฤษภาอำมหิต	phritpha ammahit	word
+พวงทอง ภวัครพันธุ์	Phuangthong Phawakkhaphan	name
+พัฒน์พงศ์	Phat Phong	name
+พัตลมอย่าแย่	Phatlom Ya Yae	name
+พิณ เมืองแมน	Phin Mueangmaen	name
+พิพิธภัณฑสถานแห่งชาติ	phiphitthaphanthasathan haeng chat	word
+พิพิธภัณฑสถานแห่งชาติ พระนคร	Phiphitthaphanthasathan Haeng Chat Phra Nakhon	name
+พิพิธภัณฑ์ชาวบางกอก	Phiphithaphan Chao Bang Kok	name
+พิพิธภัณฑ์บ้านกุฎีจีน	Phiphitthaphan Ban Kudi Chin	name
+พิพิธภัณฑ์บ้านดำ	ban dam	word
+พิษเบ๊บ	Phit Bep	name
+พิสุทธิ์ แพร่แสงเอี่ยม	Phisut Phraesaeng-iam	name
+ฟุตบอลทีมชาติไทย	futbon thim chat thai	word
+ฟุตบอลหญิงทีมชาติไทย	futbon ying thim chat thai	word
+ฟ้าเดียวกัน	fa deaw kan	word
+ฟ้าใหม่	Fa Mai	name
+ภพเธอ	Phop Thoe	name
+ภาพนายไม่เคยลืม	Phap Nai Mai Khoei Luem	name
+ภาวะรักคนหมดไฟ	Phawa Rak Khon Mot Fai	name
+ภาษาอีสาน	Phasa Isan	name
+ภูตแม่น้ำโขง	Phut Mae Nam Khong	name
+ภูมิใจการ์เด้น	phum chai kaden	word
+ภูเข้	Phu Khe	name
+มนตรี ตราโมท	Montri Tramot	name
+มวยโบราณ	muai boran	word
+มวยไทย	muai thai	word
+มหาวิทยาลัยกรุงเทพ	Mahawitthayalai Krung Thep	name
+มหาวิทยาลัยกรุงเทพมหานคร	Mahawitthayalai Krung Thep Maha Nakhon	name
+มหาวิทยาลัยกาฬสินธุ์	Mahawitthayalai Kalasin	name
+มหาวิทยาลัยธรรมศาสตร์	Mahawitthayalai Thammasat	name
+มหาวิทยาลัยธุรกิจบัณฑิตย์	maha witthayalai thurakit bandit	word
+มหาวิทยาลัยนครพนม	Mahawitthayalai Nakhon Phanom	name
+มหาวิทยาลัยนราธิวาสราชนครินทร์	Mahawitthayalai Narathiwat Ratchanakharin	name
+มหาวิทยาลัยนวมินทราธิราช	Mahawitthayalai Nawaminthrathirat	name
+มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย	Maha Chulalongkon Ratchawitthayalai	name
+มหาวิทยาลัยมหามกุฏราชวิทยาลัย	Maha Makutta Ratcha Witthayalai	name
+มหาวิทยาลัยราชภัฏ	Mahawitthayalai Ratchaphat	name
+มหาวิทยาลัยรามคำแหง	Mahawitthayalai Ramkhamhaeng	name
+มหาวิทยาลัยวิชาธรรมศาสตร์และการเมือง	Mahawitthayalai Wicha Thammasat Lae Kanmueang	name
+มหาวิทยาลัยสงขลานครินทร์	Mahawitthayalai Songkhla Nakharin	name
+มหาวิทยาลัยสุโขทัยธรรมาธิราช	Mahawitthayalai Sukhothai Thammathirat	name
+มหาวิทยาลัยอุบลราชธานี	Mahawitthayalai Ubon Ratchathani	name
+มหาวิทยาลัยเกษตรศาสตร์	Mahawitthayalai Kasetsat	name
+มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี	maha witthayalai theknoloyi phrachomklao thonburi	word
+มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ	Maha Witthayalai Teknoloyi Phra Jom Khlao Phra Nakhon Nuea	name
+มหาวิทยาลัยแม่โจ้	Mahawitthayalai Mae Cho	name
+มะริด	Marit	name
+มะลิวัลย์	Maliwan	name
+มะโย่ง	ma yong	word
+มังงะสั่งตาย	Mangnga Sang Tai	name
+มัสยิดกรือเซะ	Matsayit Kruese	name
+มัสยิดดารุลอามาน	Matsayit Darun-aman	name
+มัสยิดบางหลวง	Matsayit Bang Luang	name
+มัสยิดวาดี อัล ฮูเซ็น	Matsayit Wadi An Husen	name
+มัสยิดสันป่าข่อย	Matsayit San Pa Khoi	name
+มัสยิดอัตตักวา	Matsayit Attakkwa	name
+มาตุภูมิแห่งหัวใจ	matuphum haeng huachai	word
+มายา มหาชน	Maya Mahachon	name
+มาร์ชตำรวจ	Mat Tamruat	name
+มาร์ชตำรวจไทย	Mat Tamruat Thai	name
+มาร์ชพิทักษ์สันติราษฎร์	Mat Phithak Santi Rat	name
+มาแตร์เดอีวิทยาลัย	Matae De-i Witthayalai	name
+มีสติหน่อยคุณธีร์	Mi Sati Noi Khun Thi	name
+มีสติแล้วลูกพีช	Mi Sati Laeo Luk Phit	name
+มือเหนือเมฆ	Mue Nuea Mek	name
+มูฟมี	mufmi	word
+ยักษ์	Yak	name
+ยุพา หาญบุญทรง	Yupha Hanbunsong	name
+รถไฟฟ้า มาหานะเธอ	Rot Fai Fa Ma Ha Na Thoe	name
+รถไฟฟ้าบีทีเอส	rot fai fa	word
+รถไฟฟ้ามหานคร	Rot Fai Fa Maha Nakhon	name
+รองนายกรัฐมนตรี	Rong Nayok Ratthamontri	name
+ระบอบทักษิณ	rabop Thaksin	word
+ระพี สาคริก	Raphi Sakhrik	name
+ระวี ภาวิไล	Rawi Phawilai	name
+ระเบียงเศรษฐกิจภาคตะวันออก	Rabiang Setthakit Phak Tawan-ok	name
+รัก มาก เธอ	Rak Mak Thoe	name
+รัก สาป สูญ	Rak Sap Sun	name
+รักของเรา	Rak Khong Rao	name
+รักครูเท่าโลกเลย	Rak Khru Thao Lok Loei	name
+รักจัง	Rak Chang	name
+รักฉุดใจนายฉุกเฉิน	Rak Chut Jai Nai Chukchoen	name
+รักที่ขอนแก่น	Rak Ti Khon Kaen	name
+รักนี้ต้องเสิร์ฟ	Rak Ni Tong Soep	name
+รักนี้ไม่มีถั่วฝักยาว	Rak Ni Mai Mi Thua Fak Yao	name
+รักปาฏิหาริย์	Rak Patihan	name
+รักสลับโลก	Rak Salap Lok	name
+รักสุดใจนายแฟนบอย	Rak Sut Chai Nai Faenboi	name
+รักแห่งสยาม	Rak Haeng Sayam	name
+รักแห่งสีลม	Rak Haeng Si Lom	name
+รักไม่รู้หน้า	Rak Mai Ru Na	name
+รังผึ้งย่าง	Rang phueng yang	word
+รัฐธรรมนูญแห่งราชอาณาจักรไทย	Ratthathammanun Haeng Ratcha-anachak Thai	name
+รัฐบาลไทย	Ratthaban Thai	name
+รัฐมนตรีว่าการกระทรวง	Ratthamontri Wa Kan Krasuang	name
+รัฐสภาไทย	Ratthasapha Thai	name
+รัตนโกสินทรศก	Rattanakosin Sok	name
+ราชปะแตน	ratcha-pataen	word
+ราชวงศ์จักรี	Ratchawong Chakkri	name
+ราชอาณาจักรสยาม	Ratcha-anachak Sayam	name
+รามัน	Raman	name
+รามเกียรติ์	Rammakian	name
+ร่างพระราชบัญญัติการเปลี่ยนแปลงสภาพภูมิอากาศ	Rang Phra Ratchabanyat Kan Plianplaeng Saphap Phumi-akat	name
+ร่างพระราชบัญญัติอากาศสะอาด	Rang Phra ratchabanyat Akat Sa-at	word
+ร้านของเก่า	Ran Khongkao	name
+ร้านเจ๊ไฝ	Ran Che Fai	name
+ลดา เองชวเดชาศิลป์	Lada Engchawadechasin	name
+ลมไพรผูกรัก	Lom Phrai Phuk Rak	name
+ลอยกระทง	Loi Krathong	name
+ละครโทรทัศน์	lakhon thorathat	word
+ละว้า	Lawa	name
+ลัลล์ไม่ชอบไวน์	Lan Mai Chop Wai	name
+ลานพระบรมรูปทรงม้า	Lan Phra Borommarup Song Ma	name
+ลานพระราชวังดุสิต	Lan Phra Ratchawang Dusit	name
+ลาบ	lap	word
+ลาวกา	Lao Ka	name
+ลาวครั่ง	Lao Khrang	name
+ลิขิต ธีรเวคิน	Likhit Thirawekhin	name
+ลิขิตกามเทพ	Li-khit Kammathep	name
+ลิขิตรัก	Likhit Rak	name
+ลิเกบารัต	like barat	word
+ลีลาวดีเพลิง	Lilawadi Phloeng	name
+ลุงบุญมีระลึกชาติ	Lung Bunmi Raluek Chat	name
+ลูกผู้ชายไม้ตะพด	Luk Phuchai Mai Taphot	name
+ลูกเสือชาวบ้าน	Luk Suea Chao Ban	name
+วังคลองเตย	Wang Khlong Toei	name
+วังลดาวัลย์	Wang Ladawan	name
+วังวรดิศ	Wang Woradit	name
+วังสวนผักกาด	Wang Suan Phak Kat	name
+วังหน้า	Wang Na	name
+วังหลัง	Wang Lang	name
+วังเทวะเวสม์	Wang Thewawet	name
+วัชระ กสิณฤกษ์	Watchara Kasinroek	name
+วัดญาณสังวรารามวรมหาวิหาร	Wat Yannasangwararam	name
+วัดถ้ำเสือ	wat tham suea	word
+วัดทิพยวารีวิหาร	Wat Thipphaya Wari Wihan	name
+วัดบวรนิเวศวิหารราชวรวิหาร	Wat Bowon Niwet Wihan Ratchaworawihan	name
+วัดบุปผาราม	Wat Buppharam	name
+วัดป่ามหาเจดีย์แก้ว	Wat Pa Maha Chedi Kaeo	name
+วัดพรหมคุณาราม	Wat Phrom Khunaram	name
+วัดพระธรรมกาย	Wat Phra Thammakai	name
+วัดพระมหาไถ่	wat phra mahathai	word
+วัดพระยาสุเรนทร์	Wat Phraya Suren	name
+วัดพระศรีมหาอุมาเทวี	Wat Phra Si Maha Umathewi	name
+วัดพระสิงห์วรมหาวิหาร	Wat Phra Sing Wora Maha Wihan	name
+วัดพระแก้ว	Wat Phra Kaeo	name
+วัดพลับพลาชัย	Wat Phlapphla Chai	name
+วัดพุทธาราม	wat phuttharam	word
+วัดศรีสุพรรณ	Wat Si Suphan	name
+วัดสุทธิวราราม	Wat Sutthi Wararam	name
+วัดอัครเทวดามีคาแอล ซ่งแย้	Wat Akkhara Thewada Mikha-aeo Songyae	name
+วัดอานันทเมตยาราม	wat anantha mettayaram	word
+วัดอุโมงค์มหาเถรจันทร์	Wat Umong Maha-then Chan	name
+วัดเชตวัน	Wat Chetawan	name
+วัดโพธาราม	Wat Photharam	name
+วัดโพธิวิหาร	Wat Phothiwihan	name
+วัดไชยมังคลาราม	Wat Chaiyamangkhalaram	name
+วันแก้ตาย	Wan Kae Tai	name
+วายุภัคมนตรา	Wayu-phak Montra	name
+วาระซ่อนเร้น	Wara Son Ren	name
+วาระประชาชน	Wara Prachachon	name
+วิกิพีเดียภาษาไทย	Wikiphidia Phasa Thai	name
+วิชา รัตนภักดี	Wicha Rattanaphakdi	name
+วิชิต มุกุระ	Wichit Mukura	name
+วิทยสัประยุทธ์	Witthayasapprayut	name
+วิทยาลัยป้องกันราชอาณาจักร	Witthayalai Pongkan Ratcha-anachak	name
+วิภาวดี	Wiphawadi	name
+วิหารเซียน	Wihan Sian	name
+วุฒิสภา	Wutthisapha	name
+ศรีนครินทร์	Sathani Si Nakharin	name
+ศักดิ์ศรี แย้มนัดดา	Saksi Yaemnatda	name
+ศาลทหาร	san thahan	word
+ศาลรัฐธรรมนูญ	San Ratthathammanun	name
+ศาลอาญา	San-aya	name
+ศาลาเฉลิมกรุง	Sala Chaloem Krung	name
+ศาลาแก้วกู่	Sala Kaeo Ku	name
+ศาลเจ้าแม่ทับทิม	Thapthim	name
+ศาสนจักรของพระเยซูคริสต์แห่งวิสุทธิชนยุคสุดท้าย	satsanachak khong phra yesu khrit haeng wisutthichon yuk sutthai	word
+ศิลปวัฒนธรรม	Sinlapa Watthanatham	name
+ศิลปินแห่งชาติ	Sinlapin Haeng Chat	name
+ศิลป่าเขาใหญ่	Sinlapa Khao Yai	name
+ศิลามณี	Sila Mani	name
+ศุขเล็ก	Suklek	name
+ศุภลักษณ์	Supphalak	name
+ศุลกสถาน	Sunlakasathan	name
+ศูนย์วิทยาศาสตร์เพื่อการศึกษา	Sun Witthayasat Phuea Kan Sueksa	name
+สงคราม ส่งด่วน	Songkhram Song Duan	name
+สงครามท่าดินแดง	Songkhram Tha Din Daeng	name
+สงวน ตุลารักษ์	Sa-nguan Tularak	name
+สงวน โรจนวงศ์	Sa-nguan Rotchanawong	name
+สถานะกั๊กใจ	Sathana Kak Chai	name
+สถานีกรมชลประทาน	Sathani Krom Chonlaprathan	name
+สถานีกรมป่าไม้	Sathani Krom Pa Mai	name
+สถานีกระทรวงสาธารณสุข	Sathani Krasuang Satharanasuk	name
+สถานีกลางกรุงเทพอภิวัฒน์	Sathani Klang Krung Thep Aphiwat	name
+สถานีกลางบางซื่อ	Sathani Klang Bang Sue	name
+สถานีชุมทางฉะเชิงเทรา	Sathani Chumthang Chachoengsao	name
+สถานีชุมทางบัวใหญ่	Sathani Chumthang Bua Yai	name
+สถานีชุมทางบางซื่อ	Sathani Chumthang Bang Sue	name
+สถานีชุมทางบ้านดารา	Sathani Chumthang Ban Dara	name
+สถานีชุมทางบ้านภาชี	Sathani Chumthang Ban Phachi	name
+สถานีช้างเอราวัณ	Sathani Chang Erawan	name
+สถานีตลาดบางใหญ่	Sathani Talat Bang Yai	name
+สถานีตลาดมีนบุรี	Sathani Talat Min Buri	name
+สถานีธนบุรีเดิม	Sathani Thonburi Doem	name
+สถานีนพรัตน์	Sathani Noppharat	name
+สถานีบางกระสอ	Sathani Bang Kraso	name
+สถานีพิพิธภัณฑ์กองทัพอากาศ	Sathani Phiphitthaphan Kong Thap Akat	name
+สถานีมหาวิทยาลัยเกษตรศาสตร์	Sathani Maha Witthayalai Kasetsat	name
+สถานีรถไฟคลองตัน	Sathani Rotfai Khlong Tan	name
+สถานีวงแหวนรามอินทรา	Sathani Wong Waen Ram Inthra	name
+สถานีวัดพระศรีมหาธาตุ	Sathani Wat Phra Si Maha That	name
+สถานีศึกษาวิทยา	Sathani Sueksa Witthaya	name
+สถานีศูนย์การประชุมแห่งชาติสิริกิติ์	Sathani Sun Kanprachum Haeng Chat Sirikit	name
+สถานีศูนย์ราชการนนทบุรี	Sathani Sun Ratchakan Nonthaburi	name
+สถานีศูนย์ราชการเฉลิมพระเกียรติ	Sathani Sun Ratchakan Chaloem Phrakiat	name
+สถานีศูนย์วัฒนธรรมแห่งประเทศไทย	Sathani Sun Watthanatham Haeng Prathet Thai	name
+สถานีสนามกีฬาแห่งชาติ	Sathani Sanam Kila Haeng Chat	name
+สถานีสนามไชย	Sathani Sanam Chai	name
+สถานีสยาม	Sathani Sayam	name
+สถานีสวนจตุจักร	Sathani Suan Chatuchak	name
+สถานีสะพานพระนั่งเกล้า	Sathani Saphan Phra Nang Klao	name
+สถานีสิรินธร	Sathani Sirinthon	name
+สถานีสุขุมวิท	Sathani Sukhumwit	name
+สถานีสุวรรณภูมิ	Sathani Suwannaphum	name
+สถานีอนุสาวรีย์ชัยสมรภูมิ	Sathani Anusaowari Chai Samoraphum	name
+สถานีเตาปูน	Sathani Tao Pun	name
+สถานีเลี่ยงเมืองปากเกร็ด	Sathani Liang Mueang Pak Kret	name
+สถานีแบริ่ง	Sathani Baering	name
+สถานีโทรคมนาคมแห่งชาติ	Sathani Thora Khamanakhom Haeng Chat	name
+สถานีโรงพยาบาลภูมิพลอดุลยเดช	Sathani Rong Phayaban Phumiphon Adunyadet	name
+สถานีโรงเรียนนายเรือ	Sathani Rong Rian Nai Rua	name
+สถานเสาวภา	Sathan Saowapha	name
+สถาบันบำราศนราดูร	bamrat naradun	word
+สถาบันเทคโนโลยีปทุมวัน	Sathaban Theknoloyi Pathumwan	name
+สภากาชาดไทย	Sapha Ka Chat Thai	name
+สภานิติบัญญัติแห่งชาติ	Sapha Nitibanyat Haeng Chat	name
+สภาปฏิรูปแห่งชาติ	Sapha Patirup Haeng Chat	name
+สภาผู้แทนราษฎร	Sapha Phuthaen Ratsadon	name
+สภาร่างรัฐธรรมนูญแห่งราชอาณาจักรไทย	Sapha Rang Ratthathammanun Haeng Ratcha Anachak Thai	name
+สมบุญ ผ่องอักษร	Phong-akson	name
+สมัชชาแห่งชาติ	Samatcha Haeng Chat	name
+สยาม	Sayam	name
+สยามมกุฎราชกุมาร	Sayammakutratchakuman	name
+สยามสมาคมในพระบรมราชูปถัมภ์	Sayam Samakhon nai Phra Borommarachupatham	word
+สลักรักในแสงจันทร์	Salak Rak Nai Saengchan	name
+สลากกินแบ่ง	salak kinbaeng	word
+สวนจตุจักร	Suan Chatuchak	name
+สวนจากภูผาสู่มหานที	Suan Chak Phu Pha Su Maha Nathi	name
+สวนธนบุรีรมย์	Suan Thon Buri Rom	name
+สวนรถไฟ	Suan Rotfai	name
+สวนลุมพินี	Suan Lumphini	name
+สวนวชิรเบญจทัศ	Suan Wachirabenchathat	name
+สวนสยาม	Suan Sayam	name
+สวนสราญรมย์	Suan Saran Rom	name
+สวนสัตว์เปิดเขาเขียว	Suan Sat Poet Khao Khiao	name
+สวนสันติชัยปราการ	Suan Santi Chai Prakan	name
+สวนสันติภาพ	Suan Santiphap	name
+สวนหนองจอก	Suan Nong Chok	name
+สวนเบญจกิติ	Suan Benchakitti	name
+สวนเบญจสิริ	Suan Benchasiri	name
+สวนเปรมประชาวนารักษ์	Prem Pracha Wanarak	name
+สวนเสรีไทย	Suan Seri Thai	name
+สวนไทรงาม	Suan Sai Ngam	name
+สองแถว	songthaeo	word
+สะพานกรุงธน	Saphan Krung Thon	name
+สะพานกรุงเทพ	Saphan Krung Thep	name
+สะพานจตุรภักตร์รังสฤษดิ์	Saphan Chaturaphak Rangsarit	name
+สะพานชมัยมรุเชฐ	Saphan Chamai Maru Chet	name
+สะพานช้างโรงสี	Saphan Chang Rong Si	name
+สะพานนนทบุรี	Saphan Nonthaburi	name
+สะพานนรรัตน์สถาน	Saphan Norrarat Sathan	name
+สะพานนวลฉวี	Saphan Nuanchawi	name
+สะพานผ่านพิภพลีลา	Saphan Phan Phiphop Lila	name
+สะพานผ่านฟ้าลีลาศ	Saphan Phan Fa Lilat	name
+สะพานพระนั่งเกล้า	Saphan Phra Nangklao	name
+สะพานพระปกเกล้า	Saphan Phra Pokklao	name
+สะพานพิทยเสถียร	Saphan Phitthayasatthian	name
+สะพานภูมิพล	Saphan Phumiphon	name
+สะพานมัฆวานรังสรรค์	Saphan Makkhawan Rangsan	name
+สะพานวงแหวนอุตสาหกรรม	Saphan Wongwaen Utsahakam	name
+สะพานสมมตอมรมารค	Saphan Sommot Amon Mak	name
+สะพานสมเด็จพระปิ่นเกล้า	Saphan Somdet Phra Pinklao	name
+สะพานสมเด็จพระเจ้าตากสินมหาราช	Saphan Somdet Phrachao Taksin Maha Rat	name
+สะพานสาทร	Saphan Sathon	name
+สะพานสารสิน	Saphan Sarasin	name
+สะพานเฉลิมวันชาติ	Saphan Chaloem Wan Chat	name
+สะพานเทวกรรมรังรักษ์	Saphan Thewakam Rangrak	name
+สะพานเสาวนี	Saphan Saowani	name
+สะพานเสาวรส	saphan saowarot	word
+สะใภ้ลูกทุ่ง	Sa-phai Luk Thung	name
+สะใภ้สายสตรอง	Sapai Sai Strong	name
+สันติ ทักราล	Santi Thak-ran	name
+สัปปายะสภาสถาน	Sappayasaphasathan	name
+สัมผัสกันต์ธีร์	Samphat Kanthi	name
+สาคูน้ำกะทิ	sakhu nam kathi	word
+สาธิตเกษตร	Sathit Kaset	name
+สามย่าน	Sam Yan	name
+สามัคคีสมาคม	Samakkhi Samakhom	name
+สาโท	satho	word
+สำนักงานการค้าและเศรษฐกิจไทย ณ ไทเป	Samnakngan Kankha lae Setthakit Thai Na Thaipe	word
+สำนักงานคณะกรรมการการอุดมศึกษา	Samnakngan Khanakammakan Kan Udomsueksa	name
+สำนักงานทรัพยากรน้ำแห่งชาติ	samnakngan sapphayakon nam haeng chat	word
+สำนักงานทรัพย์สินพระมหากษัตริย์	samnak ngan sap sin phra maha kasat	word
+สำนักงานพระคลังข้างที่	samnakngan phra khlang khang thi	word
+สำนักงานพระพุทธศาสนาแห่งชาติ	samnak-ngan phra phutthasatsana haeng chat	word
+สำนักงานพัฒนารัฐบาลดิจิทัล	samnak ngan phatthana rat ban dichiton	word
+สำนักงานเศรษฐกิจและวัฒนธรรมไทเปประจำประเทศไทย	Samnakngan Setthakit Lae Wattanatham Taipe Pracham Prathet Thai	name
+สำนักนายกรัฐมนตรี	Samnak Nayok Ratthamontri	name
+สำนักพิมพ์ฟ้าเดียวกัน	samnakphim fa deaw kan	word
+สำนักเลขาธิการคณะรัฐมนตรี	Samnak Lekhathikan Khana Ratthamontri	name
+สำรับสำหรับไทย	Samrap Samrap Thai	name
+สำเภา ไตรอุดม	Samphao Trai-u-dom	name
+สิกขมานา	Sikkhamana	name
+สิปปนนท์ เกตุทัต	Sippanon Ketthat	name
+สิรินธร	Sirinthon	name
+สี่แพร่ง	Si Phraeng	name
+สืบสันดาน	Suep Sandan	name
+สุด แสงวิเชียร	Sut Saengwichian	name
+สุดสาคร	Sutsakhon	name
+สุธี สิงห์เสน่ห์	Suthi Singsane	name
+สุพรรณมัจฉา	Suphannamatcha or Suphan Matcha	word
+สุพรรณิการ์	suphannika	word
+สุรสิงห์สำรวม ฉิมพะเนาว์	Surasingsamruam Chimphanao	name
+สุรินทร์ อุภัทกุล	Surin Uphatkun	name
+สูตรเสน่หา	Sut Sa Ne Ha	name
+สไบ	sabai	word
+ส้มบางมด	som Bang Mot	word
+หงเสนคลุกฝุ่น	Hong Sen Khluk Fun	name
+หนูหิ่น เดอะ มูฟวี่	Nu Hin Doe Mupwi	name
+หมอลำ	mo lam	word
+หมากแยก	mak yaek	word
+หมานคร	Ma Nakhon	name
+หมู่เกาะพีพี	Mu Ko Phiphi	name
+หมู่เกาะสิมิลัน	Mu Ko Similan	name
+หม่อมเจ้าโวฒยากร วรวรรณ	Wothayakon Worawan	name
+หริภุญชัย	Hariphunchai	name
+หลงกลิ่นเกสร	Long Klin Keson	name
+หลวงพ่อ	luang pho	word
+หลวงพ่อทองคำ	Luang Pho Thongkham	name
+หลานม่า	Lan Ma	name
+หวานใจนายจอมหยิ่ง	Wan Chai Kap Nai Chom Ying	name
+หอตัวดี	Ho Tua Di	name
+หอระฆัง	ho rakhang	word
+หอสมุดแห่งชาติ	Ho Samut Haeng Chat	name
+หาดกะรน	Hat Karon	name
+หาดจอมเทียน	Hat Chom Thian	name
+หาดนราทัศน์	Hat Narathat	name
+หาดบางแสน	Hat Bang Saen	name
+หาดปากเมง	Hat Pak Meng	name
+หาดปึกเตียน	Hat Puek Tian	name
+หิมพานต์	Himmaphan	name
+ห่อยจ้อ	hoicho	word
+ห้วยปูแกง	Huai Pu Kaeng	name
+ห้าแยกลาดพร้าว	Ha Yaek Lat Phrao	name
+อกเกือบหักแอบรักคุณสามี	Ok Kueap Hak Aep Rak Khun Sami	name
+องค์กรตามรัฐธรรมนูญ	ongkon tam ratthathammanun	word
+องค์การกระจายเสียงและแพร่ภาพสาธารณะแห่งประเทศไทย	Ongkan Krachai Siang Lae Phrae Phap Satharana Haeng Prathet Thai	name
+องค์การขนส่งมวลชนกรุงเทพ	Ongkan Khonsong Muanchon Krung Thep	name
+องค์การเภสัชกรรม	Ongkan Phesatchakam	name
+องเชียงสือ	Ong Chiang Sue	name
+อนุตตรธรรม	Anuttharatham	name
+อนุสาวรีย์พิทักษ์รัฐธรรมนูญ	Anusawari Phithak Ratthathammanun	name
+อภัยมณี ซาก้า	Aphaimani Saka	name
+อภัยวงศ์	Aphaiwong	name
+อย่ากลับบ้าน	Ya Klap Ban	name
+อย่าเล่นกับอนล	Ya Len Kap Anon	name
+อรุณรุ่ง	Arun Rung	name
+อวย เกตุสิงห์	Uai Ketsing	name
+อวสานเนตรนารี	Awasan Netnari	name
+อักษรไทดำ	akson taidam	word
+อักษรไทน้อย	akson thai noi	word
+อักษรไทย	akson thai	word
+อัศจรรย์คุณครูเทวดา	At-sa-chan Khun-khru The-wa-da	name
+อัษฎา ชัยนาม	Atsada Chaiyanam	name
+อาคารไปรษณีย์กลาง	Akhan Praisani Klang	name
+อาจารย์	achan	word
+อาณาจักรนครศรีธรรมราช	Anachak Nakhon Si Thammarat	name
+อาณาจักรรัตนโกสินทร์	Anachak Rattanakosin	name
+อาตี๋ของผม	A Ti Khong Phom	name
+อาทิตย์ชิงดวง	Athit Ching Duang	name
+อาหารเป็นยังไงครับหมอ	Ahan Pen Yang Ngai Khrap Mo	name
+อาหารไทย	ahan thai	word
+อินดอร์ สเตเดียม หัวหมาก	Indo Satediam Hua Mak	name
+อินทรีแดง	Insi Daeng	name
+อุดมศิลป์	Udomsin	name
+อุทยานแห่งชาติตาพระยา	Utthayan Haeng Chat Ta Phraya	name
+อุทยานแห่งชาติทับลาน	Utthayan Haeng Chat Thap Lan	name
+อุทยานแห่งชาติน้ำตกห้วยยาง	Utthayan Haeng Chat Namtok Huai Yang	name
+อุทยานแห่งชาติปางสีดา	Utthayan Haeng Chat Pang Sida	name
+อุทยานแห่งชาติอ่าวสยาม	Utthayan Haeng Chat Ao Sayam	name
+อุทยานแห่งชาติเขาสามร้อยยอด	Utthayan Haeng Chat Khao Sam Roi Yot	name
+อุทยานแห่งชาติเขาสิบห้าชั้น	Utthayan Haeng Chat Khao Sip Ha Chan	name
+อุทยานแห่งชาติเขาใหญ่	Utthayan Haeng Chat Khao Yai	name
+อุทยานแห่งชาติเขื่อนศรีนครินทร์	Utthayan Haeng Chat Khuean Si Nakharin	name
+อุทยานแห่งชาติแก่งกระจาน	Utthayan Haeng Chat Kaeng Krachan	name
+อุบลรัตน์	Ubonrat	name
+อุบัติรักข้ามขอบฟ้า	Ubat Rak Kham Khop Fa	name
+อุบาลี	Ubali	name
+อุรุพงษ์	Uruphong	name
+อูรักลาโว้ย	Urak Lawoi	name
+อเนกกุศลศาลา	Anek Kuson Sala	name
+อโยชฌปุระ	Ayotchapura	name
+อ่าวกรุงเทพ	Ao Krung Thep	name
+อ่าวบ้านดอน	Ao Ban Don	name
+อ่าวประจวบ	Ao Prachuap	name
+อ่าวพังงา	ao phangnga	word
+อ่าวสัตหีบ	Ao Sattahip	name
+เกม รัก ลวง	Kem Rak Luang	name
+เกมรัก นักล่า บาร์ลับ	Game Rak Nak La Bar Lap	name
+เกมร้ายเกมรัก	Kem Rai Kem Rak	name
+เกริงกวยทะ	Kroeng Kuai Tha	name
+เกษรี ณรงค์เดช	Ketsari Narongdet	name
+เกาะปอ	Ko Po	name
+เกาะพีพีดอน	Ko Phiphi Don	name
+เกาะพีพีเล	Ko Phiphi Le	name
+เกาะรัตนโกสินทร์	Ko Rattanakosin	name
+เกาะสอง	Ko Song	name
+เกียร์สีขาวกับกาวน์สีฝุ่น	Kia Si Khao Kap Kao Si Fun	name
+เขมจิราต้องรอด	Khemchira Tong Rot	name
+เขมจิราต้องรอดตลอดกาล	Khemchira Tong Rot Talotkan	name
+เขาจ้างให้ผมจีบนักฆ่า	Khao Chang Hai Phom Chip Nakkha	name
+เขามาเชงเม้งข้างๆ หลุมผมครับ	Khao Ma Chengmeng Khang Khang Lum Phom Khrap	name
+เขียนรักด้วยยางลบ	Khian Rak Duai Yanglop	name
+เขี้ยวอาฆาต	Khiao A-khat	name
+เขื่อนกระเสียว	Khuean Krasiao	name
+เขื่อนท่าทุ่งนา	Khuean Tha Thung Na Dam	name
+เขื่อนน้ำพุง	Khuean Nam Phung	name
+เขื่อนปัตตานี	Khuean Pattani	name
+เขื่อนปากมูล	Khuean Pak Mun	name
+เขื่อนป่าสักชลสิทธิ์	Khuean Pa Sak Chonlasit	name
+เขื่อนรัชชประภา	Khuean Ratchaprapha	name
+เขื่อนราษีไศล	Khuean Rasi Salai	name
+เขื่อนลำพระเพลิง	Khuean Lam Phra Phloeng	name
+เขื่อนวชิราลงกรณ	Khuean Wachiralongkon	name
+เขื่อนศรีนครินทร์	Khuean Si Nakharin	name
+เขื่อนหัวนา	Khuean Hua Na	name
+เขื่อนเจ้าพระยา	Khuean Chao Phraya	name
+เขื่อนเชี่ยวหลาน	Khuean Chiao Lan	name
+เขื่อนแก่งกระจาน	Khuean Kaeng Krachan	name
+เขื่อนแก่งเสือเต้น	Khuean Kaeng Suea Ten	name
+เขื่อนแม่งัดสมบูรณ์ชล	Khuean Mae Ngat Sombun Chon	name
+เขื่อนแม่วงก์	Khuean Mae Wong	name
+เครื่องขัตติยราชอิสริยาภรณ์อันมีเกียรติคุณรุ่งเรืองยิ่งมหาจักรีบรมราชวงศ์	Khrueang Khattiyaratcha-itsariyaphon An Mi Kiattikhun Rung-rueang Ying Maha Chakkri Borommaratchawong	name
+เครื่องดนตรีไทย	Khrueang Dontri Thai	name
+เครื่องราชกกุธภัณฑ์	Khrueang Racha Kakutthaphan	name
+เครื่องราชอิสริยาภรณ์จุลจอมเกล้า	Khrueang Ratcha-itsariyaphon Chunla Chom Klao	name
+เครื่องราชอิสริยาภรณ์ตรารัตนวราภรณ์	Rattanawaraphon	name
+เครื่องราชอิสริยาภรณ์อันมีศักดิ์รามาธิบดี	Khrueang Ratcha-itsariyaphon An Mi Sak Ramathibodi	name
+เครื่องราชอิสริยาภรณ์อันมีเกียรติยศยิ่งมงกุฎไทย	Khrueang Ratcha-itsariyaphon An Mi Kiattiyot Ying Mongkut Thai	name
+เครื่องราชอิสริยาภรณ์อันเป็นที่สรรเสริญยิ่งดิเรกคุณาภรณ์	Khrueang Ratcha-itsariyaphon An Pen Thi Sansoen Ying Direkkhunaphon	name
+เครื่องราชอิสริยาภรณ์อันเป็นที่เชิดชูยิ่งช้างเผือก	Khrueang Ratcha-itsariyaphon An Pen Thi Choetchu Ying Chang Phueak	name
+เครื่องราชอิสริยาภรณ์อันเป็นมงคลยิ่งราชมิตราภรณ์	Khrueang Ratcha-itsariyaphon An Pen Mongkhon Ying Ratchamittraphon	name
+เครื่องราชอิสริยาภรณ์อันเป็นโบราณมงคลนพรัตนราชวราภรณ์	Khrueang Ratcha-itsariyaphon An Pen Borannamongkhon Noppharat Ratchawaraphon	name
+เคว้ง	Khweng	name
+เจริญโภคภัณฑ์	Charoen Phokkhaphan	name
+เจ้านาง	Chao Nang	name
+เจ้าหญิงเม็ดทราย	Chao Ying Met Sai	name
+เฉลิม บูรณะนนท์	Burananon	name
+เฉลิม พรมมาส	Chaloem Phrommat	name
+เฉลิมเอก อินทนากรวิวัฒน์	Chaloem-ek Inthanakonwiwat	name
+เฉิ่มเชย	Choem Choei	name
+เฉือน	Chuean	name
+เชลล์ดอน	Chendon	name
+เชาวดี นวลแข	Chaowadi Nuankhae	name
+เชียงรุ่ง	Chiang Rung	name
+เชี่ยวหลาน	Chiao Lan	name
+เช้า	chao	word
+เดี๋ยวจะรักซะให้บ้า	Diao Cha Rak Sa Hai Ba	name
+เดือนพราง	Duean Phrang	name
+เดือนเกี้ยวเดือน	Duean Kiao Duean	name
+เด็กชายไม่ไปสวรรค์	Dek Chai Mai Pai Sawan	name
+เด็กใหม่	Dek Mai	name
+เตียง ศิริขันธ์	Tiang Sirikan	name
+เต้าเจี้ยว	Taochiao	name
+เถ้าแก่น้อย	Thao Kae Noi	name
+เทพสามฤดู	Thep Sam Ruedu	name
+เทพหัสดิน	Thephatsadin	name
+เทยเที่ยวไทย	Thoei Thiao Thai	name
+เทวกุล	Thewakun	name
+เทวสถานโบสถ์พราหมณ์	Thewasathan Bot Phram	name
+เทศบาล	thetsaban	word
+เทศบาลนครสมุทรปราการ	Thetsaban Nakhon Samut Prakan	name
+เทศบาลนครอ้อมน้อย	Thetsaban Nakhon Om Noi	name
+เปนชู้กับผี	Pen Chu Kap Phi	name
+เปย์รักด้วยแมวเลี้ยง	Pe Rak Duai Maeo Liang	name
+เปรมชัย กรรณสูต	Premchai Kannasut	name
+เปิดเทอมใหม่ หัวใจหัดรัก	Poet Thoem Mai Hua Chai Hat Rak	name
+เผาถังแดง	Phao Thang Daeng	name
+เพราะเธอคือรักแรก	Phro Thoe Khue Rak Raek	name
+เพราะเราคู่กัน	Phro Rao Khu Kan	name
+เพราะแฟนเก่าเปลี่ยนแปลงบ่อย	Phro Faen Kao Plianplaeng Boi	name
+เพลงยาวพยากรณ์กรุงศรีอยุธยา	Phleng yao phayakon krung si ayutthaya	word
+เพลงเกียรติตำรวจของไทย	Phleng Kiat Tamruat Khong Thai	name
+เพลิงพระนาง	Phloeng Phra Nang	name
+เพลิงพรางเทียน	Phloeng Phrang Thian	name
+เพียงชลาลัย	Phiang Chonlalai	name
+เพียงเธอ	Phiang Thoe	name
+เพื่อนสนิทระวังคิดไม่ซื่อ	Phuean Sanit Rawang Khit Mai Sue	name
+เพื่อนายแค่หนึ่งเดียว	Phuea Nai Khae Nueng Diao	name
+เฟรนด์ขับ	Fren Khap	name
+เมษาโหด	mesa hot	word
+เมียวดี	Mia-wadi	name
+เมืองกุปังปาสู	Mueang Kupangpasu	name
+เมืองพัทยา	Mueang Phatthaya	name
+เมืองสตูล	Mueang Satun	name
+เมืองโบราณ	Muang Boran	name
+เย็น แก้วมณี	Yen Kaeomani	name
+เรือกอและ	ruea kolae	word
+เรือนกลางจำคลองไผ่	Khlong Phai	name
+เรือนไทย	ruean thai	word
+เรือหลวงธนบุรี	Thon buri	word
+เรือหลวงศรีอยุธยา	Si Ayutthaya	name
+เรือหลวงสุโขทัย	Ruea Luang Sukhothai	name
+เรือหางยาว	ruea hang yao	word
+เรื่องเล่าเช้านี้	Rueanglaochaoni	name
+เลขไทย	lek thai	word
+เลตองคุ	Letongkhu	name
+เลือดข้นคนจาง	Lueat Khon Khon Chang	name
+เลือดนายลมหายใจฉัน	Lueat Nai Lom Haichai Chan	name
+เล่ห์ลับสลับร่าง	Le Lap Salap Rang	name
+เสน่หาวาโย	Saneha Wayo	name
+เสมอใจ ศุขสุเมฆ	Samoechai Suksumet	name
+เสริม วินิจฉัยกุล	Soem Winitchaikun	name
+เสรีไทย	Seri Thai	name
+เส้นสนกลรัก	Sen Son Kon Rak	name
+เหรียญดุษฎีมาลา	Dutsadi Mala	name
+เอคโค่ จิ๋วก้องโลก	Ekkho Chio Kong Lok	name
+เอหิปัสสิโก	ehipatsiko	word
+เอ็กซีคิวชั่นแนล มหาสงครามออนไลน์ถล่มจักรวาล	Eksikhiochannaen Maha Songkhram Onlai Thalom Chakkrawan	name
+แกงมัสมั่น	kaeng matsaman	word
+แกงเขียวหวาน	kaeng khiao wan	word
+แกงเผ็ด	kaeng phet	word
+แก้วล้อมเพชร	Kaeo Lom Phet	name
+แคววังทอง	Khwae Wang Thong	name
+แค่เพื่อนครับเพื่อน	Khae Phuean Khrap Phuean	name
+แจ่วบอง	chaeo bong	word
+แช่ม สุนทรวาทิน	Chaem Suntharawathin	name
+แดนเนรมิต	Daen Neramit	name
+แผนร้ายพ่ายรัก	Phaen Rai Phai Rak	name
+แผลเก่า	Phlae Kao	name
+แฟนที่ทันตแพทย์ส่วนใหญ่แนะนำ	Faen Thi Thantaphaet Suan Yai Naenam	name
+แฟนผมเป็นประธานนักเรียน	Faen Phom Pen Prathan Nakrian	name
+แฟนลับ ครับผม	Faen Lap Khrap Phom	name
+แม่น้ำกก	Maenam Kok	name
+แม่น้ำกระบี่	Maenam Krabi	name
+แม่น้ำกระบุรี	Maenam Kra Buri	name
+แม่น้ำงาว	Maenam Ngao	name
+แม่น้ำชี	Maenam Chi	name
+แม่น้ำซองกาเลีย	Mae Nam Songkalia	name
+แม่น้ำตรัง	Mae Nam Trang	name
+แม่น้ำตาปี	Maenam Tapi	name
+แม่น้ำท่าจีน	Maenam Tha Chin	name
+แม่น้ำนครนายก	Maenam Nakhon Nayok	name
+แม่น้ำน่าน	Maenam Nan	name
+แม่น้ำน้อย	Maenam Noi	name
+แม่น้ำบางขาม	Maenam Bang Kham	name
+แม่น้ำบางปะกง	Maenam Bang Pakong	name
+แม่น้ำปราณบุรี	Maenam Pran Buri	name
+แม่น้ำปัตตานี	Maenam Pattani	name
+แม่น้ำป่าสัก	Maenam Pa Sak	name
+แม่น้ำพระปรง	Maenam Phra Prong	name
+แม่น้ำพุมดวง	Maenam Phum Duang	name
+แม่น้ำภาชี	Maenam Phachi	name
+แม่น้ำมูล	Maenam Mun	name
+แม่น้ำยม	Maenam Yom	name
+แม่น้ำรวก	Maenam Ruak	name
+แม่น้ำวัง	Maenam Wang	name
+แม่น้ำสงคราม	Maenam Songkhram	name
+แม่น้ำสะแกกรัง	Maenam Sakae Krang	name
+แม่น้ำหนุมาน	Maenam Hanuman	name
+แม่น้ำเจ้าพระยา	Maenam Chao Phraya	name
+แม่น้ำเพชรบุรี	Maenam Phetchaburi	name
+แม่น้ำเมย	Maenam Moei	name
+แม่น้ำเลย	Maenam Loei	name
+แม่น้ำแควน้อย	Maenam Khwae Noi	name
+แม่น้ำแควใหญ่	Maenam Khwae Yai	name
+แม่น้ำแม่กลอง	Maenam Mae Klong	name
+แม่ละว้า	Mae Lawa	name
+แยกราชเทวี	Yaek Ratchathewi	name
+แรงโน้มถ่วงระหว่างเรา	Raeng Nom Thuang Rawang Rao	name
+แล้วแต่ดาว	Laeo Tae Dao	name
+แอปลับ โรงแรมรัก	Aep Lap Rongraem Rak	name
+โกร๊ะ	Kro	name
+โครงการฝนหลวง	khrongkan fon luang	word
+โดมทอง	Dome-Thong	name
+โทรทัศน์รวมการเฉพาะกิจแห่งประเทศไทย	Thorathat Ruam Kan Chaphokit Haeng Prathet Thai	name
+โบราณสถาน	borannasathan	word
+โปรดใช้วิจารณญาณในการรักเธอ	Prot Chai Wicharanayan Nai Kan Rak Thoe	name
+โฟร์แองจี้ส์ สี่สาวแสนซน	Fo Aengchi Si Sao Saen Son	name
+โรงกษาปณ์	Samnak Kasap	name
+โรงพยาบาลกรุงเทพ	Rongphayaban Krung Thep	name
+โรงพยาบาลจุฬาลงกรณ์	Rongphayaban Chulalongkon	name
+โรงพยาบาลธรรมศาสตร์เฉลิมพระเกียรติ	Rong Phayaban Thammasat Chaloem Phra Kiat	name
+โรงพยาบาลศิริราช	Rong Phayaban Sirirat	name
+โรงพยาบาลเชียงรายประชานุเคราะห์	Chiang Rai Prachanukhro	name
+โรงเรียนกำเนิดวิทย์	Kamnoet Wit	name
+โรงเรียนคริสเตียนเยอรมันเชียงใหม่	Rong Rian Khrittian Yoeraman Chiang Mai	name
+โรงเรียนจิตรลดา	Rongrian Chitralada	name
+โรงเรียนชลกันยานุกูล	Rongrian Chon Kanyanukun	name
+โรงเรียนนานาชาติ ยูดับเบิลยูซี ประเทศไทย	Rong Rian Nana Chat Yu Dapboenyu Si Prathet Thai	name
+โรงเรียนนานาชาติการ์เด้น กรุงเทพฯ	Rong Rian Nana Chat Kaden Krung Thep	name
+โรงเรียนนานาชาติคอนคอร์เดียน	Rong Rian Nana Chat Khonkhodian	name
+โรงเรียนนานาชาติทีเอสไอ	Rong Rian Nana Chat TSI	name
+โรงเรียนนานาชาตินครพายัพ	Rong Rian Nana Chat Nakhon Phayap	name
+โรงเรียนนานาชาตินิสท์	Rong Rian Nana Chat Nit	name
+โรงเรียนนานาชาตินีวาอเมริกัน	Rong Rian Nana Chat Niwa Amerikan	name
+โรงเรียนนานาชาติบรอมส์โกรฟ ประเทศไทย	Rong Rian Nana Chat Bromkrop Prathet Thai	name
+โรงเรียนนานาชาติบริติช ภูเก็ต	Rong Rian Nana Chat Britit Phuket	name
+โรงเรียนนานาชาติปัญญาเด่น	Rong Rian Nana Chat Panya Den	name
+โรงเรียนนานาชาติภาคตะวันออก	Rong Rian Nana Chat Phak Tawan-aok	name
+โรงเรียนนานาชาติร่วมฤดีวิเทศศึกษา แผนกสวิส	Rong Rian Nana Chat Ruam Ruedi Withet Sueksa Phanaek Sawit	name
+โรงเรียนนานาชาติลานนา	Rong Rian Nana Chat Lanna	name
+โรงเรียนนานาชาติสมุย	Rong Rian Nana Chat Samui	name
+โรงเรียนนานาชาติสิงคโปร์	Rong Rian Nana Chat Singkhapo	name
+โรงเรียนนานาชาติอเมริกันแปซิฟิก	Rong Rian Nana Chat American Paesifik	name
+โรงเรียนนานาชาติฮีทฟิลด์	Rong Rian Nana Chat Hitfin	name
+โรงเรียนนานาชาติเกรซ	Rong Rian Nana Chat Kret	name
+โรงเรียนนานาชาติเกาหลี กรุงเทพ	Rong Rian Nana Chat Kaoli Krung Thep	name
+โรงเรียนนานาชาติเคไอเอส	Rong Rian Nana Chat Khe Ai Aet	name
+โรงเรียนนานาชาติเชียงใหม่	Rong Rian Nana Chat Chiang Mai	name
+โรงเรียนนานาชาติเซนต์จอห์น	Rong Rian Nana Chat Sen Chon	name
+โรงเรียนนานาชาติเซนต์มาร์ค	Rong Rian Nana Chat Sen Mak	name
+โรงเรียนนานาชาติเซนต์แอนดรูว์สกรุงเทพฯ	Rong Rian Nana Chat Sen Aendru Krung Thep	name
+โรงเรียนนานาชาติเดอะรีเจ้นท์ กรุงเทพ	Rong Rian Nana Chat Doe Richen Krung Thep	name
+โรงเรียนนานาชาติเทร็ลล์	Rong Rian Nana Chat Thren	name
+โรงเรียนนานาชาติเปรม ติณสูลานนท์	Rong Rian Nana Chat Prem Tinnasulanon	name
+โรงเรียนนานาชาติเวลล์ส	Rong Rian Nana Chat Wen	name
+โรงเรียนนานาชาติเอกมัย	Rong Rian Nana Chat Aekkamai	name
+โรงเรียนนานาชาติเอสซีแอล	Rong Rian Nana Chat Aet Si Aaen	name
+โรงเรียนนานาชาติแพนเอเซีย	Rong Rian Nana Chat Paen Aesia	name
+โรงเรียนนานาชาติแองโกลสิงคโปร์	Rong Rian Nana Chat Aengkon Singkhapo	name
+โรงเรียนนานาชาติแอ๊ดเวนติสมิชชั่น	Rong Rian Nana Chat Aetwentit Mitchan	name
+โรงเรียนนานาชาติแอ๊ดเวนต์รามคำแหง	Rong Rian Nana Chat Aetwen Ramkhamhaeng	name
+โรงเรียนนานาชาติโจซูอิกัน กรุงเทพฯ	Rong Rian Nana Chat Chosuikan Krung Thep	name
+โรงเรียนนาวังศึกษาวิช	Rongrian Nawang Sueksawit	name
+โรงเรียนบางกอกพัฒนา	Rong Rian Bangkok Phatthana	name
+โรงเรียนบ้านไผ่ ประถมศึกษา	Rongrian Ban Phai	name
+โรงเรียนประจำจังหวัดเชียงรายสามัคคีวิทยาคม	Rong Rian Pracham Changwat Chiang Rai Samakkhi Witthayakhom	name
+โรงเรียนประชาคมนานาชาติ	Rong Rian Prachakhom Nana Chat	name
+โรงเรียนฝรั่งเศสนานาชาติ กรุงเทพ	Rong Rian Farangset Nana Chat Krung Thep	name
+โรงเรียนมหิดลวิทยานุสรณ์	Mahidon Witthayanuson	name
+โรงเรียนราชินี	Rachini	name
+โรงเรียนร่วมฤดีวิเทศศึกษา	Rong Rian Ruam Ruedi Withet Sueksa	name
+โรงเรียนวัฒนาวิทยาลัย	Rong Rian Watthana Witthayalai	name
+โรงเรียนวัดสุทธิวราราม	Rongrian Wat Suthi Wararam	name
+โรงเรียนวิทยาศาสตร์จุฬาภรณราชวิทยาลัย เลย	Rongrian Witthayasat Chulaphon Ratchawitthayalai Loei	name
+โรงเรียนศรีบุญเรืองวิทยาคาร	Sibunrueang Witthayakhan	name
+โรงเรียนสถานศึกษานานาชาติ	Rong Rian Sathan Suksa Nana Chat	name
+โรงเรียนสาธิตนานาชาติ มหาวิทยาลัยมหิดล	Rong Rian Sathit Nana Chat Mahawittayalai Mahidol	name
+โรงเรียนสาธิตแห่งมหาวิทยาลัยเกษตรศาสตร์ ศูนย์วิจัยและพัฒนาการศึกษา	Rongrian Sathit Haeng Mahawitthayalai Kasetsat Sun Wichai Lae Phatthana Kansueksa	name
+โรงเรียนสามัคคีวิทยาคม	Rong Rian Samakkhi Witthayakhom	name
+โรงเรียนหนองบัวพิทยาคาร	Rongrian Nong Bua Phitthayakhan	name
+โรงเรียนอำนวยศิลป์	Rong Rian Amnuai Sin	name
+โรงเรียนอเมริกันกรุงเทพ	Rong Rian Amerikan Krung Thep	name
+โรงเรียนเลยพิทยาคม	Rongrian Loei Pitthayakhom	name
+โรงแรมนรก	Rong Raem Narok	name
+โลกสองใบ ใจดวงเดียว	Lok Song Bai Chai Duang Diao	name
+โหระพา	horapha	word
+ใจซ่อนรัก	Chai Son Rak	name
+ใต้ปีกปักษา	Tai Pik Paksa	name
+ไขคดีเป็นเห็นคดีตาย	Khai Khadi Pen Hen Khadi Tai	name
+ไข่มดเเดง	khai mot daeng	word
+ไข่มุกต์ ชูโต	khaimuk chu-to	word
+ไข่ยัดไส้	khai yat sai	word
+ไทยพีบีเอส	Thai Phi Bi Et	name
+ไทยหลังอาน	Thai lang-an	word
+ไทลื้อ	Thai Lue	name
+ไฟฉาย	Faichai	name
+ไฟอมตะ	Fai Amata	name
+ไหนใครว่าพวกมันไม่ถูกกัน	Nai Khrai Wa Phuak Man Mai Thukkan	name
+ไหว้ครูรำมวย	wai khru ram muai	word

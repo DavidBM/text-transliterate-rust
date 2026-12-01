@@ -6,7 +6,10 @@
 #   AnyAscii  `=` means AnyAscii gives the same output. Anything else is an
 #             intended difference, and is AnyAscii's output for the input.
 #
-# The intended differences in the neutral profile are of three kinds:
+# The intended differences in the neutral profile are of four kinds:
+#   reading    A script whose characters are spelled by their neighbours is
+#              read that way: `महात्मा गांधी` is `mahatma gandhi`. AnyAscii
+#              spells one character at a time: `mhatma gamdhi`.
 #   capitals   A capital that becomes several letters is written in capitals
 #              among capitals: `ЖУКОВ` is `ZHUKOV`. AnyAscii writes `ZhUKOV`.
 #   fractions  A fraction gets a space after a digit: `12½` is `12 1/2`.
@@ -153,29 +156,29 @@ Maltese	-	Ġorġ Borg Olivier	Gorg Borg Olivier	=
 Albanian	-	Agim Çeku	Agim Ceku	=
 Albanian	-	Skënder Gjinushi	Skender Gjinushi	=
 Hawaiian	-	Liliʻuokalani	Lili`uokalani	=
-Arabic	-	محمد علي	mhmd `ly	=
-Arabic	-	نجيب محفوظ	njyb mhfwdh	=
-Arabic	-	عبد الله بن عبد العزيز	`bd llh bn `bd l`zyz	=
-Arabic	-	فيروز	fyrwz	=
-Arabic, vowel marks	-	مُحَمَّد	muhamad	=
-Persian	-	پروین اعتصامی	prwyn `tsmy	=
-Urdu	-	محمد اقبال	mhmd qbl	=
-Hebrew	-	דוד בן גוריון	dvd vn gvryvn	=
+Arabic	-	محمد علي	mhmd `li	mhmd `ly
+Arabic	-	نجيب محفوظ	njib mhfudh	njyb mhfwdh
+Arabic	-	عبد الله بن عبد العزيز	`bd allah bn `bd al`ziz	`bd llh bn `bd l`zyz
+Arabic	-	فيروز	firuz	fyrwz
+Arabic, vowel marks	-	مُحَمَّد	muhammad	muhamad
+Persian	-	پروین اعتصامی	prwin a`tsami	prwyn `tsmy
+Urdu	-	محمد اقبال	mhmd aqbal	mhmd qbl
+Hebrew	-	דוד בן גוריון	dvd bn gvryvn	dvd vn gvryvn
 Hebrew	-	גולדה מאיר	gvldh m'yr	=
 Hebrew	-	יצחק רבין	ytshk rvyn	=
-Armenian	-	Հովհաննես Թումանյան	Hovhannes T'owmanyan	=
-Armenian	-	Շառլ Ազնավուր	Sharrl Aznavowr	=
+Armenian	-	Հովհաննես Թումանյան	Hovhannes T'umanyan	Hovhannes T'owmanyan
+Armenian	-	Շառլ Ազնավուր	Sharrl Aznavur	Sharrl Aznavowr
 Armenian	-	Ժիրայր Ղազարյան	Zhirayr Ghazaryan	=
 Armenian, capitals	-	ԺԻՐԱՅՐ ՂԱԶԱՐՅԱՆ	ZHIRAYR GHAZARYAN	ZhIRAYR GhAZARYAN
 Georgian	-	შოთა რუსთაველი	shota rustaveli	=
 Georgian	-	ილია ჭავჭავაძე	ilia ch'avch'avadze	=
-Hindi	-	महात्मा गांधी	mhatma gamdhi	=
-Hindi	-	लता मंगेशकर	lta mmgeskr	=
-Bengali	-	রবীন্দ্রনাথ ঠাকুর	rbindrnath thakur	=
-Tamil	-	சுப்பிரமணிய பாரதி	cuppirmniy parti	=
-Telugu	-	నందమూరి తారక రామారావు	nmdmuri tark ramaravu	=
-Punjabi	-	ਭਗਤ ਸਿੰਘ	bhgt simgh	=
-Thai	-	ภูมิพลอดุลยเดช	phumiphlodulyedch	=
+Hindi	-	महात्मा गांधी	mahatma gandhi	mhatma gamdhi
+Hindi	-	लता मंगेशकर	lata mangeshkar	lta mmgeskr
+Bengali	-	রবীন্দ্রনাথ ঠাকুর	rabindranath thakur	rbindrnath thakur
+Tamil	-	சுப்பிரமணிய பாரதி	suppiramaniya parathi	cuppirmniy parti
+Telugu	-	నందమూరి తారక రామారావు	nandamuri taraka ramarao	nmdmuri tark ramaravu
+Punjabi	-	ਭਗਤ ਸਿੰਘ	bhagat singh	bhgt simgh
+Thai	-	ภูมิพลอดุลยเดช	phumiphlodulayadet	phumiphlodulyedch
 Lao	-	ໄກສອນ ພົມວິຫານ	aiksn phomvihan	=
 Khmer	-	នរោត្ដម សីហនុ	nraotdm seihno	=
 Chinese	-	毛泽东	MaoZeDong	=
@@ -185,7 +188,7 @@ Japanese, kanji	-	山田太郎	ShanTianTaiLang	=
 Japanese, kana	-	たなか ゆき	tanaka yuki	=
 Japanese, kana	-	サトウ ハナコ	satou hanako	=
 Korean	-	김대중	GimDaeJung	=
-Korean	-	박지성	BagJiSeong	=
+Korean	-	박지성	BakJiSeong	BagJiSeong
 Korean	-	이순신	ISunSin	=
 Amharic	-	ኃይለ ሥላሴ	hayle slase	=
 Address	-	12½ Main St	12 1/2 Main St	121/2 Main St

@@ -308,8 +308,21 @@ fn unselected_script_data_does_not_affect_output() {
 #[cfg(feature = "script-cyrillic")]
 #[test]
 fn cyrillic_script_can_be_enabled_independently() {
-    let russian = Transliterator::new("ru").unwrap();
-    assert_eq!(russian.transliterate("Привет"), "Privet");
+    let neutral = Transliterator::default();
+    assert_eq!(neutral.transliterate("Привет"), "Privet");
+    // Russian has rules of its own, which need its feature.
+    #[cfg(feature = "ru")]
+    assert_eq!(
+        Transliterator::new("ru")
+            .unwrap()
+            .transliterate("Привет, Игорь"),
+        "Privet, Igor"
+    );
+    #[cfg(not(feature = "ru"))]
+    assert_eq!(
+        Transliterator::new("ru").unwrap_err(),
+        text_transliterate::TransliterationError::LocaleFeatureDisabled("ru")
+    );
 }
 
 #[cfg(not(feature = "script-cyrillic"))]

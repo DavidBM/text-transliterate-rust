@@ -1,0 +1,140 @@
+# Hebrew read in code, with the output this crate gives.
+# tests/reading.rs checks every line.
+#
+# Columns: locale, input, output, what the line shows.
+#   locale    `-` is the neutral profile. Hebrew has no other.
+# "Academy" marks an example that the Academy of the Hebrew Language prints
+# with its rules of 2006, and "UNGEGN" one of the United Nations report. Both
+# are named in src/hebrew.rs. They are given here in small letters, with h for
+# the Academy's underlined H. The points are in the order of Unicode.
+-	בּ	b	the company's example: dagesh hardens bet
+-	כּ	k	the company's example: dagesh hardens kaf
+-	פּ	p	the company's example: dagesh hardens pe
+-	שָׁלוֹם	shalom	the company's example: the shin dot after the vowel point (the order of Unicode)
+-	שָׁלוֹם	shalom	the shin dot before the vowel point, as it is typed
+-	יוֹסֵף	yosef	the company's example: vav with holam is o
+-	וּ	u	the company's example: vav with dagesh is u
+-	דוד כהן	dvd k'hn	the task's example: no vowel is guessed. Kaf at the start is k, and the apostrophe keeps k and h apart
+-	דוד בן גוריון	dvd bn gvryvn	names.tsv: bet at the start of a word is b
+-	גולדה מאיר	gvldh m'yr	names.tsv
+-	יצחק רבין	ytshk rvyn	names.tsv
+-	יָאִיר	ya'ir	Academy: alef inside a word
+-	זְאֵב	ze'ev	Academy: sheva before alef is e
+-	גַּבְרִיאֵל	gavri'el	Academy
+-	יִגְאָל	yig'al	Academy
+-	נֶאְדָּר	ne'dar	Academy: alef with a sheva
+-	אַהֲרֹן	aharon	Academy: alef at the start is not written
+-	רִאשׁוֹן	rishon	Academy: a silent alef
+-	גֵּרָא	gera	Academy: alef at the end
+-	שִׁירָה	shira	Academy: a silent he at the end
+-	עֲשָׂהאֵל	asa'el	Academy: a silent he inside a word
+-	נֹגַהּ	nogah	Academy: he with a dot is sounded
+-	חוֹלוֹן	holon	Academy
+-	גִּיל	gil	Academy: yod after hiriq is not written
+-	כּוֹכַב מִיכָאֵל	kokhav mikha'el	Academy: kaf with and without dagesh
+-	יָעֵל	ya'el	Academy: ayin inside a word
+-	גִּבְעוֹן	giv'on	Academy
+-	שַׁעַר הָעֲמָקִים	sha'ar ha'amakim	Academy
+-	מַעְבָּרוֹת	ma'barot	Academy: ayin with a sheva
+-	עֵין גֶּדִי	en gedi	Academy: ayin at the start; yod after tsere
+-	גֶּבַע	geva	Academy: ayin at the end
+-	גִּלְבּוֹעַ	gilboa	Academy: the patah under a last ayin
+-	חָצָב	hatsav	Academy: tsadi is ts
+-	אֵיתָן	etan	Academy
+-	שְׂדֵי חֶמֶד	sde hemed	Academy: a sheva that is not sounded; the sin dot
+-	בֵּית שֶׁמֶשׁ	bet shemesh	Academy
+-	רְחוֹבוֹת	rehovot	Academy: a sounded sheva under resh
+-	הַסּוֹלְלִים	hasolelim	Academy: a sheva between two letters that are the same; no double letter after the article
+-	כְּפַר וְרָדִים	kfar vradim	Academy: two shevas that are not sounded
+-	גַּנּוֹת	gannot	Academy: dagesh doubles
+-	אַיָּלוֹן	ayyalon	Academy: dagesh doubles
+-	חֲבַצֶּלֶת	havatselet	Academy: ts is not doubled
+-	מְנַשֶּׁה	menashe	Academy: sh is not doubled
+-	בֵּית הַכֶּרֶם	bet hakerem	Academy: no double letter after the article
+-	מִטּוּדֵלָה	mitudela	Academy: no double letter after a joined word
+-	תֵּל אָבִיב	tel aviv	Academy
+-	הַיּוֹגֵב	hayogev	Academy
+-	בַּיִת וָגַן	bayit vagan	Academy
+-	חֶרֶב לְאֵת	herev le'et	Academy
+-	חוֹמָה וּמִגְדָּל	homa umigdal	Academy: vav with dagesh at the start of a word
+-	יִצְהָר	yits'har	Academy: the apostrophe between ts and h
+-	הַקְהֵל	hak'hel	Academy: the apostrophe between k and h
+-	הָעֹגֶן	ha'ogen	Academy
+-	יָטְבָתָה	yotvata	Academy: qamats before a sheva is o
+-	יָקְנְעָם	yokne'am	Academy: the second of two shevas is sounded
+-	הָאֹרֶן	ha'oren	Academy
+-	גִּבְעַת יְעָרִים	giv'at ye'arim	Academy
+-	קִרְיַת שְׁמוֹנָה	kiryat shmona	Academy
+-	נַהֲרִיָּה	nahariya	Academy, decision of 2011: y is not doubled after i
+-	בְּנֵי בְּרָק	bne brak	UNGEGN note 6
+-	גְּאוּלִים	ge'ulim	UNGEGN note 6
+-	דָּוִד	david	a name with points
+-	מֹשֶׁה	moshe	a name with points: holam on the letter
+-	שָׂרָה	sara	the sin dot
+-	רִבְקָה	rivka	a name with points
+-	רָחֵל	rahel	a name with points
+-	לֵאָה	le'a	a name with points
+-	יַעֲקֹב	ya'akov	a name with points
+-	יִצְחָק	yitshak	a name with points: no apostrophe before het
+-	אַבְרָהָם	avraham	a name with points
+-	יְהוּדָה	yehuda	a sounded sheva under yod; he before a vav that writes u
+-	בִּנְיָמִין	binyamin	a name with points
+-	מִרְיָם	miryam	a name with points
+-	שְׁמוּאֵל	shmu'el	a sheva that is not sounded
+-	שְׁלֹמֹה	shlomo	a sheva that is not sounded
+-	דְּבוֹרָה	dvora	a sheva that is not sounded
+-	מְנַחֵם	menahem	a sounded sheva under mem
+-	נְתַנְיָהוּ	netanyahu	a sounded sheva under nun; a last vav with dagesh
+-	יְהוֹשֻׁעַ	yehoshua	the patah under a last ayin
+-	נֹחַ	noah	the patah under a last het is read before it
+-	רוּחַ	ruah	the patah under a last het
+-	מָרְדְּכַי	mordekhay	qamats before a sheva is o; patah and yod
+-	נָעֳמִי	no'omi	qamats before hataf qamats is o
+-	נׇעֳמִי	no'omi	the qamats that Unicode marks as short
+-	חַיִּים	hayyim	a double y
+-	חַוָּה	havva	a double v
+-	צִוּוּי	tsivvuy	two vav with dagesh: a double consonant and u
+-	מִצְוֹת	mitsvot	vav with holam after a sheva is vo
+-	עָוֺן	avon	the holam of a vav that is a consonant, U+05BA
+-	שָׁלֹום	shalom	holam on the letter before the vav
+-	שַׁבָּת	shabbat	a double b
+-	סֻכּוֹת	sukkot	a double k
+-	כִּפּוּר	kippur	a double p
+-	תְּפִלָּה	tfilla	a double l
+-	יְרוּשָׁלַיִם	yerushalayim	a name with points
+-	יְרוּשָׁלִַם	yerushalayim	patah and hiriq under one letter
+-	עָלָיו	alav	yod before a last vav is not written
+-	ג׳ורג׳	jvrj	gimel with geresh is j
+-	ג'ון	jvn	the apostrophe of a keyboard as geresh
+-	צ׳רלי	chrly	tsadi with geresh is ch
+-	רבינוביץ׳	rvynvvych	a last tsadi with geresh
+-	ז׳קלין	zhklyn	zayin with geresh is zh
+-	כיתה ג׳	kyth g'	a letter on its own with geresh is a number
+-	שלום	shlvm	shin without a dot is sh
+-	אברהם	vrhm	alef at the start is not written
+-	מאיר	m'yr	alef inside a word
+-	עמוס	mvs	ayin at the start is not written
+-	יהושע	yhvsh	ayin at the end is not written
+-	כרמל	krml	kaf at the start is k
+-	ברוך	brvkh	bet at the start is b; a last kaf is kh
+-	יעקב	y'kv	bet at the end is v
+-	משה	mshh	a last he without points is written
+-	סהר	s'hr	the apostrophe between s and h
+-	ײַ	ay	the Yiddish double yod with patah
+-	ײ	ey	the Yiddish double yod
+-	בֵּית־לֶחֶם	bet-lehem	the maqaf is a hyphen
+-	אָהַ֣בְתָּ	ahavta	a cantillation accent is not written
+-	פרידמן	prydmn	pe at the start of a word without points is p, also in a foreign name with f
+-	פתח תקווה	pth tkvvh	pe at the start is p, as bet and kaf are b and k
+-	פרץ	prts	the same
+-	יפו	yfv	pe inside a word stays f
+-	פְרַנְץ	frants	in a word with points, pe without the dot is f at the start too
+-	פֶּרֶס	peres	and with the dot it is p
+-	אבי ועמי	vy v'my	ayin after a joined vav is inside the word
+# The geresh is typed as an apostrophe in most text. Either sign belongs to
+# the letter before it, and the word goes on after it.
+-	ג׳בל	jvl	bet after a geresh is inside the word
+-	ג'בל	jvl	the same word with the apostrophe of a keyboard
+-	ג’בל	jvl	and with the curved apostrophe
+-	צ'כיה	chkhyh	kaf after the apostrophe is inside the word
+-	ר'בל	r'bl	after any other letter an apostrophe ends the word

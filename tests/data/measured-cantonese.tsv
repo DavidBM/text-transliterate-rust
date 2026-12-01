@@ -1,0 +1,258 @@
+# The usual spelling of names in lists of the Hong Kong government: the 100 most
+# common family names and the 150 most common characters of given names among
+# 9744 people, each counted once. Sources: the honours list, the list of
+# Justices of the Peace and the lists of District Council members, all on
+# https://data.gov.hk, read 1 December 2026. tools/hk_counts.py names each file.
+# Written by that script. Columns: kind, characters, usual spelling, how many
+# people have that spelling, how many people have the characters, the other
+# spellings with at least a twentieth of the people (spelling:count).
+family	陳	Chan	829	859	
+family	李	Lee	397	622	Li:223
+family	黃	Wong	568	577	
+family	梁	Leung	386	403	
+family	林	Lam	340	358	
+family	張	Cheung	319	345	
+family	劉	Lau	278	288	
+family	吳	Ng	250	258	
+family	何	Ho	220	223	
+family	楊	Yeung	175	214	Yang:18 Young:15
+family	王	Wong	191	201	
+family	鄭	Cheng	175	184	
+family	周	Chow	110	172	Chau:60
+family	葉	Yip	93	158	Ip:62
+family	蔡	Choi	84	151	Choy:28 Tsoi:27
+family	鄧	Tang	145	149	
+family	曾	Tsang	140	142	
+family	郭	Kwok	132	138	
+family	羅	Law	74	132	Lo:55
+family	馮	Fung	118	120	
+family	譚	Tam	116	116	
+family	黎	Lai	108	109	
+family	朱	Chu	100	104	
+family	許	Hui	97	104	
+family	盧	Lo	97	101	
+family	余	Yu	84	96	Yue:9
+family	麥	Mak	94	94	
+family	謝	Tse	88	90	
+family	蘇	So	83	89	
+family	鍾	Chung	88	89	
+family	馬	Ma	80	83	
+family	徐	Tsui	49	81	Chui:23
+family	胡	Wu	58	81	Woo:18
+family	趙	Chiu	75	80	
+family	潘	Poon	63	78	Pun:14
+family	廖	Liu	64	71	Liao:5
+family	伍	Ng	65	68	
+family	袁	Yuen	63	63	
+family	關	Kwan	62	63	
+family	方	Fong	55	60	Fang:5
+family	彭	Pang	55	56	
+family	蕭	Siu	51	54	
+family	區	Au	51	51	
+family	呂	Lui	47	50	
+family	鄺	Kwong	46	48	
+family	莫	Mok	46	47	
+family	莊	Chong	37	44	Chuang:7
+family	邱	Yau	39	42	
+family	姚	Yiu	32	39	Yao:2 Yew:2 Iu:2
+family	高	Ko	35	38	
+family	文	Man	34	36	
+family	孫	Suen	19	35	Sun:14
+family	江	Kong	35	35	
+family	陸	Luk	31	35	Loh:2
+family	唐	Tong	31	34	Tang:3
+family	賴	Lai	32	34	
+family	洪	Hung	31	32	
+family	施	Sze	22	30	See:2 Shih:2 Sy:2
+family	杜	To	23	28	Doo:3 Tao:2
+family	戴	Tai	24	26	Dai:2
+family	歐	Au	25	25	
+family	沈	Shum	14	25	Sham:5 Shen:2 Sum:2
+family	湯	Tong	24	24	
+family	程	Ching	23	24	
+family	嚴	Yim	21	23	Yen:2
+family	尹	Wan	21	23	
+family	簡	Kan	23	23	
+family	丁	Ting	17	22	Ding:4
+family	岑	Shum	12	22	Sham:7 Sum:2
+family	鄒	Chow	15	22	Chau:5
+family	容	Yung	21	21	
+family	温	Wan	19	21	Wun:2
+family	范	Fan	20	21	
+family	雷	Lui	20	21	
+family	任	Yam	16	20	Yum:3 Yan:1
+family	歐陽	AuYeung	20	20	
+family	溫	Wan	20	20	
+family	冼	Sin	18	19	Sinn:1
+family	石	Shek	15	17	Shik:1 Shieh:1
+family	霍	Fok	15	17	Fork:1 Fock:1
+family	曹	Tso	7	16	Cho:4 Tsao:3 Chao:2
+family	丘	Yau	15	15	
+family	侯	Hau	13	15	Hou:2
+family	傅	Fu	12	15	Foo:2 Poh:1
+family	勞	Lo	15	15	
+family	阮	Yuen	13	15	Nguyen:2
+family	顏	Ngan	13	15	Gan:1 Yen:1
+family	凌	Ling	14	14	
+family	董	Tung	14	14	
+family	龔	Kung	13	14	Chung:1
+family	古	Ku	6	13	Koo:5 Kwu:1 Cu:1
+family	柯	Or	11	13	Ke:1 Orr:1
+family	翁	Yung	12	13	Yong:1
+family	蔣	Chiang	10	13	Cheung:2 Tseung:1
+family	詹	Chim	5	13	Jim:4 Tsim:3 Zhan:1
+family	顧	Koo	10	13	Kao:1 Ku:1 Ko:1
+family	魏	Ngai	13	13	
+family	甄	Yan	12	12	
+family	錢	Chin	8	12	Tsin:3 Ch'ien:1
+family	龍	Lung	12	12	
+given	偉	Wai	427	434	
+given	志	Chi	351	391	Che:21
+given	國	Kwok	345	353	
+given	文	Man	333	343	
+given	明	Ming	332	334	
+given	華	Wah	260	323	Wa:55
+given	榮	Wing	238	245	
+given	德	Tak	199	206	
+given	強	Keung	199	205	
+given	家	Ka	186	204	Kar:16
+given	永	Wing	192	201	
+given	錦	Kam	185	191	
+given	輝	Fai	182	186	
+given	嘉	Ka	139	162	Kar:18
+given	耀	Yiu	148	154	
+given	健	Kin	147	153	
+given	光	Kwong	131	153	Kong:17
+given	雄	Hung	142	148	
+given	麗	Lai	133	137	
+given	成	Shing	93	135	Sing:35
+given	慧	Wai	117	125	
+given	俊	Chun	114	123	
+given	儀	Yee	97	120	Yi:22
+given	傑	Kit	118	118	
+given	漢	Hon	116	118	
+given	基	Kei	44	114	Kee:34 Ki:17 Kay:9
+given	美	Mei	87	114	May:15 Mee:7
+given	振	Chun	106	113	
+given	子	Tsz	49	110	Chi:38 Tze:12
+given	賢	Yin	108	109	
+given	浩	Ho	100	106	
+given	淑	Suk	51	106	Shuk:50
+given	祥	Cheung	99	106	
+given	建	Kin	97	105	
+given	玲	Ling	99	101	
+given	康	Hong	94	100	
+given	良	Leung	98	100	
+given	兆	Siu	77	99	Shiu:16
+given	玉	Yuk	95	99	
+given	英	Ying	95	99	
+given	達	Tat	92	99	
+given	寶	Po	82	95	Bo:10
+given	敏	Man	72	94	Mun:15
+given	豪	Ho	84	90	Hoo:6
+given	少	Siu	82	89	
+given	智	Chi	79	88	Che:6
+given	安	On	84	87	
+given	鴻	Hung	82	84	
+given	權	Kuen	79	83	
+given	生	Sang	78	83	
+given	惠	Wai	80	82	
+given	海	Hoi	75	80	Hai:5
+given	平	Ping	76	76	
+given	銘	Ming	74	75	
+given	龍	Lung	70	75	
+given	炳	Ping	66	74	Bing:6
+given	民	Man	71	73	
+given	恩	Yan	68	72	Yun:4
+given	昌	Cheong	57	71	Cheung:12
+given	潔	Kit	68	69	
+given	芬	Fun	39	68	Fan:28
+given	鳳	Fung	66	68	
+given	啟	Kai	66	67	
+given	瑞	Sui	40	67	Shui:27
+given	威	Wai	66	66	
+given	慶	Hing	63	66	
+given	紹	Siu	45	64	Shiu:18
+given	天	Tin	58	63	
+given	清	Ching	63	63	
+given	景	King	61	62	
+given	興	Hing	61	62	
+given	立	Lap	52	61	
+given	金	Kam	58	61	
+given	世	Sai	55	60	Shih:3
+given	秀	Sau	54	60	
+given	培	Pui	54	59	
+given	廣	Kwong	58	59	
+given	麟	Lun	54	59	
+given	卓	Cheuk	56	58	
+given	忠	Chung	58	58	
+given	超	Chiu	57	58	
+given	樂	Lok	54	56	
+given	燕	Yin	54	56	
+given	珍	Chun	51	56	
+given	佩	Pui	53	55	
+given	林	Lam	52	55	
+given	芳	Fong	54	55	
+given	仲	Chung	54	54	
+given	婉	Yuen	52	54	
+given	詠	Wing	54	54	
+given	堅	Kin	52	53	
+given	君	Kwan	47	52	
+given	雲	Wan	48	52	
+given	樹	Shu	46	51	
+given	欣	Yan	48	50	
+given	娟	Kuen	47	49	
+given	新	Sun	35	49	San:12
+given	倫	Lun	46	48	
+given	正	Ching	44	48	Cheng:3
+given	蓮	Lin	47	48	
+given	恒	Hang	44	47	
+given	澤	Chak	39	47	Chark:3
+given	業	Yip	34	46	Ip:10
+given	中	Chung	41	45	
+given	小	Siu	40	45	
+given	宇	Yu	38	44	Yue:6
+given	維	Wai	42	44	
+given	潤	Yun	38	43	
+given	聰	Chung	39	43	
+given	蘭	Lan	43	43	
+given	雯	Man	43	43	
+given	福	Fuk	25	42	Fook:15
+given	邦	Pong	29	42	Bong:9
+given	宏	Wang	30	41	Wan:6
+given	東	Tung	38	41	
+given	桂	Kwai	38	41	
+given	亮	Leung	34	40	Leong:5
+given	展	Chin	38	40	
+given	森	Sum	36	40	Shum:2
+given	曉	Hiu	35	39	Xiao:2
+given	祖	Cho	34	39	
+given	詩	Sze	32	39	Sie:2 See:2
+given	鎮	Chun	37	39	
+given	霞	Ha	24	39	Har:14
+given	思	Sze	31	38	See:4 Si:2
+given	源	Yuen	36	38	
+given	珊	Shan	37	38	
+given	誠	Shing	32	38	Sing:6
+given	仁	Yan	31	37	Jen:3
+given	坤	Kwan	36	37	
+given	富	Fu	32	37	Foo:5
+given	發	Fat	35	37	Faat:2
+given	群	Kwan	36	37	
+given	松	Chung	35	36	
+given	煒	Wai	33	36	Wei:3
+given	凱	Hoi	32	35	Kai:2
+given	剛	Kong	29	35	Kwong:4 Kang:2
+given	彬	Bun	16	35	Pan:10 Pun:6 Ban:2
+given	棠	Tong	35	35	
+given	添	Tim	32	35	Tin:2
+given	碧	Pik	26	35	Bik:7
+given	穎	Wing	33	35	
+given	楚	Chor	25	34	Cho:8
+given	泰	Tai	33	34	
+given	洪	Hung	34	34	
+given	勝	Shing	18	33	Sing:14
+given	啓	Kai	32	33	
+given	敬	King	32	33	
+given	斌	Bun	13	33	Pan:9 Pun:8
+given	錫	Sik	13	33	Shek:9 Sek:7 Sak:2

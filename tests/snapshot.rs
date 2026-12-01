@@ -5,6 +5,11 @@
 //! digest for the neutral profile and one for each locale table. The test
 //! fails when any of them moves.
 //!
+//! The digest covers every character on its own and beside a letter, and
+//! every pair of characters in the scripts that are read in context. Longer
+//! readings are in the `data/reading-*.tsv` files, which `tests/reading.rs`
+//! checks line by line.
+//!
 //! An intended change needs two steps: list it in `CHANGELOG.md`, then run
 //!
 //! ```sh
@@ -15,7 +20,7 @@
 //! with `DUMP_OUTPUT=<directory> cargo test --test snapshot`, and compare
 //! the files.
 
-#![cfg(all(feature = "all-scripts", feature = "all-glibc"))]
+#![cfg(all(feature = "all-scripts", feature = "all-locales"))]
 
 use std::fmt::Write;
 use text_transliterate::Transliterator;
@@ -23,24 +28,56 @@ use text_transliterate::Transliterator;
 const DIGESTS: &str = "tests/data/output-digests.tsv";
 
 /// One locale name for each table of rules. `C` is the neutral profile.
-const PROFILES: [&str; 17] = [
+const PROFILES: [&str; 26] = [
     "C",
     "az_AZ",
     "be_BY@latin",
+    "bg_BG",
     "da_DK",
     "de_AT",
     "el_GR",
+    "fa_IR",
     "hr_HR",
+    "hy_AM",
     "ja_JP",
+    "ka_GE",
     "ko_KR",
+    "mk_MK",
     "mn_MN",
+    "mr_IN",
     "pa_PK",
+    "ru_RU",
+    "sa_IN",
     "scn_IT",
     "sr_RS",
     "tk_TM",
     "uk_UA",
     "uz_UZ",
     "uz_UZ@cyrillic",
+    "zh_HK",
+];
+
+/// The scripts whose characters are spelled by their neighbours, as spans
+/// of code points: Armenian, Hebrew, Arabic, the nine scripts of India,
+/// Thai, the letters of Hangul, and kana with its half-width forms. The
+/// output is recorded for every pair of characters of one span.
+const READ_TOGETHER: [(u32, u32); 16] = [
+    (0x531, 0x587),
+    (0x591, 0x5f4),
+    (0x620, 0x6ff),
+    (0x900, 0x97f),
+    (0x980, 0x9ff),
+    (0xa00, 0xa7f),
+    (0xa80, 0xaff),
+    (0xb00, 0xb7f),
+    (0xb80, 0xbff),
+    (0xc00, 0xc7f),
+    (0xc80, 0xcff),
+    (0xd00, 0xd7f),
+    (0xe01, 0xe5b),
+    (0x1100, 0x11ff),
+    (0x3041, 0x30ff),
+    (0xff66, 0xff9f),
 ];
 
 /// The output for every character in four places: on its own, before a
@@ -69,6 +106,18 @@ fn output(locale: &str) -> String {
             writeln!(text, "{scalar}a{scalar}A1{scalar}").unwrap();
         }
         converter.transliterate_into(&text, &mut output);
+    }
+    // A character of these scripts is spelled by the one before it and the
+    // one after it, so every pair is recorded, between two spaces.
+    for (first, last) in READ_TOGETHER {
+        let scalars = || (first..=last).filter_map(char::from_u32);
+        for left in scalars() {
+            let mut text = String::new();
+            for right in scalars() {
+                writeln!(text, "{left}{right} {left}{right}{left}").unwrap();
+            }
+            converter.transliterate_into(&text, &mut output);
+        }
     }
     output
 }

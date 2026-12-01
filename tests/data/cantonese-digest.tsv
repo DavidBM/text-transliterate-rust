@@ -1,0 +1,5 @@
+# Written by tools/generate.py (tools/cantonese.py). A test reads every character
+# back from src/generated/cantonese.bin and compares.
+characters	30944
+bytes	59581
+fnv1a64	247f1071a122b06c

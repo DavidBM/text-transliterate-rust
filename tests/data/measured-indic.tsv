@@ -1,0 +1,2124 @@
+# Real names in their own script, with the spelling that their bearers and governments use
+# in English. tests/measure.rs prints how many of them the module spells the same way.
+#
+# Source: Wikipedia, fetched on 2026-12-01 through its API. Each line comes from an article
+# in the category named in the last column: the English title, and the title of the same
+# article in the language of the place or person (its interlanguage link). The titles are
+# cut into words. A word is dropped when its title has another number of words in the two
+# languages or an initial in it, and when the two words are not the same name (a translation
+# such as "East", or a nickname). No line was chosen or removed by hand. A word with two
+# English spellings in the sample keeps the more frequent one.
+#
+# The English title of a district is its name in the Census of India and on the district's
+# own website. The English title of a member of the Lok Sabha is the name on the roll of
+# the house, which is how the member writes it.
+#
+# Columns: group, locale of the row, the name, its English spelling, source.
+Hindi places	hi	अजमेर	Ajmer	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	अनूपपुर	Anuppur	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	अमरोहा	Amroha	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	अमेठी	Amethi	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	अम्बाला	Ambala	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	अम्बेडकर	Ambedkar	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	अयोध्या	Ayodhya	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	अररिया	Araria	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	अरवल	Arwal	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	अलवर	Alwar	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	अलीगढ़	Aligarh	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	अलीराजपुर	Alirajpur	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	अल्मोड़ा	Almora	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	आगर	Agar	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	आगरा	Agra	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	आज़मगढ़	Azamgarh	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	इटावा	Etawah	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	इन्दौर	Indore	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	उज्जैन	Ujjain	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	उत्तरकाशी	Uttarkashi	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	उदयपुर	Udaipur	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	उधम	Udham	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	उमरिया	Umaria	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	ऊना	Una	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	एटा	Etah	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	औरंगाबाद	Aurangabad	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	औरैया	Auraiya	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	कटनी	Katni	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	कटिहार	Katihar	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	कन्नौज	Kannauj	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	कबीर	Kabir	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	कबीरधाम	Kabirdham	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	करनाल	Karnal	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	करौली	Karauli	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	काँगड़ा	Kangra	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	कांकेर	Kanker	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	कानपुर	Kanpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	कासगंज	Kasganj	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	किन्नौर	Kinnaur	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	किशनगंज	Kishanganj	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	कुरुक्षेत्र	Kurukshetra	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	कुल्लू	Kullu	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	कुशीनगर	Kushinagar	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	कैथल	Kaithal	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	कैमूर	Kaimur	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	कोंडागाँव	Kondagaon	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	कोटा	Kota	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	कोडरमा	Koderma	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	कोरबा	Korba	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	कोरिया	Koriya	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	कौशाम्बी	Kaushambi	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	खंडवा	Khandwa	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	खरगोन	Khargone	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	खरसावाँ	Kharsawan	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	खीरी	Kheri	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	खूंटी	Khunti	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	गंगापुर	GangapurCity	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	गढ़वा	Garhwa	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	गढ़वाल	Garhwal	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	गया	Gaya	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	गरियाबंद	Gariaband	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	ग़ाज़ियाबाद	Ghaziabad	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	गाज़ीपुर	Ghazipur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	गिरिडीह	Giridih	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	गुना	Guna	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	गुमला	Gumla	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	गुरुग्राम	Gurgaon	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	गोड्डा	Godda	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	गोण्डा	Gonda	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	गोपालगंज	Gopalganj	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	गोरखपुर	Gorakhpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	गौतम	Gautam	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	ग्वालियर	Gwalior	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	चंबा	Chamba	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	चतरा	Chatra	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	चन्दौली	Chandauli	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	चमोली	Chamoli	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	चम्पारण	Champaran	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	चम्पावत	Champawat	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	चरखी	Charkhi	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	चित्रकूट	Chitrakoot	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	चूरू	Churu	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	छतरपुर	Chhatarpur	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	छिंदवाड़ा	Chhindwara	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	जबलपुर	Jabalpur	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	जमुई	Jamui	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	जयपुर	Jaipur	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	जशपुर	Jashpur	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	जहानाबाद	Jehanabad	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	जामताड़ा	Jamtara	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	जालौन	Jalaun	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	जालौर	Jalore	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	जींद	Jind	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	जैसलमेर	Jaisalmer	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	जोधपुर	Jodhpur	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	जौनपुर	Jaunpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	झज्जर	Jhajjar	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	झाँसी	Jhansi	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	झाबुआ	Jhabua	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	झालावाड़	Jhalawar	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	झुंझुनू	Jhunjhunu	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	टिहरी	Tehri	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	टीकमगढ़	Tikamgarh	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	टोंक	Tonk	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	डिंडौरी	Dindori	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	डूंगरपुर	Dungarpur	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	दतिया	Datia	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	दन्तेवाड़ा	Dantewada	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	दमोह	Damoh	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	दरभंगा	Darbhanga	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	दादरी	Dadri	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	दुमका	Dumka	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	दुर्ग	Durg	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	देवघर	Deoghar	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	देवरिया	Deoria	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	देवास	Dewas	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	देहरादून	Dehradun	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	देहात	Dehat	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	दौसा	Dausa	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	धनबाद	Dhanbad	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	धमतरी	Dhamtari	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	धार	Dhar	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	धौलपुर	Dholpur	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	नगर	Nagar	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	नरसिंहपुर	Narsinghpur	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	नवादा	Nawada	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	नागदा	Nagda	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	नागौर	Nagaur	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	नारायणपुर	Narayanpur	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	नालंदा	Nalanda	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	निवाड़ी	Niwari	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	नीमच	Neemuch	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	नूंह	Nuh	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	नैनीताल	Nainital	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	पंचकुला	Panchkula	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	पटना	Patna	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	पन्ना	Panna	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	पलवल	Palwal	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	पलामू	Palamu	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	पांढुरना	Pandhurna	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	पाकुड़	Pakur	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	पानीपत	Panipat	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	पाली	Pali	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	पिथौरागढ़	Pithoragarh	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	पीलीभीत	Pilibhit	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	पूर्णिया	Purnia	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	प्रतापगढ़	Pratapgarh	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	प्रयागराज	Prayagraj	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	फतेहपुर	Fatehpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	फतेहाबाद	Fatehabad	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	फरीदाबाद	Faridabad	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	फ़र्रूख़ाबाद	Farrukhabad	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	फ़िरोज़ाबाद	Firozabad	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बक्सर	Buxar	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	बड़वानी	Barwani	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	बदायूँ	Budaun	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बरेली	Bareilly	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बलरामपुर	Balrampur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बलिया	Ballia	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बलौदा	Baloda	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	बस्तर	Bastar	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	बस्ती	Basti	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बहराइच	Bahraich	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बाँका	Banka	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	बांदा	Banda	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बांसवाड़ा	Banswara	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	बागपत	Bagpat	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बागेश्वर	Bageshwar	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	बाड़मेर	Barmer	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	बाराँ	Baran	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	बाराबंकी	Barabanki	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बालाघाट	Balaghat	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	बालोतरा	Balotra	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	बालोद	Balod	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	बिजनौर	Bijnor	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बिलासपुर	Bilaspur	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	बीकानेर	Bikaner	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	बीजापुर	Bijapur	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	बुद्ध	Buddha	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बुरहानपुर	Burhanpur	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	बुलन्दशहर	Bulandshahr	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	बूँदी	Bundi	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	बेगूसराय	Begusarai	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	बेमेतरा	Bemetara	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	बैतूल	Betul	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	बोकारो	Bokaro	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	भदोही	Bhadohi	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	भरतपुर	Bharatpur	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	भागलपुर	Bhagalpur	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	भिंड	Bhind	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	भिवानी	Bhiwani	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	भीलवाड़ा	Bhilwara	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	भोजपुर	Bhojpur	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	भोपाल	Bhopal	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	मंडला	Mandla	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	मंडी	Mandi	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	मंदसौर	Mandsaur	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	मऊ	Mau	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	मऊगंज	Mauganj	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	मथुरा	Mathura	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	मधुबनी	Madhubani	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	मधेपुरा	Madhepura	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	महराजगंज	Maharajganj	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	महासमुन्द	Mahasamund	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	महेंद्रगढ़	Mahendragarh	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	महोबा	Mahoba	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	मालवा	Malwa	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	मिर्ज़ापुर	Mirzapur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	मुंगेर	Munger	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	मुंगेली	Mungeli	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	मुजफ्फरपुर	Muzaffarpur	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	मुज़फ़्फ़रनगर	Muzaffarnagar	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	मुरादाबाद	Moradabad	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	मुरैना	Morena	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	मेरठ	Meerut	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	मैनपुरी	Mainpuri	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	मैहर	Maihar	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	यमुनानगर	Yamunanagar	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	रतलाम	Ratlam	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	राँची	Ranchi	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	राजगढ़	Rajgarh	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	राजनांदगाँव	Rajnandgaon	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	राजसमन्द	Rajsamand	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	रामगढ़	Ramgarh	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	रामपुर	Rampur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	रायगढ़	Raigarh	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	रायपुर	Raipur	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	रायबरेली	Raebareli	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	रायसेन	Raisen	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	रीवा	Rewa	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	रुद्रप्रयाग	Rudraprayag	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	रेवाड़ी	Rewari	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	रोहतक	Rohtak	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	रोहतास	Rohtas	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	लखनऊ	Lucknow	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	लखीमपुर	Lakhimpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	लखीसराय	Lakhisarai	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	ललितपुर	Lalitpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	लातेहार	Latehar	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	लाहौल	Lahaul	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	लोहरदगा	Lohardaga	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	वाराणसी	Varanasi	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	विदिशा	Vidisha	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	वैशाली	Vaishali	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	शहडोल	Shahdol	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	शाजापुर	Shajapur	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	शामली	Shamli	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	शाहजहाँपुर	Shahjahanpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	शाहपुरा	Shahpura	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	शिमला	Shimla	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	शिवपुरी	Shivpuri	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	शेखपुरा	Sheikhpura	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	श्योपुर	Sheopur	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	श्रावस्ती	Shravasti	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	संत	Sant	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	सक्ती	Sakti	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	सतना	Satna	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	समस्तीपुर	Samastipur	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	सम्भल	Sambhal	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	सरगुजा	Surguja	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	सराइकेला	Seraikela	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	सलूंबर	Salumbar	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	सहरसा	Saharsa	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	सहारनपुर	Saharanpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	सांचौर	Sanchore	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	सागर	Sagar	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	सारण	Saran	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	साहिबगंज	Sahebganj	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	सिंगरौली	Singrauli	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	सिंह	Singh	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	सिंहभूम	Singhbhum	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	सिद्धार्थनगर	Siddharthnagar	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	सिमडेगा	Simdega	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	सिरमौर	Sirmaur	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	सिरसा	Sirsa	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	सिरोही	Sirohi	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	सिवनी	Seoni	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	सीकर	Sikar	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	सीतापुर	Sitapur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	सीतामढ़ी	Sitamarhi	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	सीधी	Sidhi	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	सीवान	Siwan	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	सीहोर	Sehore	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	सुकमा	Sukma	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	सुपौल	Supaul	en.wikipedia.org Category:Districts of Bihar
+Hindi places	hi	सुलतानपुर	Sultanpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	सूरजपुर	Surajpur	en.wikipedia.org Category:Districts of Chhattisgarh
+Hindi places	hi	सोनभद्र	Sonbhadra	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	सोनीपत	Sonipat	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	सोलन	Solan	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	स्पीति	Spiti	en.wikipedia.org Category:Districts of Himachal Pradesh
+Hindi places	hi	हज़ारीबाग	Hazaribagh	en.wikipedia.org Category:Districts of Jharkhand
+Hindi places	hi	हनुमानगढ़	Hanumangarh	en.wikipedia.org Category:Districts of Rajasthan
+Hindi places	hi	हमीरपुर	Hamirpur	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	हरदा	Harda	en.wikipedia.org Category:Districts of Madhya Pradesh
+Hindi places	hi	हरदोई	Hardoi	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	हरिद्वार	Haridwar	en.wikipedia.org Category:Districts of Uttarakhand
+Hindi places	hi	हाथरस	Hathras	en.wikipedia.org Category:Districts of Uttar Pradesh
+Hindi places	hi	हिसार	Hisar	en.wikipedia.org Category:Districts of Haryana
+Hindi places	hi	होशंगाबाद	Hoshangabad	en.wikipedia.org Category:Districts of Madhya Pradesh
+Marathi places	mr	अकोला	Akola	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	अमरावती	Amravati	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	कोल्हापूर	Kolhapur	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	गडचिरोली	Gadchiroli	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	गोंदिया	Gondia	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	चंद्रपूर	Chandrapur	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	जळगाव	Jalgaon	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	जालना	Jalna	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	ठाणे	Thane	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	धुळे	Dhule	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	नंदुरबार	Nandurbar	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	नांदेड	Nanded	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	नागपूर	Nagpur	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	नाशिक	Nashik	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	परभणी	Parbhani	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	पालघर	Palghar	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	पुणे	Pune	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	बीड	Beed	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	बुलढाणा	Buldhana	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	भंडारा	Bhandara	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	मुंबई	Mumbai	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	यवतमाळ	Yavatmal	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	रत्‍नागिरी	Ratnagiri	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	रायगड	Raigad	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	लातूर	Latur	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	वर्धा	Wardha	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	वाशिम	Washim	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	सांगली	Sangli	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	सातारा	Satara	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	सिंधुदुर्ग	Sindhudurg	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	सोलापूर	Solapur	en.wikipedia.org Category:Districts of Maharashtra
+Marathi places	mr	हिंगोली	Hingoli	en.wikipedia.org Category:Districts of Maharashtra
+Bengali places	bn	আইএসও	ISO	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	আলিপুরদুয়ার	Alipurduar	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	উত্তর	Uttar	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	কলকাতা	Kolkata	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	কালিম্পং	Kalimpong	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	কিশোরগঞ্জ	Kishoreganj	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	কুড়িগ্রাম	Kurigram	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	কুমিল্লা	Comilla	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	কুষ্টিয়া	Kushtia	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	খুলনা	Khulna	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	গাইবান্ধা	Gaibandha	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	গাজীপুর	Gazipur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	গোপালগঞ্জ	Gopalganj	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	চাঁদপুর	Chandpur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	চুয়াডাঙ্গা	Chuadanga	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	জয়পুরহাট	Joypurhat	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	জলপাইগুড়ি	Jalpaiguri	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	জামালপুর	Jamalpur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	ঝাড়গ্রাম	Jhargram	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	ঝালকাঠি	Jhalokathi	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	ঝিনাইদহ	Jhenaidah	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	টাঙ্গাইল	Tangail	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	ঠাকুরগাঁও	Thakurgaon	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	ঢাকা	Dhaka	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	দক্ষিণ	Dakshin	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	দার্জিলিং	Darjeeling	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	দিনাজপুর	Dinajpur	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	নওগাঁ	Naogaon	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	নড়াইল	Narail	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	নদিয়া	Nadia	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	নরসিংদী	Narsingdi	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	নাটোর	Natore	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	নারায়ণগঞ্জ	Narayanganj	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	নীলফামারী	Nilphamari	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	নেত্রকোণা	Netrokona	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	নোয়াখালী	Noakhali	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	পঞ্চগড়	Panchagarh	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	পটুয়াখালী	Patuakhali	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	পরগনা	Parganas	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	পশ্চিম	Paschim	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	পাবনা	Pabna	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	পিরোজপুর	Pirojpur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	পুরুলিয়া	Purulia	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	পূর্ব	Purba	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	ফরিদপুর	Faridpur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	ফেনী	Feni	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	বগুড়া	Bogra	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	বরগুনা	Barguna	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	বরিশাল	Barisal	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	বর্ধমান	Bardhaman	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	বাঁকুড়া	Bankura	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	বাগেরহাট	Bagerhat	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	বান্দরবান	Bandarban	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	বীরভূম	Birbhum	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	ব্রাহ্মণবাড়িয়া	Brahmanbaria	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	ভোলা	Bhola	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	ময়মনসিংহ	Mymensingh	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	মাগুরা	Magura	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	মাদারীপুর	Madaripur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	মানিকগঞ্জ	Manikganj	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	মালদহ	Malda	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	মুন্সীগঞ্জ	Munshiganj	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	মুর্শিদাবাদ	Murshidabad	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	মেদিনীপুর	Medinipur	en.wikipedia.org Category:Districts of West Bengal
+Bengali places	bn	মেহেরপুর	Meherpur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	মৌলভীবাজার	Moulvibazar	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	যশোর	Jessore	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	রংপুর	Rangpur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	রাঙ্গামাটি	Rangamati	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	রাজবাড়ী	Rajbari	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	রাজশাহী	Rajshahi	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	লক্ষ্মীপুর	Lakshmipur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	লালমনিরহাট	Lalmonirhat	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	শরীয়তপুর	Shariatpur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	শেরপুর	Sherpur	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	সাতক্ষীরা	Satkhira	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	সিরাজগঞ্জ	Sirajganj	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	সিলেট	Sylhet	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	সুনামগঞ্জ	Sunamganj	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	হবিগঞ্জ	Habiganj	en.wikipedia.org Category:Districts of Bangladesh
+Bengali places	bn	হুগলি	Hooghly	en.wikipedia.org Category:Districts of West Bengal
+Punjabi places	pa	ਅੰਮ੍ਰਿਤਸਰ	Amritsar	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਕਪੂਰਥਲਾ	Kapurthala	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਗੁਰਦਾਸਪੁਰ	Gurdaspur	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਜਲੰਧਰ	Jalandhar	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਤਰਨ	Tarn	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਤਾਰਨ	Taran	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਪਟਿਆਲਾ	Patiala	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਪਠਾਨਕੋਟ	Pathankot	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਫ਼ਤਹਿਗੜ੍ਹ	Fatehgarh	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਫ਼ਰੀਦਕੋਟ	Faridkot	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਫ਼ਾਜ਼ਿਲਕਾ	Fazilka	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਫ਼ਿਰੋਜ਼ਪੁਰ	Firozpur	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਬਠਿੰਡਾ	Bathinda	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਬਰਨਾਲਾ	Barnala	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਮਾਨਸਾ	Mansa	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਮਾਲੇਰਕੋਟਲਾ	Malerkotla	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਮੁਕਤਸਰ	Muktsar	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਮੋਗਾ	Moga	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਰੂਪਨਗਰ	Rupnagar	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਲੁਧਿਆਣਾ	Ludhiana	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਸਾਹਿਬ	Sahib	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਸ੍ਰੀ	Sri	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਸੰਗਰੂਰ	Sangrur	en.wikipedia.org Category:Districts of Punjab, India
+Punjabi places	pa	ਹੁਸ਼ਿਆਰਪੁਰ	Hoshiarpur	en.wikipedia.org Category:Districts of Punjab, India
+Gujarati places	gu	અમદાવાદ	Ahmedabad	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	અમરેલી	Amreli	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	અરવલ્લી	Aravalli	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	આણંદ	Anand	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	ખેડા	Kheda	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	ગાંધીનગર	Gandhinagar	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	ગીર	Gir	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	જામનગર	Jamnagar	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	જુનાગઢ	Junagadh	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	ડાંગ	Dang	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	તાપી	Tapi	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	દાહોદ	Dahod	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	દેવભૂમિ	Devbhumi	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	દ્વારકા	Dwarka	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	નર્મદા	Narmada	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	નવસારી	Navsari	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	પંચમહાલ	Panchmahal	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	પાટણ	Patan	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	પોરબંદર	Porbandar	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	બનાસકાંઠા	Banaskantha	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	બોટાદ	Botad	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	ભરૂચ	Bharuch	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	ભાવનગર	Bhavnagar	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	મહીસાગર	Mahisagar	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	મહેસાણા	Mehsana	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	મોરબી	Morbi	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	રાજકોટ	Rajkot	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	વડોદરા	Vadodara	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	વલસાડ	Valsad	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	સાબરકાંઠા	Sabarkantha	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	સુરત	Surat	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	સુરેન્દ્રનગર	Surendranagar	en.wikipedia.org Category:Districts of Gujarat
+Gujarati places	gu	સોમનાથ	Somnath	en.wikipedia.org Category:Districts of Gujarat
+Odia places	or	ଅନୁଗୋଳ	Angul	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	କଟକ	Cuttack	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	କନ୍ଧମାଳ	Kandhamal	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	କଳାହାଣ୍ଡି	Kalahandi	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	କେନ୍ଦୁଝର	Kendujhar	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	କୋରାପୁଟ	Koraput	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ଖୋର୍ଦ୍ଧା	Khordha	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ଗଜପତି	Gajapati	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ଗଞ୍ଜାମ	Ganjam	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ଜଗତସିଂହପୁର	Jagatsinghpur	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ଝାରସୁଗୁଡ଼ା	Jharsuguda	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ଢେଙ୍କାନାଳ	Dhenkanal	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ଦେବଗଡ଼	Debagarh	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ନବରଙ୍ଗପୁର	Nabarangpur	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ନୂଆପଡ଼ା	Nuapada	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ନୟାଗଡ଼	Nayagarh	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ପୁରୀ	Puri	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ବରଗଡ଼	Bargarh	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ବଲାଙ୍ଗୀର	Balangir	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ବାଲେଶ୍ୱର	Balasore	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ବୌଦ୍ଧ	Boudh	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ଭଦ୍ରକ	Bhadrak	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ମାଲକାନଗିରି	Malkangiri	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ମୟୂରଭଞ୍ଜ	Mayurbhanj	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ଯାଜପୁର	Jajpur	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ରାୟଗଡ଼	Rayagada	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ସମ୍ବଲପୁର	Sambalpur	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ସୁନ୍ଦରଗଡ଼	Sundergarh	en.wikipedia.org Category:Districts of Odisha
+Odia places	or	ସୁବର୍ଣ୍ଣପୁର	Subarnapur	en.wikipedia.org Category:Districts of Odisha
+Tamil places	ta	அரியலூர்	Ariyalur	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	இராணிப்பேட்டை	Ranipet	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	இராமநாதபுரம்	Ramanathapuram	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	ஈரோடு	Erode	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	கடலூர்	Cuddalore	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	கன்னியாகுமரி	Kanyakumari	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	கரூர்	Karur	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	கள்ளக்குறிச்சி	Kallakurichi	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	காஞ்சிபுரம்	Kanchipuram	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	கிருஷ்ணகிரி	Krishnagiri	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	கோயம்புத்தூர்	Coimbatore	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	சிவகங்கை	Sivaganga	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	செங்கல்பட்டு	Chengalpattu	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	சென்னை	Chennai	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	சேலம்	Salem	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	தஞ்சாவூர்	Thanjavur	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	தருமபுரி	Dharmapuri	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	திண்டுக்கல்	Dindigul	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	திருச்சிராப்பள்ளி	Tiruchirappalli	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	திருநெல்வேலி	Tirunelveli	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	திருப்பத்தூர்	Tirupathur	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	திருப்பூர்	Tiruppur	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	திருவண்ணாமலை	Tiruvannamalai	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	திருவள்ளூர்	Tiruvallur	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	திருவாரூர்	Tiruvarur	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	தூத்துக்குடி	Thoothukudi	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	தென்காசி	Tenkasi	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	தேனி	Theni	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	நாகப்பட்டினம்	Nagapattinam	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	நாமக்கல்	Namakkal	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	நீலகிரி	Nilgiris	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	புதுக்கோட்டை	Pudukkottai	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	பெரம்பலூர்	Perambalur	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	மதுரை	Madurai	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	மயிலாடுதுறை	Mayiladuthurai	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	விருதுநகர்	Virudhunagar	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	விழுப்புரம்	Viluppuram	en.wikipedia.org Category:Districts of Tamil Nadu
+Tamil places	ta	வேலூர்	Vellore	en.wikipedia.org Category:Districts of Tamil Nadu
+Telugu places	te	అనంతపురం	Anantapur	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	అనకాపల్లి	Anakapalli	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	అన్నమయ్య	Annamayya	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	ఆదిలాబాద్	Adilabad	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	ఎన్టీఆర్	NTR	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	ఏలూరు	Eluru	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	కరీంనగర్	Karimnagar	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	కర్నూలు	Kurnool	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	కాకినాడ	Kakinada	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	కామారెడ్డి	Kamareddy	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	కృష్ణా	Krishna	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	కొత్తగూడెం	Kothagudem	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	కోనసీమ	Konaseema	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	ఖమ్మం	Khammam	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	గద్వాల	Gadwal	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	గుంటూరు	Guntur	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	గోదావరి	Godavari	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	చిత్తూరు	Chittoor	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	జగిత్యాల	Jagtial	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	జనగామ	Jangaon	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	జయశంకర్	Jayashankar	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	జోగులాంబ	Jogulamba	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	తిరుపతి	Tirupati	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	నంద్యాల	Nandyal	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	నల్గొండ	Nalgonda	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	నాగర్‌కర్నూల్	Nagarkurnool	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	నారాయణపేట	Narayanpet	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	నిజామాబాదు	Nizamabad	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	నిర్మల్	Nirmal	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	పల్నాడు	Palnadu	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	పార్వతీపురం	Parvathipuram	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	పెద్దపల్లి	Peddapalli	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	పోలవరం	Polavaram	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	ప్రకాశం	Prakasam	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	బాపట్ల	Bapatla	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	భద్రాద్రి	Bhadradri	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	భూపాలపల్లి	Bhupalpally	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	మంచిర్యాల	Mancherial	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	మన్యం	Manyam	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	మహబూబాబాదు	Mahabubabad	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	మార్కాపురం	Markapuram	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	ములుగు	Mulugu	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	మెదక్	Medak	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	వనపర్తి	Wanaparthy	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	వరంగల్	Warangal	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	వికారాబాదు	Vikarabad	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	విజయనగరం	Vizianagaram	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	విశాఖపట్నం	Visakhapatnam	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	శ్రీకాకుళం	Srikakulam	en.wikipedia.org Category:Districts of Andhra Pradesh
+Telugu places	te	సంగారెడ్డి	Sangareddy	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	సిద్దిపేట	Siddipet	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	సూర్యాపేట	Suryapet	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	హనుమకొండ	Hanamkonda	en.wikipedia.org Category:Districts of Telangana
+Telugu places	te	హైదరాబాదు	Hyderabad	en.wikipedia.org Category:Districts of Telangana
+Kannada places	kn	ಉಡುಪಿ	Udupi	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಉತ್ತರ	Uttara	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಕನ್ನಡ	Kannada	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಕಲಬುರಗಿ	Kalaburagi	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಕೊಡಗು	Kodagu	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಕೋಲಾರ	Kolar	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಗದಗ	Gadag	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಚಾಮರಾಜನಗರ	Chamarajanagar	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಚಿಕ್ಕಬಳ್ಳಾಪುರ	Chikkaballapura	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಚಿಕ್ಕಮಗಳೂರು	Chikmagalur	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಚಿತ್ರದುರ್ಗ	Chitradurga	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಧಾರವಾಡ	Dharwad	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಬಳ್ಳಾರಿ	Ballari	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಬಾಗಲಕೋಟೆ	Bagalkot	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಬೀದರ್	Bidar	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಬೆಂಗಳೂರು	Bengaluru	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಬೆಳಗಾವಿ	Belagavi	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಮಂಡ್ಯ	Mandya	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಮೈಸೂರು	Mysore	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಯಾದಗಿರಿ	Yadgir	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ರಾಯಚೂರು	Raichur	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ವಿಜಯನಗರ	Vijayanagara	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ವಿಜಯಪುರ	Bijapur	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಶಿವಮೊಗ್ಗ	Shimoga	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಹಾವೇರಿ	Haveri	en.wikipedia.org Category:Districts of Karnataka
+Kannada places	kn	ಹಾಸನ	Hassan	en.wikipedia.org Category:Districts of Karnataka
+Malayalam places	ml	ആലപ്പുഴ	Alappuzha	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	ഇടുക്കി	Idukki	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	എറണാകുളം	Ernakulam	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	കണ്ണൂർ	Kannur	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	കാസർഗോഡ്	Kasaragod	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	കൊല്ലം	Kollam	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	കോട്ടയം	Kottayam	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	കോഴിക്കോട്	Kozhikode	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	തിരുവനന്തപുരം	Thiruvananthapuram	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	തൃശ്ശൂർ	Thrissur	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	പത്തനംതിട്ട	Pathanamthitta	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	പാലക്കാട്	Palakkad	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	മലപ്പുറം	Malappuram	en.wikipedia.org Category:Districts of Kerala
+Malayalam places	ml	വയനാട്	Wayanad	en.wikipedia.org Category:Districts of Kerala
+Hindi people	hi	अंजू	Anju	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अंशुल	Anshul	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अंसारी	Ansari	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अक्षय	Akshay	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अखिलेश	Akhilesh	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	अग्रवाल	Agrawal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अजय	Ajay	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अजहरुद्दीन	Azharuddin	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अजीज	Aziz	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अजीत	Ajit	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अटल	Atal	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	अतीक	Atiq	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अनंतराम	Anantram	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अनिल	Anil	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अनुप्रिया	Anupriya	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अनुराग	Anurag	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अनुरागी	Anuragi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अफ़ज़ल	Afzal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अब्दुल	Abdul	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	अब्बास	Abbas	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अमिताभ	Amitabh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अरुण	Arun	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अर्जुन	Arjun	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	अलगू	Algu	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अली	Ali	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	अवतार	Avtar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अवैद्यनाथ	Avaidyanath	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	अशोक	Ashok	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	अहमद	Ahmed	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	आज़म	Azam	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	आज़ाद	Azad	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	आजाद	Azad	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	आदित्यनाथ	Adityanath	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	आनंद	Anand	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	आरिफ़	Arif	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	आलम	Alam	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	इकरा	Iqra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	इन्दिरा	Indira	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	इन्द्र	Inder	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	इमरान	Imran	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	इमाम	Imam	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	उदय	Uday	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	उपाध्याय	Upadhyay	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	उमा	Uma	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	ऐरन	Aron	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	ओंकार	Onkar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कँवर	Kanwar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कटियार	Katiyar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कठेरिया	Katheria	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कमल	Kamal	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	कमला	Kamla	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कमलापति	Kamalapati	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	कमलेश	Kamlesh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कर्पूरी	Karpoori	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	कलराज	Kalraj	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कल्पनाथ	Kalpnath	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कल्याण	Kalyan	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	काटजू	Katju	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	किंकर	Kinkar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	किदवई	Kidwai	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	किदवाई	Kidwai	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	किशोर	Kishore	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कुमार	Kumar	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	कुमारी	Kumari	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कुशवाहा	Kushawaha	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कृपलानी	Kripalani	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	कृष्ण	Krishna	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	कृष्णा	Krishna	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	केदार	Kedar	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	केशव	Keshav	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कैलाश	Kailash	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	कोल	Kol	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कोविन्द	Kovind	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	कौल	Kaul	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	कौशल	Kaushal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	ख़ान	Khan	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	खान	Khan	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	खुर्शीद	Khurshid	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	गंगवार	Gangwar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	गफ़ूर	Ghafoor	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	गहलोत	Gehlot	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	गांधी	Gandhi	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	गुजराल	Gujral	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	गुप्ता	Gupta	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	गुलाम	Ghulam	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	गोंड	Gond	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	गोपाल	Gopal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	गोविंद	Govind	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	गोविन्द	Govind	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	गोविल	Govil	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	गौतम	Gautam	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	गौर	Gaur	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	गौरी	Gauri	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	घनश्याम	Ghanshyam	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	चंद	Chand	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	चंदेल	Chandel	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	चंद्र	Chandra	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	चंद्रशेखर	Chandrashekhar	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	चंद्रा	Chandra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	चन्द्र	Chandra	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	चन्द्रशेखर	Chandrashekhar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	चन्‍देल	Chandel	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	चन्‍द्रजीत	Chandrajit	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	चरण	Charan	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	चरित्र	Charitra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	चेतन	Chetan	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	चौधरी	Choudhary	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	चौहान	Chauhan	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जंग	Jung	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जगदम्बिका	Jagdambika	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जगन्नाथ	Jagannath	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	जनेश्वर	Janeshwar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जय	Jai	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	जयंत	Jayant	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जवाहरलाल	Jawaharlal	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	ज़ाकिर	Zakir	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	ज़ैल	Zail	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	जायसवाल	Jaiswal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जितिन	Jitin	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जीतन	Jitan	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	जैदी	Zaidi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जैन	Jain	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जोगिन्दर	Jogendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	जोशी	Joshi	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	झा	Jha	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	झारखण्डे	Jharkhande	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	टंडन	Tandon	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	टीका	Tika	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	टेनी	Teni	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	ठाकुर	Thakur	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	डिम्पल	Dimple	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	तंवर	Tanwar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	तनुज	Tanuj	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	तुफानी	Tufani	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	त्यागी	Tyagi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	त्रिपाठी	Tripathi	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	त्रिभुवन	Tribhuvan	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	दत्त	Dutt	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	दद्दन	Daddan	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	दयालु	Dayalu	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	दरोगा	Daroga	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	दारा	Dara	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	दास	Das	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	दिगम्बर	Digambar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	दिग्विजय	Digvijaya	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	दिनेश	Dinesh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	दीक्षित	Dikshit	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	दीप	Deep	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	दुबे	Dubey	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	दूबे	Dubey	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	देवपुरा	Devpura	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	देवी	Devi	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	देवेन्द्र	Devendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	देशमुख	Deshmukh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	देसाई	Desai	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	दोहरे	Doharey	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	द्रौपदी	Droupadi	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	द्वारका	Dwarka	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	द्विवेदी	Dwivedi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	धर्मेन्द्र	Dharmendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	धुलेकर	Dhulekar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नंदन	Nandan	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	नकवी	Naqvi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नदवी	Nadvi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नरेन्द्र	Narendra	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	नरेश	Naresh	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	नरेशचंद्र	Nareshchandra	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	नवाज	Nawaz	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नागेन्द्र	Nagendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नाथ	Nath	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	नानाजी	Nanaji	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नायर	Nayar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नारायण	Narayan	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	निषाद	Nishad	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नीतीश	Nitish	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	नीरज	Neeraj	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नीलम	Neelam	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	नूर	Noor	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नेपाल	Naipal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	नेहरू	Nehru	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	पकौड़ी	Pakaudi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पटेल	Patel	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पन्त	Pant	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	परागी	Paragi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पहाड़िया	Pahadia	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	पांडे	Pandey	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	पाठक	Pathak	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पाण्डे	Pandey	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पाण्डेय	Pandey	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पारसनाथ	Parasnath	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पाल	Pal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पालीवाल	Paliwal	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	पासवान	Paswan	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	पुनिया	Punia	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पुरुषोत्तम	Purushottam	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	पुष्पेन्द्र	Pushpendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	प्रकाश	Prakash	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	प्रणब	Pranab	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	प्रताप	Pratap	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	प्रदीप	Pradeep	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	प्रवीण	Praveen	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	प्रसाद	Prasad	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	प्रिय	Priya	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	प्रियंका	Priyanka	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	प्रिया	Priya	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	फ़ख़रुद्दीन	Fakhruddin	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	फिरोज़	Feroze	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	फुले	Phule	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बच्चन	Bachchan	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बद्री	Badri	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बनारसी	Banarasi	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	बब्बर	Babbar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बरकतुल्लाह	Barkatullah	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	बल्लभ	Ballabh	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	बशीर	Bashir	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बहादुर	Bahadur	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	बहुगुणा	Bahuguna	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	बाई	Bai	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बाजपेयी	Bajpai	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बानो	Bano	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बाबूलाल	Babulal	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	बाला	Bala	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बिंद	Bind	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बिंदेश्वरी	Bindeshwari	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	बिनोदानंद	Binodanand	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	बिहारी	Bihari	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	बुद्ध	Buddha	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	बेनी	Beni	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	भजन	Bhajan	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	भड़ाना	Bhadana	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	भरत	Bharat	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	भागवत	Bhagwat	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	भानु	Bhanu	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	भारती	Bharti	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	भारतीय	Bhartiya	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	भारतेन्दु	Bharatendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	भैरों	Bhairon	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	भोला	Bhola	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	मनमोहन	Manmohan	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	मनोज	Manoj	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मनोहर	Manohar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मसूद	Masood	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	महंत	Mahant	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	महामाया	Mahamaya	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	महावीर	Mahavir	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	महेन्द्र	Mahendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	महेश	Mahesh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मांझी	Manjhi	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	मान्‍धाता	Mandhata	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मायावती	Mayawati	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	मालिनी	Malini	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मित्रसेन	Mitrasen	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मिश्र	Mishra	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	मिश्रा	Mishra	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	मीरा	Meira	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मुकेश	Mukesh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मुखर्जी	Mukherjee	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	मुख्तार	Mukhtar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मुनीश्वर	Munishwar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मुफ़्ती	Mufti	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मुरली	Murli	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मुर्मू	Murmu	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	मुलायम	Mulayam	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	मुल्ला	Mulla	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मेनका	Maneka	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मोतीलाल	Motilal	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	मोदी	Modi	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	मोरारजी	Morarji	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	मोहन	Mohan	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	मोहनलाल	Mohanlal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मोहम्मद	Mohammad	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मोहसिना	Mohsina	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मोहिबुल्लाह	Mohibbullah	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मौर्य	Maurya	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	मौर्या	Maurya	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	यशवंत	Yashwant	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	यादव	Yadav	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	योगी	Yogi	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	रघुनाथ	Raghunath	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रघुराज	Raghuraj	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रतनजीत	Ratanjit	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रफ़ी	Rafi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रमन	Raman	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रमेश	Ramesh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रविन्द्र	Ravindra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रविशंकर	Ravishankar	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	रशीद	Rasheed	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राघव	Raghav	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राज	Raj	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राजनाथ	Rajnath	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	राजपूत	Rajput	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राजभर	Rajbhar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राजवीर	Rajveer	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राजा	Raja	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राजीव	Rajiv	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	राजेंद्र	Rajendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राजेन्द्र	Rajendra	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	राजेश	Rajesh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राधाकृष्णन	Radhakrishnan	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	रानी	Rani	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राबड़ी	Rabri	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	राम	Ram	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	राममूर्ती	Rammurti	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रामस्वामी	Ramaswamy	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	राय	Rai	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	रावत	Rawat	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	राहुल	Rahul	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रुचि	Ruchi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रूप	Roop	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रेड्डी	Reddy	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	रेवती	Rewati	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	रोहतगी	Rohatgi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	लखनपाल	Lakhanpal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	लल्लू	Lallu	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	लाल	Lal	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	लालजी	Lalji	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	लालू	Lalu	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	वरुण	Varun	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	वर्मा	Verma	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	वल्लभ	Ballabh	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	वाजपेयी	Vajpayee	en.wikipedia.org Category:Prime ministers of India
+Hindi people	hi	विकल	Vikal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	विजय	Vijay	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	विनय	Vinay	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	विनायक	Vinayak	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	विशम्भर	Vishambhar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	विश्वम्भर	Vishwambhar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	वीर	Vir	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	वीरा	Veera	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	वीरेन्द्र	Virendra	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	वीरेन्‍द्र	Virendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	वेंकटरमण	Venkataraman	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	वोरा	Vora	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	व्यास	Vyas	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	शंकर	Shankar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	शकल	Shakal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	शकुन्‍तला	Shakuntala	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	शफकत	Shafquat	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	शरद	Sharad	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	शर्मा	Sharma	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	शाक्‍य	Shakya	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	शास्त्री	Shastri	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	शाह	Shah	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	शिब्बन	Shibban	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	शिवराज	Shivraj	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	शीला	Sheila	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	शुक्ल	Shukla	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	शेखर	Shekhar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	श्याम	Shyam	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	श्यामा	Shyama	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	श्रीपति	Sripati	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	श्रीप्रकाश	Sriprakash	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	श्रीराम	Sriram	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	संगीता	Sangeeta	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	संघमित्रा	Sanghmitra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	संजय	Sanjay	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	संजीव	Sanjiva	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	संतोष	Santosh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	संपूर्णानन्द	Sampurnanand	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	सईद	Sayeed	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सकलेचा	Sakhlecha	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	सक्सेना	Saxena	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सतीश	Satish	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	सत्येन्द्र	Satyendra	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	सम्राट	Samrat	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	सरोज	Saroj	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सर्वराज	Sarvraj	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सर्वेपल्लि	Sarvepalli	en.wikipedia.org Category:Presidents of India
+Hindi people	hi	सलमान	Salman	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सहाय	Sahay	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	सागर	Sagar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	साथी	Sathi	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सावित्री	Savitri	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सिंह	Singh	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	सिन्हा	Sinha	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	सुखाड़िया	Sukhadia	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	सुचेता	Sucheta	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	सुधाकर	Sudhakar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सुबृत	Subrat	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सुभद्रा	Subhadra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सुभाषिनी	Subhashini	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सुरेन्द्र	Surendra	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सुशीला	Sushila	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सेठी	Sethi	en.wikipedia.org Category:Chief ministers of Madhya Pradesh
+Hindi people	hi	सोनकर	Sonkar	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	सोनिया	Sonia	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	हरपाल	Harpal	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	हरिनारायण	Harinarayan	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	हरिवंश	Harivansh	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	हरिहर	Harihar	en.wikipedia.org Category:Chief ministers of Bihar
+Hindi people	hi	हरीश	Harish	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	हीरा	Hira	en.wikipedia.org Category:Chief ministers of Rajasthan
+Hindi people	hi	हुकुम	Hukum	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	हुसैन	Hussain	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Hindi people	hi	हेमवती	Hemwati	en.wikipedia.org Category:Chief ministers of Uttar Pradesh
+Hindi people	hi	हेमा	Hema	en.wikipedia.org Category:Lok Sabha members from Uttar Pradesh
+Marathi people	mr	अजित	Ajit	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अडसूळ	Adsul	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अढळराव	Adhalarao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अणे	Aney	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अण्णा	Anna	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अनंत	Anant	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अनसूयाबाई	Anasuyabai	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अनिल	Anil	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अनुप	Anup	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अब्दुल	Abdul	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अमृत	Amrit	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अमोल	Amol	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अरविंद	Arvind	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अशोक	Ashok	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	अशोकराव	Ashokrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	असर	Assar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	अहिर	Ahir	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	आझाद	Azad	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	आठवले	Athawale	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	आनंदराव	Anandrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	आवाडे	Awade	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	इंदिरा	Indira	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	उत्तमराव	Uttamrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	उदयनराजे	Udayanraje	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	उद्धव	Uddhav	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	एकनाथ	Eknath	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	कन्नमवार	Kannamwar	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	कमलनयन	Kamalnayan	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कलमाडी	Kalmadi	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कलाप्पा	Kallappa	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कल्पना	Kalpana	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कवाडे	Kawade	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कहांडोळे	Kahandole	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कागडा	Kagada	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	काजरोळकर	Kajrolkar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कापसे	Kapse	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	काब्दे	Kabde	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कामत	Kamat	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	काळगे	Kalge	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	काळदाते	Kaldate	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	काळे	Kale	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	किरसान	Kirsan	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	किरीट	Kirit	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	किसनराव	Kisanrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कीर्तीकर	Kirtikar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कुंभार	Kumbhar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कूपर	Cooper	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	कृपाल	Krupal	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कृष्णराव	Krishnarao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	केशव	Keshav	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कोटक	Kotak	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	कोल्हे	Kolhe	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	खडसे	Khadse	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	खाडिलकर	Khadilkar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गंगाधर	Gangadhar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गंगाधरप्पा	Gangadhar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गंगाराम	Gangaram	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गजानन	Gajanan	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गडकरी	Gadkari	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गडाख	Gadakh	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गणेश	Ganesh	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गवई	Gawai	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गायकवाड	Gaikwad	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गावित	Gavit	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गीते	Geete	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गुणाजी	Gunaji	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गुरुदास	Gurudas	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गुलाबराव	Gulabrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गुलाम	Ghulam	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गोखले	Gokhale	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गोडसे	Godse	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गोपाळ	Gopal	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गोपीनाथ	Gopinath	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गोरे	Gore	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गोवाळ	Gowaal	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	गोविंदा	Govinda	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	चव्हाण	Chavan	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	चिंतामण	Chintaman	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	जयवंतीबेन	Jayawantiben	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	जयसिंगराव	Jaisingrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	जयसिद्धेश्वर	Jaisidhesvar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	जेठमलानी	Jethmalani	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	जैस्वाल	Jaiswal	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	जोगेंद्र	Jogendra	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	जोशी	Joshi	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	झामरू	Zamru	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	ठाकरे	Thackeray	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	डांगे	Dange	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	ढिकले	Dhikale	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	तनपुरे	Tanpure	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	तीर्थ	Tirtha	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	तुकाराम	Tukaram	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	तुपे	Tupe	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	तुमाने	Tumane	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दंडवते	Dandavate	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दगडू	Dagadu	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दगडूराव	Dagadurao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दत्त	Dutt	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दत्ता	Dutta	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दाजीबा	Dajiba	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दादोबा	Dadoba	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दानवे	Danve	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दिना	Dina	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	देवेंद्र	Devendra	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	देशमुख	Deshmukh	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	देसाई	Desai	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	दौलत	Daulat	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	धनंजय	Dhananjay	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	धनजीशाह	Dhanjishah	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	धारिया	Dharia	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	धैर्यशील	Dhairyasheel	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	धोंडीबा	Dhondiba	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	धोत्रे	Dhotre	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	नबी	Nabi	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	नरहिरे	Narhire	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	नाईक	Naik	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	नाथु	Natthu	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	नाना	Nana	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	नामदेव	Namdeo	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	नारायण	Narayan	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	निंबाळकर	Nimbalkar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	नितीन	Nitin	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	निलंगेकर	Nilangekar	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	निलेश	Nilesh	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	निवृत्ती	Nivrutti	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	निवेदिता	Nivedita	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पंजाबराव	Panjabrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पटले	Patle	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पटेल	Patel	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पद्मसिंह	Padamsinh	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	परांजपे	Paranjape	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पवार	Pawar	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	पांडुरंग	Pandurang	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पाटसकर	Pataskar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पाटील	Patil	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	पाडवी	Padavi	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पुंडलिक	Pundlik	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पुरोहित	Purohit	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पूनम	Poonam	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	पृथ्वीराज	Prithviraj	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	प्रकाश	Prakash	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रकाशबापू	Prakashbapu	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रणिती	Praniti	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रतापराव	Prataprao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रतिभा	Pratibha	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रतीक	Pratik	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रदीप	Pradeep	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रफुल्ल	Praful	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रभा	Prabha	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रभू	Prabhu	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रमोद	Pramod	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रसाद	Prasad	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रिया	Priya	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	प्रेमजीभाई	Premjibhai	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	फडणवीस	Fadnavis	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	फर्नांडिस	Fernandes	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बजाज	Bajaj	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बनवारीलाल	Banwarilal	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बनसोडे	Bansode	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बर्वे	Barve	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बसवंत	Baswant	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बाजीराव	Bajirao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बाणखेले	Bankhele	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बापू	Bapu	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बाबासाहेब	Babasaheb	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	बाबुराव	Baburao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बारणे	Barne	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बाळासाहेब	Balasaheb	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	बुरांडे	Burande	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	भंडारे	Bhandare	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	भगरे	Bhagare	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	भाऊराव	Bhaurao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	भारती	Bharati	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	भास्कर	Bhaskar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	भुजबळ	Bhujbal	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	भोसले	Bhosale	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	मंगळू	Manglu	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मंडलिक	Mandlik	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मधु	Madhu	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मधुकर	Madhukar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मनोज	Manoj	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मनोहर	Manohar	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	महाजन	Mahajan	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	महाडिक	Mahadik	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	महादेव	Mahadev	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	माणिकराव	Manikrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	माधव	Madhav	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	माने	Mane	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मायदेव	Maydeo	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मारोतराव	Marotrao	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	मार्तंडराव	Martandrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मावळणकर	Mavalankar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मुंडे	Munde	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मुकणे	Mukne	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मुकुल	Mukul	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मुखर्जी	Mukherjee	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मुरली	Murli	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मुरलीधर	Murlidhar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मृणाल	Mrinal	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मेघे	Meghe	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मेहता	Mehta	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मोरे	More	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मोरेश्वर	Moreshwar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मोहन	Mohan	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मोहिते	Mohite	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	मोहोळ	Mohol	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	म्हात्रे	Mhatre	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	म्हाळगी	Mhalgi	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	यशवंतराव	Yashwantrao	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	रक्षा	Raksha	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रघुनाथ	Raghunath	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रजनी	Rajani	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रणजित	Ranjit	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रत्‍नाप्पा	Ratnappa	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रमेश	Ramesh	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रवींद्र	Ravindra	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	राऊत	Raut	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	राजन	Rajan	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	राजाराम	Rajaram	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	राजू	Raju	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	राजेंद्र	Rajendra	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	राठोड	Rathod	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	राणाजगजितसिंह	Ranajagjitsinha	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	राणे	Rane	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	राम	Ram	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रामकृष्ण	Ramkrishna	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रामचंद्र	Ramchandra	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रामदास	Ramdas	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रामभाऊ	Rambhau	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रामानंद	Ramanand	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रावत	Rawat	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रावसाहेब	Raosaheb	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	राहुल	Rahul	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	रूपाताई	Rupatai	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	लक्ष्मणराव	Laxmanrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	वनगा	Vanaga	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	वरपुडकर	Warpudkar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	वर्मा	Varma	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	वसंतराव	Vasantrao	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	वासनिक	Wasnik	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	विखे	Vikhe	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	विचारे	Vichare	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	विजयसिंह	Vijaysinh	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	विठोबा	Vithoba	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	विठ्ठल	Vitthal	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	विद्याधर	Vidyadhar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	विनायक	Vinayak	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	विलासराव	Vilasrao	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	विश्वनाथ	Vishvanath	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	व्यंकटेश	Venkatesh	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शंकरराव	Shankarrao	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	शफी	Shafee	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शरद	Sharad	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	शामराव	Shamrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शारदा	Sharda	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शालिनी	Shalini	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शिंदे	Shinde	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	शिरोळे	Shirole	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शिवराज	Shivraj	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शिवाजी	Shivaji	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शिवाजीराव	Shivajirao	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	शिशुपाल	Shishupal	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शेट्टी	Shetty	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शेरकर	Sherkar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	शेवाळे	Shewale	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	श्यामकुमार	Shyamkumar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	श्रीकांत	Shrikant	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	श्रीधर	Shreedhar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	श्रीपाद	Shripad	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	श्रीरंग	Shrirang	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	श्रीहरी	Shrihari	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	संजय	Sanjay	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	संजयकाका	Sanjaykaka	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	संभाजीराव	Sambhajirao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सदाशिवराव	Sadashivrao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सदोबा	Sadoba	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	समीर	Sameer	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सरपोतदार	Sarpotdar	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सामंत	Samant	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सावंत	Sawant	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सावरा	Savara	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सावे	Save	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सुजय	Sujay	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सुधाकरराव	Sudhakarrao	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	सुधीर	Sudhir	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सुनील	Sunil	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सुप्रिया	Supriya	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सुब्रमण्यन	Subramanian	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सुरेश	Suresh	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सुळे	Sule	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सुशीलकुमार	Sushilkumar	en.wikipedia.org Category:Chief ministers of Maharashtra
+Marathi people	mr	सुशीला	Sushila	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सूर्यकांता	Suryakanta	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सोनुभाऊ	Sonubhau	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	सोमैया	Somaiya	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	स्वामी	Swami	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	हंसराज	Hansraj	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	हरी	Hari	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	हिंदुराव	Hindurao	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	हीना	Heena	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	हेमंत	Hemant	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Marathi people	mr	होदल्या	Hodlya	en.wikipedia.org Category:Lok Sabha members from Maharashtra
+Bengali people	bn	অজয়	Ajoy	en.wikipedia.org Category:Chief ministers of West Bengal
+Bengali people	bn	অজিত	Ajit	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অতুল্য	Atulya	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অধিকারী	Adhikari	en.wikipedia.org Category:Chief ministers of West Bengal
+Bengali people	bn	অধীর	Adhir	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অনিল	Anil	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অনুপ	Anup	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অনুপম	Anupam	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অপরূপা	Aparupa	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অভিজিৎ	Abhijit	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অভিষেক	Abhishek	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অমল	Amal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অমিতাভ	Amitava	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অমিয়	Amiya	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অম্বিকা	Ambica	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অরবিন্দ	Aurobindo	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অরুণ	Arun	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অরূপ	Arup	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অর্পিতা	Arpita	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অলকেশ	Alokesh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অশোক	Ashoke	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	অসীম	Asim	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আকবর	Akbar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আচার্য	Acharia	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আজাদ	Azad	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আনন্দ	Ananda	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আবদুস	Abdus	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আবু	Abu	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আবুল	Abul	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আবেদিন	Abedin	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আব্দুল	Abdul	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আভা	Abha	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আমজাদ	Amjad	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আয়েশ	Ayesh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আলি	Ali	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আলী	Ali	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আশুতোষ	Asutosh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	আহমেদ	Ahmed	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ইউসুফ	Yusuf	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ইদ্রিশ	Idris	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ইন্দুমতি	Indumati	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ইন্দ্রজিৎ	Indrajit	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ইয়াজদানি	Yazdani	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ইসলাম	Islam	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ঈশা	Isha	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	উপেন্দ্রনাথ	Upendranath	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	উমা	Uma	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কংসারী	Kansari	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কপিল	Kapil	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কবির	Kabir	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কবীর	Kabir	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কমল	Kamal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কয়াল	Kayal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কল্যাণ	Kalyan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কাকলি	Kakoli	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কান্তি	Kanti	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কার্তিক	Kartick	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কিস্কু	Kisku	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কীর্তি	Kirti	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কুনার	Kunar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কুমার	Kumar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কৃষ্ণ	Krishna	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কৃষ্ণা	Krishna	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	কোলে	Kolay	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	খগেন	Khagen	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	খন্দকার	Khondkar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	খলিলুর	Khalilur	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	খাঁ	Khan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	খান	Khan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	খুদা	Khuda	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গঙ্গোপাধ্যায়	Gangopadhyay	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গণেশ	Ganesh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গীতা	Geeta	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গুপ্ত	Gupta	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গুরুদাস	Gurudas	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গুহ	Guha	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গোপাল	Gopal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গোবিন্দ	Gobinda	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গোলাম	Golam	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	গোস্বামী	Goswami	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ঘোষ	Ghosh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ঘোষাল	Ghosal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	চক্রবর্তী	Chakraborty	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	চট্টোপাধ্যায়	Chattopadhyay	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	চন্দ্র	Chandra	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	চিত্ত	Chitta	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	চিত্তরঞ্জন	Chittaranjan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	চৌধুরী	Chowdhury	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ছেত্রী	Chhetri	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জগদীশ	Jagadish	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জগন্নাথ	Jagannath	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জন	John	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জনাব	Janab	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জয়নাল	Zainal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জয়ন্ত	Jayanta	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জাটুয়া	Jatua	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জাহান	Jahan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জাহেদী	Zahedi	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জুন	June	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জোয়াকিম	Joachim	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জোয়ার্দার	Joarder	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জ্যোতি	Jyoti	en.wikipedia.org Category:Chief ministers of West Bengal
+Bengali people	bn	জ্যোতির্ময়	Jyotirmoy	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	জ্যোতির্ময়ী	Jyotirmoyee	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	টিগ্গা	Tigga	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ঠাকুর	Thakur	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	তপন	Tapan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	তরুণ	Tarun	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	তাপস	Tapas	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	তালেব	Taleb	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	তিরকি	Tirkey	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	তিরকে	Tirkey	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	তোপদার	Topdar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ত্রিদিব	Tridib	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ত্রিবেদী	Trivedi	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	থিওডোর	Theodore	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দত্ত	Dutt	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দশরথ	Dasrath	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দস্তিদার	Dastidar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দাশমুন্সি	Dasmunsi	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দাস	Das	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দাসগুপ্ত	Dasgupta	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দিব্যেন্দু	Dibyendu	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দিলীপ	Dilip	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দীনেশ	Dinesh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দীপা	Deepa	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দেও	Deo	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দেব	Dev	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দেবশ্রী	Debasree	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দেবী	Debi	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	দেবেন	Deben	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ধীরেন্দ্রনাথ	Dhirendranath	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ননী	Nani	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নন্দী	Nandy	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নরসিংহ	Narasingha	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নরহরি	Narahari	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নস্কর	Naskar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নাথ	Nath	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নারবুলা	Narbula	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নারায়ণ	Narayan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নাহার	Nahar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নিকুঞ্জ	Nikunja	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নিখিলানন্দ	Nikhilananda	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নির্মল	Nirmal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নিশীথ	Nisith	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নীরেন	Niren	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নুর	Noor	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নুরুল	Nurul	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	নুসরাত	Nusrat	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পণ্ডা	Panda	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পরিমল	Parimal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পরেশ	Paresh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পলাশ	Palas	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পশুপতি	Pashupati	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পাঁজা	Panja	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পাঠক	Pathak	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পাঠান	Pathan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পার্থ	Partha	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পাল	Paul	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পিয়াস	Pius	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পূর্ণ	Purna	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পূর্ণেন্দু	Purnendu	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	পোদ্দার	Poddar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	প্রণব	Pranab	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	প্রতিমা	Pratima	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	প্রধান	Pradhan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	প্রবোধ	Prabodh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	প্রমথনাথ	Pramathanath	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	প্রমথেশ	Promothes	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	প্রশান্ত	Prasanta	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	প্রসূন	Prasun	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	প্রামাণিক	Pramanik	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ফুলরেণু	Phulrenu	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বংশ	Bansa	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বক্সী	Bakshi	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বদরুদ্দোজা	Badrudduja	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বন্দ্যোপাধ্যায়	Bandyopadhyay	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বরণ	Baran	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বর্মণ	Barman	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বর্মন	Barman	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বর্মা	Barma	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বলাই	Balai	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বসন্ত	Basanta	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বসু	Basu	en.wikipedia.org Category:Chief ministers of West Bengal
+Bengali people	bn	বসুনিয়া	Basunia	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বাউরি	Bauri	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বাক্সলা	Baxla	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বাগ	Bag	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বাপি	Bapi	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বাবুল	Babul	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বার্লা	Barla	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বালা	Bala	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বাসুদেব	Basudeb	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বাহাদুর	Bahadur	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বিকাশ	Bikash	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বিক্রম	Bikram	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বিজয়	Bijoy	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বিপ্লব	Biplab	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বিভা	Bibha	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বিমল	Bimal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বিশ্বাস	Biswas	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বিস্তা	Bista	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বিহারী	Behari	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বীর	Bir	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বীরেন	Biren	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বুখশ	Bukhsh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	বুদ্ধদেব	Buddhadeb	en.wikipedia.org Category:Chief ministers of West Bengal
+Bengali people	bn	ব্যানার্জি	Banerjee	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ব্রাহ্মণ	Brahmin	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ভজহরি	Bhajahari	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ভট্টাচার্য	Bhattacharya	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ভূষণ	Bhushan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	ভৌমিক	Bhowmick	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মজুমদার	Majumdar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মণ্ডল	Mandal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মতিলাল	Matilal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মনোজ	Manoj	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মনোরঞ্জন	Manoranjan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মনোহর	Manohar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মমতা	Mamata	en.wikipedia.org Category:Chief ministers of West Bengal
+Bengali people	bn	মমতাজ	Mamtaz	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মল্ল	Malla	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মহম্মদ	Mohammed	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মহুয়া	Mahua	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মহেন্দ্র	Mahendra	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মাইতি	Maiti	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মাধুর্য্য	Madhurjya	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মানায়েন	Manaen	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মানিক	Manik	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মান্নান	Mannan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মায়া	Maya	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মার্ডি	Mardi	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মালা	Mala	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মালিক	Malik	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মালিয়া	Malia	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মাসুদল	Masudal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মাহবুব	Mahboob	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মাহাতা	Mahata	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মাহাতো	Mahato	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মিতালি	Mitali	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মিত্র	Mitra	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মিনতি	Minati	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মিমি	Mimi	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মিশ্র	Misra	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মুকুন্দ	Mukunda	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মুখার্জি	Mukherjee	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মুখার্জী	Mookherjee	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মুখোপাধ্যায়	Mukhopadhyay	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মুর্মু	Murmu	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মুহাম্মদ	Muhammed	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মৃগাঙ্ক	Mriganko	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মেঘনাদ	Meghnad	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মৈত্র	Moitra	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মৈত্রেয়ী	Maitreyee	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মোল্লা	Mollah	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মোহন	Mohan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	মৌসম	Mausam	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	যদুনাথ	Jadunath	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	যশবন্ত	Jaswant	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রচনা	Rachna	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রঞ্জন	Ranjan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রণজিৎ	Ranjit	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রণেন	Ranen	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রতনলাল	Ratanlal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রত্ন	Ratna	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রবিন	Robin	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রহমান	Rahaman	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রাই	Rai	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রাজু	Raju	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রাধিকা	Radhika	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রাম	Ram	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রামানন্দ	Ramananda	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রায়	Roy	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রূপচাঁদ	Rupchand	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রেণু	Renu	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রেণুকা	Renuka	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	রেনুকা	Renuka	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	লকেট	Locket	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	লক্ষ্মণ	Lakshman	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	লুৎফল	Lutfal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শক্তি	Sakti	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শঙ্কর	Shankar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শচীন্দ্র	Sachindra	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শতাব্দী	Satabdi	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শত্রুঘ্ন	Shatrughan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শমীক	Samik	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শরদীশ	Saradish	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শর্মিলা	Sharmila	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শান্তনু	Shantanu	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শান্তশ্রী	Santasri	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শিশির	Sisir	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শীল	Seal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শুভেন্দু	Suvendu	en.wikipedia.org Category:Chief ministers of West Bengal
+Bengali people	bn	শেখ	Sheikh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শেখর	Sekhar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শেঠ	Seth	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	শ্যামাপ্রসন্ন	Shyamaprasanna	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সঙ্ঘমিতা	Sanghamita	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সত্তার	Sattar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সত্যগোপাল	Satyagopal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সত্যবান	Satyaban	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সত্যব্রত	Satyabrata	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সন্ধ্যা	Sandhya	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সনৎ	Sanat	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সমর	Samar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সর	Sar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সরকার	Sarkar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সরদার	Sardar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সরেন	Saren	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সরোজ	Saroj	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সাইদুল	Saidul	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সাইফুদ্দিন	Saifuddin	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সাজদা	Sajda	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সাধন	Sadhan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সান্যাল	Sanyal	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সায়নী	Saayoni	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সাহা	Saha	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সিং	Singh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সিকদার	Sikdar	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সিনহা	Sinha	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুকান্ত	Sukanta	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুগত	Sugata	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুজন	Sujan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুদীপ	Sudip	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুধাংশু	Sudhansu	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুধীর	Sudhir	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুনীল	Sunil	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুপ্রিয়	Supriyo	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুবিমান	Subiman	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুবোধ	Subodh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুব্রত	Subrata	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুভাষ	Subhas	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুমন	Suman	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুর	Sur	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুলতান	Sultan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুশান্ত	Susanta	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুশীল	Sushil	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সুস্মিতা	Susmita	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সেন	Sen	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সেলকু	Selku	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সেলিম	Salim	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সৈয়দ	Syed	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সোমনাথ	Somnath	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সোমেন	Somen	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সোরেন	Soren	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সৌগত	Saugata	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সৌমিত্র	Saumitra	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	সৌমেন্দু	Soumendu	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	স্বদেশ	Swadesh	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হক	Haque	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হরিপদ	Haripada	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হাঁসদা	Hansda	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হাজরা	Hazra	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হান্নান	Hannan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হারাধন	Haradhan	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হালদার	Halder	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হাসনাত	Hasnat	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হাসেম	Hasem	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হিতেন	Hiten	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হীরেন্দ্রনাথ	Hirendranath	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হুমায়ুন	Humayun	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হেমব্রম	Hembram	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Bengali people	bn	হোসেন	Hossain	en.wikipedia.org Category:Lok Sabha members from West Bengal
+Punjabi people	pa	ਅਕਰਪੁਰੀ	Akarpuri	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਅਜਨਾਲਾ	Ajnala	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਅਜੀਤ	Ajit	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਅਮਰਿੰਦਰ	Amarinder	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਅਮਰੀਕ	Amrik	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਅਲੀਵਾਲ	Aliwal	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਅੰਮ੍ਰਿਤਪਾਲ	Amritpal	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਇੰਦਰ	Inder	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਕਮਲ	Kamal	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਕਾਂਸ਼ੀ	Kanshi	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਕਿਸ਼ਨ	Kishan	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਕੁਮਾਰ	Kumar	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਕੈਂਥ	Kainth	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਕੈਰੋਂ	Kairon	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਕੌਰ	Kaur	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਖ਼ਾਲਸਾ	Khalsa	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਖੁੱਡੀਆਂ	Khuddian	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਖੰਨਾ	Khanna	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਗਾਂਧੀ	Gandhi	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਗਿੱਲ	Gill	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਗੁਜਰਾਲ	Gujral	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਗੁਰਚਰਨ	Gurcharan	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਗੁਰਜੀਤ	Gurjeet	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਗੁਰਦਿਆਲ	Gurdial	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਗੁਰਨਾਮ	Gurnam	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਗੁਰਬਿੰਦਰ	Gurbinder	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਗੁਲਸ਼ਨ	Gulshan	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਗੋਪੀ	Gopi	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਘੁਬਾਇਆ	Ghubaya	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਚਰਨਜੀਤ	Charanjit	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਚੌਧਰੀ	Chaudhary	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਚੰਦ	Chand	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਚੰਦੂਮਾਜਰਾ	Chandumajra	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਚੰਨੀ	Channi	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਜਗਦੇਵ	Jagdev	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਜਗਮੀਤ	Jagmeet	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਜਸਬੀਰ	Jasbir	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਜ਼ੈਲ	Zail	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਜ਼ੋਰਾ	Zora	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਜਾਖੜ	Jakhar	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਜੋਸ਼ੀ	Joshi	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਟੌਹੜਾ	Tohra	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਢਿੱਲੋਂ	Dhillon	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਤਿਵਾੜੀ	Tewari	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਤੁੜ	Tur	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਤੇਜਾ	Teja	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਦਰਬਾਰਾ	Darbara	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਦਿਆ	Daya	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਦਿਓਲ	Deol	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਦੁਰਗਾਦਾਸ	Durgadas	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਦੂਲੋ	Dullo	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਧਰਮਵੀਰ	Dharamvir	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਧਾਲੀਵਾਲ	Dhaliwal	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਨਵਜੋਤ	Navjot	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਨਿਰਲੇਪ	Nirlep	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਪਰਕਾਸ਼	Parkash	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਪਰਨੀਤ	Preneet	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਪਰਮਜੀਤ	Paramjit	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਪ੍ਰਕਾਸ਼	Prakash	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਪ੍ਰਤਾਪ	Partap	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਪ੍ਰੇਮ	Prem	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਬਰਨਾਲਾ	Barnala	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਬਰਾੜ	Brar	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਬਲਦੇਵ	Baldev	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਬਲਰਾਮ	Balram	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਬਲਵੰਤ	Balwant	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਬਾਜਵਾ	Bajwa	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਬਾਦਲ	Badal	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਬਿੱਟੂ	Bittu	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਬੁਲਾਰਾ	Bulara	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਬੂਟਾ	Buta	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਬੇਅੰਤ	Beant	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਬ੍ਰਹਮਪੁਰਾ	Brahmpura	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਭਗਤ	Bhagat	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਭਗਵੰਤ	Bhagwant	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਭਾਟੀਆ	Bhatia	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਭਾਨ	Bhan	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਭਾਰਗਵ	Bhargava	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਭਿੰਡਰ	Bhinder	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਭੀਮ	Bhim	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਭੌਰਾ	Bhaura	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਭੱਠਲ	Bhattal	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਮਨੀਸ਼	Manish	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਮਾਨ	Mann	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਮੁਹੰਮਦ	Muhammad	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਮੋਹਨ	Mohan	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਰਜਿੰਦਰ	Rajinder	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਰਣਜੀਤ	Ranjit	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਰਤਨ	Rattan	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਰਵਨੀਤ	Ravneet	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਰਾਜਦੇਵ	Rajdev	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਰਾਜਾ	Raja	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਰਾਜਿੰਦਰ	Rajinder	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਰਾਣਾ	Rana	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਰਾਮ	Ram	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਰਾਮੂਵਾਲੀਆ	Ramoowalia	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਰਿੰਕੂ	Rinku	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਲਛਮਣ	Lachhman	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਲਾਖਾ	Lakha	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਵਿਜੇ	Vijay	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਵਿਜੈ	Vijay	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਵਿਨੋਦ	Vinod	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਵੜਿੰਗ	Warring	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਤਨਾਮ	Satnam	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਤਵਿੰਦਰ	Satwinder	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਦੀਕ	Sadiq	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਪੈਰੋ	Sparrow	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਰਬਜੀਤ	Sarabjeet	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਰਹੱਦੀ	Sarhadi	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਵਰਨ	Swaran	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸ਼ਮਸ਼ੇਰ	Shamsher	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸ਼ਰਨਜੀਤ	Sharanjit	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸ਼ੇਰ	Sher	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਾਂਪਲਾ	Sampla	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਾਧੂ	Sadhu	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਿਮਰਨਜੀਤ	Simranjit	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਿੰਗਲਾ	Singla	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸਿੰਘ	Singh	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਸਿੱਧੂ	Sidhu	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੁਖਬੀਰ	Sukhbir	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੁਖਬੰਸ	Sukhbans	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੁਨੀਲ	Sunil	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੁਭੱਦਰਾ	Subhadra	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੁਰਜੀਤ	Surjit	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਸੁਸ਼ੀਲ	Sushil	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੈਨ	Sen	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਸੋਢੀ	Sodhi	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੰਤੋਖ	Santokh	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੰਤੋਸ਼	Santosh	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੰਨੀ	Sunny	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਸੱਚਰ	Sachar	en.wikipedia.org Category:Chief ministers of Punjab, India
+Punjabi people	pa	ਹਰਭਜਨ	Harbhajan	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਹਰਸਿਮਰਤ	Harsimrat	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਹਰਿੰਦਰ	Harinder	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Punjabi people	pa	ਹੁਕਮ	Hukam	en.wikipedia.org Category:Lok Sabha members from Punjab, India
+Tamil people	ta	அக்கம்மா	Akkamma	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	அனந்தன்	Ananthan	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	அன்புமணி	Anbumani	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	அம்மு	Ammu	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	அருணா	Aruna	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	அருண்	Arun	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	ஆதி	Adhi	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	ஆனந்த்	Anand	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	ஆலடி	Aladi	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	இராணி	Rani	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	இராமகிருஷ்ணன்	Ramakrishnan	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	எழில்மலை	Ezhilmalai	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	கதிர்	Kathir	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	கலாநிதி	Kalanidhi	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	காஞ்சி	Kanchi	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	கிருஷ்ணன்	Krishnan	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	குமரி	Kumari	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	கூர்ம	Kurma	en.wikipedia.org Category:Chief ministers of Tamil Nadu
+Tamil people	ta	கௌதம	Gautham	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	சங்கர்	Sankar	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	சசிகாந்த்	Sasikanth	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	சந்திரசேகர்	Chandrasekar	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	சிகாமணி	Sigamani	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	சிறீகுமார்	Srikumar	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	சீவரத்தினம்	Jeevarathinam	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	சுப்பிரமணியன்	Subramanian	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	சுவாமி	Swamy	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	சுவாமிநாதன்	Swaminathan	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	செந்தில்	Senthil	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	ஜெகதீசன்	Jagadeesan	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	தயாநிதி	Dayanidhi	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	தலித்	Dalit	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	தாகூர்	Tagore	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	திருச்சி	Tiruchi	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	துரை	Durai	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	தேவி	Devi	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	நாயுடு	Naidu	en.wikipedia.org Category:Chief ministers of Tamil Nadu
+Tamil people	ta	நேரு	Nehru	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	பத்மா	Padma	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	பன்னீர்செல்வம்	Panneerselvam	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	பார்வதி	Parvathi	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	மதன்	Mathan	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	மரகதம்	Maragatham	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	மாணிக்கம்	Manickam	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	மாறன்	Maran	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	மாஸ்டர்	Master	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	முரசொலி	Murasoli	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	ரங்கசாமி	Rangaswamy	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	ராமதாஸ்	Ramadoss	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	ராமராஜன்	Ramarajan	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	ரெட்டி	Reddi	en.wikipedia.org Category:Chief ministers of Tamil Nadu
+Tamil people	ta	வசந்த்	Vasanth	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	விஜய்	Vijay	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	வெங்கட	Venkata	en.wikipedia.org Category:Chief ministers of Tamil Nadu
+Tamil people	ta	வைகோ	Vaiko	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Tamil people	ta	வைஜெயந்திமாலா	Vyjayanthimala	en.wikipedia.org Category:Lok Sabha members from Tamil Nadu
+Telugu people	te	అంకినీడు	Ankineedu	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అంబటి	Ambati	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అచ్చమాంబ	Atchamamba	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అనంత	Anantha	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అనురాధ	Anuradha	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అయ్యన్న	Ayyanna	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అరుణ	Aruna	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అలీ	Ali	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అల్లోల	Allola	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అసదుద్దీన్	Asaduddin	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	అహ్మద్	Ahmed	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఆంటోని	Antony	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఆదాల	Adala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఆనంద	Ananda	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఇందిరా	Indira	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఇంద్రకరణ్	Indrakaran	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఉండవల్లి	Vundavalli	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఉదయ్	Uday	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఉమా	Uma	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఉమ్మారెడ్డి	Ummareddy	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఉస్మాన్	Osman	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఎర్రబెల్లి	Errabelli	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఒవైసీ	Owaisi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఓబుల్	Obul	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కందుల	Kandula	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కణితి	Kanithi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కమల	Kumari	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కమాలుద్దీన్	Kamaluddin	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కర్రి	Karri	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కాల్వ	Kalava	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కాసు	Kasu	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కిషోర్	Kishore	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కిష్టప్ప	Kristappa	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కుమారి	Kumari	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కుమార్	Kumar	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కెంబూరి	Kemburi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కేశినేని	Kesineni	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కైకాల	Kaikala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కొండపల్లి	Kondapalli	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కొణతాల	Konathala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కొణిజేటి	Konijeti	en.wikipedia.org Category:Chief ministers of Andhra Pradesh
+Telugu people	te	కొత్త	Kotha	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కొత్తపల్లి	Kothapalli	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కొమర్రాజు	Komarraju	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కొమ్మారెడ్డి	Kommareddi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	కోటగిరి	Kotagiri	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఖాన్	Khan	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గంటి	Ganti	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గజపతి	Gajapati	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గడ్డం	Gaddam	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గద్దె	Gadde	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గల్లా	Galla	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గాంధీ	Gandhi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గాము	Gam	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గీత	Geetha	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గుత్తా	Gutha	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గురుమూర్తి	Gurumoorthy	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గొడ్డేటి	Goddeti	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గోడే	Godey	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	గౌడ్	Goud	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	చంద్ర	Chandra	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	చలపతిరావు	Chalapathirao	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	చాడ	Chada	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	చింతకాయల	Chintakayala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	చింతా	Chinta	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	చెన్నుపాటి	Chennupati	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	చెల్లమెల్ల	Chellamalla	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	చేగొండి	Chegondi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	చౌదరి	Chowdhury	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఛటోపాధ్యాయ	Chattopadhyay	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	జగన్నాథం	Jagannath	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	జమున	Jamuna	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	జయదేవ్	Jayadev	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	జైరాం	Jairam	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ఝాన్సీ	Jhansi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	తంగెళ్ళ	Tangella	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	తనుజా	Thanuja	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	తమ్మినేని	Tammineni	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	తలారి	Talari	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	తెన్నేటి	Tenneti	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	తోట	Thota	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	దగ్గుబాటి	Daggubati	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	దత్తాత్రేయ	Dattatreya	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	దయాకర్	Dayakar	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	దాట్ల	Datla	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	దామోదరం	Damodaram	en.wikipedia.org Category:Chief ministers of Andhra Pradesh
+Telugu people	te	దేవరకొండ	Devarakonda	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	దేవి	Devi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ద్రోణంరాజు	Dronamraju	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ధరూరు	Darur	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నందిపాకు	Nandipaku	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నరసింహం	Narasimham	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నల్లా	Nalla	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నాగరాజు	Nagaraju	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నాని	Nani	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నాయుడు	Naidu	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నారప్ప	Narappa	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నారమల్లి	Naramalli	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నారాయణ	Narayana	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నిమ్మల	Nimmala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నూతక్కి	Nutakki	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	నెలవల	Nelavala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పంచలింగాల	Panchalingala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పద్మనాభం	Padmanabham	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పనబాక	Panabaka	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పప్పల	Pappala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పాతూరి	Paturi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పాత్రుడు	Patrudu	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పార్థసారథి	Parthasarthy	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పార్వతమ్మ	Parvathamma	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పాలకొండ్రాయుడు	Palakondrayudu	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పుట్టా	Putta	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పురంధేశ్వరి	Purandeswari	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పుల్లయ్య	Pullaiah	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పూసపాటి	Pusapati	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పెండేకంటి	Pendekanti	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పైడి	Paidi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పైడితల్లి	Pydithalli	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పొన్నం	Ponnam	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పొన్నపాటి	Ponnapati	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పోచా	Pocha	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	పోతురాజు	Pothuraju	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ప్రజా	Praja	en.wikipedia.org Category:Chief ministers of Telangana
+Telugu people	te	ప్రభాకర	Prabhakara	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ప్రభాకర్	Prabhakar	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బండారు	Bandaru	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బయ్యా	Bayya	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బస్తిపాటి	Bastipati	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బాడిగ	Badiga	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బాలశౌరి	Balashowry	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బుట్టా	Butta	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బైరెడ్డి	Byreddy	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బొత్స	Botsa	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బ్రహ్మానంద	Brahmananda	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	బ్రాహ్మణయ్య	Brahmanaiah	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	భవన్	Bhavan	en.wikipedia.org Category:Chief ministers of Telangana
+Telugu people	te	భీశెట్టి	Beesetti	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	భూపతిరాజు	Bhupathiraju	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మంద	Manda	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మద్దిల	Maddila	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మధు	Madhu	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మల్లికార్జున్	Mallikarjun	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మల్లు	Mallu	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మల్లుదొర	Malludora	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మహేష్	Mahesh	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మాగంటి	Maganti	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మాగుంట	Magunta	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మాధవి	Madhavi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మార్గాని	Margani	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మాల్యాద్రి	Malyadri	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మీర్	Mir	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	ముద్రగడ	Mudragada	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మురహరి	Murahari	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మూర్తి	Murthy	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మేకపాటి	Mekapati	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మోతే	Mothey	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	మోహన్	Mohan	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రంగయ్య	Rangaiah	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రఘురామయ్య	Raghuramaiah	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రమేష్	Ramesh	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రవి	Ravi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రాజగోపాల	Rajagopala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రాజగోపాల్	Rajagopal	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రాజమోహన	Rajamohan	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రాజయ్య	Rajaiah	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రాజు	Raju	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రాజేశ్వరమ్మ	Rajeswaramma	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రాణి	Rani	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రాథోడ్	Rathod	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రామకృష్ణ	Ramakrishna	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రామశేషయ్య	Ramaseshaiah	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రామ్మోహన్	Ramamohan	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రెడ్డి	Reddy	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రేణుక	Renuka	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రేణుకా	Renuka	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రోండా	Ronda	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	రోశయ్య	Rosaiah	en.wikipedia.org Category:Chief ministers of Andhra Pradesh
+Telugu people	te	లంక	Lanka	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	లక్ష్మయ్య	Lakshmayya	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	లక్ష్మి	Lakshmi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	లగడపాటి	Lagadapati	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వరప్రసాద	Varaprasad	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వల్లభనేని	Vallabhaneni	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	విజయ	Vijaya	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	విజయకుమార్	Vijayakumar	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	విజయరామ	Vijayarama	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	విఠల్	Vittal	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	విద్య	Vidya	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	విమల	Vimla	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	విశ్వనాథం	Viswanatham	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	విశ్వనాధం	Viswanadham	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వీరభద్రం	Veerabhadram	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వీరమాచనేని	Viramachaneni	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వుక్కల	Vukkala	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వెంకట	Venkatarami	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వెంకటసుబ్బయ్య	Venkatasubbaiah	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వెంకటస్వామి	Venkatswamy	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వెంకటేశ్వర్లు	Venkateswarlu	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వెలగపల్లి	Velagapalli	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	వేదకుమారి	Vedakumari	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	శబరి	Shabari	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	శారద	Sarada	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	శివప్రసాద్	Sivaprasad	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	శ్రీధర్	Sridhar	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	శ్రీనివాసరావు	Srinivas	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	శ్రీనివాసులు	Srinivasulu	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	శ్రీనివాస్	Srinivas	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	శ్రీరాం	Sriram	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సంజీవయ్య	Sanjivayya	en.wikipedia.org Category:Chief ministers of Andhra Pradesh
+Telugu people	te	సత్యనారాయణ	Satyanarayana	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సత్యవతి	Satyavathi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సబ్బం	Sabbam	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సర్వే	Sarve	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సలాహుద్దీన్	Salahuddin	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సిరిసిల్ల	Siricilla	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సుందరం	Sundaram	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సుఖేందర్	Sukender	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సుగవాసి	Sugavasi	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సుగుణ	Suguna	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సుబ్రహ్మణ్యం	Subrahmanyam	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సురేష్	Suresh	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సుల్తాన్	Sultan	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	సూర్యనారాయణ	Suryanarayana	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	హరి	Hari	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh
+Telugu people	te	హరీంద్రనాథ్	Harindranath	en.wikipedia.org Category:Lok Sabha members from Andhra Pradesh

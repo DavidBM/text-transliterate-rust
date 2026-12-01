@@ -1,0 +1,38 @@
+# Family names that are not read as the tables read their characters.
+# Written by tools/family_names.py --tsv, which holds the sources.
+# Columns: family name, reading as a name, reading of the tables, the dictionary note
+# (X: Xinhua Zidian at zdic.net, M: the Ministry of Education dictionary at moedict.tw,
+# U: Unihan kXHC1983).
+曾	Zeng	Ceng	X zēng: 姓. M zēng: 姓, 如春秋時魯國有曾參
+单	Shan	Dan	X shàn: 姓. M shàn: 姓, 如明代有單安仁
+單	Shan	Dan	X shàn: 姓. M shàn: 姓, 如明代有單安仁
+区	Ou	Qu	X ōu: 姓. M ōu: 姓, 如漢代有區博
+區	Ou	Qu	X ōu: 姓. M ōu: 姓, 如漢代有區博
+仇	Qiu	Chou	X qiú: 姓. M qiú: 姓, 如漢代有仇景
+解	Xie	Jie	X xiè: 姓. M xiè: 姓, 如春秋時晉國有解狐
+查	Zha	Cha	X zhā: 姓. M zhā: 姓, 如五代時南唐有查文徽
+朴	Piao	Pu	X piáo: 姓. M piáo: 姓 (M also has pú: 姓, the reading in Taiwan)
+缪	Miao	Mou	X miào: 姓. M miào: 姓, 如元代有繆主一
+繆	Miao	Mou	X miào: 姓. M miào: 姓, 如元代有繆主一
+翟	Zhai	Di	X zhái: 姓. M zhái: 姓, 如明代有翟良
+薄	Bo	Bao	X bó: 姓. M bó: 姓, 如明代有薄珏
+都	Du	Dou	X dū: 姓. M dū: 姓, 如漢代有都稽
+卜	Bu	Bo	X bǔ: 姓. M bǔ: 姓, 如春秋時衛國有卜商
+乜	Nie	Mie	X niè: 姓. M niè: 姓, 如明代有蒙古酋長乜先
+盖	Ge	Gai	X gě: 姓. M gě: 姓, 如漢代有蓋寬饒
+蓋	Ge	Gai	X gě: 姓. M gě: 姓, 如漢代有蓋寬饒
+乐	Yue	Le	X yuè: 姓. M yuè: 姓, 如戰國時燕國有樂毅
+樂	Yue	Le	X yuè: 姓. M yuè: 姓, 如戰國時燕國有樂毅
+覃	Qin	Tan	X qín: 姓 (and tán: 姓). M qín: 姓, 如明代有覃應充
+賁	Ben	Bi	M bēn: 姓, 如春秋時魯國有賁浦. The simplified 贲 is Ben in the tables
+万俟	MoQi	WanQi	X 万 mò: 〔万俟〕复姓. M 万俟 mò qí: 複姓
+萬俟	MoQi	WanQi	X 万 mò: 〔万俟〕复姓. M 万俟 mò qí: 複姓
+尉迟	YuChi	WeiChi	X 尉 yù: 〔尉迟〕复姓. M 尉遲 yù chí: 複姓, 如唐代的尉遲恭
+尉遲	YuChi	WeiChi	X 尉 yù: 〔尉迟〕复姓. M 尉遲 yù chí: 複姓, 如唐代的尉遲恭
+澹台	TanTai	DanTai	X 澹 tán: 〔澹台〕复姓. M 澹臺 tán tái: 複姓
+澹臺	TanTai	DanTai	X 澹 tán: 〔澹台〕复姓. M 澹臺 tán tái: 複姓
+拓跋	TuoBa	TaBa	M 拓跋 tuò bá: 北魏的姓. U 拓 tuò
+单于	ChanYu	DanYu	X 单 chán: 〔单于〕. M 單于 chán yú
+單于	ChanYu	DanYu	X 单 chán: 〔单于〕. M 單于 chán yú
+乐正	YueZheng	LeZheng	X 乐 yuè: 乐正. M 樂正 yuè zhèng: 複姓, 如戰國時有樂正克
+樂正	YueZheng	LeZheng	X 乐 yuè: 乐正. M 樂正 yuè zhèng: 複姓, 如戰國時有樂正克

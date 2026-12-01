@@ -20,9 +20,10 @@
 //! The Cargo features `icu4c` and `glibc-iconv` add the two system
 //! libraries. The README describes their setup.
 //!
-//! `current` is the crate in this repository. On the neutral samples its
-//! output must equal AnyAscii's, which is the reference there. The crate's
-//! own tests compare the two for every character.
+//! `current` is the crate in this repository, and its output is the
+//! reference. The last column says whether a library gives the same output.
+//! AnyAscii does on the samples without a character that is read by its
+//! neighbours, which the crate's own tests show for every character.
 
 use std::borrow::Cow;
 use std::hint::black_box;
@@ -170,9 +171,12 @@ fn examples() {
         ("Capitals", "ÆTHER, ЖУКОВ", false),
         ("Cyrillic", "русский", false),
         ("Han", "北京", false),
-        ("Kana", "こんにちは", false),
-        ("Hangul", "한글", false),
+        ("Kana", "きょうと", false),
+        ("Hangul", "박지성", false),
         ("Arabic", "مرحبا", false),
+        ("Arabic with vowel marks", "مُحَمَّد", false),
+        ("Devanagari", "विजय शर्मा", false),
+        ("Thai", "สมชาย", false),
         ("Symbols", "½ € ™ …", false),
         ("A fraction after a digit", "12½ Main St", false),
         ("Emoji", "🚀", false),
@@ -223,7 +227,7 @@ fn main() {
         return;
     }
     let short = std::env::var_os("SHORT").is_some();
-    let corpora: [(&str, &str, Convert); 7] = [
+    let corpora: [(&str, &str, Convert); 10] = [
         (
             "ascii",
             "All that glitters is not gold. A quick trip to the city. ",
@@ -260,6 +264,20 @@ fn main() {
             "Déjà vu à Montréal, Привет, 你好世界, かな, مرحبا. ",
             icu4x_mixed,
         ),
+        // Scripts that the crate reads by rules, a character with its
+        // neighbours. The ICU4X chain of the harness has no rules for the
+        // last two, and its figures for them are not reported.
+        (
+            "arabic",
+            "مرحبا بالعالم. محمد علي وفاطمة في القاهرة. ",
+            icu4x_all,
+        ),
+        (
+            "devanagari",
+            "विजय शर्मा और लता मंगेशकर। महात्मा गांधी। ",
+            icu4x_all,
+        ),
+        ("thai", "สมชาย กรุงเทพ ประยุทธ์ สุวรรณ ", icu4x_all),
     ];
     for (name, sample, icu4x) in corpora {
         let methods: &[(&str, Convert)] = &[
@@ -275,7 +293,7 @@ fn main() {
             #[cfg(feature = "glibc-iconv")]
             ("glibc", glibc),
         ];
-        compare(name, sample, short, anyascii, methods);
+        compare(name, sample, short, current, methods);
     }
     compare(
         "german",

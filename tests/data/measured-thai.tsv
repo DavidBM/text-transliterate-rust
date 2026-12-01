@@ -1,0 +1,931 @@
+# Official names of the provinces and districts of Thailand, in Thai and in RTGS.
+# tests/measure_thai.rs converts each name and counts how many come out as listed.
+# Case, spaces, and hyphens are not compared: the module adds no spaces.
+#
+# Columns: Thai name, official RTGS spelling, source.
+#   province  https://en.wikipedia.org/wiki/Provinces_of_Thailand (read 2026-12-01)
+#   district  https://en.wikipedia.org/wiki/List_of_districts_of_Thailand (read 2026-12-01)
+# Both lists follow the Royal Institute's announcement of the names of provinces,
+# districts, and subdistricts in Roman letters (2000). Bangkok is listed under the
+# RTGS spelling of its Thai name. Six districts that carry the name of a member
+# of the royal family are left out, because their official spelling is the
+# person's own and not RTGS (Chulabhorn, Galyani Vadhana, Sirindhorn,
+# Srinagarindra, Ubolratana, Vibhavadi).
+กรุงเทพมหานคร	Krung Thep Maha Nakhon	province
+อำนาจเจริญ	Amnat Charoen	province
+อ่างทอง	Ang Thong	province
+บึงกาฬ	Bueng Kan	province
+บุรีรัมย์	Buriram	province
+ฉะเชิงเทรา	Chachoengsao	province
+ชัยนาท	Chai Nat	province
+ชัยภูมิ	Chaiyaphum	province
+จันทบุรี	Chanthaburi	province
+เชียงใหม่	Chiang Mai	province
+เชียงราย	Chiang Rai	province
+ชลบุรี	Chonburi	province
+ชุมพร	Chumphon	province
+กาฬสินธุ์	Kalasin	province
+กำแพงเพชร	Kamphaeng Phet	province
+กาญจนบุรี	Kanchanaburi	province
+ขอนแก่น	Khon Kaen	province
+กระบี่	Krabi	province
+ลำปาง	Lampang	province
+ลำพูน	Lamphun	province
+เลย	Loei	province
+ลพบุรี	Lopburi	province
+แม่ฮ่องสอน	Mae Hong Son	province
+มหาสารคาม	Maha Sarakham	province
+มุกดาหาร	Mukdahan	province
+นครนายก	Nakhon Nayok	province
+นครปฐม	Nakhon Pathom	province
+นครพนม	Nakhon Phanom	province
+นครราชสีมา	Nakhon Ratchasima	province
+นครสวรรค์	Nakhon Sawan	province
+นครศรีธรรมราช	Nakhon Si Thammarat	province
+น่าน	Nan	province
+นราธิวาส	Narathiwat	province
+หนองบัวลำภู	Nong Bua Lamphu	province
+หนองคาย	Nong Khai	province
+นนทบุรี	Nonthaburi	province
+ปทุมธานี	Pathum Thani	province
+ปัตตานี	Pattani	province
+พังงา	Phang Nga	province
+พัทลุง	Phatthalung	province
+พะเยา	Phayao	province
+เพชรบูรณ์	Phetchabun	province
+เพชรบุรี	Phetchaburi	province
+พิจิตร	Phichit	province
+พิษณุโลก	Phitsanulok	province
+พระนครศรีอยุธยา	Phra Nakhon Si Ayutthaya	province
+แพร่	Phrae	province
+ภูเก็ต	Phuket	province
+ปราจีนบุรี	Prachinburi	province
+ประจวบคีรีขันธ์	Prachuap Khiri Khan	province
+ระนอง	Ranong	province
+ราชบุรี	Ratchaburi	province
+ระยอง	Rayong	province
+ร้อยเอ็ด	Roi Et	province
+สระแก้ว	Sa Kaeo	province
+สกลนคร	Sakon Nakhon	province
+สมุทรปราการ	Samut Prakan	province
+สมุทรสาคร	Samut Sakhon	province
+สมุทรสงคราม	Samut Songkhram	province
+สระบุรี	Saraburi	province
+สตูล	Satun	province
+สิงห์บุรี	Sing Buri	province
+ศรีสะเกษ	Sisaket	province
+สงขลา	Songkhla	province
+สุโขทัย	Sukhothai	province
+สุพรรณบุรี	Suphan Buri	province
+สุราษฎร์ธานี	Surat Thani	province
+สุรินทร์	Surin	province
+ตาก	Tak	province
+ตรัง	Trang	province
+ตราด	Trat	province
+อุบลราชธานี	Ubon Ratchathani	province
+อุดรธานี	Udon Thani	province
+อุทัยธานี	Uthai Thani	province
+อุตรดิตถ์	Uttaradit	province
+ยะลา	Yala	province
+ยโสธร	Yasothon	province
+อากาศอำนวย	Akat Amnuai	district
+อัมพวา	Amphawa	district
+อ่าวลึก	Ao Luek	district
+อรัญประเทศ	Aranyaprathet	district
+อาจสามารถ	At Samat	district
+บาเจาะ	Bacho	district
+บำเหน็จณรงค์	Bamnet Narong	district
+บ้านบึง	Ban Bueng	district
+บ้านฉาง	Ban Chang	district
+บ้านด่าน	Ban Dan	district
+บ้านด่านลานหอย	Ban Dan Lan Hoi	district
+บ้านดุง	Ban Dung	district
+บ้านฝาง	Ban Fang	district
+บ้านแฮด	Ban Haet	district
+บ้านโฮ่ง	Ban Hong	district
+บ้านคา	Ban Kha	district
+บ้านค่าย	Ban Khai	district
+บ้านโคก	Ban Khok	district
+บ้านเขว้า	Ban Khwao	district
+บ้านกรวด	Ban Kruat	district
+บ้านแหลม	Ban Laem	district
+บ้านลาด	Ban Lat	district
+บ้านหลวง	Ban Luang	district
+บ้านเหลื่อม	Ban Lueam	district
+บ้านใหม่ไชยพจน์	Ban Mai Chaiyaphot	district
+บ้านหมี่	Ban Mi	district
+บ้านหมอ	Ban Mo	district
+บ้านม่วง	Ban Muang	district
+บ้านนา	Ban Na	district
+บ้านนาเดิม	Ban Na Doem	district
+บ้านนาสาร	Ban Na San	district
+บ้านแพง	Ban Phaeng	district
+บ้านแพ้ว	Ban Phaeo	district
+บ้านไผ่	Ban Phai	district
+บ้านโพธิ์	Ban Pho	district
+บ้านแพรก	Ban Phraek	district
+บ้านผือ	Ban Phue	district
+บ้านโป่ง	Ban Pong	district
+บ้านไร่	Ban Rai	district
+บ้านสร้าง	Ban Sang	district
+บ้านตาขุน	Ban Ta Khun	district
+บ้านตาก	Ban Tak	district
+บ้านแท่น	Ban Thaen	district
+บ้านธิ	Ban Thi	district
+บางบาล	Bang Ban	district
+บางบ่อ	Bang Bo	district
+บางบัวทอง	Bang Bua Thong	district
+บางแก้ว	Bang Kaeo	district
+บางขัน	Bang Khan	district
+บางคล้า	Bang Khla	district
+บางคนที	Bang Khonthi	district
+บางกล่ำ	Bang Klam	district
+บางกระทุ่ม	Bang Krathum	district
+บางกรวย	Bang Kruai	district
+บางละมุง	Bang Lamung	district
+บางเลน	Bang Len	district
+บางมูลนาก	Bang Mun Nak	district
+บางน้ำเปรี้ยว	Bang Nam Priao	district
+บางปะอิน	Bang Pa-in	district
+บางปะหัน	Bang Pahan	district
+บางปะกง	Bang Pakong	district
+บางแพ	Bang Phae	district
+บางพลี	Bang Phli	district
+บางปลาม้า	Bang Pla Ma	district
+บางระจัน	Bang Rachan	district
+บางระกำ	Bang Rakam	district
+บางไทร	Bang Sai 1404	district
+บางซ้าย	Bang Sai 1413	district
+บางเสาธง	Bang Sao Thong	district
+บางสะพาน	Bang Saphan	district
+บางสะพานน้อย	Bang Saphan Noi	district
+บางใหญ่	Bang Yai	district
+บันนังสตา	Bannang Sata	district
+บรรพตพิสัย	Banphot Phisai	district
+เบญจลักษ์	Benchalak	district
+เบตง	Betong	district
+บ่อเกลือ	Bo Kluea	district
+บ่อพลอย	Bo Phloi	district
+บ่อไร่	Bo Rai	district
+บ่อทอง	Bo Thong	district
+บรบือ	Borabue	district
+บัวลาย	Bua Lai	district
+บัวใหญ่	Bua Yai	district
+บัวเชด	Buachet	district
+บึงบูรพ์	Bueng Bun	district
+บึงโขงหลง	Bueng Khong Long	district
+บึงนาราง	Bueng Na Rang	district
+บึงสามพัน	Bueng Sam Phan	district
+บึงสามัคคี	Bueng Samakkhi	district
+บุ่งคล้า	Bung Khla	district
+บุณฑริก	Buntharik	district
+ชะอำ	Cha-am	district
+ชะอวด	Cha-uat	district
+แจ้ห่ม	Chae Hom	district
+ชัยบาดาล	Chai Badan	district
+ไชโย	Chaiyo	district
+ชัยบุรี	Chai Buri	district
+ไชยปราการ	Chai Prakan	district
+ไชยวาน	Chai Wan	district
+ไชยา	Chaiya	district
+เฉลิมพระเกียรติ	Chaloem Phra Kiat	district
+จักราช	Chakkarat	district
+ชำนิ	Chamni	district
+จะแนะ	Chanae	district
+จังหาร	Changhan	district
+ช้างกลาง	Chang Klang	district
+ชานุมาน	Chanuman	district
+เจริญศิลป์	Charoen Sin	district
+ชาติตระการ	Chat Trakan	district
+จัตุรัส	Chatturat	district
+จตุรพักตรพิมาน	Chaturaphak Phiman	district
+ฉวาง	Chawang	district
+เชียรใหญ่	Chian Yai	district
+เชียงดาว	Chiang Dao	district
+เชียงคำ	Chiang Kham	district
+เชียงคาน	Chiang Khan	district
+เชียงของ	Chiang Khong	district
+เชียงขวัญ	Chiang Khwan	district
+เชียงกลาง	Chiang Klang	district
+เชียงม่วน	Chiang Muan	district
+เชียงแสน	Chiang Saen	district
+เชียงยืน	Chiang Yuen	district
+เจาะไอร้อง	Cho-airong	district
+โชคชัย	Chok Chai	district
+จอมบึง	Chom Bueng	district
+จอมพระ	Chom Phra	district
+จอมทอง	Chom Thong	district
+ชนแดน	Chon Daen	district
+ชนบท	Chonnabot	district
+ชื่นชม	Chuen Chom	district
+ชุมแพ	Chum Phae	district
+ชุมพวง	Chum Phuang	district
+ชุมแสง	Chum Saeng	district
+ชุมตาบง	Chum Ta Bong	district
+ชุมพลบุรี	Chumphon Buri	district
+จุน	Chun	district
+ดำเนินสะดวก	Damnoen Saduak	district
+ด่านช้าง	Dan Chang	district
+ด่านขุนทด	Dan Khun Thot	district
+ด่านมะขามเตี้ย	Dan Makham Tia	district
+ด่านซ้าย	Dan Sai	district
+เด่นชัย	Den Chai	district
+เดชอุดม	Det Udom	district
+เดิมบางนางบวช	Doem Bang Nang Buat	district
+ดอยหล่อ	Doi Lo	district
+ดอยหลวง	Doi Luang	district
+ดอยสะเก็ด	Doi Saket	district
+ดอยเต่า	Doi Tao	district
+ดอกคำใต้	Dok Khamtai	district
+ดอนจาน	Don Chan	district
+ดอนเจดีย์	Don Chedi	district
+ดอนมดแดง	Don Mot Daeng	district
+ดอนพุด	Don Phut	district
+ดอนสัก	Don Sak	district
+ดอนตาล	Don Tan	district
+ดอนตูม	Don Tum	district
+ดงเจริญ	Dong Charoen	district
+ดงหลวง	Dong Luang	district
+เอราวัณ	Erawan	district
+ฟากท่า	Fak Tha	district
+ฝาง	Fang	district
+เฝ้าไร่	Fao Rai	district
+ห้างฉัตร	Hang Chat	district
+หางดง	Hang Dong	district
+หันคา	Hankha	district
+หาดสำราญ	Hat Samran	district
+หาดใหญ่	Hat Yai	district
+ฮอด	Hot	district
+หัวหิน	Hua Hin	district
+หัวไทร	Hua Sai	district
+หัวตะพาน	Hua Taphan	district
+ห้วยคต	Huai Khot	district
+ห้วยกระเจา	Huai Krachao	district
+ห้วยเม็ก	Huai Mek	district
+ห้วยผึ้ง	Huai Phueng	district
+ห้วยราช	Huai Rat	district
+ห้วยแถลง	Huai Thalaeng	district
+ห้วยทับทัน	Huai Thap Than	district
+ห้วยยอด	Huai Yot	district
+อินทร์บุรี	In Buri	district
+กาบัง	Kabang	district
+กบินทร์บุรี	Kabin Buri	district
+แกดำ	Kae Dam	district
+แก่งหางแมว	Kaeng Hang Maeo	district
+แก่งคอย	Kaeng Khoi	district
+แก้งคร้อ	Kaeng Khro	district
+แก่งกระจาน	Kaeng Krachan	district
+แก้งสนามนาง	Kaeng Sanam Nang	district
+กมลาไสย	Kamalasai	district
+กำแพงแสน	Kamphaeng Saen	district
+กาญจนดิษฐ์	Kanchanadit	district
+กันตัง	Kantang	district
+กันทรลักษ์	Kantharalak	district
+กันทรารมย์	Kanthararom	district
+กันทรวิชัย	Kantharawichai	district
+เก้าเลี้ยว	Kao Liao	district
+กาบเชิง	Kap Choeng	district
+กะพ้อ	Kapho	district
+กะเปอร์	Kapoe	district
+กะปง	Kapong	district
+เกษตรสมบูรณ์	Kaset Sombun	district
+เกษตรวิสัย	Kaset Wisai	district
+กะทู้	Kathu	district
+แคนดง	Khaen Dong	district
+ค่ายบางระจัน	Khai Bang Rachan	district
+คำม่วง	Kham Muang	district
+ขามสะแกแสง	Kham Sakaesaeng	district
+คำตากล้า	Kham Ta Kla	district
+ขามทะเลสอ	Kham Thale So	district
+คำชะอี	Khamcha-i	district
+ขนอม	Khanom	district
+ขาณุวรลักษบุรี	Khanu Woralaksaburi	district
+เขาชัยสน	Khao Chaison	district
+เขาฉกรรจ์	Khao Chakan	district
+เขาชะเมา	Khao Chamao	district
+เขาคิชฌกูฏ	Khao Khitchakut	district
+เขาค้อ	Khao Kho	district
+เขาพนม	Khao Phanom	district
+เขาสมิง	Khao Saming	district
+เขาสวนกวาง	Khao Suan Kwang	district
+เขาวง	Khao Wong	district
+เขาย้อย	Khao Yoi	district
+เขมราฐ	Khemarat	district
+เคียนซา	Khian Sa	district
+คีรีมาศ	Khiri Mat	district
+คีรีรัฐนิคม	Khiri Rat Nikhom	district
+คลองหาด	Khlong Hat	district
+คลองหอยโข่ง	Khlong Hoi Khong	district
+คลองขลุง	Khlong Khlung	district
+คลองเขื่อน	Khlong Khuean	district
+คลองลาน	Khlong Lan	district
+คลองหลวง	Khlong Luang	district
+คลองท่อม	Khlong Thom	district
+คลองใหญ่	Khlong Yai	district
+ขลุง	Khlung	district
+โคกเจริญ	Khok Charoen	district
+โคกโพธิ์	Khok Pho	district
+โคกโพธิ์ไชย	Khok Pho Chai	district
+โคกสำโรง	Khok Samrong	district
+โคกศรีสุพรรณ	Khok Si Suphan	district
+โคกสูง	Khok Sung	district
+ครบุรี	Khon Buri	district
+คอนสาร	Khon San	district
+คอนสวรรค์	Khon Sawan	district
+คง	Khong	district
+ฆ้องชัย	Khong Chai	district
+โขงเจียม	Khong Chiam	district
+คูเมือง	Khu Mueang	district
+ควนกาหลง	Khuan Kalong	district
+ควนขนุน	Khuan Khanun	district
+ควนเนียง	Khuan Niang	district
+เขื่องใน	Khueang Nai	district
+ขุขันธ์	Khukhan	district
+ขุนหาญ	Khun Han	district
+ขุนตาล	Khun Tan	district
+ขุนยวม	Khun Yuam	district
+คุระบุรี	Khura Buri	district
+เขวาสินรินทร์	Khwao Sinarin	district
+แกลง	Klaeng	district
+เกาะจันทร์	Ko Chan	district
+เกาะช้าง	Ko Chang	district
+เกาะคา	Ko Kha	district
+เกาะกูด	Ko Kut	district
+เกาะลันตา	Ko Lanta	district
+เกาะพะงัน	Ko Pha-ngan	district
+เกาะสมุย	Ko Samui	district
+เกาะสีชัง	Ko Sichang	district
+เกาะยาว	Ko Yao	district
+กงไกรลาศ	Kong Krailat	district
+กงหรา	Kong Ra	district
+โกสัมพีนคร	Kosamphi Nakhon	district
+โกสุมพิสัย	Kosum Phisai	district
+กระบุรี	Kra Buri	district
+กระนวน	Kranuan	district
+กระแสสินธุ์	Krasae Sin	district
+กระสัง	Krasang	district
+กระทุ่มแบน	Krathum Baen	district
+โกรกพระ	Krok Phra	district
+กู่แก้ว	Ku Kaeo	district
+กุฉินารายณ์	Kuchinarai	district
+กุยบุรี	Kui Buri	district
+กุมภวาปี	Kumphawapi	district
+กุสุมาลย์	Kusuman	district
+กุดบาก	Kut Bak	district
+กุดจับ	Kut Chap	district
+กุดข้าวปุ้น	Kut Khaopun	district
+กุดรัง	Kut Rang	district
+ละงู	La-ngu	district
+ละอุ่น	La-un	district
+แหลมงอบ	Laem Ngop	district
+แหลมสิงห์	Laem Sing	district
+ละหานทราย	Lahan Sai	district
+ลำลูกกา	Lam Luk Ka	district
+ลำปลายมาศ	Lam Plai Mat	district
+ลำสนธิ	Lam Sonthi	district
+ลำทะเมนชัย	Lam Thamenchai	district
+ลำทับ	Lam Thap	district
+ละแม	Lamae	district
+ลำดวน	Lamduan	district
+ลานกระบือ	Lan Krabue	district
+ลานสัก	Lan Sak	district
+ลานสกา	Lan Saka	district
+หลังสวน	Lang Suan	district
+เลาขวัญ	Lao Khwan	district
+เหล่าเสือโก้ก	Lao Suea Kok	district
+ลับแล	Laplae	district
+ลาดบัวหลวง	Lat Bua Luang	district
+ลาดหลุมแก้ว	Lat Lum Kaeo	district
+ลาดยาว	Lat Yao	district
+ลี้	Li	district
+หล่มเก่า	Lom Kao	district
+หล่มสัก	Lom Sak	district
+ลอง	Long	district
+ลืออำนาจ	Lue Amnat	district
+แม่อาย	Mae Ai	district
+แม่จริม	Mae Charim	district
+แม่แจ่ม	Mae Chaem	district
+แม่ใจ	Mae Chai	district
+แม่จัน	Mae Chan	district
+แม่ฟ้าหลวง	Mae Fa Luang	district
+แม่ลาน้อย	Mae La Noi	district
+แม่ลาน	Mae Lan	district
+แม่ลาว	Mae Lao	district
+แม่เมาะ	Mae Mo	district
+แม่ออน	Mae On	district
+แม่พริก	Mae Phrik	district
+แม่เปิน	Mae Poen	district
+แม่ระมาด	Mae Ramat	district
+แม่ริม	Mae Rim	district
+แม่สาย	Mae Sai	district
+แม่สะเรียง	Mae Sariang	district
+แม่สอด	Mae Sot	district
+แม่สรวย	Mae Suai	district
+แม่แตง	Mae Taeng	district
+แม่ทะ	Mae Tha	district
+แม่ทา	Mae Tha	district
+แม่วาง	Mae Wang	district
+แม่วงก์	Mae Wong	district
+มหาราช	Maha Rat	district
+ไม้แก่น	Mai Kaen	district
+มะขาม	Makham	district
+มะนัง	Manang	district
+มัญจาคีรี	Mancha Khiri	district
+มโนรมย์	Manorom	district
+มายอ	Mayo	district
+เมยวดี	Moei Wadi	district
+มวกเหล็ก	Muak Lek	district
+ม่วงสามสิบ	Muang Sam Sip	district
+เมืองอำนาจเจริญ	Mueang Amnat Charoen	district
+เมืองอ่างทอง	Mueang Ang Thong	district
+เมืองบึงกาฬ	Mueang Bueng Kan	district
+เมืองบุรีรัมย์	Mueang Buriram	district
+เมืองฉะเชิงเทรา	Mueang Chachoengsao	district
+เมืองชัยนาท	Mueang Chai Nat	district
+เมืองชัยภูมิ	Mueang Chaiyaphum	district
+เมืองจันทร์	Mueang Chan	district
+เมืองจันทบุรี	Mueang Chanthaburi	district
+เมืองเชียงใหม่	Mueang Chiang Mai	district
+เมืองเชียงราย	Mueang Chiang Rai	district
+เมืองชลบุรี	Mueang Chonburi	district
+เมืองชุมพร	Mueang Chumphon	district
+เมืองกาฬสินธุ์	Mueang Kalasin	district
+เมืองกำแพงเพชร	Mueang Kamphaeng Phet	district
+เมืองกาญจนบุรี	Mueang Kanchanaburi	district
+เมืองขอนแก่น	Mueang Khon Kaen	district
+เมืองกระบี่	Mueang Krabi	district
+เมืองลำปาง	Mueang Lampang	district
+เมืองลำพูน	Mueang Lamphun	district
+เมืองเลย	Mueang Loei	district
+เมืองลพบุรี	Mueang Lopburi	district
+เมืองแม่ฮ่องสอน	Mueang Mae Hong Son	district
+เมืองมหาสารคาม	Mueang Maha Sarakham	district
+เมืองมุกดาหาร	Mueang Mukdahan	district
+เมืองนครนายก	Mueang Nakhon Nayok	district
+เมืองนครปฐม	Mueang Nakhon Pathom	district
+เมืองนครพนม	Mueang Nakhon Phanom	district
+เมืองนครราชสีมา	Mueang Nakhon Ratchasima	district
+เมืองนครสวรรค์	Mueang Nakhon Sawan	district
+เมืองนครศรีธรรมราช	Mueang Nakhon Si Thammarat	district
+เมืองน่าน	Mueang Nan	district
+เมืองนราธิวาส	Mueang Narathiwat	district
+เมืองหนองคาย	Mueang Nong Khai	district
+เมืองหนองบัวลำภู	Mueang Nongbua Lamphu	district
+เมืองนนทบุรี	Mueang Nonthaburi	district
+เมืองปาน	Mueang Pan	district
+เมืองปทุมธานี	Mueang Pathum Thani	district
+เมืองพังงา	Mueang Phang Nga	district
+เมืองพัทลุง	Mueang Phatthalung	district
+เมืองพะเยา	Mueang Phayao	district
+เมืองเพชรบูรณ์	Mueang Phetchabun	district
+เมืองเพชรบุรี	Mueang Phetchaburi	district
+เมืองพิจิตร	Mueang Phichit	district
+เมืองพิษณุโลก	Mueang Phitsanulok	district
+เมืองแพร่	Mueang Phrae	district
+เมืองภูเก็ต	Mueang Phuket	district
+เมืองปราจีนบุรี	Mueang Prachinburi	district
+เมืองประจวบคีรีขันธ์	Mueang Prachuap Khiri Khan	district
+เมืองระนอง	Mueang Ranong	district
+เมืองราชบุรี	Mueang Ratchaburi	district
+เมืองระยอง	Mueang Rayong	district
+เมืองร้อยเอ็ด	Mueang Roi Et	district
+เมืองสระแก้ว	Mueang Sa Kaeo	district
+เมืองสกลนคร	Mueang Sakon Nakhon	district
+เมืองสมุทรปราการ	Mueang Samut Prakan	district
+เมืองสมุทรสาคร	Mueang Samut Sakhon	district
+เมืองสมุทรสงคราม	Mueang Samut Songkhram	district
+เมืองสระบุรี	Mueang Saraburi	district
+เมืองสิงห์บุรี	Mueang Sing Buri	district
+เมืองศรีสะเกษ	Mueang Sisaket	district
+เมืองสรวง	Mueang Suang	district
+เมืองสุโขทัย	Mueang Sukhothai	district
+เมืองสุพรรณบุรี	Mueang Suphanburi	district
+เมืองสุราษฎร์ธานี	Mueang Surat Thani	district
+เมืองสุรินทร์	Mueang Surin	district
+เมืองตาก	Mueang Tak	district
+เมืองตรัง	Mueang Trang	district
+เมืองตราด	Mueang Trat	district
+เมืองอุบลราชธานี	Mueang Ubon Ratchathani	district
+เมืองอุดรธานี	Mueang Udon Thani	district
+เมืองอุทัยธานี	Mueang Uthai Thani	district
+เมืองอุตรดิตถ์	Mueang Uttaradit	district
+เมืองยะลา	Mueang Yala	district
+เมืองยาง	Mueang Yang	district
+นาบอน	Na Bon	district
+นาจะหลวย	Na Chaluai	district
+นาเชือก	Na Chueak	district
+นาดี	Na Di	district
+นาด้วง	Na Duang	district
+นาดูน	Na Dun	district
+นาแห้ว	Na Haeo	district
+นาแก	Na Kae	district
+นาคู	Na Khu	district
+นากลาง	Na Klang	district
+นาหม่อม	Na Mom	district
+นามน	Na Mon	district
+นาหมื่น	Na Muen	district
+นาน้อย	Na Noi	district
+นาโพธิ์	Na Pho	district
+นาตาล	Na Tan	district
+นาทม	Na Thom	district
+นาหว้า	Na Wa	district
+นาวัง	Na Wang	district
+นายายอาม	Na Yai Am	district
+นาเยีย	Na Yia	district
+นาโยง	Na Yong	district
+นายูง	Na Yung	district
+นครชัยศรี	Nakhon Chai Si	district
+นครหลวง	Nakhon Luang	district
+นครไทย	Nakhon Thai	district
+น้ำขุ่น	Nam Khun	district
+น้ำเกลี้ยง	Nam Kliang	district
+น้ำหนาว	Nam Nao	district
+น้ำปาด	Nam Pat	district
+น้ำพอง	Nam Phong	district
+น้ำโสม	Nam Som	district
+น้ำยืน	Nam Yuen	district
+นางรอง	Nang Rong	district
+งาว	Ngao	district
+นิคมคำสร้อย	Nikhom Kham Soi	district
+นิคมน้ำอูน	Nikhom Nam Un	district
+นิคมพัฒนา	Nikhom Phatthana	district
+เนินขาม	Noen Kham	district
+เนินมะปราง	Noen Maprang	district
+เนินสง่า	Noen Sa-nga	district
+โนนแดง	Non Daeng	district
+โนนดินแดง	Non Din Daeng	district
+โนนคูณ	Non Khun	district
+โนนนารายณ์	Non Narai	district
+โนนสะอาด	Non Sa-at	district
+โนนสัง	Non Sang	district
+โนนศิลา	Non Sila	district
+โนนสูง	Non Sung	district
+โนนสุวรรณ	Non Suwan	district
+โนนไทย	Non Thai	district
+หนองบัว	Nong Bua	district
+หนองบัวแดง	Nong Bua Daeng	district
+หนองบัวระเหว	Nong Bua Rawe	district
+หนองบุญมาก	Nong Bun Mak	district
+หนองฉาง	Nong Chang	district
+หนองจิก	Nong Chik	district
+หนองโดน	Nong Don	district
+หนองหาน	Nong Han	district
+หนองฮี	Nong Hi	district
+หนองหิน	Nong Hin	district
+หนองหงส์	Nong Hong	district
+หนองแค	Nong Khae	district
+หนองขาหย่าง	Nong Khayang	district
+หนองกี่	Nong Ki	district
+หนองกุงศรี	Nong Kung Si	district
+หนองมะโมง	Nong Mamong	district
+หนองม่วง	Nong Muang	district
+หนองม่วงไข่	Nong Muang Khai	district
+หนองนาคำ	Nong Na Kham	district
+หนองไผ่	Nong Phai	district
+หนองพอก	Nong Phok	district
+หนองปรือ	Nong Prue	district
+หนองเรือ	Nong Ruea	district
+หนองแสง	Nong Saeng	district
+หนองแซง	Nong Saeng	district
+หนองสองห้อง	Nong Song Hong	district
+หนองเสือ	Nong Suea	district
+หนองสูง	Nong Sung	district
+หนองวัวซอ	Nong Wua So	district
+หนองหญ้าปล้อง	Nong Ya Plong	district
+หนองหญ้าไซ	Nong Ya Sai	district
+หนองใหญ่	Nong Yai	district
+นบพิตำ	Nopphitam	district
+เหนือคลอง	Nuea Khlong	district
+อมก๋อย	Omkoi	district
+องครักษ์	Ongkharak	district
+ป่าบอน	Pa Bon	district
+ป่าแดด	Pa Daet	district
+ป่าโมก	Pa Mok	district
+ป่าพะยอม	Pa Phayom	district
+ป่าซาง	Pa Sang	district
+ปาย	Pai	district
+ปากชม	Pak Chom	district
+ปากช่อง	Pak Chong	district
+ปากคาด	Pak Khat	district
+ปากเกร็ด	Pak Kret	district
+ปากพนัง	Pak Phanang	district
+ปากพะยูน	Pak Phayun	district
+ปากพลี	Pak Phli	district
+ปากท่อ	Pak Tho	district
+ปักธงชัย	Pak Thong Chai	district
+ปะคำ	Pakham	district
+ปะเหลียน	Palian	district
+ปางมะผ้า	Pang Mapha	district
+ปางศิลาทอง	Pang Sila Thong	district
+ปะทิว	Pathio	district
+ปทุมรัตต์	Pathum Rat	district
+ปทุมราชวงศา	Pathum Ratchawongsa	district
+ผาขาว	Pha Khao	district
+ภาชี	Phachi	district
+ไพศาลี	Phaisali	district
+ผักไห่	Phak Hai	district
+ภักดีชุมพล	Phakdi Chumphon	district
+พาน	Phan	district
+พานทอง	Phan Thong	district
+พนา	Phana	district
+พนัสนิคม	Phanat Nikhom	district
+พังโคน	Phang Khon	district
+พรรณนานิคม	Phanna Nikhom	district
+พนม	Phanom	district
+พนมดงรัก	Phanom Dong Rak	district
+พนมไพร	Phanom Phrai	district
+พนมสารคาม	Phanom Sarakham	district
+พนมทวน	Phanom Thuan	district
+พะโต๊ะ	Phato	district
+พัฒนานิคม	Phatthana Nikhom	district
+พญาเม็งราย	Phaya Mengrai	district
+พยัคฆภูมิพิสัย	Phayakkhaphum Phisai	district
+พยุห์	Phayu	district
+พยุหะคีรี	Phayuha Khiri	district
+เพ็ญ	Phen	district
+พิบูลมังสาหาร	Phibun Mangsahan	district
+พิบูลย์รักษ์	Phibun Rak	district
+พิชัย	Phichai	district
+พิมาย	Phimai	district
+พิปูน	Phipun	district
+พลับพลาชัย	Phlapphla Chai	district
+โพธิ์ชัย	Pho Chai	district
+โพธิ์ประทับช้าง	Pho Prathap Chang	district
+โพธิ์ไทร	Pho Sai	district
+โพธิ์ศรีสุวรรณ	Pho Si Suwan	district
+โพธิ์ตาก	Pho Tak	district
+โพทะเล	Pho Thale	district
+โพธิ์ทอง	Pho Thong	district
+พล	Phon	district
+พรเจริญ	Phon Charoen	district
+โพนนาแก้ว	Phon Na Kaeo	district
+โพนพิสัย	Phon Phisai	district
+โพนทราย	Phon Sai	district
+โพนสวรรค์	Phon Sawan	district
+โพนทอง	Phon Thong	district
+พบพระ	Phop Phra	district
+โพธาราม	Photharam	district
+พระพรหม	Phra Phrom	district
+พระพุทธบาท	Phra Phutthabat	district
+พระประแดง	Phra Pradaeng	district
+พระสมุทรเจดีย์	Phra Samut Chedi	district
+พระทองคำ	Phra Thong Kham	district
+พระยืน	Phra Yuen	district
+ไพรบึง	Phrai Bueng	district
+พรานกระต่าย	Phran Kratai	district
+พร้าว	Phrao	district
+พระแสง	Phrasaeng	district
+พรหมบุรี	Phrom Buri	district
+พรหมคีรี	Phrom Khiri	district
+พรหมพิราม	Phrom Phiram	district
+ภูกามยาว	Phu Kamyao	district
+ภูเขียว	Phu Khiao	district
+ภูกระดึง	Phu Kradueng	district
+ภูหลวง	Phu Luang	district
+ภูผาม่าน	Phu Pha Man	district
+ภูพาน	Phu Phan	district
+ภูเพียง	Phu Phiang	district
+ภูเรือ	Phu Ruea	district
+ภูซาง	Phu Sang	district
+ภูสิงห์	Phu Sing	district
+ภูเวียง	Phu Wiang	district
+พุนพิน	Phunphin	district
+พุทไธสง	Phutthaisong	district
+พุทธมณฑล	Phutthamonthon	district
+ปลาปาก	Pla Pak	district
+แปลงยาว	Plaeng Yao	district
+ปลายพระยา	Plai Phraya	district
+ปลวกแดง	Pluak Daeng	district
+ปง	Pong	district
+โป่งน้ำร้อน	Pong Nam Ron	district
+ประจักษ์ศิลปาคม	Prachaksinlapakhom	district
+ประจันตคาม	Prachantakham	district
+ประโคนชัย	Prakhon Chai	district
+ปราณบุรี	Pran Buri	district
+ปรางค์กู่	Prang Ku	district
+ปราสาท	Prasat	district
+ประทาย	Prathai	district
+ปัว	Pua	district
+เปือยน้อย	Pueai Noi	district
+ระแงะ	Ra-ngae	district
+ราษีไศล	Rasi Salai	district
+ราชสาส์น	Ratchasan	district
+รัษฎา	Ratsada	district
+รัตนบุรี	Rattanaburi	district
+รัตนวาปี	Rattanawapi	district
+รัตภูมิ	Rattaphum	district
+เรณูนคร	Renu Nakhon	district
+ร่อนพิบูลย์	Ron Phibun	district
+ร่องคำ	Rong Kham	district
+ร้องกวาง	Rong Kwang	district
+สระโบสถ์	Sa Bot	district
+สะบ้าย้อย	Saba Yoi	district
+สหัสขันธ์	Sahatsakhan	district
+ไทรงาม	Sai Ngam	district
+ไทรน้อย	Sai Noi	district
+ทรายทองวัฒนา	Sai Thong Watthana	district
+ไทรโยค	Sai Yok	district
+สากเหล็ก	Sak Lek	district
+สระใคร	Sakhrai	district
+สามชัย	Sam Chai	district
+สามชุก	Sam Chuk	district
+สามโคก	Sam Khok	district
+สามง่าม	Sam Ngam	district
+สามเงา	Sam Ngao	district
+สามพราน	Sam Phran	district
+สามร้อยยอด	Sam Roi Yot	district
+ซำสูง	Sam Sung	district
+สามโก้	Samko	district
+สะเมิง	Samoeng	district
+สำโรง	Samrong	district
+สำโรงทาบ	Samrong Thap	district
+สันกำแพง	San Kamphaeng	district
+สันป่าตอง	San Pa Tong	district
+สันทราย	San Sai	district
+สนามชัยเขต	Sanam Chai Khet	district
+สร้างคอม	Sang Khom	district
+สังขะ	Sangkha	district
+สังขละบุรี	Sangkhla Buri	district
+สังคม	Sangkhom	district
+สรรคบุรี	Sankhaburi	district
+สนม	Sanom	district
+สันติสุข	Santi Suk	district
+เสาไห้	Sao Hai	district
+ซับใหญ่	Sap Yai	district
+สรรพยา	Sapphaya	district
+สารภี	Saraphi	district
+สทิงพระ	Sathing Phra	district
+สัตหีบ	Sattahip	district
+สตึก	Satuek	district
+แสวงหา	Sawaeng Ha	district
+สว่างอารมณ์	Sawang Arom	district
+สว่างแดนดิน	Sawang Daen Din	district
+สว่างวีระวงศ์	Sawang Wirawong	district
+สวรรคโลก	Sawankhalok	district
+สวี	Sawi	district
+เซกา	Seka	district
+เสลภูมิ	Selaphum	district
+เสนา	Sena	district
+เสนางคนิคม	Senangkhanikhom	district
+ศรีบรรพต	Si Banphot	district
+ศรีบุญเรือง	Si Bun Rueang	district
+ศรีเชียงใหม่	Si Chiang Mai	district
+สีชมพู	Si Chomphu	district
+ศรีมหาโพธิ	Si Maha Phot	district
+ศรีมโหสถ	Si Mahosot	district
+ศรีเมืองใหม่	Si Mueang Mai	district
+ศรีนคร	Si Nakhon	district
+ศรีณรงค์	Si Narong	district
+ศรีประจันต์	Si Prachan	district
+ศรีราชา	Si Racha	district
+ศรีรัตนะ	Si Rattana	district
+ศรีสาคร	Si Sakhon	district
+ศรีสำโรง	Si Samrong	district
+ศรีสัชนาลัย	Si Satchanalai	district
+ศรีสวัสดิ์	Si Sawat	district
+ศรีสมเด็จ	Si Somdet	district
+ศรีสงคราม	Si Songkhram	district
+ศรีธาตุ	Si That	district
+ศรีเทพ	Si Thep	district
+ศรีวิไล	Si Wilai	district
+สิชล	Sichon	district
+สีดา	Sida	district
+สิเกา	Sikao	district
+สีคิ้ว	Sikhio	district
+ศีขรภูมิ	Sikhoraphum	district
+ศิลาลาด	Sila Lat	district
+สิงหนคร	Singhanakhon	district
+โซ่พิสัย	So Phisai	district
+เสริมงาม	Soem Ngam	district
+เสิงสาง	Soeng Sang	district
+สอยดาว	Soi Dao	district
+สมเด็จ	Somdet	district
+สอง	Song	district
+ส่องดาว	Song Dao	district
+สองแคว	Song Khwae	district
+สองพี่น้อง	Song Phi Nong	district
+สบเมย	Sop Moei	district
+สบปราบ	Sop Prap	district
+สวนผึ้ง	Suan Phueng	district
+สุขสำราญ	Suk Samran	district
+สุคิริน	Sukhirin	district
+สูงเม่น	Sung Men	district
+สูงเนิน	Sung Noen	district
+สุวรรณคูหา	Suwannakhuha	district
+สุวรรณภูมิ	Suwannaphum	district
+ตาพระยา	Ta Phraya	district
+ตากฟ้า	Tak Fa	district
+ตาคลี	Takhli	district
+ตะกั่วป่า	Takua Pa	district
+ตะกั่วทุ่ง	Takua Thung	district
+ตะโหมด	Tamot	district
+ตาลสุม	Tan Sum	district
+เต่างอย	Tao Ngoi	district
+ตะพานหิน	Taphan Hin	district
+ท่าบ่อ	Tha Bo	district
+ท่าชนะ	Tha Chana	district
+ท่าช้าง	Tha Chang	district
+ท่าฉาง	Tha Chang	district
+ท่าคันโท	Tha Khantho	district
+ท่าลี่	Tha Li	district
+ท่าหลวง	Tha Luang	district
+ท่าใหม่	Tha Mai	district
+ท่ามะกา	Tha Maka	district
+ท่าม่วง	Tha Muang	district
+ท่าแพ	Tha Phae	district
+ท่าปลา	Tha Pla	district
+ท่าเรือ	Tha Ruea	district
+ท่าแซะ	Tha Sae	district
+ท่าศาลา	Tha Sala	district
+ท่าสองยาง	Tha Song Yang	district
+ท่าตะเกียบ	Tha Takiap	district
+ท่าตะโก	Tha Tako	district
+ท่าตูม	Tha Tum	district
+ท่าอุเทน	Tha Uthen	district
+ท่าวังผา	Tha Wang Pha	district
+ท่าวุ้ง	Tha Wung	district
+ท่ายาง	Tha Yang	district
+ท้ายเหมือง	Thai Mueang	district
+ถลาง	Thalang	district
+ถ้ำพรรณรา	Tham Phannara	district
+ธารโต	Than To	district
+ธัญบุรี	Thanyaburi	district
+ทับคล้อ	Thap Khlo	district
+ทับปุด	Thap Put	district
+ทับสะแก	Thap Sakae	district
+ทัพทัน	Thap Than	district
+ธาตุพนม	That Phanom	district
+ธวัชบุรี	Thawat Buri	district
+เทพสถิต	Thep Sathit	district
+เทพารักษ์	Thepharak	district
+เถิน	Thoen	district
+เทิง	Thoeng	district
+ทองผาภูมิ	Thong Pha Phum	district
+ทองแสนขัน	Thong Saen Khan	district
+ทุ่งช้าง	Thung Chang	district
+ทุ่งฝน	Thung Fon	district
+ทุ่งหัวช้าง	Thung Hua Chang	district
+ทุ่งเขาหลวง	Thung Khao Luang	district
+ทุ่งเสลี่ยม	Thung Saliam	district
+ทุ่งศรีอุดม	Thung Si Udom	district
+ทุ่งสง	Thung Song	district
+ทุ่งตะโก	Thung Tako	district
+ทุ่งหว้า	Thung Wa	district
+ทุ่งใหญ่	Thung Yai	district
+ทุ่งยางแดง	Thung Yang Daeng	district
+ตระการพืชผล	Trakan Phuet Phon	district
+ตรอน	Tron	district
+อู่ทอง	U Thong	district
+อุ้มผาง	Umphang	district
+อุทัย	Uthai	district
+อุทุมพรพิสัย	Uthumphon Phisai	district
+วชิรบารมี	Wachirabarami	district
+แว้ง	Waeng	district
+แวงน้อย	Waeng Noi	district
+แวงใหญ่	Waeng Yai	district
+หว้านใหญ่	Wan Yai	district
+วังจันทร์	Wang Chan	district
+วังเจ้า	Wang Chao	district
+วังชิ้น	Wang Chin	district
+วังหิน	Wang Hin	district
+วังม่วง	Wang Muang	district
+วังน้ำเขียว	Wang Nam Khiao	district
+วังน้ำเย็น	Wang Nam Yen	district
+วังน้อย	Wang Noi	district
+วังเหนือ	Wang Nuea	district
+วังโป่ง	Wang Pong	district
+วังทรายพูน	Wang Sai Phun	district
+วังสามหมอ	Wang Sam Mo	district
+วังสะพุง	Wang Saphung	district
+วังสมบูรณ์	Wang Sombun	district
+วังทอง	Wang Thong	district
+วังวิเศษ	Wang Wiset	district
+วังยาง	Wang Yang	district
+วานรนิวาส	Wanon Niwat	district
+วาปีปทุม	Wapi Pathum	district
+วารินชำราบ	Warin Chamrap	district
+วาริชภูมิ	Waritchaphum	district
+วัดโบสถ์	Wat Bot	district
+วัดเพลง	Wat Phleng	district
+วัดสิงห์	Wat Sing	district
+วัฒนานคร	Watthana Nakhon	district
+เวียงชัย	Wiang Chai	district
+เวียงเชียงรุ้ง	Wiang Chiang Rung	district
+เวียงแหง	Wiang Haeng	district
+เวียงแก่น	Wiang Kaen	district
+เวียงเก่า	Wiang Kao	district
+เวียงหนองล่อง	Wiang Nong Long	district
+เวียงป่าเป้า	Wiang Pa Pao	district
+เวียงสา	Wiang Sa	district
+เวียงสระ	Wiang Sa	district
+วิเชียรบุรี	Wichian Buri	district
+วิหารแดง	Wihan Daeng	district
+วิเศษชัยชาญ	Wiset Chai Chan	district
+ยะหา	Yaha	district
+ย่านตาขาว	Yan Ta Khao	district
+ยางชุมน้อย	Yang Chum Noi	district
+ยางสีสุราช	Yang Sisurat	district
+ยางตลาด	Yang Talat	district
+ยะรัง	Yarang	district
+ยะหริ่ง	Yaring	district
+ยี่งอ	Yi-ngo	district

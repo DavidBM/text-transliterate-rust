@@ -10,17 +10,20 @@
 //!    once, such as German `a` + U+0308 → `ae` ([`RuleTable::sequence`]). A
 //!    profile that follows a [`Standard`] in code reads its letters here:
 //!    Greek by ELOT 743 and Ukrainian by the standard of 2010.
-//! 3. An ASCII character, which is copied unchanged.
-//! 4. The locale's rule for the character, or else the shared glibc rule,
+//! 3. A character that is spelled by its neighbours, read in code (the
+//!    `reading` module): Japanese `き` + `ょ` → `kyo`. A rule of the locale
+//!    for the character comes first.
+//! 4. An ASCII character, which is copied unchanged.
+//! 5. The locale's rule for the character, or else the shared glibc rule,
 //!    when its replacement is ASCII.
-//! 5. The replacement from the script tables.
-//! 6. A glibc rule whose replacement is not ASCII, when every character of
-//!    that replacement converts by steps 4 and 5
+//! 6. The replacement from the script tables.
+//! 7. A glibc rule whose replacement is not ASCII, when every character of
+//!    that replacement converts by steps 5 and 6
 //!    ([`Transliterator::append_replacement`]).
-//! 7. Otherwise the character is unmapped: it becomes `?`, is dropped, or
+//! 8. Otherwise the character is unmapped: it becomes `?`, is dropped, or
 //!    ends a strict conversion with an error.
 //!
-//! [`Transliterator::append`] is that loop. Steps 4 and 5 are
+//! [`Transliterator::append`] is that loop. Steps 5 and 6 are
 //! [`Transliterator::folded_scalar`].
 //!
 //! Two kinds of replacement are then fitted to their neighbours (the
@@ -56,8 +59,10 @@ use alloc::borrow::Cow;
 use alloc::string::String;
 use context::{Around, Kind, Shape};
 use core::{convert::Infallible, fmt, str};
+use reading::Reading;
 
 pub use icao::{Alternative, Icao9303, Practice, Strictness};
+pub use name::NameTransliterator;
 
 #[path = "context.rs"]
 mod context;
@@ -69,9 +74,13 @@ mod glibc;
 mod greek;
 #[path = "icao.rs"]
 mod icao;
+#[path = "name.rs"]
+mod name;
 #[cfg(feature = "all-scripts")]
 #[path = "packed.rs"]
 mod packed;
+#[path = "reading.rs"]
+mod reading;
 #[cfg(feature = "uk")]
 #[path = "ukrainian.rs"]
 mod ukrainian;
@@ -109,7 +118,6 @@ struct RuleTable {
     /// for `a` + U+0308.
     ascii_starts: &'static [u8],
     /// The standard that the profile follows in code, if any.
-    #[cfg_attr(not(any(feature = "el", feature = "uk")), allow(dead_code))]
     standard: Standard,
 }
 
@@ -125,6 +133,29 @@ enum Standard {
     Elot743,
     /// The Ukrainian standard of 2010 (the `ukrainian` module).
     Ukrainian2010,
+    /// Armenian as Armenians write it: `ye` and `vo` at the start of a word
+    /// (the `armenian` module of `reading`).
+    Armenian,
+    /// The Bulgarian Transliteration Act of 2009 (the `bulgarian` module of
+    /// `reading`). Its letters are rules of the table.
+    Bulgarian,
+    /// Cantonese as Hong Kong spells names: a Han character is read in
+    /// Cantonese, and is unmapped if it has no Cantonese reading (the
+    /// `cantonese` module of `reading`).
+    Cantonese,
+    /// Korean: a Han character is read in Korean, and is unmapped if it has
+    /// no Korean reading (the `hanja` module of `reading`).
+    Korean,
+    /// Marathi, in the scripts of India (the `indic` module of `reading`).
+    Marathi,
+    /// Sanskrit, in the scripts of India (the `indic` module of `reading`).
+    Sanskrit,
+    /// Persian: the Arabic script as Persian reads it (the `arabic` module
+    /// of `reading`).
+    Persian,
+    /// Japanese: a kanji is unmapped, because no rule can tell which of its
+    /// readings a word uses (the `reading` module).
+    Japanese,
 }
 
 /// Returns record `index` of a table packed as `N`-byte records, or `None`
@@ -462,10 +493,26 @@ impl Transliterator {
     /// A known locale without rules of its own, such as `fr_FR`, gives the
     /// neutral profile. Script subtags such as `zh-Hans` are not recognized.
     ///
-    /// The rules of a locale are those of GNU libc 2.43, apart from the
-    /// cases that the README lists. The Greek locales follow ELOT 743 and
-    /// the Ukrainian ones the Ukrainian standard of 2010, the standards of
-    /// their passports.
+    /// A locale writes what a reader of its language expects. These follow
+    /// a standard or a practice of their country:
+    ///
+    /// | Locale | Follows |
+    /// | --- | --- |
+    /// | `el` | ELOT 743, the standard of Greek passports |
+    /// | `uk` | the Ukrainian standard of 2010 |
+    /// | `bg` | the Bulgarian Transliteration Act of 2009 |
+    /// | `mk` | the Macedonian orthography of 2017, as in passports |
+    /// | `mn` | the Mongolian standard MNS 5217:2012 |
+    /// | `ru` | the neutral spelling without an apostrophe for `ь` and `ъ` |
+    /// | `ka`, `hy` | the national system of Georgia and BGN/PCGN for Armenian, without their apostrophes; Armenian `ye` and `vo` at the start of a word |
+    /// | `fa` | the Arabic script as Persian reads it |
+    /// | `ko` | Han characters in their Korean reading |
+    /// | `zh-HK`, `yue` | Han characters in Cantonese, as Hong Kong spells names |
+    /// | `ja` | kanji are unmapped, because no rule can tell their reading |
+    /// | `mr`, `sa` | the scripts of India as Marathi and Sanskrit read them |
+    ///
+    /// The other rules of a locale are those of GNU libc 2.43, apart from
+    /// the cases that the README lists.
     ///
     /// # Errors
     ///
@@ -772,8 +819,7 @@ impl Transliterator {
         rules: &[(&str, &str)],
     ) -> Result<(), S::Error> {
         let input = text;
-        #[cfg(any(feature = "el", feature = "uk"))]
-        let standard = self.profile.map_or(Standard::None, |table| table.standard);
+        let standard = self.standard();
         // Without custom rules, no pass has to think about them.
         let starts = (!rules.is_empty()).then(|| RuleStarts::new(rules));
         // Every pass either returns or continues with a shorter `text`.
@@ -832,6 +878,26 @@ impl Transliterator {
                     continue;
                 }
             }
+            if reading::reads(standard, first) {
+                match self.read(first, context::before(input, text), text) {
+                    Reading::Spelled(spelled) => {
+                        let letters = spelled.spelling.letters();
+                        context::write(letters.as_str(), spelled.shape, output)?;
+                        text = spelled.rest;
+                        continue;
+                    }
+                    Reading::Unmapped => {
+                        output.unmapped(UnmappedCharacter {
+                            character: first,
+                            byte_offset: input.len().saturating_sub(text.len()),
+                        })?;
+                        self.write_unmapped(output)?;
+                        text = scalars.as_str();
+                        continue;
+                    }
+                    Reading::Table => {}
+                }
+            }
             if first.is_ascii() {
                 output.write_char(first)?;
             } else {
@@ -854,6 +920,27 @@ impl Transliterator {
             }
             text = scalars.as_str();
         }
+    }
+
+    /// The standard that the profile follows in code.
+    fn standard(&self) -> Standard {
+        self.profile.map_or(Standard::None, |table| table.standard)
+    }
+
+    /// Reads `first`, the character at the start of `text`, with the module
+    /// of its script (the `reading` module). `before` is the input up to
+    /// `text`.
+    ///
+    /// A rule that the locale has for the character comes first, and then
+    /// the tables decide.
+    fn read<'text>(&self, first: char, before: &str, text: &'text str) -> Reading<'text> {
+        if self
+            .profile
+            .is_some_and(|table| table.scalar(first).is_some())
+        {
+            return Reading::Table;
+        }
+        reading::read(self.standard(), before, text)
     }
 
     /// Splits `text` after its leading ASCII that no rule can change. That

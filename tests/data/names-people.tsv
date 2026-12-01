@@ -1,0 +1,115 @@
+# Names of people, with what NameTransliterator gives for each.
+# tests/name.rs checks every line.
+#
+# Columns: locale, part, input, spellings, what the line shows.
+#   locale     `-` is the neutral profile. Any other value is a locale name.
+#   part       `family` or `given`.
+#   spellings  every spelling in use, separated by `|`. The first is the one
+#              that `family` and `given` return.
+-	family	Smith	Smith	a Latin name is left alone
+-	family	Müller	Muller	accents go
+de	family	Müller	Mueller	the rules of the locale apply
+-	family	O'Brien	OBrien	an apostrophe is left out
+-	family	O’Brien	OBrien	a typographic apostrophe is left out
+-	family	D'Angelo, Jr.	DAngelo Jr	a comma is a space, and a full stop is left out
+-	family	van der Berg	van der Berg	small letters stay small
+-	family	McDONALD	McDONALD	capitals stay capitals
+-	given	Anne-Sophie	Anne-Sophie	a hyphen stays
+-	given	Anne - Sophie	Anne Sophie	a hyphen between spaces is a space
+-	given	Anne–Sophie	Anne-Sophie	a dash is a hyphen
+-	given	  Anna   Maria  	Anna Maria	spaces are trimmed and joined
+-	given	Anna\tMaria	AnnatMaria	a backslash is no separator
+-	given	X Æ A-12	X Ae A	digits are left out, and a word of digits is no word
+-	given	John 3	John	a word of digits leaves no space behind
+-	given	🚀Anna	Anna	a symbol is left out
+-	given		
+-	given	12 !	
+-	family	Жуков	Zhukov|Zhukov	Cyrillic keeps its capitals
+-	family	ЖУКОВ	ZHUKOV	Cyrillic in capitals
+-	given	Наталья	Natalya|Natalia	the neutral soft sign has an apostrophe, which a name leaves out
+ru	given	Наталья	Natalya|Natalia	Russian, with the spelling of a passport
+ru	given	Юлия	Yuliya|Iuliia	Russian, with the spelling of a passport
+ru	given	ЮЛИЯ	YULIYA|IULIIA	a passport's spelling follows the capitals of the word
+ru	given	Дмитрий	Dmitriy|Dmitrii	Russian
+ru	family	Подъячев	Podyachev|Podieiachev	Russian: the hard sign is `ie` on a passport
+ru	given	Анна-Мария	Anna-Mariya|Anna-Mariia	each word has its spellings
+bg	given	Христо	Hristo|Khristo	Bulgarian: the law, and the table of ICAO
+bg	given	Мария	Maria|Mariia	Bulgarian
+uk	given	Юлія	Yuliia	Ukrainian: the standard is the passport's spelling
+uk	family	Згурський	Zghurskyi|Zhurskyi	Ukrainian: the table of ICAO prints ZH for зг
+-	given	きょうこ	Kyouko|Kyoko|Kyohko	kana get a capital; a long o has three spellings
+-	family	さとう	Satou|Sato|Satoh	a long o
+-	family	おおの	Oono|Ono|Ohno	a long o written with two o
+-	given	ゆうこ	Yuuko|Yuko	a long u
+-	family	なんば	Nanba|Namba	n before b
+-	family	ほんま	Honma|Homma	n before m
+-	family	いのうえ	Inoue|Inoe|Inohe	kana do not tell that this ou is no long vowel
+-	given	ジョン・スミス	Jon Sumisu	the dot between two words is a space
+-	given	ｼﾞｮﾝ	Jon	half-width katakana
+-	family	やまだ	Yamada	no choice
+-	family	წერეთელი	Tsereteli	Georgian: a capital, and no apostrophes
+-	given	გიორგი	Giorgi	Georgian
+-	family	Παπαδόπουλος	Papadopoylos	Greek keeps its capital
+el	family	Παπαδόπουλος	Papadopoulos	Greek by ELOT 743
+ja	family	山田		a kanji has no reading
+-	family	김	Gim|Kim	Korean: the standard first, then what passports show
+-	family	이	I|Lee|Yi|Rhee	Korean
+-	family	박	Bak|Park|Pak	Korean
+-	family	최	Choe|Choi	Korean
+-	family	남궁	Namgung|Namkung|Namkoong|Namgoong|Namgoung|Namkoung	Korean: a family name of two syllables
+-	given	민준	Minjun	Korean: a given name is one word with one capital
+-	given	김	Gim	Korean: a given name has no table of spellings
+-	given	빛나	Bitna	Korean: no sound change between the syllables of a name
+-	given	복남	Boknam	Korean: the standard's own example
+ko	family	金	Gim|Kim	Korean in Han characters: 金 is 김 as a family name
+ko	given	金姬	Geumhui	Korean in Han characters: 金 is 금 in a given name
+ko	family	李	I|Lee|Yi|Rhee	Korean in Han characters: the initial sound rule
+ko	given	龍洙	Yongsu	Korean in Han characters: a given name starts a word
+ko	given	敏俊	Minjun	Korean in Han characters
+ko	family	南宮	Namgung|Namkung|Namkoong|Namgoong|Namgoung|Namkoung	Korean in Han characters: two syllables
+ko	family	朴	Bak|Park|Pak	Korean in Han characters
+zh_CN	family	曾	Zeng	Chinese: the reading of the family name, where other words have Ceng
+zh_CN	given	曾	Ceng	Chinese: the same character in a given name
+zh_CN	family	单	Shan	Chinese: a family name
+zh_CN	family	区	Ou	Chinese: a family name
+zh_CN	family	仇	Qiu	Chinese: a family name
+zh_CN	family	解	Xie	Chinese: a family name
+zh_CN	family	查	Zha	Chinese: a family name
+zh_CN	family	朴	Piao|Pu	Chinese: a family name with a second reading in use
+zh_CN	family	尉迟	Yuchi	Chinese: a family name of two characters, written as one word
+zh_CN	family	欧阳	Ouyang	Chinese: a family name of two characters that the tables read rightly
+zh_CN	family	吕	Lyu|Lu	Chinese: ü is YU on a passport, and was U before 2012
+zh_CN	family	乐	Yue|Le	Chinese: families of this name read it in two ways
+zh_CN	given	小明	Xiaoming	Chinese: a given name is one word
+zh_CN	given	绿	Lyu|Lu	Chinese
+-	family	张	Zhang	Chinese without a locale is read in Mandarin
+-	family	曾	Zeng	Chinese without a locale: the family name's reading
+zh_TW	family	張	Chang|Zhang	Taiwan: Wade-Giles, and then Hanyu Pinyin
+zh_TW	family	謝	Hsieh|Xie	Taiwan
+zh_TW	family	徐	Hsu|Xu	Taiwan
+zh_TW	family	周	Chou|Zhou	Taiwan
+zh_TW	family	蔡	Tsai|Cai	Taiwan
+zh_TW	family	呂	Lu|Lyu	Taiwan prints ü as U
+zh_TW	family	柯	Ko|Ke	Taiwan: the Bureau allows two spellings
+zh_TW	given	英文	Ying-wen|Yingwen	Taiwan: a hyphen in a given name of two syllables
+zh_TW	family	歐陽	Ou-yang|Ouyang	Taiwan: a family name of two characters
+zh_HK	family	陳	Chan	Hong Kong: Cantonese as the government spells it
+zh_HK	family	黃	Wong	Hong Kong
+zh_HK	family	劉	Lau	Hong Kong
+zh_HK	family	梁	Leung	Hong Kong
+zh_HK	family	吳	Ng	Hong Kong
+zh_HK	family	林	Lam	Hong Kong
+zh_HK	family	區	Au	Hong Kong: the reading of the family name, where other words have Kui
+zh_HK	given	區	Kui	Hong Kong: the same character in a given name
+zh_HK	family	歐陽	Au Yeung|Au Young	Hong Kong: one word per syllable, and another spelling in use
+zh_HK	given	大文	Tai Man|Dai Man	Hong Kong: one word per syllable
+zh_HK	given	國榮	Kwok Wing	Hong Kong
+yue	family	張	Cheung	the locale yue is read like zh-HK
+-	given	สมชาย	Somchai	Thai: a capital for a script that has none
+-	family	จันทร์โอชา	Chanocha	Thai: the hyphen of the Royal Thai system is left out of a name
+-	given	محمد	Mhmd	Arabic without vowel marks: the short vowels are not written
+-	given	مُحَمَّد	Muhammad	Arabic with vowel marks
+-	family	عبد الله	Bd Allah	Arabic: the mark for ayn is left out, and each word gets a capital
+-	given	שָׁלוֹם	Shalom	Hebrew with points
+-	family	शर्मा	Sharma	Devanagari
+-	given	विजय	Vijay	Devanagari

@@ -46,7 +46,7 @@ const DIGESTS: &str = "tests/data/icao-digests.tsv";
 /// Whether the build has every script and locale table, so that a lenient
 /// conversion spells the letters outside the tables as the recorded digests
 /// have them.
-const EVERY_TABLE: bool = cfg!(all(feature = "all-scripts", feature = "all-glibc"));
+const EVERY_TABLE: bool = cfg!(all(feature = "all-scripts", feature = "all-locales"));
 
 /// `C` is the neutral converter, `Icao9303::default()`. The others are the
 /// languages that table B has exceptions for.
@@ -2488,11 +2488,12 @@ fn lenient_ends_no_bulgarian_name_at_a_character_that_it_leaves_out() {
     }
     assert_eq!(mrz.identifier("Мария<н").unwrap(), "MARIA<N");
     assert_eq!(mrz.name("Мария1", "Илия<").unwrap(), "MARIA<<ILIA");
-    #[cfg(feature = "script-cyrillic")]
+    // The letters outside the tables need the rules of the locale.
+    #[cfg(feature = "bg")]
     assert_eq!(mrz.identifier("Марияұ").unwrap(), "MARIYAU");
-    #[cfg(feature = "script-han")]
+    #[cfg(all(feature = "bg", feature = "script-han"))]
     assert_eq!(mrz.identifier("Мария王").unwrap(), "MARIYAWANG");
-    #[cfg(feature = "all-scripts")]
+    #[cfg(all(feature = "bg", feature = "all-scripts"))]
     assert_eq!(mrz.identifier("Марияʔ").unwrap(), "MARIYA");
 }
 
@@ -2716,6 +2717,9 @@ fn lenient_fails_at_a_letter_outside_the_tables_without_the_rules_of_the_locale(
         ("sr", cfg!(feature = "sr")),
         ("el", cfg!(feature = "el")),
         ("de", cfg!(feature = "de")),
+        ("ru", cfg!(feature = "ru")),
+        ("bg", cfg!(feature = "bg")),
+        ("mk", cfg!(feature = "mk")),
     ] {
         assert_eq!(Transliterator::new(locale).is_ok(), built_in, "{locale}");
         let mrz = lenient(locale);
@@ -2740,9 +2744,9 @@ fn lenient_fails_at_a_letter_outside_the_tables_without_the_rules_of_the_locale(
     // neutral rules in every build.
     for mrz in [
         Icao9303::default(),
-        converter("ru"),
-        converter("bg"),
-        converter("mk"),
+        converter("be"),
+        converter("fr"),
+        converter("pl"),
     ] {
         let mrz = mrz.with_strictness(Strictness::Lenient);
         assert_eq!(mrz.identifier("Anna-2 Nguyễn").unwrap(), "ANNA<NGUYEN");

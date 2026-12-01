@@ -1,0 +1,134 @@
+# Han characters in the Cantonese locales, with the output this crate gives.
+# tests/reading.rs checks every line.
+#
+# Columns: locale, input, output, what the line shows.
+#   locale    `zh-HK` and `yue` are the Cantonese profile.
+# The spelling of a person is the one that person uses, and of a place the one on
+# the government's maps. A name is listed only where the module gives exactly that.
+zh-HK	陳	Chan	the company's example: Chan
+zh-HK	黃	Wong	the company's example: Wong
+zh-HK	劉	Lau	the company's example: Lau
+zh-HK	梁	Leung	the company's example: Leung
+zh-HK	吳	Ng	the company's example: Ng
+zh-HK	林	Lam	the company's example: Lam
+zh-HK	李	Lee	a family name, Lee for 397 of 622 people in the government's lists
+zh-HK	張	Cheung	a family name, Cheung for 319 of 345 people in the government's lists
+zh-HK	何	Ho	a family name, Ho for 220 of 223 people in the government's lists
+zh-HK	楊	Yeung	a family name, Yeung for 175 of 214 people in the government's lists
+zh-HK	王	Wong	a family name, Wong for 191 of 201 people in the government's lists
+zh-HK	鄭	Cheng	a family name, Cheng for 175 of 184 people in the government's lists
+zh-HK	周	Chow	a family name, Chow for 110 of 172 people in the government's lists
+zh-HK	葉	Yip	a family name, Yip for 93 of 158 people in the government's lists
+zh-HK	蔡	Choi	a family name, Choi for 84 of 151 people in the government's lists
+zh-HK	鄧	Tang	a family name, Tang for 145 of 149 people in the government's lists
+zh-HK	曾	Tsang	a family name, Tsang for 140 of 142 people in the government's lists
+zh-HK	郭	Kwok	a family name, Kwok for 132 of 138 people in the government's lists
+zh-HK	羅	Law	a family name, Law for 74 of 132 people in the government's lists
+zh-HK	馮	Fung	a family name, Fung for 118 of 120 people in the government's lists
+zh-HK	譚	Tam	a family name, Tam for 116 of 116 people in the government's lists
+zh-HK	黎	Lai	a family name, Lai for 108 of 109 people in the government's lists
+zh-HK	朱	Chu	a family name, Chu for 100 of 104 people in the government's lists
+zh-HK	許	Hui	a family name, Hui for 97 of 104 people in the government's lists
+zh-HK	盧	Lo	a family name, Lo for 97 of 101 people in the government's lists
+zh-HK	余	Yu	a family name, Yu for 84 of 96 people in the government's lists
+zh-HK	麥	Mak	a family name, Mak for 94 of 94 people in the government's lists
+zh-HK	謝	Tse	a family name, Tse for 88 of 90 people in the government's lists
+zh-HK	蘇	So	a family name, So for 83 of 89 people in the government's lists
+zh-HK	鍾	Chung	a family name, Chung for 88 of 89 people in the government's lists
+zh-HK	馬	Ma	a family name, Ma for 80 of 83 people in the government's lists
+zh-HK	徐	Tsui	a family name, Tsui for 49 of 81 people in the government's lists
+zh-HK	胡	Wu	a family name, Wu for 58 of 81 people in the government's lists
+zh-HK	趙	Chiu	a family name, Chiu for 75 of 80 people in the government's lists
+zh-HK	潘	Poon	a family name, Poon for 63 of 78 people in the government's lists
+zh-HK	廖	Liu	a family name, Liu for 64 of 71 people in the government's lists
+zh-HK	伍	Ng	a family name, Ng for 65 of 68 people in the government's lists
+zh-HK	袁	Yuen	a family name, Yuen for 63 of 63 people in the government's lists
+zh-HK	關	Kwan	a family name, Kwan for 62 of 63 people in the government's lists
+zh-HK	方	Fong	a family name, Fong for 55 of 60 people in the government's lists
+zh-HK	彭	Pang	a family name, Pang for 55 of 56 people in the government's lists
+zh-HK	蕭	Siu	a family name, Siu for 51 of 54 people in the government's lists
+zh-HK	呂	Lui	a family name, Lui for 47 of 50 people in the government's lists
+zh-HK	鄺	Kwong	a family name, Kwong for 46 of 48 people in the government's lists
+zh-HK	陳大文	ChanTaiMan	the name on the government's sample identity card, Chan Tai-man
+yue	陳大文	ChanTaiMan	the locale yue reads alike
+yue	黃	Wong	the locale yue
+zh-HK	陈大文	ChanTaiMan	simplified characters are read alike
+zh-HK	刘	Lau	a simplified character
+zh-HK	陳 Tai Man	Chan Tai Man	ASCII is copied
+zh-HK	歐陽	AuYeung	a family name of two characters, Au-yeung
+zh-HK	區	Kui	a district; the family name Au is in cantonese::family_name
+zh-HK	𠀁	Chat	a character outside the Basic Multilingual Plane, read cat
+zh-HK	昌	Cheung	the usual spelling of coeng; Cheong is an alternative
+zh-HK	李家超	LeeKaChiu	Lee Ka-chiu, Chief Executive of Hong Kong
+zh-HK	林鄭月娥	LamChengYuetNgor	Lam Cheng Yuet-ngor, former Chief Executive
+zh-HK	梁振英	LeungChunYing	Leung Chun-ying, former Chief Executive
+zh-HK	曾蔭權	TsangYamKuen	Tsang Yam-kuen, former Chief Executive
+zh-HK	曾俊華	TsangChunWah	Tsang Chun-wah, former Financial Secretary
+zh-HK	張國榮	CheungKwokWing	Cheung Kwok-wing, singer
+zh-HK	梅艷芳	MuiYimFong	Mui Yim-fong, singer
+zh-HK	周潤發	ChowYunFat	Chow Yun-fat, actor
+zh-HK	劉德華	LauTakWah	Lau Tak-wah, actor
+zh-HK	梁朝偉	LeungChiuWai	Leung Chiu-wai, actor
+zh-HK	張曼玉	CheungManYuk	Cheung Man-yuk, actress
+zh-HK	李小龍	LeeSiuLung	Lee Siu-lung, Bruce Lee's Chinese name
+zh-HK	黃家駒	WongKaKui	Wong Ka-kui, musician
+zh-HK	郭富城	KwokFuShing	Kwok Fu-shing, singer
+zh-HK	黎明	LaiMing	Lai Ming, singer
+zh-HK	張學友	CheungHokYau	Cheung Hok-yau, singer
+zh-HK	何鴻燊	HoHungSun	Ho Hung-sun, businessman
+zh-HK	鄭裕彤	ChengYuTung	Cheng Yu-tung, businessman
+zh-HK	黃之鋒	WongChiFung	Wong Chi-fung, activist
+zh-HK	容祖兒	YungChoYee	Yung Cho-yee, singer
+zh-HK	謝霆鋒	TseTingFung	Tse Ting-fung, singer
+zh-HK	楊千嬅	YeungChinWah	Yeung Chin-wah, singer
+zh-HK	吳彥祖	NgYinCho	Ng Yin-cho, actor
+zh-HK	鄧麗欣	TangLaiYan	Tang Lai-yan, singer
+zh-HK	古天樂	KooTinLok	Koo Tin-lok, actor
+zh-HK	劉青雲	LauChingWan	Lau Ching-wan, actor
+zh-HK	袁詠儀	YuenWingYee	Yuen Wing-yee, actress
+zh-HK	吳宇森	NgYuSum	Ng Yu-sum, director John Woo
+zh-HK	許冠傑	HuiKoonKit	Hui Koon-kit, singer
+zh-HK	譚詠麟	TamWingLun	Tam Wing-lun, singer
+zh-HK	陳百強	ChanPakKeung	Chan Pak-keung, singer
+zh-HK	葉蒨文	YipSinMan	Yip Sin-man, singer
+zh-HK	鄭秀文	ChengSauMan	Cheng Sau-man, singer
+zh-HK	麥嘉	MakKa	Mak Ka, actor
+zh-HK	洪金寶	HungKamPo	Hung Kam-po, actor
+zh-HK	成龍	ShingLung	Shing Lung, Jackie Chan's stage name
+zh-HK	曾志偉	TsangChiWai	Tsang Chi-wai, actor
+zh-HK	方中信	FongChungShun	Fong Chung-shun, actor
+zh-HK	任達華	YamTatWah	Yam Tat-wah, actor
+zh-HK	黃秋生	WongChauSang	Wong Chau-sang, actor
+zh-HK	梁家輝	LeungKaFai	Leung Ka-fai, actor
+zh-HK	劉嘉玲	LauKaLing	Lau Ka-ling, actress
+zh-HK	張柏芝	CheungPakChi	Cheung Pak-chi, actress
+zh-HK	關之琳	KwanChiLam	Kwan Chi-lam, actress
+zh-HK	霍英東	FokYingTung	Fok Ying-tung, businessman
+zh-HK	鄧蓮如	TangLinYu	Tang Lin-yu, Baroness Dunn
+zh-HK	李柱銘	LeeChuMing	Lee Chu-ming, barrister
+zh-HK	歐陽震華	AuYeungChunWah	Au-yeung Chun-wah, actor
+zh-HK	沙田	ShaTin	Sha Tin, district
+zh-HK	大埔	TaiPo	Tai Po, district
+zh-HK	元朗	YuenLong	Yuen Long, district
+zh-HK	西貢	SaiKung	Sai Kung, district
+zh-HK	柴灣	ChaiWan	Chai Wan, place
+zh-HK	油麻地	YauMaTei	Yau Ma Tei, place
+zh-HK	馬鞍山	MaOnShan	Ma On Shan, place
+zh-HK	何文田	HoManTin	Ho Man Tin, place
+zh-HK	太古	TaiKoo	Tai Koo, place
+zh-HK	灣仔	WanChai	Wan Chai, district
+zh-HK	金鐘	KamChung	Kam Chung, Admiralty in Chinese
+zh-HK	上環	SheungWan	Sheung Wan, place
+zh-HK	黃大仙	WongTaiSin	Wong Tai Sin, district
+zh-HK	樂富	LokFu	Lok Fu, place
+zh-HK	九龍塘	KauLungTong	Kau Lung Tong, Kowloon Tong
+zh-HK	彩虹	ChoiHung	Choi Hung, place
+zh-HK	牛頭角	NgauTauKok	Ngau Tau Kok, place
+zh-HK	藍田	LamTin	Lam Tin, place
+zh-HK	油塘	YauTong	Yau Tong, place
+zh-HK	坑口	HangHau	Hang Hau, place
+zh-HK	寶琳	PoLam	Po Lam, place
+zh-HK	葵芳	KwaiFong	Kwai Fong, place
+zh-HK	大圍	TaiWai	Tai Wai, place
+zh-HK	大窩口	TaiWoHau	Tai Wo Hau, place
+zh-HK	荔景	LaiKing	Lai King, place

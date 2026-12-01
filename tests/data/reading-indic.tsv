@@ -1,0 +1,272 @@
+# The scripts of India that are read together, with the output this crate gives.
+# tests/reading.rs checks every line.
+#
+# Columns: locale, input, output, what the line shows.
+#   locale    `-` is the neutral profile. `mr` is Marathi and `sa` is Sanskrit.
+#
+# The examples of the company that asked for this reader.
+-	शर्मा	sharma	sh, and a consonant joined to the next has no vowel
+-	विजय	vijay	the vowel that is not written; none at the end of a word
+-	रमेश	ramesh	the same
+-	लक्ष्मी	lakshmi	three consonants joined
+-	कृष्ण	krishna	ri, and the last vowel is spoken after shn
+-	राम	ram	no vowel at the end of a word
+-	गुप्ता	gupta	a written vowel at the end
+-	सिंह	singh	the nasal sign before h is ng: the most common surname of India
+-	রবীন্দ্রনাথ	rabindranath	Bengali
+-	ঠাকুর	thakur	Bengali
+-	தமிழ்	tamil	Tamil, with its sign for a consonant without vowel
+-	ராமன்	raman	Tamil
+#
+# Examples that the sources publish.
+-	कानपुर	kanpur	Hunterian transliteration (Wikipedia): kanpur, not kanapura
+sa	क्रम	krama	the same source: Sanskrit krama, not kram
+-	क्षमा	kshama	the same source
+-	क़िल्लत	qillat	the same source: a dotted k is q
+-	ख़ुबानी	khubani	the same source
+-	कारख़ाने	karkhane	the same source
+-	ज़्यादा	zyada	the same source: a dotted j is z
+-	अमरूद	amrud	the same source
+-	गोदाम	godam	the same source
+-	उत्तराखंड	uttarakhand	the same source
+-	उत्तराखण्ड	uttarakhand	the same source: the other spelling of the word
+-	संबंधी	sambandhi	the same source: the nasal sign is m before b and n before dh
+-	क़ीमतें	qimten	the same source
+-	जगत्	jagat	UNGEGN report, Hindi, note 1: a consonant with a virama ends the name
+-	ਸੰਗ	sang	UNGEGN report, Punjabi: the tippi
+-	ਸਿੰਗ	sing	the same
+-	ਬੁੰਦਾ	bunda	the same
+-	ਬੂੰਦ	bund	the same
+-	ਇੰਜਨ	injan	the same
+-	ਝੋਂਕਾ	jhonka	the same: the bindi
+-	ਨਿੱਕਾ	nikka	the same: the addak doubles the next consonant
+-	ਕੁੱਤਾ	kutta	the same
+-	ਹਿੱਸਾ	hissa	the same
+-	ਲੱਮਾ	lamma	the same
+-	రంగపూర్	rangapur	UNGEGN report, Telugu
+-	ஸ்ரீ	sri	UNGEGN report, Tamil: the syllable sri
+#
+# Devanagari: the vowel that is not written.
+-	न	na	a word of one consonant keeps its vowel
+-	मिश्र	mishra	the last vowel is spoken after two consonants that end in r
+-	चन्द्र	chandra	the same
+-	सत्य	satya	and after two that end in y
+-	शुक्ल	shukla	and in l
+-	पद्म	padma	and in m
+-	आनन्द	anand	but not after nd
+-	आनंद	anand	the same word with the nasal sign
+-	सिद्धार्थ	siddharth	nor after rth
+-	दक्ष	daksh	nor after ksh
+-	यज्ञ	yagya	the pair jn is gy in Hindi
+-	प्रिय	priya	ya keeps its vowel after i
+-	राष्ट्रीय	rashtriya	the same
+-	कमला	kamla	not spoken between a vowel and a consonant with a vowel
+-	कमल	kamal	spoken where the next consonant ends the word
+-	अमरनाथ	amarnath	counted from the end of the word
+-	तेंदुलकर	tendulkar	the same
+-	जबलपुर	jabalpur	the same
+-	राजस्थान	rajasthan	spoken before two consonants
+-	अर्चना	archana	spoken after two consonants
+-	अंजना	anjana	and after a nasal sign on a short vowel
+-	चांदनी	chandni	a nasal sign on a long vowel only makes the vowel nasal
+-	रामप्रसाद	ramprasad	pr starts a syllable
+-	रामनगर	ramnagar	the ending nagar is read as a word of its own
+-	गांधीनगर	gandhinagar	the same
+-	महाराष्ट्र	maharashtra	four consonants joined
+-	उत्तर प्रदेश	uttar pradesh	two words
+#
+# Devanagari: letters.
+-	छत्तीसगढ़	chhattisgarh	chh, and the dotted dh is rh
+-	ग़ाज़ियाबाद	ghaziabad	dotted g and j; iya is ia inside a word
+-	फ़ैज़ाबाद	faizabad	dotted ph is f
+-	फरीदाबाद	faridabad	and so is the plain letter, which stands for it in names
+-	क़ुतुब	qutub	the letters with a dot, typed as two characters
+-	भाटिया	bhatia	iya is ia
+-	प्रिया	priya	but not after pr
+-	रिया	riya	nor in the first syllable
+-	जयपुर	jaipur	ay is ai in the first syllable, before a consonant
+-	विजयकुमार	vijaykumar	and stays ay later in the word
+-	स्वामी	swami	v is w after another consonant
+-	ईश्वर	ishwar	the same
+-	द्विवेदी	dwivedi	the same; v before e and i
+-	तिवारी	tiwari	w before a inside a word
+-	पवार	pawar	the same
+-	पार्वती	parvati	but v after r
+-	राव	rao	av is ao at the end of a word
+-	उन्नाव	unnao	the same
+-	गाँव	gaon	and aon with a nasal vowel
+-	चाँद	chand	the chandrabindu is n
+-	मुंबई	mumbai	the nasal sign is m before b
+-	गंगा	ganga	and n before g
+-	संजय	sanjay	and before j
+-	ऋषि	rishi	the vowel ri
+-	कैलाश	kailash	ai
+-	गौतम	gautam	au
+-	विठ्ठल	vitthal	a doubled th is tth
+-	वर्द्धन	vardhan	a consonant doubled after r is written once
+-	ज्ञान	gyan	jn is gy
+mr	ज्ञानेश्वर	dnyaneshwar	and dny in Marathi
+mr	सिंहगड	sinhgad	Marathi writes sinh
+sa	ज्ञान	jnana	Sanskrit: jn, and every vowel is spoken
+sa	राम	rama	Sanskrit
+sa	संस्कृत	samskrita	Sanskrit: the nasal sign is m before s
+sa	सिंह	simha	Sanskrit
+sa	देवनागरी	devanagari	Sanskrit
+-	राम १२३।	ram 123,	digits and punctuation are left to the tables
+#
+# Bengali.
+-	বন্দ্যোপাধ্যায়	bandyopadhyay	y under a consonant, and the letter y
+-	সত্যজিৎ	satyajit	the t without vowel
+-	অমর্ত্য	amartya	the last vowel is spoken after two consonants
+-	দত্ত	datta	the same
+-	নারায়ণগঞ্জ	narayanganj	but not in the ending ganj
+-	বিজয়	bijoy	oy at the end of a word
+-	যমুনা	jamuna	the letter that is y elsewhere is j
+-	বাংলা	bangla	the nasal sign is ng
+-	শংকর	shankar	and n before k
+-	সিংহ	singha	the last vowel is spoken after the nasal sign
+-	লক্ষ্মী	lakshmi	ksh
+-	স্বামী	swami	b under a consonant is w
+-	নোয়াখালী	noakhali	y is not written between o and a
+-	কুষ্টিয়া	kushtia	nor between i and a
+-	ফরিদপুর	faridpur	f
+-	ঠাকুরগাঁও	thakurgaon	gaon
+-	চাঁদপুর	chandpur	the chandrabindu
+-	বাঁকুড়া	bankura	the dotted d is r
+-	সরকার	sarkar	a vowel inside a word that is not spoken
+-	মজুমদার	majumdar	the same
+-	জ্ঞান	gyan	jn is gy
+-	খাঁ	khan	the Bengali spelling of Khan
+-	অ্যাডাম	adam	the vowel of the English word cat, written with four characters
+-	ব্যানার্জি	byanarji	the same spelling after a consonant is read letter by letter
+#
+# Gurmukhi.
+-	ਸਿੰਘ	singh	the tippi before gh
+-	ਕੌਰ	kaur	au
+-	ਗੁਰਪ੍ਰੀਤ	gurprit	no sign joins r and p: the vowel between them is not written, and not spoken
+-	ਮਨਮੋਹਨ	manmohan	the same
+-	ਹਰਭਜਨ	harbhajan	the last three consonants are read as a word of their own
+-	ਗੁਰਚਰਨ	gurcharan	the same
+-	ਰਾਜਿੰਦਰ	rajinder	the ending inder
+-	ਇੰਦਰਜੀਤ	inderjit	the same, inside a name
+-	ਅੰਮ੍ਰਿਤਸਰ	amritsar	the tippi does not double m before another consonant
+-	ਜੰਮੂ	jammu	the tippi doubles m
+-	ਖੰਨਾ	khanna	and n
+-	ਗਿੱਲ	gill	the addak
+-	ਭੱਟੀ	bhatti	the same
+-	ਢਿੱਲੋਂ	dhillon	the same, and the bindi at the end
+-	ਸਿੱਖ	sikh	the addak before kh writes nothing
+-	ਸਿੱਧੂ	sidhu	nor before dh
+-	ਚੰਡੀਗੜ੍ਹ	chandigarh	h below the line
+-	ਫ਼ਤਹਿਗੜ੍ਹ	fatehgarh	a short i on h after a consonant: the vowel before the h is e
+-	ਮਹਿਤਾ	mehta	the same
+-	ਲੁਧਿਆਣਾ	ludhiana	vowel letters inside a word
+-	ਪਟਿਆਲਾ	patiala	the same
+-	ਜਲੰਧਰ	jalandhar	the tippi before dh
+-	ਬਠਿੰਡਾ	bathinda	the same before d
+-	ਬਲਵੰਤ	balwant	w after a consonant
+-	ਰੂਪਨਗਰ	rupnagar	the ending nagar
+#
+# Gujarati.
+-	અમદાવાદ	amdavad	the city's name in Gujarati, which English writes Ahmedabad
+-	સુરત	surat	a city
+-	રાજકોટ	rajkot	a vowel inside a word that is not spoken
+-	જામનગર	jamnagar	the ending nagar
+-	નરેન્દ્ર	narendra	the last vowel after ndr
+-	પટેલ	patel	a surname
+-	દેસાઈ	desai	a vowel letter after a vowel
+-	સિંહ	sinh	Gujarati writes sinh
+-	દ્વારકા	dwarka	w after a consonant
+-	જ્ઞાન	gnan	jn is gn in Gujarati
+#
+# Odia.
+-	ଓଡ଼ିଶା	odisha	the dotted d is d, as the state writes its name
+-	ଓଡ଼ିଆ	odia	the same
+-	ଭୁବନେଶ୍ୱର	bhubaneshwar	the letter w
+-	ପୁରୀ	puri	a city
+-	ଜଗନ୍ନାଥ	jagannath	no vowel at the end of a word
+-	ଧର୍ମେନ୍ଦ୍ର	dharmendra	but after two consonants
+-	ଗଜପତି	gajapati	every vowel inside a word is spoken
+-	ୟ	ya	the second letter y
+#
+# Tamil.
+-	தமிழ்நாடு	tamilnadu	t at the start of a word; d between vowels
+-	திருச்சிராப்பள்ளி	tiruchirappalli	a doubled ch is written once
+-	திருநெல்வேலி	tirunelveli	a city
+-	நாமக்கல்	namakkal	kk
+-	பெரம்பலூர்	perambalur	p is b after m
+-	கும்பகோணம்	kumbakonam	the same
+-	தங்கவேல்	tangavel	k is g after its nasal
+-	பாண்டியன்	pandiyan	t is d after its nasal
+-	செந்தில்	senthil	the t of the teeth is th, also after n
+-	ராஜேந்திரன்	rajendran	ndira is ndr
+-	கிருஷ்ணன்	krishnan	kirush is krish
+-	இராமநாதபுரம்	ramanathapuram	the i that Tamil writes before ra is not written
+-	முத்து	muthu	a doubled th is written once
+-	கார்த்திக்	karthik	the same after r
+-	சக்தி	sakthi	th after k
+-	செல்வம்	selvam	s
+-	சரவணன்	saravanan	the same
+-	அன்பு	anbu	p is b after n
+-	வெற்றி	vetri	a doubled r is tr
+-	மன்றம்	mandram	nr is ndr
+-	ஞானம்	gnanam	gn
+-	லட்சுமி	latchumi	s is ch after t
+-	ஃபாத்திமா	fathima	the aytham before p makes f
+-	கொ	ko	a vowel in two parts
+-	கொ	ko	the same vowel typed as two signs
+#
+# Telugu.
+-	తెలుగు	telugu	every vowel is written and spoken
+-	తెలంగాణ	telangana	the same
+-	విశాఖపట్నం	visakhapatnam	s; the nasal sign is m at the end
+-	శ్రీకాకుళం	srikakulam	sr
+-	ఖమ్మం	khammam	a city
+-	ఏలూరు	eluru	a city
+-	శ్రీనివాస్	srinivas	a name
+-	వెంకట	venkata	the nasal sign is n before k
+-	కరీంనగర్	karimnagar	and m before n
+-	నరసింహ	narasimha	and before h
+-	పార్వతీపురం	parvathipuram	the t of the teeth is th between vowels
+-	రెడ్డి	reddy	the surname Reddy
+-	రావు	rao	the surname Rao
+-	రోశయ్య	rosaiah	the ending aiah
+-	చంద్రబాబు	chandrababu	a name
+-	లక్ష్మి	lakshmi	ksh
+-	స్వామి	swami	w after a consonant
+#
+# Kannada.
+-	ಕರ್ನಾಟಕ	karnataka	every vowel is spoken
+-	ಬೆಂಗಳೂರು	bengaluru	the name of the city since 2014
+-	ಶಿವಮೊಗ್ಗ	shivamogga	the same
+-	ಬೆಳಗಾವಿ	belagavi	the same
+-	ಕಲಬುರಗಿ	kalaburagi	the same
+-	ವಿಜಯಪುರ	vijayapura	the same
+-	ತುಮಕೂರು	tumakuru	the same
+-	ಸಿದ್ದರಾಮಯ್ಯ	siddaramaiah	the ending aiah
+-	ರಾವ್	rao	the surname Rao
+-	ಶ್ರೀನಿವಾಸ	srinivasa	sr
+-	ಉಡುಪಿ	udupi	a city
+#
+# Malayalam.
+-	കേരളം	keralam	the nasal sign is m
+-	തിരുവനന്തപുരം	thiruvananthapuram	th
+-	കൊല്ലം	kollam	a city
+-	ആലപ്പുഴ	alappuzha	zh
+-	കോട്ടയം	kottayam	tt
+-	ഇടുക്കി	idukki	a single t between vowels is d
+-	തൃശ്ശൂർ	thrissur	s, and a consonant in its form without vowel
+-	പാലക്കാട്	palakkad	d at the end
+-	മലപ്പുറം	malappuram	a city
+-	കണ്ണൂർ	kannur	a city
+-	കൊച്ചി	kochi	a doubled ch is written once
+-	പത്തനംതിട്ട	pathanamthitta	a doubled th is written once
+-	മോഹൻലാൽ	mohanlal	two consonants in the form without vowel
+-	കരുണാകരൻ	karunakaran	a name
+-	ശങ്കരൻ	sankaran	nk
+-	എന്റെ	ente	nt
+# A word reads the same wherever it stands. The start of the text starts a
+# word as a space does, so the first two consonants keep their vowel there.
+-	स्थ	stha	a word of two joined consonants keeps its vowel, also at the start of the text
+-	क्ष	ksha	the same
+-	स्थ स्थ	stha stha	the first word and the second are read alike

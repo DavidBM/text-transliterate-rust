@@ -28,6 +28,7 @@
 //! | Append to a `String` you already have | [`Transliterator::transliterate_into`] |
 //! | Write to any [`core::fmt::Write`] without allocating | [`Transliterator::write_transliteration`] |
 //! | Replace some text your own way | [`Transliterator::with_rules`] |
+//! | Convert the name of a person: letters only, with capitals, in every spelling in use | [`NameTransliterator`] |
 //! | Write a name as the machine-readable zone of a passport has it | [`Icao9303`] |
 //!
 //! # Locales
@@ -69,22 +70,79 @@
 //!
 //! # Where the spellings come from
 //!
-//! - **The neutral profile** spells every character as
-//!   [AnyAscii](https://github.com/anyascii/anyascii) 0.3.3 does. There are
-//!   39 exceptions, which keep the spelling of GNU libc: currency signs
-//!   (`¥` is `JPY`), arrows (`→` is `->`), and negated signs (`≠` is
-//!   `!=`). A test compares every character with the `any_ascii` crate,
-//!   and `tests/data/anyascii-differences.tsv` lists the exceptions.
-//! - **A locale** adds the rules that the locale files of GNU libc 2.43
-//!   give to that locale alone, such as German `ä` to `ae`. Where those
-//!   rules are wrong for the language, the crate departs from them. The
-//!   README lists the cases: Hungarian `ő` to `o"`, for one.
-//! - **The Greek locales** follow ELOT 743, which GNU libc does not have.
-//!   It reads some pairs of letters together: `ου` is `ou`, `μπ` is `b` at
-//!   the start of a word, and `αυ` is `av` or `af`.
-//! - **The Ukrainian locales** follow the Ukrainian standard of 2010:
-//!   `є ї й ю я` are `ye yi y yu ya` at the start of a word and
-//!   `ie i i iu ia` elsewhere.
+//! - **The neutral profile** spells a character as
+//!   [AnyAscii](https://github.com/anyascii/anyascii) 0.3.3 does, unless
+//!   that is wrong for every language that writes the character. Every
+//!   difference is listed with its reason in
+//!   `tests/data/anyascii-differences.tsv`, and a test compares the list
+//!   with the `any_ascii` crate. The differences are of three kinds:
+//!   currency signs, arrows, and negated signs, which keep the spelling of
+//!   GNU libc (`¥` is `JPY`, `→` is `->`, `≠` is `!=`); the syllables of
+//!   Hangul, which are spelled as they sound; and single characters of the
+//!   scripts in the next section.
+//! - **A locale** writes what a reader of the language expects. The rules
+//!   come from the country's own standard where there is one, and
+//!   otherwise from the locale files of GNU libc 2.43, such as German `ä`
+//!   to `ae`. The README names the source for each locale.
+//!
+//! # Scripts that are read in context
+//!
+//! In many scripts a character is spelled by what stands beside it. The
+//! crate reads these together, in every profile:
+//!
+//! ```
+//! use text_transliterate::transliterate;
+//!
+//! # #[cfg(feature = "all-scripts")] {
+//! // Japanese kana: a small kana changes the syllable before it, a
+//! // doubling mark doubles the consonant after it, and a voicing mark
+//! // belongs to the kana before it.
+//! assert_eq!(transliterate("きょうこ"), "kyouko");
+//! assert_eq!(transliterate("がっこう"), "gakkou");
+//! assert_eq!(transliterate("ｼﾞｮﾝ・ｽﾐｽ"), "jon sumisu");
+//! // Korean: a syllable is spelled as it sounds, also in decomposed text.
+//! assert_eq!(transliterate("박"), "Bak");
+//! // Arabic: alif is a long vowel, and a doubling mark doubles its letter.
+//! assert_eq!(transliterate("مُحَمَّد"), "muhammad");
+//! // Hebrew: a letter is read with its points.
+//! assert_eq!(transliterate("שָׁלוֹם"), "shalom");
+//! // The scripts of India: a consonant carries a vowel that is not written.
+//! assert_eq!(transliterate("विजय शर्मा"), "vijay sharma");
+//! // Thai: a syllable is read as a whole.
+//! assert_eq!(transliterate("สมชาย"), "somchai");
+//! // Armenian: `ու` is one vowel.
+//! assert_eq!(transliterate("Արտուր"), "Artur");
+//! # }
+//! ```
+//!
+//! A locale changes the reading where its language differs:
+//!
+//! ```
+//! use text_transliterate::Transliterator;
+//!
+//! # #[cfg(feature = "all-locales")] {
+//! // Korean reads a Han character in Korean, and Hong Kong in Cantonese.
+//! assert_eq!(Transliterator::new("ko")?.transliterate("金敏俊"), "GimMinJun");
+//! assert_eq!(Transliterator::new("zh-HK")?.transliterate("陳大文"), "ChanTaiMan");
+//! // No rule can read a Japanese name in kanji, so a kanji is unmapped.
+//! assert!(Transliterator::new("ja")?.try_transliterate("山田").is_err());
+//! // Persian reads the Arabic script in its own way.
+//! assert_eq!(Transliterator::new("fa")?.transliterate("رضا"), "rza");
+//! // Bulgarian, Macedonian, Russian, Georgian, and Armenian are spelled
+//! // as their speakers spell them.
+//! assert_eq!(Transliterator::new("bg")?.transliterate("Христо"), "Hristo");
+//! assert_eq!(Transliterator::new("mk")?.transliterate("Ѓорѓи"), "Gjorgji");
+//! assert_eq!(Transliterator::new("ru")?.transliterate("Наталья"), "Natalya");
+//! assert_eq!(Transliterator::new("ka")?.transliterate("წერეთელი"), "tsereteli");
+//! assert_eq!(Transliterator::new("hy")?.transliterate("Երևան"), "Yerevan");
+//! # }
+//! # Ok::<(), text_transliterate::TransliterationError>(())
+//! ```
+//!
+//! Writing leaves things out that no rule can put back. Arabic and Hebrew
+//! are written without their short vowels, so `محمد` is `mhmd`. A script
+//! that marks no syllables or words is read by rules that are right most
+//! of the time. The README says how often, measured on real names.
 //!
 //! Two kinds of replacement are fitted to their neighbours, in every
 //! profile:
@@ -99,6 +157,36 @@
 //! // A fraction gets a space after a digit, so `12½` does not read `121/2`.
 //! assert_eq!(transliterate("12½ and ½"), "12 1/2 and 1/2");
 //! # }
+//! ```
+//!
+//! # Names of people
+//!
+//! [`NameTransliterator`] converts a family name or the given names of a
+//! person. The result has letters only, with a capital where a reader
+//! expects one, and a family name gets the reading it has as a name. For
+//! matching, it returns every spelling in use:
+//!
+//! ```
+//! use text_transliterate::NameTransliterator;
+//!
+//! # #[cfg(all(feature = "all-locales", feature = "all-scripts"))] {
+//! let names = NameTransliterator::default();
+//! assert_eq!(names.family("さとう")?, "Satou");
+//! assert_eq!(names.family_variants("さとう")?, ["Satou", "Sato", "Satoh"]);
+//! assert_eq!(names.family_variants("김")?, ["Gim", "Kim"]);
+//! assert_eq!(names.given("민준")?, "Minjun");
+//!
+//! let chinese = NameTransliterator::new("zh-CN")?;
+//! assert_eq!(chinese.family("曾")?, "Zeng");
+//! assert_eq!(chinese.given("曾")?, "Ceng");
+//!
+//! let taiwanese = NameTransliterator::new("zh-TW")?;
+//! assert_eq!(taiwanese.family_variants("張")?, ["Chang", "Zhang"]);
+//!
+//! let russian = NameTransliterator::new("ru")?;
+//! assert_eq!(russian.given_variants("Юлия")?, ["Yuliya", "Iuliia"]);
+//! # }
+//! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 //!
 //! # Names in a machine-readable zone
@@ -171,12 +259,16 @@
 //!    [`Transliterator::with_rules`]. The longest match wins.
 //! 2. A rule of the locale that replaces several characters at once, such
 //!    as Ukrainian `зг` → `zgh`.
-//! 3. ASCII is copied unchanged.
-//! 4. The locale's rule for the character, or else the rule that all
+//! 3. The reading of a script whose characters are spelled by their
+//!    neighbours, such as Japanese `きょ` → `kyo`. It can take several
+//!    characters at once. A rule that the locale has for the character
+//!    comes first.
+//! 4. ASCII is copied unchanged.
+//! 5. The locale's rule for the character, or else the rule that all
 //!    locales share.
-//! 5. The table for the character's script, such as Cyrillic, Greek, Han,
-//!    kana, Hangul, Arabic, or emoji.
-//! 6. Otherwise the character is unmapped.
+//! 6. The table for the character's script, such as Cyrillic, Greek, Han,
+//!    or emoji.
+//! 7. Otherwise the character is unmapped.
 //!
 //! # Unmapped characters
 //!
@@ -201,10 +293,13 @@
 //!
 //! # What to expect from the output
 //!
-//! Transliteration is an approximation, made one character at a time:
+//! Transliteration is an approximation:
 //!
-//! - It does not know the language of the text. `東京` becomes `DongJing`,
-//!   the Mandarin reading, in Japanese text too.
+//! - It does not know the language of the text. Without a locale, `東京`
+//!   becomes `DongJing`, the Mandarin reading, in Japanese text too.
+//! - It does not know words. Where a reading depends on the word, as for
+//!   a Japanese kanji or an Arabic name without vowel marks, a rule gives
+//!   the most likely letters or none.
 //! - It loses information. `Müller` and `Muller` give the same neutral
 //!   output, so the result cannot be turned back.
 //! - It is ASCII, not an identifier. `½` becomes `1/2` and `🚀` becomes
@@ -222,7 +317,7 @@
 //!
 //! # Cargo features
 //!
-//! The default build includes everything: `all-glibc` and `all-scripts`.
+//! The default build includes everything: `all-locales` and `all-scripts`.
 //! To make the binary smaller, turn the defaults off and name what you
 //! need:
 //!
@@ -234,7 +329,7 @@
 //! | Feature | Adds |
 //! | --- | --- |
 //! | a language code, such as `de`, `ru`, or `ja` | that language's own rules, and the tables of the scripts it is written in |
-//! | `all-glibc` | the rules of every locale that has its own |
+//! | `all-locales` | the rules of every locale that has its own. `all-glibc` is its name from before version 7, and still works |
 //! | `script-latin`, `script-cyrillic`, `script-greek`, `script-arabic`, `script-hebrew`, `script-han`, `script-kana`, `script-hangul`, `script-indic`, `script-southeast-asian`, `script-ethiopic`, `script-armenian`, `script-georgian`, `script-symbols`, `script-other` | the table of one script |
 //! | `all-scripts` | every script table, and a faster loop for the neutral profile |
 //!
@@ -295,7 +390,8 @@ mod engine;
 mod error;
 
 pub use engine::{
-    transliterate, try_transliterate, CustomTransliterator, Icao9303, Transliterator, Unmapped,
+    transliterate, try_transliterate, CustomTransliterator, Icao9303, NameTransliterator,
+    Transliterator, Unmapped,
 };
 pub use error::{CustomRuleError, Icao9303Error, TransliterationError, UnmappedCharacter};
 

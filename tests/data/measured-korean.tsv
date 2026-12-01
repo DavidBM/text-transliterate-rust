@@ -1,0 +1,598 @@
+# Korean names and words with their official spelling in Latin letters, and
+# whether this crate gives the same letters. tests/korean.rs checks every line.
+#
+# Columns: input, official spelling, source, result.
+#   result  `same`: the output has the same letters. Capitals, spaces, and
+#           hyphens are not compared: the crate writes `HanBokNam` for
+#           `Han Boknam`. Any other value: the output differs, and the value
+#           says which sound change of the standard the crate does not apply.
+#
+# Sources:
+#   standard <clause>   국어의 로마자 표기법 (notice 2014-42), every example of
+#                       chapters 2 and 3. Clause 3.8 is the letter-by-letter
+#                       spelling for academic use, a system of its own.
+#   family name         The 100 most common family names of the census of 2015
+#                       and seven of two syllables, as the standard's letters
+#                       spell them. For the first 20: National Institute of
+#                       Korean Language, 성씨 로마자 표기 방안 마련을 위한 토론회,
+#                       2009, table 1, column "원칙 표기". For the others: English
+#                       Wikipedia, "List of Korean surnames", column RR.
+#   given name          English Wikipedia, "List of the most popular given names
+#                       in South Korea" (from the Supreme Court's registrations
+#                       of births), column "Revised".
+#   city, county,       English Wikipedia, "List of cities in South Korea",
+#   district            "List of counties of South Korea", "List of districts in
+#                       South Korea": the present ones, by their official English
+#                       names, without the word for the unit (시, 군, 구).
+#   The Wikipedia pages were read on 1 December 2026.
+광희문	Gwanghuimun	standard 2.1 note 1	same
+구미	Gumi	standard 2.2 note 1	same
+영동	Yeongdong	standard 2.2 note 1	same
+백암	Baegam	standard 2.2 note 1	final carried over to a vowel
+옥천	Okcheon	standard 2.2 note 1	same
+합덕	Hapdeok	standard 2.2 note 1	same
+호법	Hobeop	standard 2.2 note 1	same
+월곶	Wolgot	standard 2.2 note 1	same
+벚꽃	beotkkot	standard 2.2 note 1	same
+한밭	Hanbat	standard 2.2 note 1	same
+구리	Guri	standard 2.2 note 2	same
+설악	Seorak	standard 2.2 note 2	final carried over to a vowel
+칠곡	Chilgok	standard 2.2 note 2	same
+임실	Imsil	standard 2.2 note 2	same
+울릉	Ulleung	standard 2.2 note 2	assimilation
+대관령	Daegwallyeong	standard 2.2 note 2	assimilation
+백마	Baengma	standard 3.1.1	assimilation
+신문로	Sinmunno	standard 3.1.1	assimilation
+종로	Jongno	standard 3.1.1	assimilation
+왕십리	Wangsimni	standard 3.1.1	assimilation
+별내	Byeollae	standard 3.1.1	assimilation
+신라	Silla	standard 3.1.1	assimilation
+학여울	Hangnyeoul	standard 3.1.2	n or l added
+알약	allyak	standard 3.1.2	n or l added
+해돋이	haedoji	standard 3.1.3	palatalization
+같이	gachi	standard 3.1.3	palatalization
+굳히다	guchida	standard 3.1.3	palatalization
+좋고	joko	standard 3.1.4	aspiration
+놓다	nota	standard 3.1.4	aspiration
+잡혀	japyeo	standard 3.1.4	aspiration
+낳지	nachi	standard 3.1.4	aspiration
+묵호	Mukho	standard 3.1.4	same
+집현전	Jiphyeonjeon	standard 3.1.4	same
+압구정	Apgujeong	standard 3.1 note	same
+낙동강	Nakdonggang	standard 3.1 note	same
+죽변	Jukbyeon	standard 3.1 note	same
+낙성대	Nakseongdae	standard 3.1 note	same
+합정	Hapjeong	standard 3.1 note	same
+팔당	Paldang	standard 3.1 note	same
+샛별	saetbyeol	standard 3.1 note	same
+울산	Ulsan	standard 3.1 note	same
+중앙	Jung-ang	standard 3.2	same
+반구대	Ban-gudae	standard 3.2	same
+세운	Se-un	standard 3.2	same
+해운대	Hae-undae	standard 3.2	same
+부산	Busan	standard 3.3	same
+세종	Sejong	standard 3.3	same
+민용하	Min Yongha	standard 3.4	same
+송나리	Song Nari	standard 3.4	same
+한복남	Han Boknam	standard 3.4.1	same
+홍빛나	Hong Bitna	standard 3.4.1	same
+충청북도	Chungcheongbuk-do	standard 3.5	same
+제주도	Jeju-do	standard 3.5	same
+의정부시	Uijeongbu-si	standard 3.5	same
+양주군	Yangju-gun	standard 3.5	same
+도봉구	Dobong-gu	standard 3.5	same
+신창읍	Sinchang-eup	standard 3.5	same
+삼죽면	Samjuk-myeon	standard 3.5	same
+인왕리	Inwang-ri	standard 3.5	same
+당산동	Dangsan-dong	standard 3.5	same
+봉천	Bongcheon	standard 3.5	same
+퇴계로	Toegyero	standard 3.5	same
+청주	Cheongju	standard 3.5 note	same
+함평	Hampyeong	standard 3.5 note	same
+순창	Sunchang	standard 3.5 note	same
+남산	Namsan	standard 3.6	same
+속리산	Songnisan	standard 3.6	assimilation
+금강	Geumgang	standard 3.6	same
+독도	Dokdo	standard 3.6	same
+경복궁	Gyeongbokgung	standard 3.6	same
+무량수전	Muryangsujeon	standard 3.6	same
+연화교	Yeonhwagyo	standard 3.6	same
+극락전	Geungnakjeon	standard 3.6	assimilation
+안압지	Anapji	standard 3.6	same
+남한산성	Namhansanseong	standard 3.6	same
+화랑대	Hwarangdae	standard 3.6	same
+불국사	Bulguksa	standard 3.6	same
+현충사	Hyeonchungsa	standard 3.6	same
+독립문	Dongnimmun	standard 3.6	assimilation
+오죽헌	Ojukheon	standard 3.6	same
+촉석루	Chokseongnu	standard 3.6	assimilation
+종묘	Jongmyo	standard 3.6	same
+다보탑	Dabotap	standard 3.6	same
+김	Gim	family name, NIKL 2009 table 1	same
+이	I	family name, NIKL 2009 table 1	same
+박	Bak	family name, NIKL 2009 table 1	same
+정	Jeong	family name, NIKL 2009 table 1	same
+최	Choe	family name, NIKL 2009 table 1	same
+조	Jo	family name, NIKL 2009 table 1	same
+강	Gang	family name, NIKL 2009 table 1	same
+장	Jang	family name, NIKL 2009 table 1	same
+윤	Yun	family name, NIKL 2009 table 1	same
+임	Im	family name, NIKL 2009 table 1	same
+신	Sin	family name, NIKL 2009 table 1	same
+유	Yu	family name, NIKL 2009 table 1	same
+한	Han	family name, NIKL 2009 table 1	same
+오	O	family name, NIKL 2009 table 1	same
+서	Seo	family name, NIKL 2009 table 1	same
+전	Jeon	family name, NIKL 2009 table 1	same
+권	Gwon	family name, NIKL 2009 table 1	same
+황	Hwang	family name, NIKL 2009 table 1	same
+안	An	family name, NIKL 2009 table 1	same
+송	Song	family name, NIKL 2009 table 1	same
+홍	Hong	family name, Wikipedia list (RR column)	same
+양	Yang	family name, Wikipedia list (RR column)	same
+고	Go	family name, Wikipedia list (RR column)	same
+문	Mun	family name, Wikipedia list (RR column)	same
+손	Son	family name, Wikipedia list (RR column)	same
+배	Bae	family name, Wikipedia list (RR column)	same
+백	Baek	family name, Wikipedia list (RR column)	same
+허	Heo	family name, Wikipedia list (RR column)	same
+노	No	family name, Wikipedia list (RR column)	same
+남	Nam	family name, Wikipedia list (RR column)	same
+심	Sim	family name, Wikipedia list (RR column)	same
+하	Ha	family name, Wikipedia list (RR column)	same
+주	Ju	family name, Wikipedia list (RR column)	same
+구	Gu	family name, Wikipedia list (RR column)	same
+곽	Gwak	family name, Wikipedia list (RR column)	same
+성	Seong	family name, Wikipedia list (RR column)	same
+우	U	family name, Wikipedia list (RR column)	same
+차	Cha	family name, Wikipedia list (RR column)	same
+진	Jin	family name, Wikipedia list (RR column)	same
+민	Min	family name, Wikipedia list (RR column)	same
+류	Ryu	family name, Wikipedia list (RR column)	same
+나	Na	family name, Wikipedia list (RR column)	same
+지	Ji	family name, Wikipedia list (RR column)	same
+엄	Eom	family name, Wikipedia list (RR column)	same
+변	Byeon	family name, Wikipedia list (RR column)	same
+채	Chae	family name, Wikipedia list (RR column)	same
+원	Won	family name, Wikipedia list (RR column)	same
+방	Bang	family name, Wikipedia list (RR column)	same
+천	Cheon	family name, Wikipedia list (RR column)	same
+공	Gong	family name, Wikipedia list (RR column)	same
+현	Hyeon	family name, Wikipedia list (RR column)	same
+여	Yeo	family name, Wikipedia list (RR column)	same
+함	Ham	family name, Wikipedia list (RR column)	same
+염	Yeom	family name, Wikipedia list (RR column)	same
+석	Seok	family name, Wikipedia list (RR column)	same
+추	Chu	family name, Wikipedia list (RR column)	same
+도	Do	family name, Wikipedia list (RR column)	same
+소	So	family name, Wikipedia list (RR column)	same
+설	Seol	family name, Wikipedia list (RR column)	same
+선	Seon	family name, Wikipedia list (RR column)	same
+마	Ma	family name, Wikipedia list (RR column)	same
+길	Gil	family name, Wikipedia list (RR column)	same
+연	Yeon	family name, Wikipedia list (RR column)	same
+위	Wi	family name, Wikipedia list (RR column)	same
+표	Pyo	family name, Wikipedia list (RR column)	same
+명	Myeong	family name, Wikipedia list (RR column)	same
+기	Gi	family name, Wikipedia list (RR column)	same
+반	Ban	family name, Wikipedia list (RR column)	same
+라	Ra	family name, Wikipedia list (RR column)	same
+왕	Wang	family name, Wikipedia list (RR column)	same
+금	Geum	family name, Wikipedia list (RR column)	same
+옥	Ok	family name, Wikipedia list (RR column)	same
+육	Yuk	family name, Wikipedia list (RR column)	same
+인	In	family name, Wikipedia list (RR column)	same
+맹	Maeng	family name, Wikipedia list (RR column)	same
+제	Je	family name, Wikipedia list (RR column)	same
+모	Mo	family name, Wikipedia list (RR column)	same
+남궁	Namgung	family name, Wikipedia list (RR column)	same
+탁	Tak	family name, Wikipedia list (RR column)	same
+국	Guk	family name, Wikipedia list (RR column)	same
+어	Eo	family name, Wikipedia list (RR column)	same
+경	Gyeong	family name, Wikipedia list (RR column)	same
+은	Eun	family name, Wikipedia list (RR column)	same
+편	Pyeon	family name, Wikipedia list (RR column)	same
+용	Yong	family name, Wikipedia list (RR column)	same
+예	Ye	family name, Wikipedia list (RR column)	same
+봉	Bong	family name, Wikipedia list (RR column)	same
+사	Sa	family name, Wikipedia list (RR column)	same
+부	Bu	family name, Wikipedia list (RR column)	same
+황보	Hwangbo	family name, Wikipedia list (RR column)	same
+가	Ga	family name, Wikipedia list (RR column)	same
+복	Bok	family name, Wikipedia list (RR column)	same
+태	Tae	family name, Wikipedia list (RR column)	same
+목	Mok	family name, Wikipedia list (RR column)	same
+형	Hyeong	family name, Wikipedia list (RR column)	same
+계	Gye	family name, Wikipedia list (RR column)	same
+피	Pi	family name, Wikipedia list (RR column)	same
+두	Du	family name, Wikipedia list (RR column)	same
+감	Gam	family name, Wikipedia list (RR column)	same
+동	Dong	family name, Wikipedia list (RR column)	same
+제갈	Jegal	family name, Wikipedia list (RR column)	same
+사공	Sagong	family name, Wikipedia list (RR column)	same
+선우	Seonu	family name, Wikipedia list (RR column)	same
+서문	Seomun	family name, Wikipedia list (RR column)	same
+독고	Dokgo	family name, Wikipedia list (RR column)	same
+이준	Ijun	given name, Wikipedia list (RR column)	same
+서준	Seojun	given name, Wikipedia list (RR column)	same
+하준	Hajun	given name, Wikipedia list (RR column)	same
+도윤	Doyun	given name, Wikipedia list (RR column)	same
+은우	Eunu	given name, Wikipedia list (RR column)	same
+시우	Siu	given name, Wikipedia list (RR column)	same
+지호	Jiho	given name, Wikipedia list (RR column)	same
+예준	Yejun	given name, Wikipedia list (RR column)	same
+유준	Yujun	given name, Wikipedia list (RR column)	same
+수호	Suho	given name, Wikipedia list (RR column)	same
+서아	Seoa	given name, Wikipedia list (RR column)	same
+하윤	Hayun	given name, Wikipedia list (RR column)	same
+이서	Iseo	given name, Wikipedia list (RR column)	same
+지안	Jian	given name, Wikipedia list (RR column)	same
+지아	Jia	given name, Wikipedia list (RR column)	same
+서윤	Seoyun	given name, Wikipedia list (RR column)	same
+아린	Arin	given name, Wikipedia list (RR column)	same
+아윤	Ayun	given name, Wikipedia list (RR column)	same
+하린	Harin	given name, Wikipedia list (RR column)	same
+하은	Haeun	given name, Wikipedia list (RR column)	same
+주원	Juwon	given name, Wikipedia list (RR column)	same
+민준	Minjun	given name, Wikipedia list (RR column)	same
+지유	Jiyu	given name, Wikipedia list (RR column)	same
+지우	Jiu	given name, Wikipedia list (RR column)	same
+수아	Sua	given name, Wikipedia list (RR column)	same
+준우	Junu	given name, Wikipedia list (RR column)	same
+서연	Seoyeon	given name, Wikipedia list (RR column)	same
+지후	Jihu	given name, Wikipedia list (RR column)	same
+준서	Junseo	given name, Wikipedia list (RR column)	same
+서현	Seohyeon	given name, Wikipedia list (RR column)	same
+민서	Minseo	given name, Wikipedia list (RR column)	same
+다은	Daeun	given name, Wikipedia list (RR column)	same
+현우	Hyeonu	given name, Wikipedia list (RR column)	same
+건우	Geonu	given name, Wikipedia list (RR column)	same
+지훈	Jihun	given name, Wikipedia list (RR column)	same
+윤서	Yunseo	given name, Wikipedia list (RR column)	same
+채원	Chaewon	given name, Wikipedia list (RR column)	same
+은서	Eunseo	given name, Wikipedia list (RR column)	same
+도현	Dohyeon	given name, Wikipedia list (RR column)	same
+지민	Jimin	given name, Wikipedia list (RR column)	same
+지윤	Jiyun	given name, Wikipedia list (RR column)	same
+현준	Hyeonjun	given name, Wikipedia list (RR column)	same
+민재	Minjae	given name, Wikipedia list (RR column)	same
+우진	Ujin	given name, Wikipedia list (RR column)	same
+수빈	Subin	given name, Wikipedia list (RR column)	same
+예은	Yeeun	given name, Wikipedia list (RR column)	same
+준혁	Junhyeok	given name, Wikipedia list (RR column)	same
+승민	Seungmin	given name, Wikipedia list (RR column)	same
+동현	Donghyeon	given name, Wikipedia list (RR column)	same
+민지	Minji	given name, Wikipedia list (RR column)	same
+지원	Jiwon	given name, Wikipedia list (RR column)	same
+성민	Seongmin	given name, Wikipedia list (RR column)	same
+성현	Seonghyeon	given name, Wikipedia list (RR column)	same
+민수	Minsu	given name, Wikipedia list (RR column)	same
+준영	Junyeong	given name, Wikipedia list (RR column)	same
+준호	Junho	given name, Wikipedia list (RR column)	same
+민규	Mingyu	given name, Wikipedia list (RR column)	same
+승현	Seunghyeon	given name, Wikipedia list (RR column)	same
+지혜	Jihye	given name, Wikipedia list (RR column)	same
+지은	Jieun	given name, Wikipedia list (RR column)	same
+은지	Eunji	given name, Wikipedia list (RR column)	same
+혜진	Hyejin	given name, Wikipedia list (RR column)	same
+수진	Sujin	given name, Wikipedia list (RR column)	same
+유진	Yujin	given name, Wikipedia list (RR column)	same
+슬기	Seulgi	given name, Wikipedia list (RR column)	same
+지현	Jihyeon	given name, Wikipedia list (RR column)	same
+지영	Jiyeong	given name, Wikipedia list (RR column)	same
+정훈	Jeonghun	given name, Wikipedia list (RR column)	same
+성훈	Seonghun	given name, Wikipedia list (RR column)	same
+진호	Jinho	given name, Wikipedia list (RR column)	same
+민호	Minho	given name, Wikipedia list (RR column)	same
+은정	Eunjeong	given name, Wikipedia list (RR column)	same
+지연	Jiyeon	given name, Wikipedia list (RR column)	same
+은영	Eunyeong	given name, Wikipedia list (RR column)	same
+선영	Seonyeong	given name, Wikipedia list (RR column)	same
+현정	Hyeonjeong	given name, Wikipedia list (RR column)	same
+성호	Seongho	given name, Wikipedia list (RR column)	same
+성진	Seongjin	given name, Wikipedia list (RR column)	same
+정호	Jeongho	given name, Wikipedia list (RR column)	same
+상훈	Sanghun	given name, Wikipedia list (RR column)	same
+영진	Yeongjin	given name, Wikipedia list (RR column)	same
+현주	Hyeonju	given name, Wikipedia list (RR column)	same
+은주	Eunju	given name, Wikipedia list (RR column)	same
+미경	Migyeong	given name, Wikipedia list (RR column)	same
+은경	Eungyeong	given name, Wikipedia list (RR column)	same
+미영	Miyeong	given name, Wikipedia list (RR column)	same
+영수	Yeongsu	given name, Wikipedia list (RR column)	same
+영호	Yeongho	given name, Wikipedia list (RR column)	same
+영철	Yeongcheol	given name, Wikipedia list (RR column)	same
+성수	Seongsu	given name, Wikipedia list (RR column)	same
+미숙	Misuk	given name, Wikipedia list (RR column)	same
+경희	Gyeonghui	given name, Wikipedia list (RR column)	same
+영숙	Yeongsuk	given name, Wikipedia list (RR column)	same
+경숙	Gyeongsuk	given name, Wikipedia list (RR column)	same
+정희	Jeonghui	given name, Wikipedia list (RR column)	same
+현숙	Hyeonsuk	given name, Wikipedia list (RR column)	same
+영희	Yeonghui	given name, Wikipedia list (RR column)	same
+영미	Yeongmi	given name, Wikipedia list (RR column)	same
+영식	Yeongsik	given name, Wikipedia list (RR column)	same
+병철	Byeongcheol	given name, Wikipedia list (RR column)	same
+영환	Yeonghwan	given name, Wikipedia list (RR column)	same
+상철	Sangcheol	given name, Wikipedia list (RR column)	same
+정숙	Jeongsuk	given name, Wikipedia list (RR column)	same
+명숙	Myeongsuk	given name, Wikipedia list (RR column)	same
+인숙	Insuk	given name, Wikipedia list (RR column)	same
+경옥	Gyeongok	given name, Wikipedia list (RR column)	same
+정웅	Jeongung	given name, Wikipedia list (RR column)	same
+영길	Yeonggil	given name, Wikipedia list (RR column)	same
+영일	Yeongil	given name, Wikipedia list (RR column)	same
+정수	Jeongsu	given name, Wikipedia list (RR column)	same
+정남	Jeongnam	given name, Wikipedia list (RR column)	same
+광수	Gwangsu	given name, Wikipedia list (RR column)	same
+중수	Jungsu	given name, Wikipedia list (RR column)	same
+영자	Yeongja	given name, Wikipedia list (RR column)	same
+정자	Jeongja	given name, Wikipedia list (RR column)	same
+순자	Sunja	given name, Wikipedia list (RR column)	same
+춘자	Chunja	given name, Wikipedia list (RR column)	same
+경자	Gyeongja	given name, Wikipedia list (RR column)	same
+옥자	Okja	given name, Wikipedia list (RR column)	same
+명자	Myeongja	given name, Wikipedia list (RR column)	same
+숙자	Sukja	given name, Wikipedia list (RR column)	same
+정순	Jeongsun	given name, Wikipedia list (RR column)	same
+화자	Hwaja	given name, Wikipedia list (RR column)	same
+종수	Jongsu	given name, Wikipedia list (RR column)	same
+병호	Byeongho	given name, Wikipedia list (RR column)	same
+영기	Yeonggi	given name, Wikipedia list (RR column)	same
+일성	Ilseong	given name, Wikipedia list (RR column)	same
+경수	Gyeongsu	given name, Wikipedia list (RR column)	same
+성기	Seonggi	given name, Wikipedia list (RR column)	same
+종열	Jongyeol	given name, Wikipedia list (RR column)	same
+순희	Sunhui	given name, Wikipedia list (RR column)	same
+안동	Andong	city, Wikipedia list	same
+안산	Ansan	city, Wikipedia list	same
+안성	Anseong	city, Wikipedia list	same
+안양	Anyang	city, Wikipedia list	same
+아산	Asan	city, Wikipedia list	same
+보령	Boryeong	city, Wikipedia list	same
+부천	Bucheon	city, Wikipedia list	same
+부산	Busan	city, Wikipedia list	same
+창원	Changwon	city, Wikipedia list	same
+천안	Cheonan	city, Wikipedia list	same
+청주	Cheongju	city, Wikipedia list	same
+춘천	Chuncheon	city, Wikipedia list	same
+충주	Chungju	city, Wikipedia list	same
+대구	Daegu	city, Wikipedia list	same
+대전	Daejeon	city, Wikipedia list	same
+당진	Dangjin	city, Wikipedia list	same
+동두천	Dongducheon	city, Wikipedia list	same
+동해	Donghae	city, Wikipedia list	same
+강릉	Gangneung	city, Wikipedia list	assimilation
+거제	Geoje	city, Wikipedia list	same
+김천	Gimcheon	city, Wikipedia list	same
+김해	Gimhae	city, Wikipedia list	same
+김제	Gimje	city, Wikipedia list	same
+김포	Gimpo	city, Wikipedia list	same
+공주	Gongju	city, Wikipedia list	same
+고양	Goyang	city, Wikipedia list	same
+구미	Gumi	city, Wikipedia list	same
+군포	Gunpo	city, Wikipedia list	same
+군산	Gunsan	city, Wikipedia list	same
+구리	Guri	city, Wikipedia list	same
+과천	Gwacheon	city, Wikipedia list	same
+광주	Gwangju	city, Wikipedia list	same
+광명	Gwangmyeong	city, Wikipedia list	same
+광양	Gwangyang	city, Wikipedia list	same
+경주	Gyeongju	city, Wikipedia list	same
+경산	Gyeongsan	city, Wikipedia list	same
+계룡	Gyeryong	city, Wikipedia list	same
+하남	Hanam	city, Wikipedia list	same
+화성	Hwaseong	city, Wikipedia list	same
+이천	Icheon	city, Wikipedia list	same
+익산	Iksan	city, Wikipedia list	same
+인천	Incheon	city, Wikipedia list	same
+제천	Jecheon	city, Wikipedia list	same
+정읍	Jeongeup	city, Wikipedia list	same
+전주	Jeonju	city, Wikipedia list	same
+제주	Jeju	city, Wikipedia list	same
+진주	Jinju	city, Wikipedia list	same
+나주	Naju	city, Wikipedia list	same
+남양주	Namyangju	city, Wikipedia list	same
+남원	Namwon	city, Wikipedia list	same
+논산	Nonsan	city, Wikipedia list	same
+밀양	Miryang	city, Wikipedia list	final carried over to a vowel
+목포	Mokpo	city, Wikipedia list	same
+문경	Mungyeong	city, Wikipedia list	same
+오산	Osan	city, Wikipedia list	same
+파주	Paju	city, Wikipedia list	same
+포천	Pocheon	city, Wikipedia list	same
+포항	Pohang	city, Wikipedia list	same
+평택	Pyeongtaek	city, Wikipedia list	same
+사천	Sacheon	city, Wikipedia list	same
+상주	Sangju	city, Wikipedia list	same
+삼척	Samcheok	city, Wikipedia list	same
+세종	Sejong	city, Wikipedia list	same
+서귀포	Seogwipo	city, Wikipedia list	same
+성남	Seongnam	city, Wikipedia list	same
+서산	Seosan	city, Wikipedia list	same
+서울	Seoul	city, Wikipedia list	same
+시흥	Siheung	city, Wikipedia list	same
+속초	Sokcho	city, Wikipedia list	same
+순천	Suncheon	city, Wikipedia list	same
+수원	Suwon	city, Wikipedia list	same
+태백	Taebaek	city, Wikipedia list	same
+통영	Tongyeong	city, Wikipedia list	same
+의정부	Uijeongbu	city, Wikipedia list	same
+의왕	Uiwang	city, Wikipedia list	same
+울산	Ulsan	city, Wikipedia list	same
+원주	Wonju	city, Wikipedia list	same
+양주	Yangju	city, Wikipedia list	same
+양산	Yangsan	city, Wikipedia list	same
+여주	Yeoju	city, Wikipedia list	same
+영천	Yeongcheon	city, Wikipedia list	same
+영주	Yeongju	city, Wikipedia list	same
+여수	Yeosu	city, Wikipedia list	same
+용인	Yongin	city, Wikipedia list	same
+기장	Gijang	county, Wikipedia list	same
+달성	Dalseong	county, Wikipedia list	same
+군위	Gunwi	county, Wikipedia list	same
+강화	Ganghwa	county, Wikipedia list	same
+옹진	Ongjin	county, Wikipedia list	same
+울주	Ulju	county, Wikipedia list	same
+가평	Gapyeong	county, Wikipedia list	same
+양평	Yangpyeong	county, Wikipedia list	same
+연천	Yeoncheon	county, Wikipedia list	same
+철원	Cheorwon	county, Wikipedia list	final carried over to a vowel
+고성	Goseong	county, Wikipedia list	same
+횡성	Hoengseong	county, Wikipedia list	same
+홍천	Hongcheon	county, Wikipedia list	same
+화천	Hwacheon	county, Wikipedia list	same
+인제	Inje	county, Wikipedia list	same
+정선	Jeongseon	county, Wikipedia list	same
+평창	Pyeongchang	county, Wikipedia list	same
+양구	Yanggu	county, Wikipedia list	same
+양양	Yangyang	county, Wikipedia list	same
+영월	Yeongwol	county, Wikipedia list	same
+보은	Boeun	county, Wikipedia list	same
+단양	Danyang	county, Wikipedia list	same
+음성	Eumseong	county, Wikipedia list	same
+괴산	Goesan	county, Wikipedia list	same
+진천	Jincheon	county, Wikipedia list	same
+옥천	Okcheon	county, Wikipedia list	same
+증평	Jeungpyeong	county, Wikipedia list	same
+영동	Yeongdong	county, Wikipedia list	same
+부여	Buyeo	county, Wikipedia list	same
+청양	Cheongyang	county, Wikipedia list	same
+금산	Geumsan	county, Wikipedia list	same
+홍성	Hongseong	county, Wikipedia list	same
+서천	Seocheon	county, Wikipedia list	same
+태안	Taean	county, Wikipedia list	same
+예산	Yesan	county, Wikipedia list	same
+부안	Buan	county, Wikipedia list	same
+고창	Gochang	county, Wikipedia list	same
+임실	Imsil	county, Wikipedia list	same
+장수	Jangsu	county, Wikipedia list	same
+진안	Jinan	county, Wikipedia list	same
+무주	Muju	county, Wikipedia list	same
+순창	Sunchang	county, Wikipedia list	same
+완주	Wanju	county, Wikipedia list	same
+보성	Boseong	county, Wikipedia list	same
+담양	Damyang	county, Wikipedia list	same
+강진	Gangjin	county, Wikipedia list	same
+고흥	Goheung	county, Wikipedia list	same
+곡성	Gokseong	county, Wikipedia list	same
+구례	Gurye	county, Wikipedia list	same
+해남	Haenam	county, Wikipedia list	same
+함평	Hampyeong	county, Wikipedia list	same
+화순	Hwasun	county, Wikipedia list	same
+장흥	Jangheung	county, Wikipedia list	same
+장성	Jangseong	county, Wikipedia list	same
+진도	Jindo	county, Wikipedia list	same
+무안	Muan	county, Wikipedia list	same
+신안	Sinan	county, Wikipedia list	same
+완도	Wando	county, Wikipedia list	same
+영암	Yeongam	county, Wikipedia list	same
+영광	Yeonggwang	county, Wikipedia list	same
+봉화	Bonghwa	county, Wikipedia list	same
+청도	Cheongdo	county, Wikipedia list	same
+청송	Cheongsong	county, Wikipedia list	same
+칠곡	Chilgok	county, Wikipedia list	same
+고령	Goryeong	county, Wikipedia list	same
+성주	Seongju	county, Wikipedia list	same
+의성	Uiseong	county, Wikipedia list	same
+울진	Uljin	county, Wikipedia list	same
+울릉	Ulleung	county, Wikipedia list	assimilation
+예천	Yecheon	county, Wikipedia list	same
+영덕	Yeongdeok	county, Wikipedia list	same
+영양	Yeongyang	county, Wikipedia list	same
+창녕	Changnyeong	county, Wikipedia list	same
+거창	Geochang	county, Wikipedia list	same
+하동	Hadong	county, Wikipedia list	same
+함안	Haman	county, Wikipedia list	same
+합천	Hapcheon	county, Wikipedia list	same
+함양	Hamyang	county, Wikipedia list	same
+남해	Namhae	county, Wikipedia list	same
+산청	Sancheong	county, Wikipedia list	same
+의령	Uiryeong	county, Wikipedia list	same
+단원	Danwon	district, Wikipedia list	same
+상록	Sangnok	district, Wikipedia list	assimilation
+동안	Dongan	district, Wikipedia list	same
+만안	Manan	district, Wikipedia list	same
+부산진	Busanjin	district, Wikipedia list	same
+동래	Dongnae	district, Wikipedia list	assimilation
+강서	Gangseo	district, Wikipedia list	same
+금정	Geumjeong	district, Wikipedia list	same
+해운대	Haeundae	district, Wikipedia list	same
+사하	Saha	district, Wikipedia list	same
+사상	Sasang	district, Wikipedia list	same
+수영	Suyeong	district, Wikipedia list	same
+영도	Yeongdo	district, Wikipedia list	same
+연제	Yeonje	district, Wikipedia list	same
+진해	Jinhae	district, Wikipedia list	same
+마산합포	Masanhappo	district, Wikipedia list	same
+마산회원	Masanhoewon	district, Wikipedia list	same
+성산	Seongsan	district, Wikipedia list	same
+의창	Uichang	district, Wikipedia list	same
+흥덕	Heungdeok	district, Wikipedia list	same
+상당	Sangdang	district, Wikipedia list	same
+청원	Cheongwon	district, Wikipedia list	same
+서원	Seowon	district, Wikipedia list	same
+동남	Dongnam	district, Wikipedia list	same
+서북	Seobuk	district, Wikipedia list	same
+수성	Suseong	district, Wikipedia list	same
+달서	Dalseo	district, Wikipedia list	same
+대덕	Daedeok	district, Wikipedia list	same
+유성	Yuseong	district, Wikipedia list	same
+덕양	Deogyang	district, Wikipedia list	final carried over to a vowel
+일산동	Ilsandong	district, Wikipedia list	same
+일산서	Ilsanseo	district, Wikipedia list	same
+광산	Gwangsan	district, Wikipedia list	same
+부평	Bupyeong	district, Wikipedia list	same
+계양	Gyeyang	district, Wikipedia list	same
+남동	Namdong	district, Wikipedia list	same
+미추홀	Michuhol	district, Wikipedia list	same
+연수	Yeonsu	district, Wikipedia list	same
+덕진	Deokjin	district, Wikipedia list	same
+완산	Wansan	district, Wikipedia list	same
+분당	Bundang	district, Wikipedia list	same
+중원	Jungwon	district, Wikipedia list	same
+수정	Sujeong	district, Wikipedia list	same
+도봉	Dobong	district, Wikipedia list	same
+동대문	Dongdaemun	district, Wikipedia list	same
+동작	Dongjak	district, Wikipedia list	same
+은평	Eunpyeong	district, Wikipedia list	same
+강북	Gangbuk	district, Wikipedia list	same
+강동	Gangdong	district, Wikipedia list	same
+강남	Gangnam	district, Wikipedia list	same
+금천	Geumcheon	district, Wikipedia list	same
+구로	Guro	district, Wikipedia list	same
+관악	Gwanak	district, Wikipedia list	same
+광진	Gwangjin	district, Wikipedia list	same
+종로	Jongno	district, Wikipedia list	assimilation
+중랑	Jungnang	district, Wikipedia list	assimilation
+마포	Mapo	district, Wikipedia list	same
+노원	Nowon	district, Wikipedia list	same
+서초	Seocho	district, Wikipedia list	same
+서대문	Seodaemun	district, Wikipedia list	same
+성북	Seongbuk	district, Wikipedia list	same
+성동	Seongdong	district, Wikipedia list	same
+송파	Songpa	district, Wikipedia list	same
+양천	Yangcheon	district, Wikipedia list	same
+영등포	Yeongdeungpo	district, Wikipedia list	same
+용산	Yongsan	district, Wikipedia list	same
+권선	Gwonseon	district, Wikipedia list	same
+장안	Jangan	district, Wikipedia list	same
+팔달	Paldal	district, Wikipedia list	same
+영통	Yeongtong	district, Wikipedia list	same
+처인	Cheoin	district, Wikipedia list	same
+기흥	Giheung	district, Wikipedia list	same
+수지	Suji	district, Wikipedia list	same
+집	jib	standard 3.8	letter by letter
+짚	jip	standard 3.8	same
+밖	bakk	standard 3.8	letter by letter
+값	gabs	standard 3.8	letter by letter
+붓꽃	buskkoch	standard 3.8	letter by letter
+먹는	meogneun	standard 3.8	letter by letter
+독립	doglib	standard 3.8	letter by letter
+문리	munli	standard 3.8	letter by letter
+물엿	mul-yeos	standard 3.8	letter by letter
+굳이	gud-i	standard 3.8	letter by letter
+좋다	johda	standard 3.8	letter by letter
+가곡	gagog	standard 3.8	letter by letter
+조랑말	jolangmal	standard 3.8	letter by letter
+없었습니다	eobs-eoss-seubnida	standard 3.8	letter by letter

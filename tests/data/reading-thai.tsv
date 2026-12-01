@@ -1,0 +1,569 @@
+# Thai read by syllables, with the output this crate gives.
+# tests/reading.rs checks every line.
+#
+# Columns: locale, input, output, what the line shows.
+#   locale    `-` is the neutral profile. Thai has no other.
+#
+# The standard is the Royal Institute's "Principles of Romanization for Thai
+# Script by Transcription Method" (1999). "Rule" below is a rule of that text,
+# and the tables are those of the UNGEGN report on it. The standard writes
+# words apart and names with capitals. The module adds neither spaces nor
+# capitals, so its output is listed without them.
+#
+# The company's examples.
+-	เทพ	thep	a vowel written in front of its consonant
+-	แสง	saeng	the same, with a final consonant
+-	ไทย	thai	the same; the ย of ไ-ย is not written
+-	โชค	chok	the same
+-	สมชาย	somchai	two consonants with no vowel sign are a syllable with o
+-	ประยุทธ์	prayut	a silenced consonant, and the final before it
+-	กรุงเทพ	krungthep	no space is added between words
+-	ทักษิณ	thaksin	a final consonant after the short a
+-	สุวรรณ	suwan	รร before the last consonant of a word
+-	สบาย	sabai	a consonant alone before a syllable is read with a
+-	คน	khon	the unwritten o
+-	ธรรม	tham	รร before a final consonant is a
+-	จันทร์	chan	the mark silences two consonants
+#
+# Table I of the standard: the examples for the consonants.
+-	กา	ka	ก at the start
+-	นก	nok	ก at the end
+-	ขอ	kho	ข at the start; อ as the vowel o
+-	สุข	suk	ข at the end
+-	โค	kho	ค at the start
+-	ยุค	yuk	ค at the end
+-	ฆ้อง	khong	ฆ at the start; the tone mark is not written
+-	เมฆ	mek	ฆ at the end
+-	งาม	ngam	ง at the start
+-	สงฆ์	song	ง at the end, before a silenced consonant
+-	จีน	chin	จ at the start
+-	อำนาจ	amnat	จ at the end
+-	ฉิ่ง	ching	ฉ at the start
+-	ชิน	chin	ช at the start
+-	คช	khot	ช at the end
+-	เฌอ	choe	ฌ at the start
+-	ซา	sa	ซ at the start
+-	ก๊าซ	kat	ซ at the end
+-	ทราย	sai	ทร pronounced s
+-	ศาล	san	ศ at the start, ล at the end
+-	ทศ	thot	ศ at the end
+-	รักษา	raksa	ษ at the start
+-	กฤษณ์	krit	ษ at the end; ฤ after ก is ri
+-	สี	si	ส at the start
+-	รส	rot	ส at the end
+-	ญาติ	yat	ญ at the start; the sign on the last consonant is silent
+-	ชาญ	chan	ญ at the end
+-	ฎีกา	dika	ฎ at the start
+-	กฎ	kot	ฎ at the end
+-	ด้าย	dai	ด at the start
+-	เป็ด	pet	ด at the end
+-	ปฏิมา	patima	ฏ at the start
+-	ปรากฏ	prakot	ฏ at the end
+-	ตา	ta	ต at the start
+-	จิต	chit	ต at the end
+-	ฐาน	than	ฐ at the start
+-	รัฐ	rat	ฐ at the end
+-	มณฑล	monthon	ฑ at the start
+-	เฒ่า	thao	ฒ at the start
+-	วัฒน์	wat	ฒ at the end
+-	ถ่าน	than	ถ at the start
+-	นาถ	nat	ถ at the end
+-	ทอง	thong	ท at the start
+-	บท	bot	ท at the end
+-	ธง	thong	ธ at the start
+-	อาวุธ	awut	ธ at the end
+-	ประณีต	pranit	ณ at the start
+-	ปราณ	pran	ณ at the end
+-	น้อย	noi	น at the start
+-	จน	chon	น at the end
+-	ใบ	bai	บ at the start
+-	กาบ	kap	บ at the end
+-	ไป	pai	ป at the start
+-	บาป	bap	ป at the end
+-	ผา	pha	ผ at the start
+-	พงศ์	phong	พ at the start
+-	ลัพธ์	lap	พ at the end
+-	สำเภา	samphao	ภ at the start
+-	ลาภ	lap	ภ at the end
+-	ฝั่ง	fang	ฝ at the start
+-	ฟ้า	fa	ฟ at the start
+-	เสิร์ฟ	soep	ฟ at the end, after a silenced consonant
+-	ม้าม	mam	ม at the start and at the end
+-	ยาย	yai	ย at the start, and as the end of ai
+-	ร้อน	ron	ร at the start
+-	พร	phon	ร at the end
+-	ลาน	lan	ล at the start
+-	กีฬา	kila	ฬ at the start
+-	กาฬ	kan	ฬ at the end
+-	วาย	wai	ว at the start
+-	หา	ha	ห
+-	ฮา	ha	ฮ
+-	จุฬา	chula	note 2 of the standard
+-	จิตรา	chittra	note 2 of the standard: ต ends one syllable and starts the next
+#
+# Table II of the standard: the examples for the vowels.
+-	ปะ	pa	-ะ
+-	วัน	wan	the short a before a final consonant
+-	สรรพ	sap	รร before a final consonant
+-	มา	ma	-า
+-	สรรหา	sanha	รร without a final consonant
+-	สวรรค์	sawan	รร before a silenced consonant
+-	รำ	ram	-ำ
+-	มิ	mi	the short i
+-	มีด	mit	the long i
+-	นึก	nuek	the short ue
+-	หรือ	rue	-ือ; a silent ห
+-	ลุ	lu	the short u
+-	หรู	ru	the long u
+-	เละ	le	เ-ะ
+-	เล็ง	leng	เ-็
+-	เลน	len	เ-
+-	และ	lae	แ-ะ
+-	โละ	lo	โ-ะ
+-	ลม	lom	the unwritten o
+-	โล้	lo	โ-
+-	เลาะ	lo	เ-าะ
+-	ล้อม	lom	-อ
+-	เลอะ	loe	เ-อะ
+-	เหลิง	loeng	เ-ิ
+-	เธอ	thoe	เ-อ
+-	เผียะ	phia	เ-ียะ
+-	เลียน	lian	เ-ีย
+-	เลือก	lueak	เ-ือ
+-	ผัวะ	phua	-ัวะ
+-	มัว	mua	-ัว
+-	รวม	ruam	ว between two consonants
+-	ใย	yai	ใ-
+-	ไล่	lai	ไ-
+-	วัย	wai	-ัย
+-	สาย	sai	-าย
+-	เมา	mao	เ-า
+-	น้าว	nao	-าว
+-	ลุย	lui	-ุย
+-	โรย	roi	โ-ย
+-	ลอย	loi	-อย
+-	เลย	loei	เ-ย
+-	เลื้อย	lueai	เ-ือย
+-	มวย	muai	-วย
+-	ลิ่ว	lio	-ิว
+-	เร็ว	reo	เ-็ว
+-	เลว	leo	เ-ว
+-	แผล็ว	phlaeo	แ-็ว
+-	แมว	maeo	แ-ว
+-	เลี้ยว	liao	เ-ียว
+-	ฤษี	ruesi	ฤ at the start of a word
+-	ฤๅษี	ruesi	ฤๅ
+-	ฤทธิ์	rit	ฤ pronounced ri
+-	ฤกษ์	roek	ฤ pronounced roe
+-	ฦๅสาย	luesai	ฦๅ
+#
+# The other examples of the standard.
+-	พระ	phra	two consonants said together
+-	แก้ว	kaeo	the first example of the standard
+-	สง่า	sa-nga	rule 3.1: a hyphen between a vowel and ng
+-	บังอร	bang-on	rule 3.2: a hyphen between ng and a vowel
+-	สะอาด	sa-at	rule 3.3: a hyphen before a vowel
+-	สำอาง	sam-ang	rule 3.3
+-	ลูกเสือ	luksuea	rule 4: a compound word
+-	จานผี	chanphi	rule 4
+-	รถไฟ	rotfai	rule 4
+-	โชคชัย	chokchai	rule 4: a given name
+-	จิตงาม	chitngam	rule 4: a family name
+-	ไพเราะเสียงซอ	phairosiangso	rule 4
+-	ปรีดา	prida	rule 5: a given name
+-	อยู่เย็น	yuyen	rule 5: a silent อ before ย
+-	อุ้มบุญ	umbun	rule 5
+-	ทองมี	thongmi	rule 5
+-	รวมเสริมกิจ	ruamsoemkit	rule 5: ร is silent after ส
+-	กำแพงเพชร	kamphaengphet	rule 5: ร is silent after a final ช
+-	คนจริง	khonching	the family name of rule 2.5.1: ร is silent in จริง
+-	สมหมาย	sommai	rule 5.2
+-	ความสำเร็จ	khwamsamret	rule 5.2
+-	ปรารถนา	pratthana	rule 5.2, and the note on silent letters: ร is silent
+-	พุทธภาษิต	phutthaphasit	rule 5.2: a doubled consonant of Pali
+-	สามารถ	samat	the note on silent letters: ร is silent
+-	พรหม	phrom	the note on silent letters: ห is silent
+-	ธาตุ	that	the note on silent letters: the sign is silent
+-	รัตนา	rattana	the note on silent letters: ต ends one syllable and starts the next
+-	สอยดาว	soidao	rule 6
+-	ป่าสัก	pasak	rule 6
+-	ท่าพระ	thaphra	rule 6
+-	สีชัง	sichang	rule 6
+-	เทคโนโลยี	theknoloyi	rule 7.2
+-	การเกษตร	kankaset	rule 7.2: กษ is ka-s, and ร is silent after a final ต
+-	แม่โจ้	maecho	rule 7.2
+-	บ่อยๆ	boi boi	rule 8.1: the repetition mark
+-	บ่อย ๆ	boi boi	rule 8.1, with a space before the mark
+-	อื่นๆ	uen-uen	rule 8.5 writes the repeated word with a hyphen
+-	ฯลฯ	la	rule 8.5: the sign for "and so on"
+-	ไฟไหม้	faimai	rule 8.1
+-	ทูลเกล้า	thunklao	rule 8.2
+-	โปรดเกล้า	protklao	rule 8.2
+-	กระหม่อม	kramom	rule 8.2
+-	สถานมงคล	sathanmongkhon	rule 8.3
+-	ตลาด	talat	rule 8.5
+-	เนื้อสัตว์	nueasat	rule 8.5
+-	น้ำตาล	namtan	rule 8.5
+-	น้ำปลา	nampla	rule 8.5
+-	พยัญชนะ	phayanchana	rule 8.6
+-	จังหวัด	changwat	rule 9.1
+-	อำเภอ	amphoe	rule 9.1
+-	ชั่วโมง	chuamong	rule 9.1
+-	นาฬิกา	nalika	rule 9.1
+-	โรงเรียน	rongrian	rule 9.1
+-	กรมตำรวจ	kromtamruat	rule 9.2
+-	ผู้อำนวยการ	phu-amnuaikan	rule 9.2
+-	สำนักงาน	samnakngan	rule 9.2
+-	คณะกรรมการ	khanakammakan	rule 9.2: รรม before a syllable is mma
+-	ประถมศึกษา	prathomsueksa	rule 9.2
+-	แห่งชาติ	haengchat	rule 9.2
+-	สตางค์	satang	rule 10
+-	สถาบัน	sathaban	rule 4
+-	ศึกษา	sueksa	rule 4
+-	คนพิการ	khonphikan	rule 2.5.2
+-	ประเทศไทย	prathetthai	rule 2.5.2
+-	กรมสรรพากร	kromsanphakon	rule 2.5.2
+-	วัดดวงแข	watduangkhae	rule 2.5.2
+-	วังสุโขทัย	wangsukhothai	rule 2.5.2
+-	เจ้าพระยาจักรี	chaophrayachakkri	rule 2.5.1: ก ends one syllable and starts the next
+-	ดำรงราชานุภาพ	damrongrachanuphap	rule 2.5.1
+-	เปรม	prem	rule 2.6
+-	มหาราช	maharat	rule 2.2
+-	ประชาชน	prachachon	rule 2.2
+-	อภิมหาอำนาจ	aphimaha-amnat	rule 2.2
+-	วิทยุ	witthayu	rule 2.4.1: ท ends one syllable and starts the next
+-	ถนน	thanon	rule 2.4.1
+-	องค์กร	ongkon	rule 2.4.1
+-	บริษัท	borisat	rule 2.4.1: บ alone is bo
+-	มหาสมุทร	mahasamut	rule 2.4.2: ร is silent after a final ท
+-	ลำคลอง	lamkhlong	rule 2.4.2
+-	ห้วย	huai	rule 2.4.2
+-	ทะเล	thale	rule 2.4.2
+-	แขวง	khwaeng	rule 2.4.2
+-	ตำบล	tambon	rule 2.4.2
+-	หมู่บ้าน	muban	rule 2.4.2
+-	ก็	ko	rule 2.1
+-	เครื่อง	khrueang	rule 2.1
+#
+# Names of people.
+-	สมศักดิ์	somsak	a silenced consonant with its vowel sign
+-	สมพร	somphon	four consonants with no vowel sign, read two by two
+-	สุชาติ	suchat	the silent sign of ชาติ
+-	สุรชัย	surachai	ร after u starts a syllable
+-	วีรพล	wiraphon	ร after i starts a syllable
+-	สุนทร	sunthon	น ends the syllable before ท
+-	วิไล	wilai	a vowel written in front, inside a word
+-	วิโรจน์	wirot	a final consonant before a silenced one
+-	อภิชาติ	aphichat	อ carries the vowel
+-	อุดม	udom	two consonants after a vowel are a syllable
+-	ประเสริฐ	prasoet	ร is silent after ส
+-	ประสิทธิ์	prasit	the mark silences the consonant and its sign
+-	ธนากร	thanakon	ร at the end
+-	ณรงค์	narong	three consonants: a, and a syllable with o
+-	นิพนธ์	niphon	the same after a vowel
+-	นงลักษณ์	nonglak	two silent consonants
+-	ยิ่งลักษณ์	yinglak	a tone mark
+-	พรทิพย์	phonthip	พร is phon
+-	พงษ์ศักดิ์	phongsak	two silenced consonants
+-	ไพโรจน์	phairot	two vowels written in front
+-	มานพ	manop	น starts the last syllable
+-	วัฒนา	watthana	ฒ ends one syllable and starts the next
+-	นิตยา	nittaya	the same for ต
+-	วิทยา	witthaya	the same for ท
+-	ศิริพร	siriphon	a sign on every consonant but the last two
+-	ศรีสุดา	sisuda	ศรี is si
+-	เกรียงไกร	kriangkrai	two consonants said together, twice
+-	เฉลิมชัย	chaloemchai	ฉ is read alone, and the vowel belongs to ล
+-	เจริญ	charoen	the same for จ
+-	เกษม	kasem	กษ under a vowel written in front
+-	กมล	kamon	three consonants at the end of a word
+-	กนกวรรณ	kanokwan	ก ends the syllable of น
+-	กนกพร	kanokphon	the same in a row of five
+-	กิตติ	kitti	a doubled consonant
+-	จันทร์เพ็ญ	chanphen	a silenced pair inside a name
+-	จารุวรรณ	charuwan	รร after ว
+-	ชาญชัย	chanchai	ญ at the end
+-	ดวงใจ	duangchai	ว as ua
+-	เพ็ญศรี	phensi	the shortening mark
+-	ไพบูลย์	phaibun	ล at the end, before a silenced consonant
+-	ลัดดา	latda	ด at the end and at the start
+-	วรรณา	wanna	รร before a consonant with a vowel
+-	อารีย์	ari	a silenced consonant after a vowel
+-	อัมพร	amphon	ม ends the syllable
+-	จันทร์โอชา	chan-ocha	a hyphen before a vowel
+-	เวชชาชีวะ	wetchachiwa	a doubled consonant after เ
+-	ชวน	chuan	ว as ua
+-	หลีกภัย	likphai	a silent ห
+-	บรรหาร	banhan	รร, and ร at the end
+-	อานันท์	anan	a silenced consonant after a final
+-	ชาติชาย	chatchai	the silent sign of ชาติ inside a name
+-	ชุณหะวัณ	chunhawan	ณ at the end
+-	สุจินดา	suchinda	a final consonant before one with a vowel
+-	คราประยูร	khraprayun	ร at the end
+-	เกรียงศักดิ์	kriangsak	a final ng
+-	ธานินทร์	thanin	the mark silences ทร
+-	สัญญา	sanya	a doubled ญ
+-	ถนอม	thanom	ถ is read alone
+-	สฤษดิ์	sarit	ฤ after ส is ri
+-	ธนะรัชต์	thanarat	two silenced letters
+-	พิบูลสงคราม	phibunsongkhram	ล at the end inside a name
+-	ปรีดี	pridi	two consonants said together
+-	พนมยงค์	phanomyong	พ is read alone
+-	เศรษฐา	settha	ร is silent after ศ
+-	ทวีสิน	thawisin	ท is read alone
+-	แพทองธาร	phaethongthan	ร at the end
+-	อนุทิน	anuthin	อ carries the vowel
+-	ชาญวีรกูล	chanwirakun	ร after i starts a syllable
+-	พิธา	phitha	a sign on the first consonant
+-	สุดารัตน์	sudarat	a silenced consonant
+-	อภิสิทธิ์	aphisit	a silenced consonant with its sign
+-	สุเทพ	suthep	a vowel written in front, inside a name
+-	เทือกสุบรรณ	thueaksuban	รร before the last consonant
+-	วรวุฒิ	worawut	วร at the start of a name is wora; the silent sign of วุฒิ
+-	วุฒิชัย	wutthichai	ฒ ends one syllable and starts the next
+-	ณัฐวุฒิ	natthawut	the same for ฐ
+-	อรทัย	orathai	อร at the start of a name is ora
+-	นฤมล	naruemon	ฤ after น is rue
+-	กฤษณะ	kritsana	ษ ends one syllable and starts the next
+-	เจษฎา	chetsada	the same before ฎ
+-	วิษณุ	witsanu	the same
+-	ทิพวรรณ	thipphawan	the same for พ
+-	ภัทรา	phatthra	the ending ทรา is thra
+-	จันทรา	chanthra	the same after a final consonant
+-	สุมิตรา	sumittra	ต ends one syllable and starts the next
+-	ยุทธนา	yutthana	a doubled consonant of Pali
+-	สิทธิชัย	sitthichai	the same, with a vowel sign
+-	อนงค์	anong	อ is read alone
+-	อดิศร	adison	ร at the end
+-	อมรรัตน์	amonrat	ร ends a syllable before ร
+-	อัญชลี	anchali	a nasal before its stop ends the syllable
+-	เอนก	anek	อ is read alone under a vowel written in front
+-	โสภณ	sophon	ภ starts the last syllable
+-	ไสว	sawai	ส is read alone under ไ
+-	ทรงศักดิ์	songsak	ทร is s
+-	ศรีสวัสดิ์	sisawat	ส is read alone after a long vowel
+-	เกียรติศักดิ์	kiattisak	ร is silent in เกียรติ
+-	สมเกียรติ	somkiat	the same at the end of a name
+-	ชาตรี	chatri	ตร starts the syllable after a long vowel
+-	มนตรี	montri	น ends the syllable before ตร
+-	ศักดิ์สิทธิ์	saksit	two silenced syllable ends
+-	สมฤทธิ์	somrit	ฤทธิ์ after a final consonant
+#
+# Names of places.
+-	เชียงใหม่	chiangmai	a province
+-	ภูเก็ต	phuket	a province
+-	อยุธยา	ayutthaya	ธ ends one syllable and starts the next
+-	พัทยา	phatthaya	the same for ท
+-	สุโขทัย	sukhothai	a province
+-	นครราชสีมา	nakhonratchasima	ราช before a syllable is ratcha
+-	ราชบุรี	ratchaburi	the same
+-	อุบลราชธานี	ubonratchathani	the same
+-	นครปฐม	nakhonpathom	six consonants with no vowel sign
+-	สกลนคร	sakonnakhon	นคร starts a syllable
+-	นครศรีธรรมราช	nakhonsithammarat	รรม before a syllable is mma
+-	กรุงเทพมหานคร	krungthepmahanakhon	มหา starts a syllable
+-	พิษณุโลก	phitsanulok	ษ ends one syllable and starts the next
+-	พัทลุง	phatthalung	the same for ท
+-	ชุมพร	chumphon	a nasal before its stop ends the syllable
+-	ฉะเชิงเทรา	chachoengsao	ทร under a vowel written in front is s
+-	สมุทรปราการ	samutprakan	ร is silent after a final ท
+-	ประจวบคีรีขันธ์	prachuapkhirikhan	ว as ua
+-	แม่ฮ่องสอน	maehongson	อ as the vowel o
+-	หนองบัวลำภู	nongbualamphu	-ัว
+-	ร้อยเอ็ด	roi-et	a hyphen before a vowel
+-	ศรีสะเกษ	sisaket	ษ at the end
+-	พระนครศรีอยุธยา	phranakhonsi-ayutthaya	a hyphen before a vowel
+-	บางปะอิน	bangpa-in	a hyphen before a vowel
+-	พังงา	phangnga	no hyphen between two ng
+-	สีลม	silom	a street of Bangkok
+-	สุขุมวิท	sukhumwit	a street of Bangkok
+-	ลาดพร้าว	latphrao	a district of Bangkok
+-	ดอนเมือง	donmueang	a district of Bangkok
+-	เกาะสมุย	kosamui	ส is read alone
+#
+# The edges of the rules.
+-	สวัสดี	sawatdi	ส before ด does not start a syllable as well
+-	สวน	suan	ว as ua
+-	นวพล	nawaphon	ว starts a syllable before พ
+-	ควร	khuan	ua before ร
+-	บวร	bowon	the standard writes this word bowon
+-	ถาวร	thawon	ว starts the last syllable
+-	เทวดา	thewada	ว starts a syllable after เ
+-	เวลา	wela	เ belongs to the first consonant only
+-	เสรี	seri	the same, by the sign on the second consonant
+-	เสมอ	samoe	ส is read alone
+-	เฉพาะ	chapho	ฉ is read alone
+-	เขมร	khamen	ข is read alone
+-	เพลง	phleng	two consonants said together under a vowel written in front
+-	เขลา	khlao	the same with เ-า
+-	ใคร	khrai	the same with ใ
+-	หมด	mot	a silent ห, and the unwritten o
+-	หลวง	luang	a silent ห, and ว as ua
+-	อย่า	ya	a silent อ
+-	อยาก	yak	a silent อ without a tone mark
+-	ศาสตร์	sat	ส ends the syllable, and ตร is silent
+-	มิตร	mit	ร is silent after a final ต
+-	จักร	chak	ร is silent after a final ก
+-	สาคร	sakhon	ร ends the last syllable after a long vowel
+-	กษัตริย์	kasat	three silent letters
+-	ภูมิ	phum	a silent sign
+-	เหตุ	het	a silent sign
+-	ทหาร	thahan	ท is read alone
+-	พม่า	phama	พ is read alone
+-	สงบ	sa-ngop	a hyphen between a vowel and ng
+-	ฟิล์ม	fim	a final after a silenced consonant
+-	เบอร์	boe	a silenced consonant after เ-อ
+-	เสาร์	sao	a silenced consonant after เ-า
+-	ศุกร์	suk	a silenced consonant after a final
+-	น้ำ	nam	-ำ under a tone mark
+-	นํ้า	nam	-ำ typed as two characters
+-	เเสง	saeng	แ typed as two เ
+-	ต่างๆ	tang tang	the repetition mark
+-	ก	k	a consonant on its own is left to the tables
+-	ก.	k.	a short form
+-	ณ	na	ณ on its own is a word
+-	ณ อยุธยา	na ayutthaya	a family name with the word ณ
+-	สมชาย123	somchai123	digits follow a name
+#
+# Word parts that are read as words: the list of `part`, and the three words
+# that start a syllable wherever they stand. A line with a part that is not
+# read as a word shows where the list stops.
+-	กาญจนบุรี	kanchanaburi	กาญจน, "gold", before a syllable is kanchana
+-	กาญจนดิษฐ์	kanchanadit	the same
+-	กาญจนา	kanchana	a vowel on the last letter of a part: the rules read it
+-	พังกาญจน์	phangkan	a silenced last letter: the part ends the word
+-	กาฬสินธุ์	kalasin	กาฬ, "black", before a syllable is kala
+-	กาฬโรค	kalarok	the same
+-	บึงกาฬ	buengkan	กาฬ at the end of a word is kan
+-	กันทรลักษ์	kantharalak	กันทร, "cave", before a syllable is kanthara
+-	กันทรารมย์	kanthararom	the same, with a vowel on the ร
+-	กันทรวิชัย	kantharawichai	the same
+-	กัลยาณี	kanlayani	กัล before ย is kanla
+-	กัลปพฤกษ์	kanlapaphruek	กัล before ป is kanla
+-	กัลป์	kan	the ป is silent: kan
+-	กุลบุตร	kunlabut	กุล, "family", at the start of a word is kunla
+-	กุลธิดา	kunlathida	the same
+-	สกุล	sakun	กุล at the end of a word is kun
+-	พิกุลทอง	phikunthong	กุล inside a word is left to the rules
+-	กรรมกร	kammakon	กรรม before a syllable is kamma
+-	กมลา	kamala	the ก of กมล, "lotus", is read alone
+-	กมลาไสย	kamalasai	the same
+-	กมลวรรณ	kamonwan	the same: kamon before a syllable
+-	กมเลศ	kamalet	the same, with a vowel in front
+-	คชสาร	khotchasan	คช, "elephant", before a syllable is khotcha
+-	คชสิทธิ์	khotchasit	the same
+-	จระเข้	chorakhe	จระเข้, "crocodile", is chorakhe
+-	จรเข้บัว	chorakhebua	the same word in its old spelling
+-	หนองจรเข้	nongchorakhe	the same
+-	จุลจักรพงษ์	chunlachakkraphong	จุล, "small", before a syllable is chunla; a name that the standard cites
+-	จุลสาร	chunlasan	the same
+-	จุลภาค	chunlaphak	the same
+-	จักรพรรดิ	chakkraphat	จักร, "wheel", before พ ภ ย ร ว is chakkra
+-	จักรยาน	chakkrayan	the same
+-	จักรวาล	chakkrawan	the same
+-	จักรพงษ์	chakkraphong	the same
+-	จักรสีห์	chaksi	จักร before another letter is chak
+-	จักรี	chakkri	a vowel on the ร: the rules read it
+-	ชัยภูมิ	chaiyaphum	ชัย, "victory", before ภูมิ is chaiya
+-	เมืองชัยภูมิ	mueangchaiyaphum	the same
+-	ไชยภูมิ	chaiyaphum	the same word in its old spelling
+-	ชัยนาท	chainat	ชัย before another word is chai
+-	ชัยวัฒน์	chaiwat	the same
+-	สมชัย	somchai	ชัย at the end of a name
+-	ชินวัตร	chinnawat	ชิน, "victor", at the start of a word is chinna
+-	ชินราช	chinnarat	the same
+-	ชินโต	chinto	not before a vowel written in front
+-	ณัฐพล	natthaphon	ณัฐ before a syllable is nattha
+-	ณัฐธิดา	natthathida	the same
+-	ณัฐกานต์	natthakan	the same
+-	ณัฐชา	natcha	not before ช: the two are one doubled consonant
+-	ณัฐ	nat	ณัฐ on its own is nat
+-	ณิชกานต์	nitchakan	ณิช before a syllable is nitcha
+-	พานิชกุล	phanitchakun	นิช before a syllable is nitcha
+-	นิชคุณ	nitchakhun	the same
+-	ศรีพานิช	siphanit	นิช at the end of a name is nit
+-	ทศพล	thotsaphon	ทศ, "ten", before a syllable is thotsa
+-	ทศกัณฐ์	thotsakan	the same
+-	ธนพล	thanaphon	ธน, "wealth", before a syllable is thana
+-	ธนกร	thanakon	the same
+-	ธนบัตร	thanabat	the same
+-	ธนวัฒน์	thanawat	the same
+-	ธนบุรี	thonburi	the one exception: Thon Buri
+-	ธนา	thana	a vowel on the last letter: the rules read it
+-	ธัญบุรี	thanyaburi	ธัญ, "grain", before a syllable is thanya
+-	ธัญพืช	thanyaphuet	the same
+-	ธัญลักษณ์	thanyalak	the same
+-	ธัญชนก	thanchanok	not before ช: the two are one doubled consonant
+-	ธัญญา	thanya	nor before a second ญ
+-	ธรรมศาสตร์	thammasat	ธรรม before a syllable is thamma
+-	ธรรมชาติ	thammachat	the same
+-	ธรรมเนียม	thamniam	the one exception among common words
+-	นพดล	nopphadon	นพ, "nine", before a syllable is noppha
+-	นพรัตน์	noppharat	the same
+-	นพคุณ	nopphakhun	the same
+-	นพเก้า	nopphakao	the same, before a vowel written in front
+-	นภดล	nopphadon	นภ, "sky", before a syllable is noppha
+-	นภา	napha	a vowel on the last letter: the rules read it
+-	พุทรา	phutsa	พุทรา, the jujube tree, is phutsa
+-	บางพุทรา	bangphutsa	the same
+-	พัชรพล	phatcharaphon	พัชร before a syllable is phatchara
+-	วัชรพล	watcharaphon	วัชร, "diamond", before a syllable is watchara
+-	วัชระ	watchara	a vowel after the ร: the rules read it
+-	ราชการ	ratchakan	ราช, "royal", before a syllable is ratcha
+-	ราชวงศ์	ratchawong	the same
+-	ราชินี	rachini	a vowel on the last letter: the rules read it
+-	รัชกาล	ratchakan	รัช, "reign", before a syllable is ratcha
+-	รัชดาภิเษก	ratchadaphisek	the same
+-	รัชทายาท	ratchathayat	the same
+-	รัชนี	ratchani	the same
+-	ขาณุวรลักษบุรี	khanuworalaksaburi	วร inside a word, after a vowel sign, is wora
+-	ศรีวรขาน	siworakhan	the same, in a family name
+-	ศุภชัย	supphachai	ศุภ, "good", before a syllable is suppha
+-	ศุภลักษณ์	supphalak	the same
+-	ศุภกร	supphakon	the same
+-	ศิลปากร	sinlapakon	ศิล before ป is sinla
+-	ศิลปะ	sinlapa	the same
+-	ศิลปิน	sinlapin	the same
+-	ศิลป์	sin	the ป is silent: sin
+-	ประจักษ์ศิลปาคม	prachaksinlapakhom	the same, inside a name
+-	ศักราช	sakkarat	ศักราช, "era", is sakkarat
+-	พุทธศักราช	phutthasakkarat	the same; rule 9.1 of the standard gives this word
+-	สุวรรณภูมิ	suwannaphum	สุวรรณ, "gold", before a syllable is suwanna
+-	สุวรรณคูหา	suwannakhuha	the same
+-	ทองสุวรรณ	thongsuwan	สุวรรณ at the end of a name is suwan
+-	สุวรรณา	suwanna	a vowel on the last letter: the rules read it
+-	สหรัฐ	saharat	สห, "together", before a syllable is saha
+-	สหกรณ์	sahakon	the same
+-	สหภาพ	sahaphap	the same
+-	มหาสารคาม	mahasarakham	สาร before คาม is sara
+-	พนมสารคาม	phanomsarakham	the same
+-	สระบุรี	saraburi	สระ before บุรี is sara
+-	สระแก้ว	sakaeo	สระ before another word is sa
+-	อรัญประเทศ	aranyaprathet	อรัญ, "forest", before a syllable is aranya
+-	อรัญญิก	aranyik	not before a second ญ
+-	อุตรดิตถ์	uttaradit	อุตร, "north", before a syllable is uttara
+-	องครักษ์	ongkharak	องค, "body", before a syllable is ongkha
+-	องคมนตรี	ongkhamontri	the same
+-	องค์	ong	the ค is silent: ong
+-	เพชรบุรี	phetchaburi	เพชร, "diamond", before บุ is phetcha
+-	เพชรบูรณ์	phetchabun	เพชร before บู is phetcha
+-	เพชรเกษม	phetkasem	เพชร before another word is phet
+-	เอกชัย	ekkachai	เอก, "one", at the start of a word is ekka
+-	เอกราช	ekkarat	the same
+-	เอกสาร	ekkasan	the same
+-	เอกมัย	ekkamai	the same
+-	พลเอก	phon-ek	เอก after another word is ek
+-	เทศบาล	thetsaban	เทศ before บาล is thetsa
+-	เทศกาล	thetsakan	เทศ before กาล is thetsa
+-	คีรีรัฐนิคม	khiriratnikhom	a final is not doubled before นิคม, "settlement"
+-	พนัสนิคม	phanatnikhom	the same
+-	ธีรเดช	thiradet	ร after i is ra, also before a vowel written in front
+-	สุรเชษฐ์	surachet	ร after u is ra, also before a vowel written in front
+-	สุรเดช	suradet	the same
+-	อาณาจักรพม่า	anachakphama	จักร in อาณาจักร, "kingdom", is chak
+# A reading ends after a consonant with all its marks, never between them.
+-	ศักราช์	sakkra	with a silenced last letter the letters are not the word ศักราช, and the rules read them
+-	จรเข้้บัว	chorakhebua	a tone mark typed twice is passed over
+-	กรรฺก	kanka	a dot under the second ร is read with it
+-	เครื่องๆ	khrueang khrueang	the repetition mark after the longest syllable
+-	ศักราชๆ	sakkarat sakkarat	and after a word of the list

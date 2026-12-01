@@ -38,7 +38,7 @@ jobs:
       - run: cargo check --lib --all-features
       - run: cargo check --lib --no-default-features
       - run: cargo check --lib --no-default-features --target thumbv7em-none-eabi
-      - run: cargo test --test snapshot --test anyascii --test context --test greek --test icao --test icao_modes
+      - run: cargo test --test snapshot --test anyascii --test context --test greek --test icao --test icao_modes --test reading --test name --test measured
 
   # The license of the crate and of everything it builds with stays within
   # the list in deny.toml.
@@ -65,8 +65,8 @@ jobs:
             proof: --no-default-features --features text-transliterate/ru
           - lint: --no-default-features --features all-scripts
             proof: --no-default-features --features text-transliterate/all-scripts
-          - lint: --no-default-features --features all-glibc
-            proof: --no-default-features --features text-transliterate/all-glibc
+          - lint: --no-default-features --features all-locales
+            proof: --no-default-features --features text-transliterate/all-locales
     defaults:
       run:
         working-directory: proofs/no-panic

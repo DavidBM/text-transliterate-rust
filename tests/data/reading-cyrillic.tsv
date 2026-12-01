@@ -1,0 +1,39 @@
+# Cyrillic names in the locales whose spelling differs from the neutral one,
+# with the output this crate gives. tests/reading.rs checks every line.
+#
+# Columns: locale, input, output, what the line shows.
+#   locale    `-` is the neutral profile. Any other value is a locale name.
+-	Наталья	Natal'ya	the neutral profile writes the soft sign
+ru	Наталья	Natalya	Russian: the soft sign is not written
+ru	Подъячев	Podyachev	Russian: the hard sign is not written
+ru	Юлия	Yuliya	Russian: the other letters are the neutral ones
+ru	Дмитрий	Dmitriy	Russian
+ru	НАТАЛЬЯ	NATALYA	Russian, in capitals
+ru	Игорь	Igor	Russian: a soft sign at the end
+ru	Объём	Obem	Russian
+bg	Христо	Hristo	Bulgarian: х is h
+bg	Щерев	Shterev	Bulgarian: щ is sht
+bg	Търново	Tarnovo	Bulgarian: ъ is a
+bg	Жельо	Zhelyo	Bulgarian: ь is y
+bg	Мария	Maria	Bulgarian: ия at the end of a word is ia
+bg	София	Sofia	Bulgarian: ия at the end of a word
+bg	МАРИЯ	MARIA	Bulgarian: the same in capitals
+bg	Мария-Луиза	Maria-Luiza	Bulgarian: a hyphen ends a word
+bg	Мариян	Mariyan	Bulgarian: ия inside a word is iya
+bg	Илиян	Iliyan	Bulgarian: ия inside a word
+bg	Ния	Nia	Bulgarian: a short name
+bg	България	Bulgaria	Bulgarian: the name of the country
+bg	БЪЛГАРИЯ	BULGARIA	Bulgarian: the name of the country in capitals
+bg	българия	bulgaria	Bulgarian: the name of the country in small letters
+bg	Българин	Balgarin	Bulgarian: another word that starts the same way
+bg	Щастливецът	Shtastlivetsat	Bulgarian
+bg	Йордан Йовков	Yordan Yovkov	Bulgarian
+bg	Цветан	Tsvetan	Bulgarian
+bg	Хаджи	Hadzhi	Bulgarian
+mk	Ѓорѓи	Gjorgji	Macedonian: ѓ is gj
+mk	Ќосе	Kjose	Macedonian: ќ is kj
+mk	Христов	Hristov	Macedonian: х is h
+mk	Џамбазов	Djambazov	Macedonian: џ is dj
+mk	Љубица	Ljubica	Macedonian: ц is c
+mk	ЃОРЃИ	GJORGJI	Macedonian, in capitals
+mk	Ѕвезда	Dzvezda	Macedonian: the neutral spelling

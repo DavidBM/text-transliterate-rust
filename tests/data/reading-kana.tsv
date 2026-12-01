@@ -1,0 +1,100 @@
+# Japanese kana that are read together, with the output this crate gives.
+# tests/reading.rs checks every line.
+#
+# Columns: locale, input, output, what the line shows.
+#   locale    `-` is the neutral profile. Any other value is a locale name.
+-	きょうこ	kyouko	a small yo after ki
+-	じゅん	jun	a small yu after ji
+-	ちゃ	cha	a small ya after chi
+-	しゃしん	shashin	a small ya after shi
+-	りょうま	ryouma	a small yo after ri
+-	にゅうがく	nyuugaku	a small yu after ni
+-	ひゃく	hyaku	a small ya after hi
+-	ぎゅうにゅう	gyuunyuu	voiced, and twice in a word
+-	びょういん	byouin	a small yo after bi
+-	ぴょん	pyon	a small yo after pi
+-	みゃく	myaku	a small ya after mi
+-	ぢゃ	ja	the second kana for ji
+-	ジョン	jon	katakana
+-	キャンセル	kyanseru	katakana
+-	ヴァイオリン	vaiorin	vu and a small a
+-	ファミリー	famiri	fu and a small a; the long vowel mark is not written
+-	フィリピン	firipin	fu and a small i
+-	フェリー	feri	fu and a small e
+-	フォーク	foku	fu and a small o
+-	ティー	ti	te and a small i
+-	ディズニー	dizuni	de and a small i
+-	トゥール	turu	to and a small u
+-	ドゥ	du	do and a small u
+-	デュエット	dyuetto	de and a small yu
+-	テュ	tyu	te and a small yu
+-	フュージョン	fyujon	fu and a small yu
+-	ヴュ	vyu	vu and a small yu
+-	ウィキ	wiki	u and a small i
+-	ウェブ	webu	u and a small e
+-	ウォッカ	wokka	u and a small o
+-	シェア	shea	shi and a small e
+-	ジェット	jetto	ji and a small e
+-	チェス	chesu	chi and a small e
+-	イェール	yeru	i and a small e
+-	ツァー	tsa	tsu and a small a
+-	ツェッペリン	tsepperin	tsu and a small e
+-	クァルテット	kwarutetto	ku and a small a
+-	グヮ	gwa	gu and a small wa
+-	スィ	si	su and a small i
+-	ふぅ	fuu	a small u after fu lengthens it
+-	あぁ	aa	a small vowel after the same vowel
+-	いゃ	iya	a small ya after a vowel is read on its own
+-	ゃ	ya	a small ya on its own
+-	がっこう	gakkou	the doubling mark before k
+-	まっちゃ	matcha	the doubling mark before ch
+-	マッチ	matchi	the doubling mark before ch, in katakana
+-	ざっし	zasshi	the doubling mark before sh
+-	みっつ	mittsu	the doubling mark before ts
+-	バッジ	bajji	the doubling mark before j
+-	いっぱい	ippai	the doubling mark before p
+-	きって	kitte	the doubling mark before t
+-	バッグ	baggu	the doubling mark before a voiced consonant
+-	あっ	a	the doubling mark at the end of a word
+-	あっあ	aa	the doubling mark before a vowel
+-	か゛っこう	gakkou	the doubling mark reads the voicing mark of the kana after it
+-	が	ga	a combining voicing mark
+-	ぱ	pa	a combining mark with a circle
+-	か゛	ga	a spacing voicing mark
+-	は゜	pa	a spacing mark with a circle
+-	う゛	vu	a voicing mark on u
+-	ヷ	va	a katakana of its own for va
+-	ワ゛	va	a voicing mark on wa
+-	あ゙	a	a voicing mark on a kana that has no voiced form is not written
+-	ﾔﾏﾀﾞ	yamada	half-width katakana with a voicing mark
+-	ﾊﾟ	pa	half-width katakana with a circle
+-	ｼﾞｮﾝ	jon	half-width, voiced, and a small yo
+-	ｶﾞｯｺｳ	gakkou	half-width, with a doubling mark
+-	ﾄﾞｩ	du	half-width, voiced, and a small u
+-	いすゞ	isuzu	a voiced iteration mark
+-	こゝろ	kokoro	an iteration mark
+-	みすゞ	misuzu	a voiced iteration mark
+-	ほゞ	hobo	a voiced iteration mark after ho
+-	がゝ	gaka	an iteration mark repeats the kana without its voicing
+-	ハヽ	haha	an iteration mark in katakana
+-	バナヽ	banana	an iteration mark in katakana
+-	カ゛ヾ	gaga	a voiced iteration mark after a kana with a spacing voicing mark
+-	ゝ		an iteration mark with nothing in front of it
+-	aゝ	a	an iteration mark after a letter that is no kana
+-	ジョン・スミス	jon sumisu	the dot between two words
+-	ｼﾞｮﾝ･ｽﾐｽ	jon sumisu	the half-width dot
+-	さとう	satou	a long o as the kana write it
+-	おおの	oono	a long o as the kana write it
+-	ゆうこ	yuuko	a long u as the kana write it
+-	いのうえ	inoue	vowels that meet and are no long vowel
+-	ラーメン	ramen	the long vowel mark is not written
+-	なんば	nanba	n before b stays n
+-	しんいち	shinichi	n before a vowel
+-	こんにちは	konnichiha	a particle is spelled as it is written
+-	を	o	the particle o
+-	佐々木	ZuoZuoMu	the mark that repeats a Han character
+-	々		the mark with no Han character in front of it
+ja	きょうこ	kyouko	kana are read the same way with the Japanese locale
+ja	山田	??	a kanji has no reading that a rule can tell
+ja	佐々木	???	and neither has the mark that repeats one
+ja	山田きょうこ	??kyouko	kanji and kana in one name

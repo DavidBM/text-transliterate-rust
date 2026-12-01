@@ -5,7 +5,7 @@
 //! to account with the `any_ascii` crate itself: a character that differs
 //! without being listed fails, and so does a listed one that does not differ.
 
-#![cfg(all(feature = "all-scripts", feature = "all-glibc"))]
+#![cfg(all(feature = "all-scripts", feature = "all-locales"))]
 
 use std::collections::BTreeMap;
 use text_transliterate::{transliterate, try_transliterate, Transliterator};

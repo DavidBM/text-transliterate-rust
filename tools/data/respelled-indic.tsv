@@ -1,0 +1,370 @@
+# Spellings of single characters that differ from AnyAscii's table, in the nine scripts of
+# India that src/indic.rs reads.
+# Columns: character, spelling, reason (a short key; REPORT.md explains each key).
+#   inherent a   a consonant on its own is spoken with the vowel a: AnyAscii's letters, and a
+#   hunterian    the letters of the Hunterian system, and a for a consonant: ch chh sh ng ny, ri, gh
+#   nasal sign   anusvara and chandrabindu are n (ng for the Bengali anusvara)
+#   f            the letter is f in names: Faridabad, Fatehpur
+#   bengali, odia, tamil, telugu, malayalam
+#                the spelling of that region: see the table of each script in REPORT.md
+ँ	n	nasal sign
+ं	n	nasal sign
+ऋ	ri	hunterian
+क	ka	inherent a
+ख	kha	inherent a
+ग	ga	inherent a
+घ	gha	inherent a
+ङ	nga	hunterian
+च	cha	hunterian
+छ	chha	hunterian
+ज	ja	inherent a
+झ	jha	inherent a
+ञ	nya	hunterian
+ट	ta	inherent a
+ठ	tha	inherent a
+ड	da	inherent a
+ढ	dha	inherent a
+ण	na	inherent a
+त	ta	inherent a
+थ	tha	inherent a
+द	da	inherent a
+ध	dha	inherent a
+न	na	inherent a
+ऩ	na	inherent a
+प	pa	inherent a
+फ	fa	f
+ब	ba	inherent a
+भ	bha	inherent a
+म	ma	inherent a
+य	ya	inherent a
+र	ra	inherent a
+ऱ	ra	inherent a
+ल	la	inherent a
+ळ	la	inherent a
+ऴ	la	inherent a
+व	va	inherent a
+श	sha	hunterian
+ष	sha	hunterian
+स	sa	inherent a
+ह	ha	inherent a
+क़	qa	inherent a
+ख़	kha	inherent a
+ग़	gha	hunterian
+ज़	za	inherent a
+ड़	ra	inherent a
+ढ़	rha	inherent a
+फ़	fa	inherent a
+य़	ya	inherent a
+ॠ	ri	hunterian
+ॸ	da	inherent a
+ॹ	zha	inherent a
+ॺ	ya	inherent a
+ॻ	ga	inherent a
+ॼ	ja	inherent a
+ॾ	da	inherent a
+ॿ	ba	inherent a
+ঁ	n	nasal sign
+ং	ng	nasal sign
+ঋ	ri	hunterian
+ক	ka	inherent a
+খ	kha	inherent a
+গ	ga	inherent a
+ঘ	gha	inherent a
+ঙ	nga	hunterian
+চ	cha	hunterian
+ছ	chha	hunterian
+জ	ja	inherent a
+ঝ	jha	inherent a
+ঞ	nya	hunterian
+ট	ta	inherent a
+ঠ	tha	inherent a
+ড	da	inherent a
+ঢ	dha	inherent a
+ণ	na	inherent a
+ত	ta	inherent a
+থ	tha	inherent a
+দ	da	inherent a
+ধ	dha	inherent a
+ন	na	inherent a
+প	pa	inherent a
+ফ	fa	f
+ব	ba	inherent a
+ভ	bha	inherent a
+ম	ma	inherent a
+য	ja	bengali
+র	ra	inherent a
+ল	la	inherent a
+শ	sha	hunterian
+ষ	sha	hunterian
+স	sa	inherent a
+হ	ha	inherent a
+ড়	ra	inherent a
+ঢ়	rha	inherent a
+য়	ya	inherent a
+ৠ	ri	hunterian
+ৰ	ra	inherent a
+ৱ	wa	bengali
+ਁ	n	nasal sign
+ਂ	n	nasal sign
+ਕ	ka	inherent a
+ਖ	kha	inherent a
+ਗ	ga	inherent a
+ਘ	gha	inherent a
+ਙ	nga	hunterian
+ਚ	cha	hunterian
+ਛ	chha	hunterian
+ਜ	ja	inherent a
+ਝ	jha	inherent a
+ਞ	nya	hunterian
+ਟ	ta	inherent a
+ਠ	tha	inherent a
+ਡ	da	inherent a
+ਢ	dha	inherent a
+ਣ	na	inherent a
+ਤ	ta	inherent a
+ਥ	tha	inherent a
+ਦ	da	inherent a
+ਧ	dha	inherent a
+ਨ	na	inherent a
+ਪ	pa	inherent a
+ਫ	fa	f
+ਬ	ba	inherent a
+ਭ	bha	inherent a
+ਮ	ma	inherent a
+ਯ	ya	inherent a
+ਰ	ra	inherent a
+ਲ	la	inherent a
+ਲ਼	la	inherent a
+ਵ	va	inherent a
+ਸ਼	sha	hunterian
+ਸ	sa	inherent a
+ਹ	ha	inherent a
+ਖ਼	kha	inherent a
+ਗ਼	gha	hunterian
+ਜ਼	za	inherent a
+ੜ	ra	inherent a
+ਫ਼	fa	f
+ੰ	n	nasal sign
+ઁ	n	nasal sign
+ં	n	nasal sign
+ઋ	ri	hunterian
+ક	ka	inherent a
+ખ	kha	inherent a
+ગ	ga	inherent a
+ઘ	gha	inherent a
+ઙ	nga	hunterian
+ચ	cha	hunterian
+છ	chha	hunterian
+જ	ja	inherent a
+ઝ	jha	inherent a
+ઞ	nya	hunterian
+ટ	ta	inherent a
+ઠ	tha	inherent a
+ડ	da	inherent a
+ઢ	dha	inherent a
+ણ	na	inherent a
+ત	ta	inherent a
+થ	tha	inherent a
+દ	da	inherent a
+ધ	dha	inherent a
+ન	na	inherent a
+પ	pa	inherent a
+ફ	fa	f
+બ	ba	inherent a
+ભ	bha	inherent a
+મ	ma	inherent a
+ય	ya	inherent a
+ર	ra	inherent a
+લ	la	inherent a
+ળ	la	inherent a
+વ	va	inherent a
+શ	sha	hunterian
+ષ	sha	hunterian
+સ	sa	inherent a
+હ	ha	inherent a
+ૠ	ri	hunterian
+ૹ	zha	inherent a
+ଁ	n	nasal sign
+ଂ	n	nasal sign
+ଋ	ri	hunterian
+କ	ka	inherent a
+ଖ	kha	inherent a
+ଗ	ga	inherent a
+ଘ	gha	inherent a
+ଙ	nga	hunterian
+ଚ	cha	hunterian
+ଛ	chha	hunterian
+ଜ	ja	inherent a
+ଝ	jha	inherent a
+ଞ	nya	hunterian
+ଟ	ta	inherent a
+ଠ	tha	inherent a
+ଡ	da	inherent a
+ଢ	dha	inherent a
+ଣ	na	inherent a
+ତ	ta	inherent a
+ଥ	tha	inherent a
+ଦ	da	inherent a
+ଧ	dha	inherent a
+ନ	na	inherent a
+ପ	pa	inherent a
+ଫ	pha	inherent a
+ବ	ba	inherent a
+ଭ	bha	inherent a
+ମ	ma	inherent a
+ଯ	ja	odia
+ର	ra	inherent a
+ଲ	la	inherent a
+ଳ	la	inherent a
+ଵ	va	inherent a
+ଶ	sha	hunterian
+ଷ	sha	hunterian
+ସ	sa	inherent a
+ହ	ha	inherent a
+ଡ଼	da	odia
+ଢ଼	dha	odia
+ୟ	ya	inherent a
+ୠ	ri	hunterian
+ୱ	wa	inherent a
+க	ka	inherent a
+ங	nga	hunterian
+ச	sa	tamil
+ஜ	ja	inherent a
+ஞ	gna	tamil
+ட	ta	inherent a
+ண	na	inherent a
+த	ta	inherent a
+ந	na	inherent a
+ன	na	inherent a
+ப	pa	inherent a
+ம	ma	inherent a
+ய	ya	inherent a
+ர	ra	inherent a
+ற	ra	inherent a
+ல	la	inherent a
+ள	la	inherent a
+ழ	la	inherent a
+வ	va	inherent a
+ஶ	sa	inherent a
+ஷ	sha	hunterian
+ஸ	sa	inherent a
+ஹ	ha	inherent a
+ఋ	ri	hunterian
+క	ka	inherent a
+ఖ	kha	inherent a
+గ	ga	inherent a
+ఘ	gha	inherent a
+ఙ	nga	hunterian
+చ	cha	hunterian
+ఛ	chha	hunterian
+జ	ja	inherent a
+ఝ	jha	inherent a
+ఞ	nya	hunterian
+ట	ta	inherent a
+ఠ	tha	inherent a
+డ	da	inherent a
+ఢ	dha	inherent a
+ణ	na	inherent a
+త	ta	inherent a
+థ	tha	inherent a
+ద	da	inherent a
+ధ	dha	inherent a
+న	na	inherent a
+ప	pa	inherent a
+ఫ	pha	inherent a
+బ	ba	inherent a
+భ	bha	inherent a
+మ	ma	inherent a
+య	ya	inherent a
+ర	ra	inherent a
+ఱ	ra	inherent a
+ల	la	inherent a
+ళ	la	inherent a
+ఴ	la	inherent a
+వ	va	inherent a
+శ	sa	inherent a
+ష	sha	hunterian
+స	sa	inherent a
+హ	ha	inherent a
+ౘ	tsa	telugu
+ౙ	za	inherent a
+ౚ	ra	inherent a
+ౠ	ri	hunterian
+ಋ	ri	hunterian
+ಕ	ka	inherent a
+ಖ	kha	inherent a
+ಗ	ga	inherent a
+ಘ	gha	inherent a
+ಙ	nga	hunterian
+ಚ	cha	hunterian
+ಛ	chha	hunterian
+ಜ	ja	inherent a
+ಝ	jha	inherent a
+ಞ	nya	hunterian
+ಟ	ta	inherent a
+ಠ	tha	inherent a
+ಡ	da	inherent a
+ಢ	dha	inherent a
+ಣ	na	inherent a
+ತ	ta	inherent a
+ಥ	tha	inherent a
+ದ	da	inherent a
+ಧ	dha	inherent a
+ನ	na	inherent a
+ಪ	pa	inherent a
+ಫ	pha	inherent a
+ಬ	ba	inherent a
+ಭ	bha	inherent a
+ಮ	ma	inherent a
+ಯ	ya	inherent a
+ರ	ra	inherent a
+ಱ	ra	inherent a
+ಲ	la	inherent a
+ಳ	la	inherent a
+ವ	va	inherent a
+ಶ	sha	hunterian
+ಷ	sha	hunterian
+ಸ	sa	inherent a
+ಹ	ha	inherent a
+ೞ	la	inherent a
+ೠ	ri	hunterian
+ഋ	ri	hunterian
+ക	ka	inherent a
+ഖ	kha	inherent a
+ഗ	ga	inherent a
+ഘ	gha	inherent a
+ങ	nga	hunterian
+ച	cha	hunterian
+ഛ	chha	hunterian
+ജ	ja	inherent a
+ഝ	jha	inherent a
+ഞ	nja	malayalam
+ട	ta	inherent a
+ഠ	tha	inherent a
+ഡ	da	inherent a
+ഢ	dha	inherent a
+ണ	na	inherent a
+ത	tha	malayalam
+ഥ	tha	inherent a
+ദ	da	inherent a
+ധ	dha	inherent a
+ന	na	inherent a
+ഩ	na	inherent a
+പ	pa	inherent a
+ഫ	pha	inherent a
+ബ	ba	inherent a
+ഭ	bha	inherent a
+മ	ma	inherent a
+യ	ya	inherent a
+ര	ra	inherent a
+റ	ra	inherent a
+ല	la	inherent a
+ള	la	inherent a
+ഴ	zha	malayalam
+വ	va	inherent a
+ശ	sa	inherent a
+ഷ	sha	hunterian
+സ	sa	inherent a
+ഹ	ha	inherent a
+ഺ	ta	inherent a
+ൠ	ri	hunterian
