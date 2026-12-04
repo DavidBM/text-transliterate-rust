@@ -22,11 +22,10 @@ table, and fails when one moves.
 Releases are meant to be rare. Each is published from the commit that its
 tag `vX.Y.Z` names.
 
-## Unreleased
+## 8.0.0 (2026-12-04)
 
-These changes alter output, so the release that carries them is a major
-one. They change the spelling of Greek outside the locale `el`, of Korean,
-of katakana with the long vowel mark, and of Tamil, and what
+This release changes the spelling of Greek outside the locale `el`, of
+Korean, of katakana with the long vowel mark, and of Tamil, and what
 `NameTransliterator` writes for Arabic, Persian, and Hebrew names.
 Re-convert stored text in those scripts when you upgrade.
 

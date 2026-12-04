@@ -535,7 +535,7 @@ The default build includes all locale profiles and supplementary scripts: `all-l
 
 ```toml
 [dependencies]
-text-transliterate = { version = "7", default-features = false, features = ["de", "ru"] }
+text-transliterate = { version = "8", default-features = false, features = ["de", "ru"] }
 ```
 
 `de` enables German spellings, `ru` enables the Russian rules and the Cyrillic table, `el` and `uk` enable the Greek and Ukrainian passport spellings, `ja` enables the Japanese rules plus the kana and Han tables, and `ko` the Korean readings of Han characters. `all-locales` enables the rules of every locale. When a locale needs an omitted override, the error names the required Cargo feature. Locale identifiers include `de-CH`, `de_DE.UTF-8`, and `sr_RS@latin`.
@@ -675,6 +675,19 @@ UPDATE_SNAPSHOT=1 cargo test --test snapshot
 ```
 
 [`AGENTS.md`](AGENTS.md) has the working rules of the repository for coding agents and people alike, and `.claude/skills/release` has the release procedure.
+
+## Upgrading to 8.0
+
+Version 8.0 changes output. No public item is removed. The [changelog](CHANGELOG.md) has the full list. In short:
+
+- **The pairs of Greek letters are read in every profile**: `Γεωργίου → Georgiou` and `Ευάγγελος → Evangelos`, which were `Georgioy` and `Eyaggelos` outside the locale `el`. The locale `el` is unchanged.
+- **Korean is written a word at a time**, with the sound changes between its syllables and one capital: `종로구 → Jongnogu` and `독립문 → Dongnimmun`, which were `JongRoGu` and `DokRipMun`. For a field that holds the name of a person, the new `Content::Names` reads a syllable at a time: `박민수 → Bakminsu`.
+- **The long vowel mark of kana repeats its vowel**: `サトー → satoo`, which was `sato`.
+- **Tamil `க` between vowels is `g`**: `முருகன் → murugan`, which was `murukan`.
+- **`NameTransliterator` spells a common Arabic, Persian, or Hebrew name as most of its bearers do**: `محمد → Mohamed` and `יוסף → Yosef`, with the other spellings in the `_variants` methods. Its `with_rules` takes a reading in another script, such as kana, and no longer returns `CustomRuleError::NonAsciiOutput`.
+- **A locale converts faster**, with the same output: `uk`, `el`, `fa`, `ko`, and `ja` four to seven times as fast on their own text.
+
+Text in Greek, Korean, kana, and Tamil that was converted with an earlier version and stored has to be converted again to match. So do names from `NameTransliterator` in Arabic, Persian, and Hebrew.
 
 ## Upgrading to 7.0
 
