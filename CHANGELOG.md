@@ -22,6 +22,19 @@ table, and fails when one moves.
 Releases are meant to be rare. Each is published from the commit that its
 tag `vX.Y.Z` names.
 
+## Unreleased
+
+### Output
+
+No change.
+
+### Documentation
+
+- Credit Wikipedia article titles as the source of the Arabic, Persian, and
+  Hebrew name spelling counts and link to the samples.
+- Clarify the 8.0 performance note for `NameTransliterator`. The measured
+  speedup applies to the ASCII fast path.
+
 ## 8.0.0 (2026-12-04)
 
 This release changes the spelling of Greek outside the locale `el`, of
@@ -108,9 +121,13 @@ did `tests/data/anyascii-differences.tsv`.
   lists them with the other scripts that are read by rules.
 - **Arabic and Devanagari text is faster**, with the same output: about
   565 MB/s and 370 on the benchmark's machine, where 7.0 measured 264 and
-  222. Hebrew text without points converts about twice as fast, and so
-  does a name in Latin letters with `NameTransliterator`. Thai is as
-  before.
+  222. Hebrew text without points converts about twice as fast. Thai is
+  as before.
+- **`NameTransliterator` has a fast path for ASCII alphabetic words** in
+  `given` and `family` when no custom rules are set. In a pinned-CPU test
+  across three function alignments, `given` took 25 ns for `Sean` and 47 ns
+  for `Mary Anne`, down from 71 ns and 137 ns in 7.0. The three samples
+  with accents were within the benchmark's roughly 20% noise range.
 - **A locale is faster**, with the same output. In 7.0 a locale took every
   character through the general loop. Now it takes there only the
   characters that it spells in its own way, and the rest go the way of the

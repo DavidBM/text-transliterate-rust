@@ -636,6 +636,8 @@ The code is available under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), 
 - **Unicode data files**: Unicode-3.0.
 - **GNU libc locale files**: each bundled file states that the Free Software Foundation claims no copyright interest in its locale data. Nine locale files of the glibc release do not say so and are left out. They hold no transliteration rules.
 
+The Arabic, Persian, and Hebrew name tables use spelling frequencies counted from Wikipedia article titles. The sources and sampling method are documented with the [name spelling counts](data/source/README.md#name-spelling-counts).
+
 [Table sources and licenses](data/source/README.md) has the details, the upstream notices, and the regeneration instructions.
 
 ## Development

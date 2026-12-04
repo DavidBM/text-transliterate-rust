@@ -66,6 +66,21 @@ three files whose second field is one of the five named above, sort them by
 code point and then by field, and compress the result with gzip, without a
 file name or a time in its header.
 
+## Name spelling counts
+
+The Arabic, Persian, and Hebrew tables used by `NameTransliterator` are
+derived from English Wikipedia article titles paired with the titles of the
+same articles in Arabic, Persian, and Hebrew. [English Wikipedia](https://en.wikipedia.org/wiki/Main_Page),
+[Arabic Wikipedia](https://ar.wikipedia.org/), [Persian Wikipedia](https://fa.wikipedia.org/),
+[Hebrew Wikipedia](https://he.wikipedia.org/).
+
+The source samples list the source categories, collection date, and counts.
+`tools/wikipedia_names.py` describes how the title pairs were collected and
+counted. `tools/name_spellings.py` uses the counts to select and rank the
+spellings in the embedded tables. [Arabic sample](../../tests/data/arabic-name-spellings.tsv),
+[Persian sample](../../tests/data/persian-name-spellings.tsv),
+[Hebrew sample](../../tests/data/hebrew-name-spellings.tsv).
+
 ## The glibc files that are left out
 
 The archive holds a locale file only if the file states that the Free
