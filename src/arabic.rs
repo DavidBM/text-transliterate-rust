@@ -1688,10 +1688,13 @@ fn write_spelling(out: &mut [u8], used: &mut usize, spelling: &Spelling) {
     }
 }
 
-/// Reads consecutive Arabic letters (neutral profile, not Persian) at the
-/// start of `text` straight into `out`, carrying [`Previous`] across letters
-/// and across single ASCII word separators. `input` is the whole input string
-/// of which `text` is a tail.
+/// Reads consecutive Arabic letters at the start of `text` straight into
+/// `out`, carrying [`Previous`] across letters and across single ASCII word
+/// separators. `input` is the whole input string of which `text` is a tail.
+/// With `persian`, the letters are read as Persian reads them.
+///
+/// Every letter is spelled as [`read`] spells it in its place. The run
+/// stops before a letter that it cannot read that way.
 ///
 /// Returns the bytes written and the text after the last character read, or
 /// `None` if nothing was consumed.
@@ -1699,6 +1702,7 @@ pub(super) fn write_run<'text>(
     input: &str,
     text: &'text str,
     out: &mut [u8],
+    persian: bool,
 ) -> Option<(usize, &'text str)> {
     let mut cur = text;
     let mut used = 0;
@@ -1744,11 +1748,22 @@ pub(super) fn write_run<'text>(
                 marks,
             })
         };
-        match sign.kind {
+        // In the neutral reading, `ه` and `ع` are consonants like any
+        // other.
+        let kind = match sign.kind {
+            Kind::Heh | Kind::Ain if !persian => Kind::Consonant,
+            kind => kind,
+        };
+        match kind {
             Kind::Unread => break,
-            Kind::Consonant | Kind::Heh | Kind::Ain => {
+            Kind::Consonant => {
+                let latin = if persian {
+                    &consonant.persian
+                } else {
+                    &consonant.neutral
+                };
                 if mark(after).is_none() {
-                    write_word(out, &mut used, consonant.neutral.word());
+                    write_word(out, &mut used, latin.word());
                     prev = Some(Previous {
                         letter: Some(scalar),
                         marks: Marks::NONE,
@@ -1759,15 +1774,17 @@ pub(super) fn write_run<'text>(
                     let letter = Letter {
                         marks,
                         rest,
-                        persian: false,
+                        persian,
                     };
-                    write_spelling(out, &mut used, &letter.marked(&consonant.neutral));
+                    write_spelling(out, &mut used, &letter.marked(latin));
                     prev = next_prev(marks, rest);
                     cur = rest;
                 }
             }
             Kind::Alif => {
-                if mark(after).is_none() {
+                // Persian reads an alif with the letters after it in two
+                // places, so the rule itself decides there.
+                if !persian && mark(after).is_none() {
                     let previous =
                         prev.unwrap_or_else(|| previous(super::super::context::before(input, cur)));
                     if !previous.marks.open() {
@@ -1782,7 +1799,7 @@ pub(super) fn write_run<'text>(
                     });
                     cur = after;
                 } else {
-                    let (marks, rest) = all_marks(after);
+                    let (marks, after_marks) = all_marks(after);
                     if marks.has(Marks::COMPOSING) {
                         break;
                     }
@@ -1790,15 +1807,21 @@ pub(super) fn write_run<'text>(
                     let place = Place {
                         letter: Letter {
                             marks,
-                            rest,
-                            persian: false,
+                            rest: after_marks,
+                            persian,
                         },
                         before,
                         previous: prev.unwrap_or_else(|| previous(before)),
                     };
                     let (spelling, rest) = place.alif();
                     write_spelling(out, &mut used, &spelling);
-                    prev = next_prev(marks, rest);
+                    // The letter before the next one is the alif, unless
+                    // the alif was read with letters after it.
+                    prev = if rest.len() == after_marks.len() {
+                        next_prev(marks, rest)
+                    } else {
+                        None
+                    };
                     cur = rest;
                 }
             }
@@ -1813,7 +1836,7 @@ pub(super) fn write_run<'text>(
                 let letter = Letter {
                     marks,
                     rest: after_marks,
-                    persian: false,
+                    persian,
                 };
                 let (spelling, rest) = letter.hamza_under_alif();
                 write_spelling(out, &mut used, &spelling);
@@ -1830,7 +1853,7 @@ pub(super) fn write_run<'text>(
                 let letter = Letter {
                     marks,
                     rest: after_marks,
-                    persian: false,
+                    persian,
                 };
                 let (spelling, rest) = letter.lam(before);
                 write_spelling(out, &mut used, &spelling);
@@ -1851,12 +1874,12 @@ pub(super) fn write_run<'text>(
                     letter: Letter {
                         marks,
                         rest,
-                        persian: false,
+                        persian,
                     },
                     before,
                     previous: prev.unwrap_or_else(|| previous(before)),
                 };
-                let spelling = match sign.kind {
+                let spelling = match kind {
                     Kind::Waw => place.weak(Weak::Waw),
                     Kind::Yeh => place.weak(Weak::Yeh),
                     _ => place.alif_maqsura(),
@@ -1869,23 +1892,27 @@ pub(super) fn write_run<'text>(
             | Kind::HamzaOnWaw
             | Kind::HamzaOnYeh
             | Kind::Hamza
-            | Kind::TehMarbuta => {
+            | Kind::TehMarbuta
+            | Kind::Heh
+            | Kind::Ain => {
                 let (marks, rest) = marks(after);
                 let before = super::super::context::before(input, cur);
                 let place = Place {
                     letter: Letter {
                         marks,
                         rest,
-                        persian: false,
+                        persian,
                     },
                     before,
                     previous: prev.unwrap_or_else(|| previous(before)),
                 };
-                let spelling = match sign.kind {
+                let spelling = match kind {
                     Kind::HamzaOnAlif => place.hamza_on_alif(),
                     Kind::HamzaOnWaw => place.hamza_on_waw(),
                     Kind::HamzaOnYeh => place.hamza_on_yeh(),
                     Kind::Hamza => place.hamza(),
+                    Kind::Heh => place.heh(),
+                    Kind::Ain => place.ain(),
                     _ => place.teh_marbuta(),
                 };
                 write_spelling(out, &mut used, &spelling);

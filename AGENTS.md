@@ -26,7 +26,7 @@ loosen a test or a lint to get a change through.
 | Path | Contents |
 | --- | --- |
 | `src/engine.rs` | The conversion loop, the output sinks, the public types |
-| `src/packed.rs` | The fast loop for the neutral profile with every script built in |
+| `src/packed.rs` | The fast loops with every script built in: one for the neutral profile, one for a locale |
 | `src/context.rs` | The rules that look at neighbouring characters: capitals and fractions. Also the sets of letters, marks, and separators |
 | `src/greek.rs`, `src/ukrainian.rs` | The national standards that are code: ELOT 743 and the Ukrainian standard of 2010. The pairs of Greek letters are read in every profile, as a module of `src/reading.rs` |
 | `src/reading.rs` | Scripts whose characters are spelled by their neighbours. It says how to add one. Its modules: `kana.rs`, `hangul.rs`, `arabic.rs`, `hebrew.rs`, `indic.rs`, `thai.rs`, `armenian.rs`, and for single locales `hanja.rs` (Korean), `cantonese.rs` (Hong Kong), `bulgarian.rs`, `han.rs` |
@@ -111,8 +111,14 @@ do.
 - Arithmetic that the standard library checks in debug builds counts too.
   `Iterator::count` and `sum` failed the proof once. Run `tools/check.sh`
   to find out.
-- The fast loop and the general loop must give the same output.
-  `src/packed_tests.rs` compares them on generated text. A replacement that
+- The fast loops and the general loop must give the same output.
+  `src/packed_tests.rs` compares them on generated text, for the neutral
+  profile and for every locale. The loop of a locale asks the locale only
+  about the characters that `coded_leads`, `asks`, and `reads_differently`
+  in `src/packed.rs` name, and writes the rest as the neutral profile does.
+  A standard that starts to read another letter must be named there. A set
+  that names too much costs time. One that names too little changes the
+  output. A replacement that
   depends on its neighbours must be decided by the same test in the
   generator (`context_sensitive`) and in `src/context.rs` (`kind`).
 - A character that is read in code (`src/reading.rs`) costs twenty to forty

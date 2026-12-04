@@ -97,7 +97,8 @@ mod scripts;
 /// values, in two parts:
 ///
 /// ```text
-/// 256 slots   one per character from U+0080 to U+017F, found by position
+/// 256 slots   one per character from `direct` on, found by position:
+///             from U+0080 in most tables, from U+0400 in a Cyrillic one
 /// then rows   (character, replacement) pairs, sorted by character
 /// ```
 ///
@@ -109,6 +110,8 @@ mod scripts;
 struct RuleTable {
     /// The single-character rules, laid out as described above.
     records: &'static [u8],
+    /// The first of the 256 characters whose rules are found by position.
+    direct: u32,
     /// Every replacement of `records`, concatenated.
     output: &'static str,
     /// Rules that replace more than one character, sorted by their first
@@ -121,6 +124,12 @@ struct RuleTable {
     /// starts with.
     #[cfg_attr(not(feature = "all-scripts"), allow(dead_code))]
     lead_bytes: [u64; 4],
+    /// For each lead byte from 0xC0 on, at `lead & 63`, the second bytes
+    /// that follow it at the start of a rule or a sequence: bit
+    /// `second & 63`. That names a character of two bytes exactly, and a
+    /// block of 64 characters of three bytes.
+    #[cfg_attr(not(feature = "all-scripts"), allow(dead_code))]
+    second_bytes: &'static [u64; 64],
     /// The standard that the profile follows in code, if any.
     standard: Standard,
 }
@@ -174,12 +183,11 @@ impl RuleTable {
     /// Returns `None` when the table has no rule for it. `Some("")` is a rule
     /// that deletes the character.
     fn scalar(&self, scalar: char) -> Option<&'static str> {
-        const LATIN_START: u32 = 0x80;
         const LATIN_COUNT: usize = 256;
         const LATIN_BYTES: usize = LATIN_COUNT * 4;
         let key = u32::from(scalar);
         let (latin, mut records) = self.records.split_at_checked(LATIN_BYTES)?;
-        let slot = key.checked_sub(LATIN_START).map(|slot| slot as usize);
+        let slot = key.checked_sub(self.direct).map(|slot| slot as usize);
         if let Some(slot) = slot.filter(|slot| *slot < LATIN_COUNT) {
             return self.replacement(u32::from_le_bytes(*record(latin, slot)?));
         }
@@ -207,13 +215,17 @@ impl RuleTable {
         self.output.get(start..)?.get(..length)
     }
 
-    /// Whether any single-character or sequence rule in this table starts
-    /// with UTF-8 `lead`.
+    /// Whether a rule or a sequence of this table can start with the
+    /// character whose UTF-8 form starts with `lead` and `second`. It is
+    /// exact for a character of two bytes. For a longer one it can be true
+    /// with no rule, never false with one.
     #[cfg_attr(not(feature = "all-scripts"), allow(dead_code))]
-    fn touches(&self, lead: u8) -> bool {
-        self.lead_bytes
-            .get(usize::from(lead >> 6))
-            .is_some_and(|word| word.wrapping_shr(u32::from(lead & 63)) & 1 != 0)
+    fn starts_rule(&self, lead: u8, second: u8) -> bool {
+        lead >= 0xc0
+            && self
+                .second_bytes
+                .get(usize::from(lead & 63))
+                .is_some_and(|seconds| seconds.wrapping_shr(u32::from(second & 63)) & 1 != 0)
     }
 
     /// Finds the first sequence rule that `text` starts with. Returns its
@@ -900,8 +912,9 @@ impl Transliterator {
 
     /// Converts `text` into `output`. Every public method ends up here.
     ///
-    /// A build with every script hands the neutral profile to a faster loop,
-    /// which gives the same output as the general one.
+    /// A build with every script hands a text without custom rules to a
+    /// faster loop, one for the neutral profile and one for a locale. Both
+    /// give the same output as the general one.
     fn append<S: Sink>(
         &self,
         text: &str,
@@ -910,19 +923,10 @@ impl Transliterator {
     ) -> Result<(), S::Error> {
         #[cfg(feature = "all-scripts")]
         if rules.is_empty() {
-            match self.profile {
-                None => return self.append_neutral(text, output),
-                Some(profile)
-                    if profile.standard == Standard::None
-                        && !profile.touches(0xea)
-                        && !profile.touches(0xeb)
-                        && !profile.touches(0xec)
-                        && !profile.touches(0xed) =>
-                {
-                    return self.append_locale(profile, text, output);
-                }
-                _ => {}
-            }
+            return match self.profile {
+                None => self.append_neutral(text, output),
+                Some(profile) => self.append_locale(profile, text, output),
+            };
         }
         self.append_general(text, output, rules)
     }

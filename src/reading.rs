@@ -60,6 +60,15 @@
 //! Short static spellings in Arabic, Hebrew, and Indic tables are stored as a
 //! packed [`Word`] (eight bytes) and appended in one shift via
 //! [`Spelling::push_word`].
+//!
+//! A locale that follows a [`Standard`] reads a script in its own way, and
+//! its loop writes runs all the same. `hangul::write_run` stops before a
+//! syllable beside a Han character for `ko`, `arabic::write_run` reads as
+//! Persian for `fa`, and `indic::write_run` follows the usage of `mr` and
+//! `sa`. A standard that leaves most letters to the tables, as the
+//! Bulgarian and the Armenian do, is asked about the letters that
+//! `reads_differently` in the `packed` module names, and about no other.
+//! Add a letter there when a module starts to read it for a standard.
 
 // A build with some of the scripts leaves parts of this unused.
 #![cfg_attr(not(feature = "all-scripts"), allow(dead_code, unused_variables))]
@@ -676,21 +685,24 @@ pub(super) const HANGUL: u8 = 4;
 /// The module number of Indic in `MODULE_NUMBERS` in the generator.
 pub(super) const INDIC: u8 = 6;
 
-/// Writes consecutive Arabic letters (neutral profile) at the start of `text`
-/// straight into `out`, carrying backward context across letters. Returns the
-/// bytes written and the text after them, or `None` if nothing was consumed.
+/// Writes consecutive Arabic letters at the start of `text` straight into
+/// `out`, carrying backward context across letters, as `standard` reads
+/// them. Returns the bytes written and the text after them, or `None` if
+/// nothing was consumed.
 #[cfg(feature = "script-arabic")]
 pub(super) fn arabic_run<'text>(
+    standard: Standard,
     input: &str,
     text: &'text str,
     out: &mut [u8],
 ) -> Option<(usize, &'text str)> {
-    arabic::write_run(input, text, out)
+    arabic::write_run(input, text, out, standard == Standard::Persian)
 }
 
 /// A build without Arabic has no Arabic run writer.
 #[cfg(not(feature = "script-arabic"))]
 pub(super) fn arabic_run<'text>(
+    _: Standard,
     _: &str,
     _: &'text str,
     _: &mut [u8],
@@ -706,8 +718,9 @@ pub(super) fn hangul_run<'text>(
     before: &str,
     text: &'text str,
     out: &mut [u8],
+    han: bool,
 ) -> Option<(usize, &'text str)> {
-    hangul::write_run(before, text, out)
+    hangul::write_run(before, text, out, han)
 }
 
 /// A build without Hangul has no Hangul run writer.
@@ -716,31 +729,44 @@ pub(super) fn hangul_run<'text>(
     _: &str,
     _: &'text str,
     _: &mut [u8],
+    _: bool,
 ) -> Option<(usize, &'text str)> {
     None
 }
 
 /// Writes consecutive Indic syllables at the start of `text` straight into
-/// `out`, carrying backward context and decoded lookahead across steps.
-/// Returns the bytes written and the text after them, or `None` if nothing
-/// was consumed.
+/// `out`, carrying backward context and decoded lookahead across steps, as
+/// `standard` reads them. Returns the bytes written and the text after
+/// them, or `None` if nothing was consumed.
 #[cfg(feature = "script-indic")]
 pub(super) fn indic_run<'text>(
+    standard: Standard,
     input: &str,
     text: &'text str,
     out: &mut [u8],
 ) -> Option<(usize, &'text str)> {
-    indic::write_run(input, text, out)
+    indic::write_run(input, text, out, indic_usage(standard))
 }
 
 /// A build without Indic has no Indic run writer.
 #[cfg(not(feature = "script-indic"))]
 pub(super) fn indic_run<'text>(
+    _: Standard,
     _: &str,
     _: &'text str,
     _: &mut [u8],
 ) -> Option<(usize, &'text str)> {
     None
+}
+
+/// Whose habits `standard` follows in the scripts of India.
+#[cfg(feature = "script-indic")]
+fn indic_usage(standard: Standard) -> indic::Usage {
+    match standard {
+        Standard::Marathi => indic::Usage::Marathi,
+        Standard::Sanskrit => indic::Usage::Sanskrit,
+        _ => indic::Usage::Common,
+    }
 }
 
 /// Reads the character at the start of `text` with the module of `script`.
@@ -783,14 +809,7 @@ fn read_with<'text>(
             _ => hangul::read(before, text, names),
         },
         #[cfg(feature = "script-indic")]
-        Script::Indic => {
-            let usage = match standard {
-                Standard::Marathi => indic::Usage::Marathi,
-                Standard::Sanskrit => indic::Usage::Sanskrit,
-                _ => indic::Usage::Common,
-            };
-            indic::read(before, text, usage)
-        }
+        Script::Indic => indic::read(before, text, indic_usage(standard)),
         #[cfg(feature = "script-kana")]
         Script::Kana => kana::read(before, text),
         #[cfg(feature = "script-southeast-asian")]

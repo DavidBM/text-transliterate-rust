@@ -2288,6 +2288,8 @@ fn write_words(out: &mut [u8], used: &mut usize, sound: Word, vowel: Word) {
 /// `out`, carrying the [`Behind`] context and already-decoded next consonant
 /// across steps. `input` is the whole input string of which `text` is a tail.
 ///
+/// `usage` says whose habits to follow, as in [`read`].
+///
 /// Crosses a single ASCII byte (such as a space between words) when another
 /// Indic character follows it. Returns the bytes written and the text after
 /// the last character read, or `None` if nothing was consumed.
@@ -2295,6 +2297,7 @@ pub(super) fn write_run<'text>(
     input: &str,
     text: &'text str,
     out: &mut [u8],
+    usage: Usage,
 ) -> Option<(usize, &'text str)> {
     let input_bytes = input.as_bytes();
     let mut cur = text.as_bytes();
@@ -2339,8 +2342,7 @@ pub(super) fn write_run<'text>(
         let before = input_bytes.get(..before_len).unwrap_or_default();
         match entry.kind {
             Kind::Consonant => {
-                let Some(step) = consonant_step(Usage::Common, before, seen, entry, rest, None)
-                else {
+                let Some(step) = consonant_step(usage, before, seen, entry, rest, None) else {
                     break;
                 };
                 write_words(out, &mut used, step.sound, step.vowel);
@@ -2349,7 +2351,7 @@ pub(super) fn write_run<'text>(
                 cached = step.next;
             }
             Kind::Vowel => {
-                let Some((vowel, after)) = vowel_letter(Usage::Common, entry, before, rest) else {
+                let Some((vowel, after)) = vowel_letter(usage, entry, before, rest) else {
                     break;
                 };
                 write_words(out, &mut used, vowel, Word::EMPTY);
@@ -2357,7 +2359,7 @@ pub(super) fn write_run<'text>(
                 cur = after;
             }
             Kind::Nasal => {
-                let sound = nasal(entry.script, Usage::Common, entry.offset, before, rest);
+                let sound = nasal(entry.script, usage, entry.offset, before, rest);
                 write_words(out, &mut used, sound, Word::EMPTY);
                 seen = None;
                 cur = rest;
@@ -2366,14 +2368,9 @@ pub(super) fn write_run<'text>(
                 let Some((first, after_first)) = after_aytham(rest) else {
                     break;
                 };
-                let Some(step) = consonant_step(
-                    Usage::Common,
-                    before,
-                    seen,
-                    first,
-                    after_first,
-                    Some(word!("f")),
-                ) else {
+                let Some(step) =
+                    consonant_step(usage, before, seen, first, after_first, Some(word!("f")))
+                else {
                     break;
                 };
                 write_words(out, &mut used, step.sound, step.vowel);
@@ -2382,7 +2379,7 @@ pub(super) fn write_run<'text>(
                 cached = step.next;
             }
             Kind::Doubler => {
-                let Some(sound) = doubled(entry.script, Usage::Common, before, rest) else {
+                let Some(sound) = doubled(entry.script, usage, before, rest) else {
                     break;
                 };
                 write_words(out, &mut used, sound, Word::EMPTY);

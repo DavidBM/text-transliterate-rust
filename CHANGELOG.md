@@ -112,10 +112,37 @@ did `tests/data/anyascii-differences.tsv`.
   222. Hebrew text without points converts about twice as fast, and so
   does a name in Latin letters with `NameTransliterator`. Thai is as
   before.
-- **A locale that only replaces some characters is faster.** `ru` converts
-  Russian text between two and three times as fast as in 7.0, and `de`
-  German text about a third faster. A locale that follows a standard of
-  its own, such as `uk` or `el`, is as before.
+- **A locale is faster**, with the same output. In 7.0 a locale took every
+  character through the general loop. Now it takes there only the
+  characters that it spells in its own way, and the rest go the way of the
+  neutral profile. A letter that a standard writes in one way wherever it
+  stands comes from a table, and the standard is asked about the others:
+  in Ukrainian `з`, `є`, `ї`, `й`, `ю`, `я` and the capitals of two
+  letters. On the benchmark's machine, in MB/s, for text of the locale's
+  own language:
+
+  | Locale | 7.0 | Now |
+  | --- | ---: | ---: |
+  | `uk` | 107 | 590 |
+  | `el` | 115 | 630 |
+  | `ru`, `mk` | 145 | 740 |
+  | `bg` | 131 | 470 |
+  | `sr`, `mn` | 135 | 390 |
+  | `ka` | 202 | 740 |
+  | `hy` | 115 | 300 |
+  | `fa` | 76 | 445 |
+  | `mr`, `sa` | 120 | 350 |
+  | `ko`, Hangul | 130 | 640 |
+  | `ja`, kana | 67 | 500 |
+  | `de` | 990 | 1,220 |
+  | `sv`, `da` | 750 to 830 | 1,300 to 1,500 |
+
+  Each figure is the median of three builds, and moves by a fifth from one
+  build to the next. A locale that reads Han characters gains nothing on
+  them: `yue` and `zh-HK` convert Chinese text at about 100 MB/s, as
+  before, and `ja` a text of kanji alone at about 200. `ko` converts text
+  that mixes Han characters and Hangul at about 40 MB/s, where 7.0 measured
+  55, because it now reads them as the syllables of one word.
 - **The first spelling of an Arabic name is the most frequent one of the
   sample**, which is of Wikipedia's articles: many footballers, and many
   people of the Maghreb. `محمد` is `Mohamed` first and `Muhammad` fifth.

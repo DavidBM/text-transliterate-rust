@@ -460,7 +460,7 @@ That prints the columns for the Rust crates. The glibc and ICU4C columns need th
 
 ## Throughput
 
-The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.6–2.5×** the bulk throughput and **1.6–2.4×** on short phrases. Against AnyAscii, whose table of single characters it starts from, that is 1.8–2.8× and 1.7–2.9×. Values are decimal MB/s of UTF-8 input.
+The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.4–2.5×** the bulk throughput and **1.5–2.4×** on short phrases. Against AnyAscii, whose table of single characters it starts from, that is 1.9–2.8× and 1.6–3.0×. Values are decimal MB/s of UTF-8 input.
 
 ![Bulk transliteration throughput of seven libraries on approximately 32 KiB inputs. Exact values are in the table below.](docs/assets/throughput-bulk.svg)
 
@@ -468,18 +468,18 @@ The neutral `transliterate` function was the fastest library on every sample. Ag
 
 | Sample | text-transliterate | AnyAscii | deunicode | unidecode | glibc iconv | ICU4C | ICU4X |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bulk English prose | 5,343 | 2,169 | 327 | 396 | 635 | 6.6 | 0.15 |
-| Bulk Latin | 2,144 | 1,181 | 365 | 443 | 222 | 2.4 | 0.17 |
-| Bulk Cyrillic | 1,575 | 558 | 535 | 629 | 80 | 6.7 | 0.23 |
-| Bulk Han | 1,579 | 597 | 800 | 1,008 | 103 | 0.23 | 0.02 |
-| Bulk Kana | 1,670 | 796 | 859 | 987 | 106 | 2.1 | 0.14 |
-| Bulk Mixed | 1,303 | 637 | 479 | 537 | 117 | 0.79 | 0.02 |
-| Short English prose | 3,537 | 1,553 | 542 | 335 | 582 | 6.8 | 0.15 |
-| Short Latin | 1,312 | 782 | 314 | 316 | 193 | 3.5 | 0.17 |
-| Short Cyrillic | 1,121 | 439 | 465 | 426 | 77 | 7.3 | 0.24 |
-| Short Han | 1,177 | 410 | 512 | 473 | 99 | 0.17 | 0.02 |
-| Short Kana | 1,166 | 573 | 739 | 537 | 98 | 2.3 | 0.14 |
-| Short Mixed | 989 | 475 | 441 | 371 | 110 | 0.92 | 0.02 |
+| Bulk English prose | 5,321 | 2,091 | 311 | 383 | 621 | 6.5 | 0.14 |
+| Bulk Latin | 2,132 | 1,143 | 338 | 406 | 217 | 2.3 | 0.16 |
+| Bulk Cyrillic | 1,531 | 538 | 528 | 653 | 79 | 6.6 | 0.23 |
+| Bulk Han | 1,307 | 584 | 760 | 959 | 102 | 0.22 | 0.02 |
+| Bulk Kana | 1,617 | 797 | 874 | 1,007 | 104 | 2.0 | 0.14 |
+| Bulk Mixed | 1,231 | 628 | 473 | 525 | 115 | 0.77 | 0.02 |
+| Short English prose | 3,387 | 1,521 | 525 | 314 | 560 | 6.6 | 0.15 |
+| Short Latin | 1,274 | 776 | 318 | 305 | 186 | 3.4 | 0.17 |
+| Short Cyrillic | 1,096 | 437 | 482 | 440 | 74 | 7.1 | 0.23 |
+| Short Han | 1,211 | 404 | 514 | 475 | 95 | 0.17 | 0.02 |
+| Short Kana | 1,133 | 560 | 732 | 546 | 95 | 2.2 | 0.14 |
+| Short Mixed | 919 | 476 | 441 | 373 | 106 | 0.90 | 0.02 |
 
 English prose is plain text with typographic quotes and dashes, so nearly all of it is ASCII. A run of ASCII that goes on for long enough is copied to the output in one piece, which puts that row far ahead of the others. The charts show the five script samples.
 
@@ -487,16 +487,16 @@ English prose is plain text with typographic quotes and dashes, so nearly all of
 
 | Sample | text-transliterate | AnyAscii | deunicode | unidecode | ICU4C |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Bulk Korean | 632 | 651 | 692 | 827 | 1.8 |
-| Bulk Greek | 899 | 514 | 543 | 643 | 2.0 |
-| Bulk Arabic | 565 | 547 | 555 | 705 | 4.2 |
-| Bulk Devanagari | 369 | 738 | 789 | 836 | 2.6 |
-| Bulk Thai | 136 | 768 | 864 | 893 | 2.7 |
-| Short Korean | 550 | 520 | 611 | 502 | 2.2 |
-| Short Greek | 800 | 464 | 508 | 524 | 2.6 |
-| Short Arabic | 447 | 518 | 507 | 471 | 6.7 |
-| Short Devanagari | 340 | 701 | 732 | 593 | 3.5 |
-| Short Thai | 130 | 699 | 731 | 524 | 3.5 |
+| Bulk Korean | 623 | 641 | 672 | 800 | 1.8 |
+| Bulk Greek | 877 | 527 | 559 | 682 | 2.0 |
+| Bulk Arabic | 530 | 550 | 581 | 710 | 4.1 |
+| Bulk Devanagari | 360 | 750 | 793 | 848 | 2.5 |
+| Bulk Thai | 130 | 805 | 817 | 883 | 2.7 |
+| Short Korean | 538 | 515 | 585 | 512 | 2.2 |
+| Short Greek | 831 | 445 | 484 | 508 | 2.5 |
+| Short Arabic | 458 | 512 | 520 | 469 | 6.5 |
+| Short Devanagari | 334 | 709 | 724 | 603 | 3.4 |
+| Short Thai | 124 | 726 | 715 | 505 | 3.4 |
 
 <details>
 <summary>Benchmark method and reproduction commands</summary>

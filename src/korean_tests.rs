@@ -104,7 +104,7 @@ fn write_through(text: &str, buf_len: usize) -> String {
     let mut rest = text;
     while let Some(first) = rest.chars().next() {
         let before = &text[..text.len() - rest.len()];
-        if let Some((written, after)) = hangul::write_run(before, rest, &mut buf) {
+        if let Some((written, after)) = hangul::write_run(before, rest, &mut buf, false) {
             assert!(after.len() < rest.len(), "{text}");
             output.push_str(core::str::from_utf8(&buf[..written]).unwrap());
             rest = after;
@@ -609,7 +609,7 @@ fn write_run_starting_in_the_middle_of_a_word_matches_read_any() {
                     expected_cur.spelling.letters().as_str(),
                     expected_tail.spelling.letters().as_str()
                 );
-                let actual = match hangul::write_run(&prev, &rest, &mut buf) {
+                let actual = match hangul::write_run(&prev, &rest, &mut buf, false) {
                     Some((written, after)) => {
                         assert_eq!(after, "");
                         String::from(core::str::from_utf8(&buf[..written]).unwrap())
@@ -654,7 +654,7 @@ fn write_run_starting_in_the_middle_of_a_word_matches_read_any() {
             let mut rest = sentence;
             while let Some(first) = rest.chars().next() {
                 let before = &sentence[..sentence.len() - rest.len()];
-                if let Some((written, after)) = hangul::write_run(before, rest, &mut buf) {
+                if let Some((written, after)) = hangul::write_run(before, rest, &mut buf, false) {
                     actual.push_str(core::str::from_utf8(&buf[..written]).unwrap());
                     rest = after;
                 } else if let Some(spelled) = hangul::read_any(before, rest, false) {

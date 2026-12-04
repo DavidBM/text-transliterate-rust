@@ -774,10 +774,16 @@ pub(super) fn junction_cell(previous: u32, initial: u32, vowel: u32) -> usize {
 /// on across a single ASCII byte between two Hangul words so a Korean
 /// sentence is written in one call; only the fast loop, which copies every
 /// ASCII byte verbatim, may call this.
+///
+/// With `han`, for the locale `ko`, it also stops before a syllable that a
+/// Han character follows: the two are one word there, which the `hanja`
+/// module reads. The caller looks at the character before the first
+/// syllable.
 pub(super) fn write_run<'text>(
     before: &str,
     text: &'text str,
     out: &mut [u8],
+    han: bool,
 ) -> Option<(usize, &'text str)> {
     let limit = out.len().checked_sub(16)?;
     let mut rest = text;
@@ -819,7 +825,9 @@ pub(super) fn write_run<'text>(
         // full buffer.
         let stop = match next {
             Some(next) => last == FINAL_N && next == RO,
-            None => matches!(after.chars().next(), Some('\u{1100}'..='\u{11ff}')),
+            None => after.chars().next().is_some_and(|beside| {
+                matches!(beside, '\u{1100}'..='\u{11ff}') || (han && super::is_han(beside))
+            }),
         };
         if stop || used > limit {
             break;

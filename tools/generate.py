@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 import gzip
 import io
@@ -1032,7 +1032,9 @@ def emit_table(name, mapping, standard="None"):
 
     `<name>.keys` holds single-character rules as little-endian `u32` values.
     A replacement is packed as `offset << 8 | length` into the values file.
-        256 slots  U+0080..U+017F by position; 0xFFFFFFFF marks no rule
+        256 slots  the characters from `direct` on by position, which is
+                   U+0080 unless another 256 hold more of the rules;
+                   0xFFFFFFFF marks no rule
         then rows  (code point, packed replacement), sorted by code point
 
     Rules for longer source text stay in the Rust literal as `sequences`,
@@ -1040,15 +1042,31 @@ def emit_table(name, mapping, standard="None"):
     ASCII characters that begin one, such as `a` in `a` + U+0308.
     """
     prefix = GENERATED / name
+    # The Latin characters from U+0080 get the slots. A table with no rule
+    # for them gives the slots to the 256 characters with the most rules:
+    # the Cyrillic page in a Cyrillic table.
+    windows = Counter()
+    for key in mapping:
+        if len(key) == 1 and ord(key) >= 0x80:
+            windows[0x80 if 0x80 <= ord(key) < 0x180 else ord(key) & ~0xFF] += 1
+    direct = 0x80
+    if not windows[0x80]:
+        direct = max(sorted(windows), key=lambda start: windows[start], default=0x80)
     latin = [0xFFFFFFFF] * 256
     records = bytearray()
     output = bytearray()
     offsets = {}
     sequences = {}
     lead_bytes = [0, 0, 0, 0]
+    # For each lead byte of a character that is not ASCII, the second bytes
+    # that follow it at the start of a rule: one bit for each of the 64.
+    second_bytes = defaultdict(int)
     for key, replacement in sorted(mapping.items()):
-        lead = key.encode("utf-8")[0]
+        encoded_key = key.encode("utf-8")
+        lead = encoded_key[0]
         lead_bytes[lead >> 6] |= 1 << (lead & 63)
+        if lead >= 0xC0:
+            second_bytes[lead] |= 1 << (encoded_key[1] & 63)
         if len(key) != 1:
             # The engine can copy an ASCII run up to its last character.
             if key[0].isascii() and key[1].isascii():
@@ -1063,8 +1081,8 @@ def emit_table(name, mapping, standard="None"):
         assert offset < 0xFFFFFF and len(encoded) < 256
         packed = (offset << 8) | len(encoded)
         codepoint = ord(key)
-        if 0x80 <= codepoint < 0x180:
-            latin[codepoint - 0x80] = packed
+        if direct <= codepoint < direct + 256:
+            latin[codepoint - direct] = packed
         else:
             records.extend(struct.pack("<II", codepoint, packed))
     prefix.with_suffix(".keys").write_bytes(struct.pack("<256I", *latin) + records)
@@ -1073,13 +1091,16 @@ def emit_table(name, mapping, standard="None"):
     entries = [f"({rust_string(source)}, {rust_string(value)})" for source, value in sequences]
     ascii_starts = sorted({ord(source[0]) for source, _ in sequences if source[0].isascii()})
     lead_words = ", ".join(f"0x{word:016x}" for word in lead_bytes)
+    second_words = ", ".join(f"0x{second_bytes[lead]:x}" for lead in range(0xC0, 0x100))
     return "\n".join([
         "RuleTable {",
         f'    records: include_bytes!("generated/{name}.keys"),',
+        f"    direct: 0x{direct:04x},",
         f'    output: include_str!("generated/{name}.values"),',
         f"    sequences: &[{', '.join(entries)}],",
         f"    ascii_starts: &{ascii_starts},",
         f"    lead_bytes: [{lead_words}],",
+        f"    second_bytes: &[{second_words}],",
         f"    standard: crate::engine::Standard::{standard},",
         "}",
     ])

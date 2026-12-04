@@ -1,4 +1,5 @@
-//! The fast path for the neutral profile, in builds with every script table.
+//! The fast loops, in builds with every script table: one for the neutral
+//! profile and one for a locale.
 //!
 //! With every script compiled in, the generator merges the ASCII rules of the
 //! shared glibc table and all script tables into one table, `scalars`. It has
@@ -74,13 +75,44 @@
 //! `Content::Names`, writes fixed Greek pairs (`ου`, `γγ`, `γξ`, `γχ`)
 //! directly inside `append_plain`, and hands Hangul, Indic, and Arabic runs
 //! to streaming `write_run` writers that fill the chunk buffer directly.
-//! [`Transliterator::append_locale`] uses the same chunk buffer and packed
-//! table for `Standard::None` locales, consulting the locale table only on
-//! UTF-8 lead bytes that the locale overrides.
+//!
+//! # A locale
+//!
+//! [`Transliterator::append_locale`] is the loop for a locale. It has the
+//! same buffer and the same table, and it is the neutral loop for every
+//! character that the locale does not spell in its own way. One test of the
+//! lead byte tells most of those apart, with two sets of lead bytes:
+//!
+//! - The table of the locale names the lead bytes that its rules start
+//!   with, and the second bytes after each ([`RuleTable::starts_rule`]). A
+//!   character of two bytes is named exactly, so a Cyrillic locale with six
+//!   rules is asked about six letters.
+//! - A [`Standard`] names the lead bytes of the letters that it converts or
+//!   reads in code (`coded_leads`). Among those, `plain_letter` holds the
+//!   letters that the standard writes in one way wherever they stand, which
+//!   are written at once, and `asks` tells which of the others the standard
+//!   has anything to say about.
+//!
+//! What is left takes the steps of the general loop, in `append_local`. A
+//! script that a module writes a run at a time is written so here too,
+//! with the reading of the locale: Hangul for `ko`, the Arabic script for
+//! `fa`, the scripts of India for `mr` and `sa`.
+//!
+//! Each of the sets may name more characters than the locale spells in its
+//! own way, and never fewer. A character that is named for nothing takes
+//! the long way to the same spelling. One that is missing would be written
+//! as the neutral profile writes it. `src/packed_tests.rs` compares the
+//! loop with the general one for every locale.
 
 use super::context::{self, Around, Shape};
+#[cfg(feature = "el")]
+use super::greek;
 use super::reading;
-use super::{glibc, record, RuleTable, Sink, Transliterator, UnmappedCharacter};
+#[cfg(feature = "uk")]
+use super::ukrainian;
+use super::{
+    glibc, record, RuleTable, Sink, Standard, Transliterator, Unmapped, UnmappedCharacter,
+};
 use core::{mem, str};
 
 #[rustfmt::skip]
@@ -187,12 +219,12 @@ impl Transliterator {
         }
     }
 
-    /// Converts `text` with a locale profile that has no coded standard
-    /// (`Standard::None`) and no custom rules.
+    /// Converts `text` with the locale `profile`, and no custom rules.
     ///
     /// Gathers output in an [`AsciiChunk`] like [`append_neutral`](Self::append_neutral),
-    /// checks the profile only for UTF-8 lead bytes it actually overrides, and
-    /// writes every other character from the packed table.
+    /// asks the locale only about the characters that it may spell in its
+    /// own way, and writes every other character as the neutral loop does.
+    /// The module documentation says how the two are told apart.
     pub(super) fn append_locale<S: Sink>(
         &self,
         profile: &'static RuleTable,
@@ -209,6 +241,11 @@ impl Transliterator {
     }
 
     /// The buffered loop of [`append_locale`](Self::append_locale).
+    ///
+    /// It is a function of its own, and is not merged into its caller, so
+    /// that the loop of the neutral profile is compiled as if there were
+    /// no locales.
+    #[inline(never)]
     fn append_locale_gathered<const SIZE: usize, S: Sink>(
         &self,
         profile: &'static RuleTable,
@@ -216,27 +253,58 @@ impl Transliterator {
         mut buffer: AsciiChunk<'_, SIZE, S>,
     ) -> Result<(), S::Error> {
         let input = text;
+        let standard = profile.standard;
+        let [.., touched] = profile.lead_bytes;
+        let coded = coded_leads(standard, text);
+        let special = Special {
+            leads: touched | coded,
+            coded,
+            standard,
+            profile: Some(profile),
+        };
         let has_ascii_sequences = !profile.ascii_starts.is_empty();
-        let has_non_ascii_sequences = profile
+        // Whether a sequence of the table can start outside ASCII.
+        let has_long_sequences = profile
             .sequences
             .last()
             .and_then(|(source, _)| source.as_bytes().first())
             .is_some_and(|byte| !byte.is_ascii());
+        // A run of words of one script is written without a look at the
+        // locale, and with the ASCII character between two words. So the
+        // locale must have nothing to say about the script or about ASCII.
+        let runs =
+            |first: u8, last: u8| !has_ascii_sequences && touched & lead_bits(first, last) == 0;
+        let hangul_runs = runs(0xea, 0xed);
+        let other_runs = runs(0xd8, 0xdb) && runs(0xe0, 0xe0);
+        // Whether the locale has a rule that starts with an ASCII character:
+        // a sequence, or the apostrophe that Ukrainian leaves out.
+        let ascii_rules = has_ascii_sequences || standard == Standard::Ukrainian2010;
         while let Some(&lead) = text.as_bytes().first() {
             if lead.is_ascii() {
                 let word = leading_word(text.as_bytes());
                 let mut count = ascii_prefix_len(word);
-                if has_ascii_sequences
-                    && text
+                // One test for the few locales with a rule about ASCII.
+                if ascii_rules {
+                    #[cfg(feature = "uk")]
+                    if lead == b'\'' && standard == Standard::Ukrainian2010 {
+                        let before = context::before(input, text);
+                        if let Some(rest) = ukrainian::apostrophe(before, text) {
+                            text = rest;
+                            continue;
+                        }
+                    }
+                    // A sequence may start with the last letter of the run.
+                    if text
                         .as_bytes()
                         .get(count)
                         .is_some_and(|next| !next.is_ascii())
-                    && count
-                        .checked_sub(1)
-                        .and_then(|last| word.get(last))
-                        .is_some_and(|byte| profile.ascii_starts.contains(byte))
-                {
-                    count = count.saturating_sub(1);
+                        && count
+                            .checked_sub(1)
+                            .and_then(|last| word.get(last))
+                            .is_some_and(|byte| profile.ascii_starts.contains(byte))
+                    {
+                        count = count.saturating_sub(1);
+                    }
                 }
                 if count > 0 {
                     let Some(rest) = text.get(count..) else { break };
@@ -266,62 +334,70 @@ impl Transliterator {
             }
             let mut scalars = text.chars();
             let Some(scalar) = scalars.next() else { break };
-            if profile.touches(lead) {
-                if has_non_ascii_sequences {
-                    if let Some((replacement, rest)) = profile.sequence(scalar, text) {
-                        let shape = self.sequence_shape(scalar, replacement, input, text, rest);
-                        if shape == Shape::Plain && replacement.is_ascii() && replacement.len() <= 8
-                        {
-                            buffer.push(&packed_word(replacement.as_bytes()), replacement.len())?;
-                            text = rest;
-                            continue;
-                        }
-                        if self.append_replacement(replacement, shape, buffer.sink()?)? {
-                            text = rest;
-                            continue;
-                        }
+            // Most characters are none of the locale's, and one test of
+            // the lead byte tells. They are written as the neutral profile
+            // writes them.
+            let bit = 1u64.wrapping_shl(u32::from(lead & 63));
+            if special.leads & bit != 0 {
+                let mut is_coded = coded & bit != 0;
+                if is_coded {
+                    // A letter that the standard writes in one way.
+                    if let Some(word) = plain_letter(standard, scalar) {
+                        let (bits, count) = word.parts();
+                        buffer.push(&bits.to_le_bytes(), count)?;
+                        text = scalars.as_str();
+                        continue;
                     }
+                    is_coded = asks(standard, scalar, scalars.as_str());
                 }
-                if let Some(local) = profile.scalar(scalar) {
-                    if local.is_ascii() {
-                        if !context::may_depend(local) && local.len() <= 8 {
-                            buffer.push(&packed_word(local.as_bytes()), local.len())?;
-                        } else if context::may_depend(local) {
-                            let before = context::before(input, text);
-                            let around = Around {
-                                before,
-                                after: scalars.as_str(),
-                            };
-                            buffer.write(local, self.shape(scalar, local, around))?;
-                        } else {
-                            buffer.sink()?.write_str(local)?;
-                        }
-                    } else {
-                        match supplemental(scalar) {
-                            Some(value) if context::may_depend(value) => {
-                                self.append_shaped(
-                                    scalar,
-                                    value,
-                                    input,
-                                    scalars.as_str(),
-                                    buffer.sink()?,
-                                )?;
-                            }
-                            Some(value) => buffer.sink()?.write_str(value)?,
-                            None => {
-                                let output = buffer.sink()?;
-                                if !self.append_candidate(scalar, output)? {
-                                    self.append_unmapped(
-                                        scalar,
-                                        context::before(input, text),
-                                        output,
-                                    )?;
-                                }
-                            }
+                let second = text.as_bytes().get(1).copied().unwrap_or_default();
+                let ruled = profile.starts_rule(lead, second);
+                // A rule of the table for the one character, with nothing
+                // to ask first: a sequence, or the standard.
+                let rule = if ruled && !is_coded && !has_long_sequences {
+                    profile.scalar(scalar)
+                } else {
+                    None
+                };
+                match rule {
+                    // Most rules are a few ASCII letters, written as they
+                    // are.
+                    Some(local)
+                        if local.len() <= 8 && local.is_ascii() && !context::may_depend(local) =>
+                    {
+                        buffer.push(&packed_word(local.as_bytes()), local.len())?;
+                        text = scalars.as_str();
+                        continue;
+                    }
+                    // A rule whose capitals follow the letters beside it.
+                    Some(local) if local.is_ascii() && context::may_depend(local) => {
+                        let around = Around {
+                            before: context::before(input, text),
+                            after: scalars.as_str(),
+                        };
+                        buffer.write(local, self.shape(scalar, local, around))?;
+                        text = scalars.as_str();
+                        continue;
+                    }
+                    // No rule after all: the tables spell the character.
+                    None if !is_coded && !(ruled && has_long_sequences) => {}
+                    _ => {
+                        if let Some(rest) = self.append_local(
+                            profile,
+                            scalar,
+                            input,
+                            text,
+                            &mut buffer,
+                            is_coded,
+                            Runs {
+                                hangul: hangul_runs,
+                                other: other_runs,
+                            },
+                        )? {
+                            text = rest;
+                            continue;
                         }
                     }
-                    text = scalars.as_str();
-                    continue;
                 }
             }
             let packed = packed_scalar(scalar);
@@ -331,6 +407,14 @@ impl Transliterator {
                 text = scalars.as_str();
                 continue;
             }
+            if length == PLAIN || length == BOTH {
+                if let Some(rest) =
+                    Self::append_plain(packed, scalars.as_str(), &mut buffer, special)?
+                {
+                    text = rest;
+                    continue;
+                }
+            }
             text = if (BOTH..=READ).contains(&length) {
                 self.append_read(
                     scalar,
@@ -338,8 +422,8 @@ impl Transliterator {
                     input,
                     text,
                     &mut buffer,
-                    !has_ascii_sequences,
-                    false,
+                    hangul_runs,
+                    other_runs,
                 )?
             } else {
                 let before = context::before(input, text);
@@ -348,6 +432,90 @@ impl Transliterator {
         }
         buffer.sink()?;
         Ok(())
+    }
+
+    /// Writes `scalar` at the start of `text` as the locale `profile`
+    /// spells it, where the locale has a spelling of its own: steps 2 to 5
+    /// of a conversion, as the documentation of the engine counts them. `input` is the whole text, `is_coded` tells
+    /// whether the standard of the locale may read the character, and
+    /// `runs` which scripts may be written a run at a time.
+    ///
+    /// Returns the text after what was written, or `None` when the tables
+    /// spell the character, as they do in the neutral profile.
+    ///
+    /// It is kept out of the loop, which stays small for the characters
+    /// that are none of the locale's.
+    #[inline(never)]
+    #[allow(clippy::too_many_arguments)]
+    fn append_local<'text, const SIZE: usize, S: Sink>(
+        &self,
+        profile: &'static RuleTable,
+        scalar: char,
+        input: &str,
+        text: &'text str,
+        buffer: &mut AsciiChunk<'_, SIZE, S>,
+        is_coded: bool,
+        runs: Runs,
+    ) -> Result<Option<&'text str>, S::Error> {
+        let standard = profile.standard;
+        let (lead, second) = match *text.as_bytes() {
+            [lead, second, ..] => (lead, second),
+            _ => return Ok(None),
+        };
+        // The standard of the locale comes first.
+        if is_coded {
+            if let Some(rest) = self.append_coded(standard, scalar, input, text, buffer)? {
+                return Ok(Some(rest));
+            }
+        }
+        if profile.starts_rule(lead, second) {
+            if let Some((replacement, rest)) = profile.sequence(scalar, text) {
+                let shape = self.sequence_shape(scalar, replacement, input, text, rest);
+                if shape == Shape::Plain && replacement.is_ascii() && replacement.len() <= 8 {
+                    buffer.push(&packed_word(replacement.as_bytes()), replacement.len())?;
+                    return Ok(Some(rest));
+                }
+                if self.append_replacement(replacement, shape, buffer.sink()?)? {
+                    return Ok(Some(rest));
+                }
+            }
+            if let Some(local) = profile.scalar(scalar) {
+                let after = text.get(scalar.len_utf8()..).unwrap_or_default();
+                if local.is_ascii() {
+                    if !context::may_depend(local) && local.len() <= 8 {
+                        buffer.push(&packed_word(local.as_bytes()), local.len())?;
+                    } else if context::may_depend(local) {
+                        let before = context::before(input, text);
+                        let around = Around { before, after };
+                        buffer.write(local, self.shape(scalar, local, around))?;
+                    } else {
+                        buffer.sink()?.write_str(local)?;
+                    }
+                } else {
+                    match supplemental(scalar) {
+                        Some(value) if context::may_depend(value) => {
+                            self.append_shaped(scalar, value, input, after, buffer.sink()?)?;
+                        }
+                        Some(value) => buffer.sink()?.write_str(value)?,
+                        None => {
+                            let output = buffer.sink()?;
+                            if !self.append_candidate(scalar, output)? {
+                                self.append_unmapped(scalar, context::before(input, text), output)?;
+                            }
+                        }
+                    }
+                }
+                return Ok(Some(after));
+            }
+        }
+        // The locale has no rule of its own for the character. Its
+        // standard reads it now, if it reads the script in its own way.
+        if is_coded && reads_differently(standard, scalar) {
+            return self
+                .append_standard(standard, scalar, input, text, buffer, runs)
+                .map(Some);
+        }
+        Ok(None)
     }
 
     /// The loop of [`append_neutral`](Self::append_neutral).
@@ -387,7 +555,9 @@ impl Transliterator {
                     continue;
                 }
                 if length == PLAIN || length == BOTH {
-                    if let Some(rest) = Self::append_plain(packed, scalars.as_str(), &mut buffer)? {
+                    if let Some(rest) =
+                        Self::append_plain(packed, scalars.as_str(), &mut buffer, Nowhere)?
+                    {
                         text = rest;
                         continue;
                     }
@@ -420,6 +590,7 @@ impl Transliterator {
         mut packed: &'static [u8; 8],
         mut after: &'text str,
         buffer: &mut AsciiChunk<'_, SIZE, S>,
+        special: impl Stops,
     ) -> Result<Option<&'text str>, S::Error> {
         // The text at the character of `packed`, from the second one on.
         let mut at = None;
@@ -446,7 +617,9 @@ impl Transliterator {
                     {
                         buffer.push(word, count)?;
                         let position = following.as_str();
-                        if position.as_bytes().first().is_some_and(u8::is_ascii) {
+                        if position.as_bytes().first().is_some_and(u8::is_ascii)
+                            || special.has(position)
+                        {
                             return Ok(Some(position));
                         }
                         match following.next().map(packed_scalar) {
@@ -464,6 +637,10 @@ impl Transliterator {
             }
             let [.., length, _] = *packed;
             buffer.push(packed, usize::from(length & 7).min(5))?;
+            // The locale may have its own spelling of the next character.
+            if special.has(after) {
+                return Ok(Some(after));
+            }
             match next {
                 Some(entry @ [.., PLAIN | BOTH]) => {
                     at = Some(after);
@@ -476,7 +653,9 @@ impl Transliterator {
                 Some(entry @ [.., inline @ 0..=7]) => {
                     buffer.push(entry, usize::from(*inline))?;
                     let position = following.as_str();
-                    if position.as_bytes().first().is_some_and(u8::is_ascii) {
+                    if position.as_bytes().first().is_some_and(u8::is_ascii)
+                        || special.has(position)
+                    {
                         return Ok(Some(position));
                     }
                     match following.next().map(packed_scalar) {
@@ -548,19 +727,20 @@ impl Transliterator {
         let number = module >> 3;
         if number == reading::HANGUL && !self.names && allow_hangul_run {
             let window = buffer.free()?;
-            if let Some((written, rest)) = reading::hangul_run(before, text, window) {
+            if let Some((written, rest)) = reading::hangul_run(before, text, window, false) {
                 buffer.advance(written);
                 return Ok(rest);
             }
         } else if number == reading::INDIC && allow_stream {
             let window = buffer.free()?;
-            if let Some((written, rest)) = reading::indic_run(input, text, window) {
+            if let Some((written, rest)) = reading::indic_run(Standard::None, input, text, window) {
                 buffer.advance(written);
                 return Ok(rest);
             }
         } else if number == reading::ARABIC && allow_stream {
             let window = buffer.free()?;
-            if let Some((written, rest)) = reading::arabic_run(input, text, window) {
+            if let Some((written, rest)) = reading::arabic_run(Standard::None, input, text, window)
+            {
                 buffer.advance(written);
                 return Ok(rest);
             }
@@ -570,22 +750,55 @@ impl Transliterator {
         // reloading across stores of different widths.
         let answer = reading::read_numbered(number, self.names, before, text);
         let Some(spelled) = &answer else {
-            // The module leaves the character to the tables, and the entry
-            // holds their spelling. Most such spellings are written as they
-            // are. One that takes its shape from the neighbours goes the
-            // long way, like any other entry that is not inline.
-            let length = usize::from(module & 7);
-            let plain = packed.get(..length).filter(|bytes| {
-                length <= 6 && bytes.is_ascii() && !context::may_depend_bytes(bytes)
-            });
-            return match plain {
-                Some(_) => {
-                    buffer.push(packed, length)?;
-                    Ok(text.get(scalar.len_utf8()..).unwrap_or_default())
-                }
-                None => self.append_unpacked(scalar, before, text, buffer),
-            };
+            return self.append_tabled(scalar, packed, before, text, buffer);
         };
+        Self::push_spelled(spelled, buffer)?;
+        Ok(spelled.rest)
+    }
+
+    /// Writes the spelling that the tables hold for `scalar`, whose entry
+    /// is `packed`: for a character that no module reads, and for one that
+    /// its module leaves to the tables. `text` starts with the character
+    /// and `before` is the input up to it. Returns the text after it.
+    fn append_tabled<'text, const SIZE: usize, S: Sink>(
+        &self,
+        scalar: char,
+        packed: &[u8; 8],
+        before: &str,
+        text: &'text str,
+        buffer: &mut AsciiChunk<'_, SIZE, S>,
+    ) -> Result<&'text str, S::Error> {
+        let after = text.get(scalar.len_utf8()..).unwrap_or_default();
+        let [.., module, kind] = *packed;
+        if kind <= 7 {
+            buffer.push(packed, usize::from(kind))?;
+            return Ok(after);
+        }
+        if !(BOTH..=READ).contains(&kind) {
+            return self.append_unpacked(scalar, before, text, buffer);
+        }
+        // The entry of a character with a module holds the spelling of the
+        // tables. Most such spellings are written as they are. One that
+        // takes its shape from the neighbours goes the long way, like any
+        // other entry that is not inline.
+        let length = usize::from(module & 7);
+        let plain = packed
+            .get(..length)
+            .filter(|bytes| length <= 6 && bytes.is_ascii() && !context::may_depend_bytes(bytes));
+        match plain {
+            Some(_) => {
+                buffer.push(packed, length)?;
+                Ok(after)
+            }
+            None => self.append_unpacked(scalar, before, text, buffer),
+        }
+    }
+
+    /// Writes what a module read into the buffer.
+    fn push_spelled<const SIZE: usize, S: Sink>(
+        spelled: &reading::Spelled<'_>,
+        buffer: &mut AsciiChunk<'_, SIZE, S>,
+    ) -> Result<(), S::Error> {
         let (words, length) = spelled.spelling.words();
         if spelled.shape == Shape::Plain {
             // The letters go into the buffer a word at a time. A spelling
@@ -615,7 +828,132 @@ impl Transliterator {
         } else {
             buffer.write(spelled.spelling.letters().as_str(), spelled.shape)?;
         }
-        Ok(spelled.rest)
+        Ok(())
+    }
+
+    /// The start of step 2 of a conversion, for the locale loop: the
+    /// standards that convert their own letters in code, Greek and
+    /// Ukrainian. `text` starts with `scalar`, and `input` is the whole
+    /// text.
+    ///
+    /// Returns the text after what was written, or `None` when the standard
+    /// leaves the character to the steps after it.
+    #[cfg_attr(not(all(feature = "el", feature = "uk")), allow(unused_variables))]
+    #[cfg_attr(
+        not(any(feature = "el", feature = "uk")),
+        allow(clippy::unused_self, clippy::unnecessary_wraps)
+    )]
+    fn append_coded<'text, const SIZE: usize, S: Sink>(
+        &self,
+        standard: Standard,
+        scalar: char,
+        input: &str,
+        text: &'text str,
+        buffer: &mut AsciiChunk<'_, SIZE, S>,
+    ) -> Result<Option<&'text str>, S::Error> {
+        match standard {
+            #[cfg(feature = "uk")]
+            Standard::Ukrainian2010 => {
+                let before = context::before(input, text);
+                let Some((latin, rest)) = ukrainian::convert(before, text) else {
+                    return Ok(None);
+                };
+                buffer.write(latin.text, latin.shape)?;
+                Ok(Some(rest))
+            }
+            #[cfg(feature = "el")]
+            Standard::Elot743 => {
+                // Every profile reads the letters and the pairs as the
+                // standard does. The locale differs in one case alone: it
+                // reads a letter with the combining marks after it.
+                let after = text.get(scalar.len_utf8()..).unwrap_or_default();
+                if !matches!(after.as_bytes().first(), Some(0xcc | 0xcd)) {
+                    return Ok(None);
+                }
+                let before = context::before(input, text);
+                let Some((latin, rest)) = greek::convert(before, text) else {
+                    return Ok(None);
+                };
+                buffer.write(latin.text, latin.shape)?;
+                Ok(Some(rest))
+            }
+            _ => Ok(None),
+        }
+    }
+
+    /// Step 3 of a conversion, for the locale loop: `scalar` is a
+    /// character that `standard` reads in its own way
+    /// ([`reads_differently`]), and the locale has no rule for it. `text`
+    /// starts with it, and `input` is the whole text. Returns the text
+    /// after what was written.
+    ///
+    /// `runs` tells which scripts may be written a run at a time.
+    fn append_standard<'text, const SIZE: usize, S: Sink>(
+        &self,
+        standard: Standard,
+        scalar: char,
+        input: &str,
+        text: &'text str,
+        buffer: &mut AsciiChunk<'_, SIZE, S>,
+        runs: Runs,
+    ) -> Result<&'text str, S::Error> {
+        let before = context::before(input, text);
+        // Korean text is mostly Hangul with no Han character in it. A run
+        // of such words is read as in every profile, and the run stops
+        // before a syllable that has a Han character beside it.
+        #[cfg(feature = "ko")]
+        if standard == Standard::Korean
+            && runs.hangul
+            && !self.names
+            && matches!(scalar, '가'..='힣')
+            && !before.chars().next_back().is_some_and(joins_hangul)
+        {
+            let window = buffer.free()?;
+            if let Some((written, rest)) = reading::hangul_run(before, text, window, true) {
+                buffer.advance(written);
+                return Ok(rest);
+            }
+        }
+        // Persian, Marathi, and Sanskrit read a run of their script in one
+        // call, as the neutral profile reads the same scripts.
+        if runs.other {
+            let run = match standard {
+                Standard::Persian if matches!(scalar, '\u{600}'..='\u{6ff}') => {
+                    reading::arabic_run(standard, input, text, buffer.free()?)
+                }
+                Standard::Marathi | Standard::Sanskrit
+                    if matches!(scalar, '\u{800}'..='\u{fff}') =>
+                {
+                    reading::indic_run(standard, input, text, buffer.free()?)
+                }
+                _ => None,
+            };
+            if let Some((written, rest)) = run {
+                buffer.advance(written);
+                return Ok(rest);
+            }
+        }
+        if reading::reads(standard, scalar) {
+            let answer = reading::read(standard, self.names, before, text);
+            match &answer {
+                reading::Reading::Spelled(spelled) => {
+                    Self::push_spelled(spelled, buffer)?;
+                    return Ok(spelled.rest);
+                }
+                reading::Reading::Unmapped => {
+                    buffer.unmapped(UnmappedCharacter {
+                        character: scalar,
+                        byte_offset: before.len(),
+                    })?;
+                    if self.unmapped == Unmapped::Replace {
+                        buffer.push(b"?\0\0\0\0\0\0\0", 1)?;
+                    }
+                    return Ok(text.get(scalar.len_utf8()..).unwrap_or_default());
+                }
+                reading::Reading::Table => {}
+            }
+        }
+        self.append_tabled(scalar, packed_scalar(scalar), before, text, buffer)
     }
 
     /// Writes a character whose entry is not inline: a long replacement, one
@@ -743,6 +1081,20 @@ impl<'a, const SIZE: usize, S: Sink> AsciiChunk<'a, SIZE, S> {
         }
     }
 
+    /// Reports a character without a mapping to the sink. What was pushed
+    /// stays in the array unless the sink stops the conversion, and then
+    /// it is passed on first, so that the sink holds all that came before
+    /// the character.
+    fn unmapped(&mut self, character: UnmappedCharacter) -> Result<(), S::Error> {
+        match self.output.unmapped(character) {
+            Ok(()) => Ok(()),
+            Err(error) => {
+                self.sink()?;
+                Err(error)
+            }
+        }
+    }
+
     /// Lends out the free end of the array, for a module that writes a run
     /// of ASCII letters straight into it, and passes what was pushed on to
     /// the sink first when fewer than 64 bytes are free.
@@ -790,6 +1142,216 @@ fn write_ascii<S: Sink>(output: &mut S, bytes: &[u8]) -> Result<(), S::Error> {
 #[cold]
 fn write_full<S: Sink>(output: &mut S, bytes: &[u8]) -> Result<(), S::Error> {
     write_ascii(output, bytes)
+}
+
+/// What the locale loop has to ask about: the characters that a profile or
+/// its standard may spell in a way of their own. Every other character is
+/// written as the neutral profile writes it.
+#[derive(Clone, Copy)]
+struct Special {
+    /// The lead bytes of such characters, from 0xC0 on: bit `lead & 63`.
+    leads: u64,
+    /// Those of `leads` that the standard of the profile asks about.
+    coded: u64,
+    /// The standard of the profile.
+    standard: Standard,
+    /// The table of the profile, which knows its rules more exactly than
+    /// by their lead bytes.
+    profile: Option<&'static RuleTable>,
+}
+
+/// The scripts that a module may write a run at a time, straight into the
+/// buffer: the locale has no rule for their letters or for ASCII.
+#[derive(Clone, Copy)]
+struct Runs {
+    /// Hangul. The locale `ko` is the one that asks.
+    #[cfg_attr(not(feature = "ko"), allow(dead_code))]
+    hangul: bool,
+    /// The Arabic script and the scripts of India.
+    other: bool,
+}
+
+/// Where a run of plain characters has to stop, because the profile may
+/// spell the next character in its own way. The loop of each kind of
+/// profile is compiled with its own answer, so that the neutral one pays
+/// nothing for the question.
+trait Stops: Copy {
+    /// Whether the character at the start of `text`, which is not ASCII,
+    /// may be one that the profile spells in its own way.
+    fn has(self, text: &str) -> bool;
+}
+
+/// The neutral profile, where a run stops for no such reason.
+#[derive(Clone, Copy)]
+struct Nowhere;
+
+impl Stops for Nowhere {
+    fn has(self, _: &str) -> bool {
+        false
+    }
+}
+
+impl Stops for Special {
+    fn has(self, text: &str) -> bool {
+        let [lead, second, ..] = *text.as_bytes() else {
+            return false;
+        };
+        let bit = 1u64.wrapping_shl(u32::from(lead & 63));
+        if self.leads & bit == 0 {
+            return false;
+        }
+        let mut scalars = text.chars();
+        let coded = self.coded & bit != 0
+            && scalars
+                .next()
+                .is_some_and(|scalar| asks(self.standard, scalar, scalars.as_str()));
+        coded
+            || self
+                .profile
+                .is_some_and(|profile| profile.starts_rule(lead, second))
+    }
+}
+
+/// The bits of the lead bytes `first..=last` in a set of the lead bytes
+/// from 0xC0 on: bit `lead & 63` for each.
+const fn lead_bits(first: u8, last: u8) -> u64 {
+    let mut set = 0;
+    let mut lead = first;
+    loop {
+        set |= 1u64.wrapping_shl((lead & 63) as u32);
+        if lead >= last {
+            return set;
+        }
+        lead = lead.saturating_add(1);
+    }
+}
+
+/// The UTF-8 lead bytes of the characters in `text` that a profile with
+/// `standard` may treat in its own way, as a set like that of
+/// [`lead_bits`]. The locale loop asks the standard about a character with
+/// one of these lead bytes, and writes every other character as a profile
+/// without a standard does.
+///
+/// The set may hold more than the standard reads, never less.
+fn coded_leads(standard: Standard, text: &str) -> u64 {
+    // Han characters and the iteration marks: U+3005 to U+9FFF, the
+    // compatibility block at U+F900, and the planes above the first.
+    const HAN: u64 = lead_bits(0xe3, 0xe9) | lead_bits(0xef, 0xf3);
+    // The Greek letters, U+0380 to U+03FF.
+    const GREEK: u64 = lead_bits(0xce, 0xcf);
+    // The letters, U+0400 to U+04BF, and the apostrophes U+02BC and U+2019.
+    const UKRAINIAN: u64 = lead_bits(0xd0, 0xd2) | lead_bits(0xca, 0xca) | lead_bits(0xe2, 0xe2);
+    // `ո`, `ե`, `և`, and their capitals, between U+0535 and U+0587.
+    const ARMENIAN: u64 = lead_bits(0xd4, 0xd6);
+    // U+0400 to U+043F: `и`, `б`, and their capitals.
+    const BULGARIAN: u64 = lead_bits(0xd0, 0xd0);
+    // Hangul too: the letters at U+1100 and the syllables.
+    const KOREAN: u64 = HAN | lead_bits(0xe1, 0xe1) | lead_bits(0xea, 0xed);
+    // The scripts of India, U+0900 to U+0D7F.
+    const INDIC: u64 = lead_bits(0xe0, 0xe0);
+    // U+0600 to U+06FF.
+    const ARABIC: u64 = lead_bits(0xd8, 0xdb);
+    match standard {
+        Standard::None => 0,
+        // Every profile reads the Greek letters and their pairs as the
+        // standard does. The locale differs in one case alone: it reads a
+        // letter with the combining marks after it. Text without such a
+        // mark, U+0300 to U+036F, is the usual kind, and needs no question.
+        Standard::Elot743 => {
+            // Every byte is looked at, with no early end, so that the
+            // compiler can test many at a time.
+            let marks = text
+                .bytes()
+                .fold(false, |found, byte| found | (byte & 0xfe == 0xcc));
+            if marks {
+                GREEK
+            } else {
+                0
+            }
+        }
+        Standard::Ukrainian2010 => UKRAINIAN,
+        Standard::Armenian => ARMENIAN,
+        Standard::Bulgarian => BULGARIAN,
+        Standard::Cantonese | Standard::Japanese => HAN,
+        Standard::Korean => KOREAN,
+        Standard::Marathi | Standard::Sanskrit => INDIC,
+        Standard::Persian => ARABIC,
+    }
+}
+
+/// The spelling of `scalar` where `standard` writes it in one way wherever
+/// it stands, so that the locale loop can write it at once. `None` for
+/// every other character, which the standard is then asked about.
+#[cfg_attr(not(feature = "uk"), allow(unused_variables))]
+fn plain_letter(standard: Standard, scalar: char) -> Option<reading::Word> {
+    match standard {
+        #[cfg(feature = "uk")]
+        Standard::Ukrainian2010 => ukrainian::plain(scalar),
+        _ => None,
+    }
+}
+
+/// Whether the locale loop has to ask `standard` about `scalar`, a
+/// character with one of the lead bytes of [`coded_leads`]: the standard
+/// converts it in code, or reads it in its own way ([`reads_differently`]).
+/// `after` is the text after the character.
+///
+/// It may be true where the standard has nothing to say, never false where
+/// it has.
+///
+/// The loop is compiled in the crate that calls it, and asks this for each
+/// such character. So this has to be compiled there too.
+#[inline]
+fn asks(standard: Standard, scalar: char, after: &str) -> bool {
+    match standard {
+        // The set of lead bytes is empty where no mark follows a letter.
+        Standard::Elot743 => true,
+        // The letters of the alphabet, from `Є` to `ґ`, and the apostrophes.
+        Standard::Ukrainian2010 => {
+            matches!(scalar, '\u{404}'..='\u{491}' | '\u{2bc}' | '\u{2019}')
+        }
+        // The two words that the Act spells apart start with `ия` and
+        // `бъ`. A text has many an `и` and few of these.
+        Standard::Bulgarian => {
+            // The bytes are compared, so that no character is decoded.
+            let second = match scalar {
+                'и' | 'И' => ["я", "Я"],
+                'б' | 'Б' => ["ъ", "Ъ"],
+                _ => return false,
+            };
+            second.iter().any(|letter| after.starts_with(letter))
+        }
+        _ => reads_differently(standard, scalar),
+    }
+}
+
+/// Whether a profile with `standard` may read `scalar` in another way than
+/// a profile without a standard does, in step 3 of a conversion: with
+/// another module, or with the same module and the rules of the language.
+///
+/// It may be true for more characters than that, never for fewer: the
+/// locale loop then asks the modules as the general loop does.
+#[inline]
+fn reads_differently(standard: Standard, scalar: char) -> bool {
+    match standard {
+        Standard::None | Standard::Elot743 | Standard::Ukrainian2010 => false,
+        Standard::Armenian => matches!(scalar, 'ո' | 'Ո' | 'ե' | 'Ե' | 'և'),
+        Standard::Bulgarian => matches!(scalar, 'и' | 'И' | 'б' | 'Б'),
+        Standard::Cantonese | Standard::Japanese => reading::is_han(scalar),
+        Standard::Korean => {
+            reading::is_han(scalar) || matches!(scalar, '\u{1100}'..='\u{11ff}' | '가'..='힣')
+        }
+        Standard::Marathi | Standard::Sanskrit => matches!(scalar, '\u{900}'..='\u{d7f}'),
+        Standard::Persian => matches!(scalar, '\u{600}'..='\u{6ff}'),
+    }
+}
+
+/// Whether a Hangul syllable after `scalar` is read with it in the locale
+/// `ko`: a Han character, an iteration mark, or the variation selector
+/// that picks the shape of a Han character.
+#[cfg(feature = "ko")]
+fn joins_hangul(scalar: char) -> bool {
+    reading::is_han(scalar) || matches!(scalar, '\u{fe00}'..='\u{fe0f}' | '\u{e0100}'..='\u{e01ef}')
 }
 
 /// Returns the fixed Latin spelling of a Greek pair (`ου`, `γγ`, `γξ`, `γχ`)

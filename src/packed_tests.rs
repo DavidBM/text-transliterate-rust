@@ -271,6 +271,8 @@ fn corrupt_tables_read_as_unmapped_instead_of_panicking() {
                 sequences: &[("", "empty input")],
                 ascii_starts: &[],
                 lead_bytes: [u64::MAX; 4],
+                second_bytes: &[u64::MAX; 64],
+                direct: 0x80,
                 standard: crate::engine::Standard::None,
             };
             for scalar in [
@@ -562,21 +564,212 @@ fn the_fast_loop_matches_the_general_loop_on_characters_read_in_code() {
     }
 }
 
-/// The buffered locale loop matches the general loop on every `Standard::None`
-/// locale across mixed scripts, sequences, fractions, capitals, and names.
+/// Pieces of the scripts that some locale reads in its own way, each with
+/// the neighbours that change its reading: the letters of the standards
+/// that are code, the marks and the Han characters that end a run, and the
+/// letters that a table of a locale replaces.
+#[cfg(feature = "all-locales")]
+const LOCAL: &[&str] = &[
+    // Ukrainian and Bulgarian.
+    "з",
+    "г",
+    "З",
+    "Г",
+    "є",
+    "Є",
+    "ї",
+    "й",
+    "Й",
+    "ю",
+    "я",
+    "Я",
+    "ь",
+    "Ь",
+    "ж",
+    "Щ",
+    "а",
+    "А",
+    "і",
+    "'",
+    "\u{2019}",
+    "\u{2bc}",
+    "ы",
+    "-",
+    "и",
+    "И",
+    "б",
+    "Б",
+    "ъ",
+    "Ъ",
+    "лгария",
+    "ЛГАРИЯ",
+    // Greek, with the marks that only the locale reads.
+    "α",
+    "υ",
+    "ύ",
+    "ο",
+    "γ",
+    "ξ",
+    "μ",
+    "π",
+    "Μ",
+    "Π",
+    "ϊ",
+    "ς",
+    "Θ",
+    "\u{301}",
+    "\u{308}",
+    "\u{342}",
+    // Hangul, kana, and Han characters.
+    "박",
+    "민",
+    "값",
+    "읽",
+    "朴",
+    "金",
+    "李",
+    "々",
+    "\u{fe00}",
+    "ᄀ",
+    "ᅡ",
+    "か",
+    "っ",
+    "ゃ",
+    "ん",
+    "ー",
+    "カ",
+    "ッ",
+    "漢",
+    "香",
+    "港",
+    "陳",
+    "\u{20000}",
+    // The Arabic script, as Arabic and as Persian.
+    "ا",
+    "ل",
+    "ه",
+    "و",
+    "ي",
+    "ی",
+    "ع",
+    "ب",
+    "ة",
+    "ء",
+    "آ",
+    "أ",
+    "ئ",
+    "\u{64e}",
+    "\u{651}",
+    "\u{654}",
+    "\u{200c}",
+    "عبدالله",
+    "ایران",
+    // The scripts of India.
+    "क",
+    "र",
+    "्",
+    "ा",
+    "ि",
+    "ं",
+    "ँ",
+    "़",
+    "ह",
+    "अ",
+    "ज",
+    "ञ",
+    "ळ",
+    "ऋ",
+    "த",
+    "ம",
+    "்",
+    "ব",
+    "\u{200d}",
+    // Armenian, Hebrew, and Thai.
+    "ո",
+    "Ո",
+    "ւ",
+    "Ւ",
+    "ե",
+    "Ե",
+    "և",
+    "վ",
+    "ա",
+    "Ա",
+    "։",
+    "ש",
+    "ל",
+    "\u{5b0}",
+    "ก",
+    "า",
+    "เ",
+    // Latin letters that locales replace, and characters of other kinds.
+    "ä",
+    "Ä",
+    "ö",
+    "Ü",
+    "ß",
+    "å",
+    "Å",
+    "ø",
+    "æ",
+    "ḍ",
+    "Ḍ",
+    "a",
+    "A",
+    "n",
+    "\u{30a}",
+    "½",
+    "🚀",
+    "\u{10ffff}",
+];
+
+/// Every locale of the crate, and `zh-HK`, which is another name of `yue`.
+#[cfg(feature = "all-locales")]
+const LOCALES: [&str; 45] = [
+    "az", "be", "bg", "ckb", "da", "de", "dsb", "el", "fa", "fo", "hak", "hr", "hsb", "hy", "ja",
+    "ka", "kl", "ko", "lzh", "mfe", "mk", "mn", "mnw", "mr", "my", "nan", "nb", "nn", "nso", "pa",
+    "ps", "ru", "sa", "scn", "sr", "sv", "tk", "ug", "uk", "ur", "uz", "wae", "yue", "zh", "zh-HK",
+];
+
+#[cfg(feature = "all-locales")]
+impl Random {
+    /// Text of the pieces of [`LOCAL`], with a space or another ASCII
+    /// character between some of them.
+    fn local(&mut self, pieces: usize) -> String {
+        let mut text = String::new();
+        for _ in 0..pieces {
+            match self.below(6) {
+                0 => text.push(' '),
+                1 => text.push(char::from(b' ' + self.below(95) as u8)),
+                _ => text.push_str(LOCAL[self.below(LOCAL.len())]),
+            }
+        }
+        text
+    }
+}
+
+/// The buffered locale loop writes what the general loop writes, for every
+/// locale: through each way of taking the output, with the standards that
+/// are code, with the scripts that a module writes a run at a time, and
+/// with the rules, sequences, capitals, and fractions of the tables.
 #[cfg(feature = "all-locales")]
 #[test]
 fn the_buffered_locale_loop_matches_the_general_loop() {
-    let locales = [
-        "de", "da", "ru", "hr", "mk", "mn", "sr", "az", "ka", "scn", "be",
-    ];
     let mut random = Random(0x517c_c1b7_2722_0a95);
     let fixed = [
         "Grüße aus Köln. Die Straße endet in einer Sackgasse. Ma\u{308}dchen und A\u{308}PFEL. ",
         "Привет мир. Москва. Объект и подъезд. 12½ ２½ ḍḍ ḌḌ Ḍḍ ",
         "독립문 한복남 a\u{308}한글 αä αυ απ مرحبا שלום 🚀 \u{10ffff}",
+        "Київ, Згурський, п'ять, Запоріжжя, ЗГ зг Є Ї Й Ю Я ь, Мар\u{2019}яна, з\u{2bc}їзд",
+        "България и ия ИЯ Мария българия БЪЛГАРИЯ бълга биб",
+        "Αθήνα αυ\u{301}το ευ\u{308} Γιώργος μπ α\u{301} ΟΥ γγ ΓΧ Ευάγγελος",
+        "한국 金박 박金 값朴々 李\u{fe00}민 대한민국 서울 ᄀ",
+        "Երևան ու Ոսկան եւ և Ո ե",
+        "ایران عبدالله خانه فاطمه مرضیه کوه علی\u{200c}رضا مؤمن رئیس",
+        "ज्ञान मराठी संस्कृत विजय சென்னை বাংলা",
+        "香港 陳大文 かな カナ 漢字 々",
     ];
-    for locale in locales {
+    for locale in LOCALES {
         for engine in [
             Transliterator::new(locale).unwrap(),
             Transliterator::new(locale)
@@ -586,22 +779,126 @@ fn the_buffered_locale_loop_matches_the_general_loop() {
                 .unwrap()
                 .with_unmapped(Unmapped::Drop),
         ] {
-            for &sample in &fixed {
+            let check = |text: &str| {
                 let mut expected = String::new();
-                let Ok(()) = general(&engine, sample, &mut expected);
-                assert_eq!(
-                    engine.transliterate(sample),
-                    expected,
-                    "{locale} {sample:?}"
-                );
+                let Ok(()) = general(&engine, text, &mut expected);
+                assert_eq!(engine.transliterate(text), expected, "{locale} {text:?}");
+
+                // A sink that fails part of the way gets a start of the text.
+                let mut limited = Limited {
+                    text: String::new(),
+                    limit: expected.len() / 2,
+                };
+                let result = engine.write_transliteration(text, &mut limited);
+                assert_eq!(result.is_err(), expected.len() > limited.limit);
+                assert!(expected.starts_with(&limited.text), "{locale} {text:?}");
+
+                // Strict conversion: the same text, or the same first error.
+                let mut strict = String::new();
+                let reference = general(&engine, text, &mut Strict(&mut strict));
+                match engine.try_transliterate(text) {
+                    Ok(output) => {
+                        assert_eq!(reference, Ok(()));
+                        assert_eq!(output, strict, "{locale} {text:?}");
+                    }
+                    Err(error) => assert_eq!(reference, Err(error), "{locale} {text:?}"),
+                }
+            };
+            for sample in fixed {
+                check(sample);
             }
-            for round in 0..200 {
-                let text = random.text(1 + round % 6);
-                let mut expected = String::new();
-                let Ok(()) = general(&engine, &text, &mut expected);
-                assert_eq!(engine.transliterate(&text), expected, "{locale} {text:?}");
+            for round in 0..150 {
+                check(&random.text(1 + round % 6));
+            }
+            for round in 0..600 {
+                check(&random.local(1 + round % 40));
             }
         }
+    }
+}
+
+/// A letter that the locale loop writes at once for `uk` is the letter
+/// that the standard converts to the same text wherever it stands.
+#[cfg(feature = "uk")]
+#[test]
+fn a_ukrainian_letter_written_at_once_has_one_spelling_in_every_place() {
+    use super::super::ukrainian;
+
+    let engine = Transliterator::new("uk").unwrap();
+    let before = ["", " ", "а", "А", "з", "З", "'", "-", "я", "X", "\u{301}"];
+    let after = ["", " ", "а", "А", "г", "Г", "'", "\u{301}", "я", "x"];
+    let mut plain = 0;
+    for scalar in '\u{400}'..='\u{4ff}' {
+        let Some(word) = ukrainian::plain(scalar) else {
+            continue;
+        };
+        plain += 1;
+        let (bits, count) = word.parts();
+        let bytes = bits.to_le_bytes();
+        let spelling = core::str::from_utf8(&bytes[..count]).unwrap();
+        for start in before {
+            for end in after {
+                let text = format!("{start}{scalar}{end}");
+                let mut expected = String::new();
+                let Ok(()) = general(&engine, &text, &mut expected);
+                assert_eq!(engine.transliterate(&text), expected, "{text:?}");
+                // The letter in its place is the spelling, whatever follows.
+                let mut alone = String::new();
+                let Ok(()) = general(&engine, &format!("{start}{scalar}"), &mut alone);
+                let mut lead = String::new();
+                let Ok(()) = general(&engine, start, &mut lead);
+                // `з` before is read with a `г`, and an apostrophe before
+                // is not written inside a word.
+                if !matches!(start, "з" | "З" | "'") {
+                    assert_eq!(alone, format!("{lead}{spelling}"), "{text:?}");
+                }
+            }
+        }
+    }
+    // Most of the alphabet: the letters with two spellings are the rest.
+    assert_eq!(plain, 48);
+    for scalar in ['з', 'є', 'ї', 'й', 'ю', 'я', 'Ж', 'Я', 'ы', 'ѓ'] {
+        assert_eq!(ukrainian::plain(scalar), None, "{scalar}");
+    }
+}
+
+/// The lead bytes and second bytes of a table name the start of every
+/// rule and sequence, so that the locale loop asks the table for each of
+/// them, and the place of the direct rows finds the rules that it holds.
+#[cfg(feature = "all-locales")]
+#[test]
+fn a_rule_table_names_the_start_of_each_of_its_rules() {
+    for locale in LOCALES {
+        let Some(table) = Transliterator::new(locale).unwrap().profile else {
+            continue;
+        };
+        let [.., touched] = table.lead_bytes;
+        let starts = |scalar: char| {
+            let mut bytes = [0; 4];
+            let [lead, second, ..] = *scalar.encode_utf8(&mut bytes).as_bytes() else {
+                return true;
+            };
+            touched >> (lead & 63) & 1 == 1 && table.starts_rule(lead, second)
+        };
+        let mut rules = 0;
+        for scalar in ('\u{80}'..='\u{d7ff}').chain('\u{e000}'..='\u{10ffff}') {
+            if table.scalar(scalar).is_some() {
+                rules += 1;
+                assert!(starts(scalar), "{locale} {scalar:?}");
+            }
+        }
+        for (source, _) in table.sequences {
+            let first = source.chars().next().unwrap();
+            assert!(first.is_ascii() || starts(first), "{locale} {source:?}");
+        }
+        // Each row of the table is one rule, wherever the direct rows are.
+        let rows = table.records.len().saturating_sub(256 * 4) / 8;
+        let direct = (0..256)
+            .filter_map(|place| char::from_u32(table.direct + place))
+            .filter(|scalar| table.scalar(*scalar).is_some())
+            .count();
+        assert_eq!(rules, rows + direct, "{locale}");
+        assert!(!table.starts_rule(b'a', 0x80), "{locale}");
     }
 }
 
@@ -669,7 +966,6 @@ fn fixed_greek_pairs_in_append_plain_match_the_general_loop() {
 /// output buffers that force mid-word resumption.
 #[test]
 fn streaming_indic_and_arabic_runs_match_the_general_loop() {
-    let engine = Transliterator::default();
     let indic_samples = [
         "विजय शर्मा और लता मंगेशकर। महात्मा गांधी। गाँव। क़िला फ़ारसी।",
         "কাজী নজরুল ইসলাম অ্যাডাম গাঁও বাংলা।",
@@ -681,6 +977,7 @@ fn streaming_indic_and_arabic_runs_match_the_general_loop() {
         "ಕನ್ನಡ ಬೆಂಗಳೂರು ಅಯ್ಯ ರೆಡ್ಡಿ।",
         "മലയാളം കേരളം കൊച്ചി തിരുവനന്തപുരം।",
         "नमस्ते\u{200d}भारत नमस्ते\u{200c}भारत विजय বাংলা മലയാളം",
+        "ज्ञान यज्ञ सिंह संस्कृतम् रामः कृष्ण ऋषि मराठी महाराष्ट्र पुणे कोल्हापूर",
     ];
     let arabic_samples = [
         "مرحبا بالعالم. محمد علي وفاطمة في القاهرة. عبد الله.",
@@ -688,74 +985,77 @@ fn streaming_indic_and_arabic_runs_match_the_general_loop() {
         "إيمان إِسم أَحمد ؤ رَؤُوف مُؤمن رئيس فائز بئر شيء شُكراً",
         "مروة فاطمة حياة عليّ مو مي رياض جواد يحيى ديوان نايف داود الوليد",
         "ا\u{654}حمد ا\u{653}دم ا\u{655}يمان و\u{654} ي\u{654} ك\u{64e}\u{64f}ت\u{650}ب كـتـاب",
+        "ایران عبدالله خانه فاطمه مرضیه کوه علی\u{200c}رضا مؤمن رئیس عالی معلم",
+        "اَلله اِیران هِ عَ ه\u{651} ای او آب اُ",
+        // An alif that Persian reads with the letter after it, before a
+        // letter that looks at the one before.
+        "ایه اوه ایة ایؤ اوئ ایء ایا",
     ];
 
-    for sample in indic_samples.iter().chain(arabic_samples.iter()) {
-        let mut expected = String::new();
-        let Ok(()) = general(&engine, sample, &mut expected);
-        assert_eq!(engine.transliterate(sample), expected, "{sample:?}");
-    }
+    // The neutral reading, and the locales that read the scripts in their
+    // own way.
+    let mut indic: alloc::vec::Vec<(Standard, Transliterator)> =
+        vec![(Standard::None, Transliterator::default())];
+    let mut arabic = indic.clone();
+    #[cfg(feature = "mr")]
+    indic.push((Standard::Marathi, Transliterator::new("mr").unwrap()));
+    #[cfg(feature = "sa")]
+    indic.push((Standard::Sanskrit, Transliterator::new("sa").unwrap()));
+    #[cfg(feature = "fa")]
+    arabic.push((Standard::Persian, Transliterator::new("fa").unwrap()));
 
-    // Exercise tight buffer sizes directly on `indic_run` and `arabic_run` so
-    // stopping mid-word and resuming preserves backward context identically.
-    for &size in &[24usize, 25, 26, 31, 32, 48] {
-        for &sample in &indic_samples {
-            let mut actual = String::new();
-            let mut rest = sample;
-            while !rest.is_empty() {
-                let mut buf = alloc::vec![0u8; size];
-                if let Some((written, after)) = reading::indic_run(sample, rest, &mut buf) {
-                    actual.push_str(core::str::from_utf8(&buf[..written]).unwrap());
-                    rest = after;
-                } else {
-                    let ch = rest.chars().next().unwrap();
-                    let next = &rest[ch.len_utf8()..];
-                    let before = context::before(sample, rest);
-                    let mut piece = String::new();
-                    let Ok(()) = general(&engine, &rest[..ch.len_utf8()], &mut piece);
-                    if let reading::Reading::Spelled(spelled) =
-                        reading::read(Standard::None, false, before, rest)
-                    {
-                        actual.push_str(spelled.spelling.letters().as_str());
-                        rest = spelled.rest;
-                    } else {
-                        actual.push_str(&piece);
-                        rest = next;
-                    }
-                }
-            }
-            let mut expected = String::new();
-            let Ok(()) = general(&engine, sample, &mut expected);
-            assert_eq!(actual, expected, "indic size={size} {sample:?}");
+    // The run writers with tight buffers, so that stopping in a word and
+    // going on keeps the context behind, and the loops that call them.
+    let run = |standard, indic: bool, input, text, out: &mut [u8]| {
+        if indic {
+            reading::indic_run(standard, input, text, out)
+        } else {
+            reading::arabic_run(standard, input, text, out)
         }
-        for &sample in &arabic_samples {
-            let mut actual = String::new();
-            let mut rest = sample;
-            while !rest.is_empty() {
-                let mut buf = alloc::vec![0u8; size];
-                if let Some((written, after)) = reading::arabic_run(sample, rest, &mut buf) {
-                    actual.push_str(core::str::from_utf8(&buf[..written]).unwrap());
-                    rest = after;
-                } else {
-                    let ch = rest.chars().next().unwrap();
-                    let next = &rest[ch.len_utf8()..];
-                    let before = context::before(sample, rest);
-                    if let reading::Reading::Spelled(spelled) =
-                        reading::read(Standard::None, false, before, rest)
-                    {
-                        actual.push_str(spelled.spelling.letters().as_str());
-                        rest = spelled.rest;
-                    } else {
-                        let mut piece = String::new();
-                        let Ok(()) = general(&engine, &rest[..ch.len_utf8()], &mut piece);
-                        actual.push_str(&piece);
-                        rest = next;
+    };
+    let cases = [
+        (&indic, &indic_samples[..], true),
+        (&arabic, &arabic_samples[..], false),
+    ];
+    for (engines, samples, is_indic) in cases {
+        for (standard, engine) in engines {
+            for &sample in samples {
+                let mut expected = String::new();
+                let Ok(()) = general(engine, sample, &mut expected);
+                assert_eq!(
+                    engine.transliterate(sample),
+                    expected,
+                    "{standard:?} {sample:?}"
+                );
+                for size in [24usize, 25, 26, 31, 32, 48] {
+                    let mut actual = String::new();
+                    let mut rest = sample;
+                    while !rest.is_empty() {
+                        let mut buf = vec![0u8; size];
+                        if let Some((written, after)) =
+                            run(*standard, is_indic, sample, rest, &mut buf)
+                        {
+                            actual.push_str(core::str::from_utf8(&buf[..written]).unwrap());
+                            rest = after;
+                            continue;
+                        }
+                        let before = context::before(sample, rest);
+                        if let reading::Reading::Spelled(spelled) =
+                            reading::read(*standard, false, before, rest)
+                        {
+                            actual.push_str(spelled.spelling.letters().as_str());
+                            rest = spelled.rest;
+                        } else {
+                            // The tables spell it, as in every profile.
+                            let ch = rest.chars().next().unwrap();
+                            let (one, next) = rest.split_at(ch.len_utf8());
+                            let Ok(()) = general(engine, one, &mut actual);
+                            rest = next;
+                        }
                     }
+                    assert_eq!(actual, expected, "{standard:?} size={size} {sample:?}");
                 }
             }
-            let mut expected = String::new();
-            let Ok(()) = general(&engine, sample, &mut expected);
-            assert_eq!(actual, expected, "arabic size={size} {sample:?}");
         }
     }
 }

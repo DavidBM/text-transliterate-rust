@@ -17,64 +17,64 @@
     <text x="772" y="767" fill="#b7c7d6" font-size="14" text-anchor="end">MB/s</text>
     <text x="29" y="103" fill="#f6f9fc" font-size="17" font-weight="600">Latin</text>
     <text x="240" y="102" fill="#f6f9fc" font-size="13" font-weight="600" text-anchor="end">text-transliterate</text>
-    <rect x="250" y="92" width="402.4" height="11" rx="3" fill="#64e9db"/>
-    <text x="659.4" y="102" fill="#f6f9fc" font-size="13" font-weight="600">1,312</text>
+    <rect x="250" y="92" width="390.7" height="11" rx="3" fill="#64e9db"/>
+    <text x="647.7" y="102" fill="#f6f9fc" font-size="13" font-weight="600">1,274</text>
     <text x="240" y="119" fill="#b7c7d6" font-size="13" text-anchor="end">AnyAscii</text>
-    <rect x="250" y="109" width="239.8" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="496.8" y="119" fill="#b7c7d6" font-size="13">782</text>
+    <rect x="250" y="109" width="237.9" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="494.9" y="119" fill="#b7c7d6" font-size="13">776</text>
     <text x="240" y="136" fill="#b7c7d6" font-size="13" text-anchor="end">deunicode</text>
-    <rect x="250" y="126" width="96.4" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="353.4" y="136" fill="#b7c7d6" font-size="13">314</text>
+    <rect x="250" y="126" width="97.6" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="354.6" y="136" fill="#b7c7d6" font-size="13">318</text>
     <text x="240" y="153" fill="#b7c7d6" font-size="13" text-anchor="end">unidecode</text>
-    <rect x="250" y="143" width="96.8" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="353.8" y="153" fill="#b7c7d6" font-size="13">316</text>
+    <rect x="250" y="143" width="93.6" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="350.6" y="153" fill="#b7c7d6" font-size="13">305</text>
     <text x="240" y="170" fill="#b7c7d6" font-size="13" text-anchor="end">glibc iconv</text>
-    <rect x="250" y="160" width="59.2" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="316.2" y="170" fill="#b7c7d6" font-size="13">193</text>
+    <rect x="250" y="160" width="56.9" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="313.9" y="170" fill="#b7c7d6" font-size="13">186</text>
     <text x="240" y="187" fill="#b7c7d6" font-size="13" text-anchor="end">ICU4C</text>
     <rect x="250" y="177" width="1.5" height="11" rx="0.75" fill="#7d8fa3"/>
-    <text x="258.5" y="187" fill="#b7c7d6" font-size="13">3.5</text>
+    <text x="258.5" y="187" fill="#b7c7d6" font-size="13">3.4</text>
     <text x="240" y="204" fill="#b7c7d6" font-size="13" text-anchor="end">ICU4X</text>
     <rect x="250" y="194" width="1.5" height="11" rx="0.75" fill="#7d8fa3"/>
     <text x="258.5" y="204" fill="#b7c7d6" font-size="13">0.17</text>
     <text x="29" y="235" fill="#f6f9fc" font-size="17" font-weight="600">Cyrillic</text>
     <text x="240" y="234" fill="#f6f9fc" font-size="13" font-weight="600" text-anchor="end">text-transliterate</text>
-    <rect x="250" y="224" width="343.9" height="11" rx="3" fill="#64e9db"/>
-    <text x="600.9" y="234" fill="#f6f9fc" font-size="13" font-weight="600">1,121</text>
+    <rect x="250" y="224" width="336.0" height="11" rx="3" fill="#64e9db"/>
+    <text x="593.0" y="234" fill="#f6f9fc" font-size="13" font-weight="600">1,096</text>
     <text x="240" y="251" fill="#b7c7d6" font-size="13" text-anchor="end">AnyAscii</text>
-    <rect x="250" y="241" width="134.5" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="391.5" y="251" fill="#b7c7d6" font-size="13">439</text>
+    <rect x="250" y="241" width="134.1" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="391.1" y="251" fill="#b7c7d6" font-size="13">437</text>
     <text x="240" y="268" fill="#b7c7d6" font-size="13" text-anchor="end">deunicode</text>
-    <rect x="250" y="258" width="142.7" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="399.7" y="268" fill="#b7c7d6" font-size="13">465</text>
+    <rect x="250" y="258" width="147.7" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="404.7" y="268" fill="#b7c7d6" font-size="13">482</text>
     <text x="240" y="285" fill="#b7c7d6" font-size="13" text-anchor="end">unidecode</text>
-    <rect x="250" y="275" width="130.7" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="387.7" y="285" fill="#b7c7d6" font-size="13">426</text>
+    <rect x="250" y="275" width="135.0" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="392.0" y="285" fill="#b7c7d6" font-size="13">440</text>
     <text x="240" y="302" fill="#b7c7d6" font-size="13" text-anchor="end">glibc iconv</text>
-    <rect x="250" y="292" width="23.5" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="280.5" y="302" fill="#b7c7d6" font-size="13">77</text>
+    <rect x="250" y="292" width="22.8" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="279.8" y="302" fill="#b7c7d6" font-size="13">74</text>
     <text x="240" y="319" fill="#b7c7d6" font-size="13" text-anchor="end">ICU4C</text>
-    <rect x="250" y="309" width="2.2" height="11" rx="1.12065" fill="#7d8fa3"/>
-    <text x="259.2" y="319" fill="#b7c7d6" font-size="13">7.3</text>
+    <rect x="250" y="309" width="2.2" height="11" rx="1.08528" fill="#7d8fa3"/>
+    <text x="259.2" y="319" fill="#b7c7d6" font-size="13">7.1</text>
     <text x="240" y="336" fill="#b7c7d6" font-size="13" text-anchor="end">ICU4X</text>
     <rect x="250" y="326" width="1.5" height="11" rx="0.75" fill="#7d8fa3"/>
-    <text x="258.5" y="336" fill="#b7c7d6" font-size="13">0.24</text>
+    <text x="258.5" y="336" fill="#b7c7d6" font-size="13">0.23</text>
     <text x="29" y="367" fill="#f6f9fc" font-size="17" font-weight="600">Han</text>
     <text x="240" y="366" fill="#f6f9fc" font-size="13" font-weight="600" text-anchor="end">text-transliterate</text>
-    <rect x="250" y="356" width="361.1" height="11" rx="3" fill="#64e9db"/>
-    <text x="618.1" y="366" fill="#f6f9fc" font-size="13" font-weight="600">1,177</text>
+    <rect x="250" y="356" width="371.3" height="11" rx="3" fill="#64e9db"/>
+    <text x="628.3" y="366" fill="#f6f9fc" font-size="13" font-weight="600">1,211</text>
     <text x="240" y="383" fill="#b7c7d6" font-size="13" text-anchor="end">AnyAscii</text>
-    <rect x="250" y="373" width="125.7" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="382.7" y="383" fill="#b7c7d6" font-size="13">410</text>
+    <rect x="250" y="373" width="124.0" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="381.0" y="383" fill="#b7c7d6" font-size="13">404</text>
     <text x="240" y="400" fill="#b7c7d6" font-size="13" text-anchor="end">deunicode</text>
-    <rect x="250" y="390" width="157.1" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="414.1" y="400" fill="#b7c7d6" font-size="13">512</text>
+    <rect x="250" y="390" width="157.6" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="414.6" y="400" fill="#b7c7d6" font-size="13">514</text>
     <text x="240" y="417" fill="#b7c7d6" font-size="13" text-anchor="end">unidecode</text>
-    <rect x="250" y="407" width="145.0" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="402.0" y="417" fill="#b7c7d6" font-size="13">473</text>
+    <rect x="250" y="407" width="145.8" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="402.8" y="417" fill="#b7c7d6" font-size="13">475</text>
     <text x="240" y="434" fill="#b7c7d6" font-size="13" text-anchor="end">glibc iconv</text>
-    <rect x="250" y="424" width="30.2" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="287.2" y="434" fill="#b7c7d6" font-size="13">99</text>
+    <rect x="250" y="424" width="29.2" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="286.2" y="434" fill="#b7c7d6" font-size="13">95</text>
     <text x="240" y="451" fill="#b7c7d6" font-size="13" text-anchor="end">ICU4C</text>
     <rect x="250" y="441" width="1.5" height="11" rx="0.75" fill="#7d8fa3"/>
     <text x="258.5" y="451" fill="#b7c7d6" font-size="13">0.17</text>
@@ -83,45 +83,45 @@
     <text x="258.5" y="468" fill="#b7c7d6" font-size="13">0.02</text>
     <text x="29" y="499" fill="#f6f9fc" font-size="17" font-weight="600">Kana</text>
     <text x="240" y="498" fill="#f6f9fc" font-size="13" font-weight="600" text-anchor="end">text-transliterate</text>
-    <rect x="250" y="488" width="357.7" height="11" rx="3" fill="#64e9db"/>
-    <text x="614.7" y="498" fill="#f6f9fc" font-size="13" font-weight="600">1,166</text>
+    <rect x="250" y="488" width="347.4" height="11" rx="3" fill="#64e9db"/>
+    <text x="604.4" y="498" fill="#f6f9fc" font-size="13" font-weight="600">1,133</text>
     <text x="240" y="515" fill="#b7c7d6" font-size="13" text-anchor="end">AnyAscii</text>
-    <rect x="250" y="505" width="175.7" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="432.7" y="515" fill="#b7c7d6" font-size="13">573</text>
+    <rect x="250" y="505" width="171.6" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="428.6" y="515" fill="#b7c7d6" font-size="13">560</text>
     <text x="240" y="532" fill="#b7c7d6" font-size="13" text-anchor="end">deunicode</text>
-    <rect x="250" y="522" width="226.6" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="483.6" y="532" fill="#b7c7d6" font-size="13">739</text>
+    <rect x="250" y="522" width="224.6" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="481.6" y="532" fill="#b7c7d6" font-size="13">732</text>
     <text x="240" y="549" fill="#b7c7d6" font-size="13" text-anchor="end">unidecode</text>
-    <rect x="250" y="539" width="164.6" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="421.6" y="549" fill="#b7c7d6" font-size="13">537</text>
+    <rect x="250" y="539" width="167.5" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="424.5" y="549" fill="#b7c7d6" font-size="13">546</text>
     <text x="240" y="566" fill="#b7c7d6" font-size="13" text-anchor="end">glibc iconv</text>
-    <rect x="250" y="556" width="30.1" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="287.1" y="566" fill="#b7c7d6" font-size="13">98</text>
+    <rect x="250" y="556" width="29.0" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="286.0" y="566" fill="#b7c7d6" font-size="13">95</text>
     <text x="240" y="583" fill="#b7c7d6" font-size="13" text-anchor="end">ICU4C</text>
     <rect x="250" y="573" width="1.5" height="11" rx="0.75" fill="#7d8fa3"/>
-    <text x="258.5" y="583" fill="#b7c7d6" font-size="13">2.3</text>
+    <text x="258.5" y="583" fill="#b7c7d6" font-size="13">2.2</text>
     <text x="240" y="600" fill="#b7c7d6" font-size="13" text-anchor="end">ICU4X</text>
     <rect x="250" y="590" width="1.5" height="11" rx="0.75" fill="#7d8fa3"/>
     <text x="258.5" y="600" fill="#b7c7d6" font-size="13">0.14</text>
     <text x="29" y="631" fill="#f6f9fc" font-size="17" font-weight="600">Mixed</text>
     <text x="240" y="630" fill="#f6f9fc" font-size="13" font-weight="600" text-anchor="end">text-transliterate</text>
-    <rect x="250" y="620" width="303.2" height="11" rx="3" fill="#64e9db"/>
-    <text x="560.2" y="630" fill="#f6f9fc" font-size="13" font-weight="600">989</text>
+    <rect x="250" y="620" width="281.8" height="11" rx="3" fill="#64e9db"/>
+    <text x="538.8" y="630" fill="#f6f9fc" font-size="13" font-weight="600">919</text>
     <text x="240" y="647" fill="#b7c7d6" font-size="13" text-anchor="end">AnyAscii</text>
-    <rect x="250" y="637" width="145.8" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="402.8" y="647" fill="#b7c7d6" font-size="13">475</text>
+    <rect x="250" y="637" width="146.0" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="403.0" y="647" fill="#b7c7d6" font-size="13">476</text>
     <text x="240" y="664" fill="#b7c7d6" font-size="13" text-anchor="end">deunicode</text>
     <rect x="250" y="654" width="135.3" height="11" rx="3" fill="#7d8fa3"/>
     <text x="392.3" y="664" fill="#b7c7d6" font-size="13">441</text>
     <text x="240" y="681" fill="#b7c7d6" font-size="13" text-anchor="end">unidecode</text>
-    <rect x="250" y="671" width="113.7" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="370.7" y="681" fill="#b7c7d6" font-size="13">371</text>
+    <rect x="250" y="671" width="114.4" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="371.4" y="681" fill="#b7c7d6" font-size="13">373</text>
     <text x="240" y="698" fill="#b7c7d6" font-size="13" text-anchor="end">glibc iconv</text>
-    <rect x="250" y="688" width="33.6" height="11" rx="3" fill="#7d8fa3"/>
-    <text x="290.6" y="698" fill="#b7c7d6" font-size="13">110</text>
+    <rect x="250" y="688" width="32.6" height="11" rx="3" fill="#7d8fa3"/>
+    <text x="289.6" y="698" fill="#b7c7d6" font-size="13">106</text>
     <text x="240" y="715" fill="#b7c7d6" font-size="13" text-anchor="end">ICU4C</text>
     <rect x="250" y="705" width="1.5" height="11" rx="0.75" fill="#7d8fa3"/>
-    <text x="258.5" y="715" fill="#b7c7d6" font-size="13">0.92</text>
+    <text x="258.5" y="715" fill="#b7c7d6" font-size="13">0.90</text>
     <text x="240" y="732" fill="#b7c7d6" font-size="13" text-anchor="end">ICU4X</text>
     <rect x="250" y="722" width="1.5" height="11" rx="0.75" fill="#7d8fa3"/>
     <text x="258.5" y="732" fill="#b7c7d6" font-size="13">0.02</text>
