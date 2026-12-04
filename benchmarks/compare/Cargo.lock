@@ -777,7 +777,7 @@ dependencies = [
 
 [[package]]
 name = "text-transliterate"
-version = "8.0.0"
+version = "8.0.1"
 
 [[package]]
 name = "thiserror"

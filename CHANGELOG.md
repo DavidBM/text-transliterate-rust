@@ -22,7 +22,7 @@ table, and fails when one moves.
 Releases are meant to be rare. Each is published from the commit that its
 tag `vX.Y.Z` names.
 
-## Unreleased
+## 8.0.1 (2026-12-04)
 
 ### Output
 
