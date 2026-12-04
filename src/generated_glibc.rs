@@ -7,6 +7,7 @@ pub(super) static BASE: RuleTable = RuleTable {
     output: include_str!("generated/glibc_base.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0001840f0bcffffc],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "az")]
@@ -15,6 +16,7 @@ pub(super) static AZ_AZ: RuleTable = RuleTable {
     output: include_str!("generated/glibc_az_az.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000240],
     standard: crate::engine::Standard::None,
 };
 #[cfg(any(feature = "be", feature = "ckb", feature = "dsb", feature = "hak", feature = "hsb", feature = "lzh", feature = "mfe", feature = "mnw", feature = "my", feature = "nan", feature = "nso", feature = "ps", feature = "ug"))]
@@ -23,6 +25,7 @@ pub(super) static BE_BY_LATIN: RuleTable = RuleTable {
     output: include_str!("generated/glibc_be_by_latin.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000600004000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "bg")]
@@ -31,6 +34,7 @@ pub(super) static BG_BG: RuleTable = RuleTable {
     output: include_str!("generated/glibc_bg_bg.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000030000],
     standard: crate::engine::Standard::Bulgarian,
 };
 #[cfg(any(feature = "da", feature = "fo", feature = "kl", feature = "nb", feature = "nn", feature = "sv"))]
@@ -39,6 +43,7 @@ pub(super) static DA_DK: RuleTable = RuleTable {
     output: include_str!("generated/glibc_da_dk.values"),
     sequences: &[("Ä", "Ae"), ("Å", "Aa"), ("Ö", "Oe"), ("ä", "ae"), ("å", "aa"), ("ö", "oe")],
     ascii_starts: &[65, 79, 97, 111],
+    lead_bytes: [0x0000000000000000, 0x0000800200008002, 0x0000000000000000, 0x0000000000000008],
     standard: crate::engine::Standard::None,
 };
 #[cfg(any(feature = "de", feature = "wae"))]
@@ -47,6 +52,7 @@ pub(super) static DE_AT: RuleTable = RuleTable {
     output: include_str!("generated/glibc_de_at.values"),
     sequences: &[("Ä", "Ae"), ("Å", "Aa"), ("Ö", "Oe"), ("Ü", "Ue"), ("ä", "ae"), ("å", "aa"), ("ö", "oe"), ("ü", "ue")],
     ascii_starts: &[65, 79, 85, 97, 111, 117],
+    lead_bytes: [0x0000000000000000, 0x0020800200208002, 0x0000000000000000, 0x0000000000000008],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "el")]
@@ -55,6 +61,7 @@ pub(super) static EL_CY: RuleTable = RuleTable {
     output: include_str!("generated/glibc_el_cy.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000],
     standard: crate::engine::Standard::Elot743,
 };
 #[cfg(feature = "fa")]
@@ -63,6 +70,7 @@ pub(super) static FA_IR: RuleTable = RuleTable {
     output: include_str!("generated/glibc_fa_ir.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000],
     standard: crate::engine::Standard::Persian,
 };
 #[cfg(feature = "hr")]
@@ -71,6 +79,7 @@ pub(super) static HR_HR: RuleTable = RuleTable {
     output: include_str!("generated/glibc_hr_hr.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000010],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "hy")]
@@ -79,6 +88,7 @@ pub(super) static HY_AM: RuleTable = RuleTable {
     output: include_str!("generated/glibc_hy_am.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000700000],
     standard: crate::engine::Standard::Armenian,
 };
 #[cfg(feature = "ja")]
@@ -87,6 +97,7 @@ pub(super) static JA_JP: RuleTable = RuleTable {
     output: include_str!("generated/glibc_ja_jp.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000800000000],
     standard: crate::engine::Standard::Japanese,
 };
 #[cfg(feature = "ka")]
@@ -95,6 +106,7 @@ pub(super) static KA_GE: RuleTable = RuleTable {
     output: include_str!("generated/glibc_ka_ge.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000200000000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "ko")]
@@ -103,6 +115,7 @@ pub(super) static KO_KR: RuleTable = RuleTable {
     output: include_str!("generated/glibc_ko_kr.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000],
     standard: crate::engine::Standard::Korean,
 };
 #[cfg(feature = "mk")]
@@ -111,6 +124,7 @@ pub(super) static MK_MK: RuleTable = RuleTable {
     output: include_str!("generated/glibc_mk_mk.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000030000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "mn")]
@@ -119,6 +133,7 @@ pub(super) static MN_MN: RuleTable = RuleTable {
     output: include_str!("generated/glibc_mn_mn.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x00000000000f0000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "mr")]
@@ -127,6 +142,7 @@ pub(super) static MR_IN: RuleTable = RuleTable {
     output: include_str!("generated/glibc_mr_in.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000],
     standard: crate::engine::Standard::Marathi,
 };
 #[cfg(any(feature = "pa", feature = "ur"))]
@@ -135,6 +151,7 @@ pub(super) static PA_PK: RuleTable = RuleTable {
     output: include_str!("generated/glibc_pa_pk.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x000000000a000000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "ru")]
@@ -143,6 +160,7 @@ pub(super) static RU_RU: RuleTable = RuleTable {
     output: include_str!("generated/glibc_ru_ru.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000030000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "sa")]
@@ -151,6 +169,7 @@ pub(super) static SA_IN: RuleTable = RuleTable {
     output: include_str!("generated/glibc_sa_in.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000],
     standard: crate::engine::Standard::Sanskrit,
 };
 #[cfg(feature = "scn")]
@@ -159,6 +178,7 @@ pub(super) static SCN_IT: RuleTable = RuleTable {
     output: include_str!("generated/glibc_scn_it.values"),
     sequences: &[("ḌḌ", "DDH"), ("Ḍḍ", "Ddh"), ("ḍḍ", "ddh")],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000200000000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "sr")]
@@ -167,6 +187,7 @@ pub(super) static SR_ME: RuleTable = RuleTable {
     output: include_str!("generated/glibc_sr_me.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000030000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "tk")]
@@ -175,6 +196,7 @@ pub(super) static TK_TM: RuleTable = RuleTable {
     output: include_str!("generated/glibc_tk_tm.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000070000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "uk")]
@@ -183,6 +205,7 @@ pub(super) static UK_UA: RuleTable = RuleTable {
     output: include_str!("generated/glibc_uk_ua.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000],
     standard: crate::engine::Standard::Ukrainian2010,
 };
 #[cfg(feature = "uz")]
@@ -191,6 +214,7 @@ pub(super) static UZ_UZ: RuleTable = RuleTable {
     output: include_str!("generated/glibc_uz_uz.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000070400],
     standard: crate::engine::Standard::None,
 };
 #[cfg(feature = "uz")]
@@ -199,6 +223,7 @@ pub(super) static UZ_UZ_CYRILLIC: RuleTable = RuleTable {
     output: include_str!("generated/glibc_uz_uz_cyrillic.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000070000],
     standard: crate::engine::Standard::None,
 };
 #[cfg(any(feature = "yue", feature = "zh"))]
@@ -207,6 +232,7 @@ pub(super) static YUE_HK: RuleTable = RuleTable {
     output: include_str!("generated/glibc_yue_hk.values"),
     sequences: &[],
     ascii_starts: &[],
+    lead_bytes: [0x0000000000000000, 0x0000000000000000, 0x0000000000000000, 0x0000000000000000],
     standard: crate::engine::Standard::Cantonese,
 };
 

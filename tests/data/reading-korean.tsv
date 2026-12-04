@@ -4,9 +4,14 @@
 # Columns: locale, input, output, what the line shows.
 #   locale    `-` is the neutral profile. `ko` is Korean.
 #
-# A precomposed syllable is spelled by the tables, which the generator fills
-# from hangul.py. Letters (jamo) in a row are read by src/hangul.rs, and Han
-# characters by src/hanja.rs. The conversion writes `?` for an unmapped character.
+# src/hangul.rs reads Hangul, as precomposed syllables or as letters (jamo), a
+# word at a time: a run of syllables starts with a capital, and has the sound
+# changes of the standard between its syllables. src/hanja.rs reads Han
+# characters as syllables of the same words. The conversion writes `?` for an
+# unmapped character.
+#
+# The name of a person is read a syllable at a time by NameTransliterator, as
+# the standard says: tests/data/names-people.tsv has those.
 #
 # The outputs that were wrong before this work
 -	박	Bak	was Bag
@@ -16,76 +21,76 @@
 -	옥	Ok	was Og
 -	옷	Ot	was Os
 -	꽃	Kkot	was Kkoch
--	홍빛나	HongBitNa	was HongBichNa
--	한복남	HanBokNam	was HanBogNam
+-	홍빛나	Hongbinna	was HongBichNa. Read as a word here; as a name it is Hong Bitna
+-	한복남	Hanbongnam	was HanBogNam. Read as a word here; as a name it is Han Boknam
 -	라	Ra	was La
 -	로	Ro	was Lo
-ko	金敏俊	GimMinJun	was JinMinJun, the reading in Mandarin
+ko	金敏俊	Gimminjun	was JinMinJun, the reading in Mandarin
 ko	李	I	was Li, the reading in Mandarin
 ko	朴	Bak	was Pu, the reading in Mandarin
 ko	崔	Choe	was Cui, the reading in Mandarin
 ko	林	Im	was Lin, the reading in Mandarin
 ko	柳	Yu	was Liu, the reading in Mandarin
 ko	盧	No	was Lu, the reading in Mandarin
-# Every example of the standard that the syllables one by one reproduce
--	광희문	GwangHuiMun	the standard, 2.1 note 1: Gwanghuimun
--	구미	GuMi	the standard, 2.2 note 1: Gumi
--	영동	YeongDong	the standard, 2.2 note 1: Yeongdong
--	옥천	OkCheon	the standard, 2.2 note 1: Okcheon
--	합덕	HapDeok	the standard, 2.2 note 1: Hapdeok
--	호법	HoBeop	the standard, 2.2 note 1: Hobeop
--	월곶	WolGot	the standard, 2.2 note 1: Wolgot
--	벚꽃	BeotKkot	the standard, 2.2 note 1: beotkkot
--	한밭	HanBat	the standard, 2.2 note 1: Hanbat
--	구리	GuRi	the standard, 2.2 note 2: Guri
--	칠곡	ChilGok	the standard, 2.2 note 2: Chilgok
--	임실	ImSil	the standard, 2.2 note 2: Imsil
--	묵호	MukHo	the standard, 3.1.4: Mukho
--	집현전	JipHyeonJeon	the standard, 3.1.4: Jiphyeonjeon
--	압구정	ApGuJeong	the standard, 3.1 note: Apgujeong
--	낙동강	NakDongGang	the standard, 3.1 note: Nakdonggang
--	죽변	JukByeon	the standard, 3.1 note: Jukbyeon
--	낙성대	NakSeongDae	the standard, 3.1 note: Nakseongdae
--	합정	HapJeong	the standard, 3.1 note: Hapjeong
--	팔당	PalDang	the standard, 3.1 note: Paldang
--	샛별	SaetByeol	the standard, 3.1 note: saetbyeol
--	울산	UlSan	the standard, 3.1 note: Ulsan
--	중앙	JungAng	the standard, 3.2: Jung-ang
--	반구대	BanGuDae	the standard, 3.2: Ban-gudae
--	세운	SeUn	the standard, 3.2: Se-un
--	해운대	HaeUnDae	the standard, 3.2: Hae-undae
--	부산	BuSan	the standard, 3.3: Busan
--	세종	SeJong	the standard, 3.3: Sejong
--	민용하	MinYongHa	the standard, 3.4: Min Yongha
--	송나리	SongNaRi	the standard, 3.4: Song Nari
--	충청북도	ChungCheongBukDo	the standard, 3.5: Chungcheongbuk-do
--	제주도	JeJuDo	the standard, 3.5: Jeju-do
--	의정부시	UiJeongBuSi	the standard, 3.5: Uijeongbu-si
--	양주군	YangJuGun	the standard, 3.5: Yangju-gun
--	도봉구	DoBongGu	the standard, 3.5: Dobong-gu
--	신창읍	SinChangEup	the standard, 3.5: Sinchang-eup
--	삼죽면	SamJukMyeon	the standard, 3.5: Samjuk-myeon
--	인왕리	InWangRi	the standard, 3.5: Inwang-ri
--	당산동	DangSanDong	the standard, 3.5: Dangsan-dong
--	봉천	BongCheon	the standard, 3.5: Bongcheon
--	퇴계로	ToeGyeRo	the standard, 3.5: Toegyero
--	청주	CheongJu	the standard, 3.5 note: Cheongju
--	함평	HamPyeong	the standard, 3.5 note: Hampyeong
--	순창	SunChang	the standard, 3.5 note: Sunchang
--	남산	NamSan	the standard, 3.6: Namsan
--	금강	GeumGang	the standard, 3.6: Geumgang
--	독도	DokDo	the standard, 3.6: Dokdo
--	경복궁	GyeongBokGung	the standard, 3.6: Gyeongbokgung
--	무량수전	MuRyangSuJeon	the standard, 3.6: Muryangsujeon
--	연화교	YeonHwaGyo	the standard, 3.6: Yeonhwagyo
--	안압지	AnApJi	the standard, 3.6: Anapji
--	남한산성	NamHanSanSeong	the standard, 3.6: Namhansanseong
--	화랑대	HwaRangDae	the standard, 3.6: Hwarangdae
--	불국사	BulGukSa	the standard, 3.6: Bulguksa
--	현충사	HyeonChungSa	the standard, 3.6: Hyeonchungsa
--	오죽헌	OJukHeon	the standard, 3.6: Ojukheon
--	종묘	JongMyo	the standard, 3.6: Jongmyo
--	다보탑	DaBoTap	the standard, 3.6: Dabotap
+# Examples of the standard, and what the crate gives for each
+-	광희문	Gwanghuimun	the standard, 2.1 note 1: Gwanghuimun
+-	구미	Gumi	the standard, 2.2 note 1: Gumi
+-	영동	Yeongdong	the standard, 2.2 note 1: Yeongdong
+-	옥천	Okcheon	the standard, 2.2 note 1: Okcheon
+-	합덕	Hapdeok	the standard, 2.2 note 1: Hapdeok
+-	호법	Hobeop	the standard, 2.2 note 1: Hobeop
+-	월곶	Wolgot	the standard, 2.2 note 1: Wolgot
+-	벚꽃	Beotkkot	the standard, 2.2 note 1: beotkkot
+-	한밭	Hanbat	the standard, 2.2 note 1: Hanbat
+-	구리	Guri	the standard, 2.2 note 2: Guri
+-	칠곡	Chilgok	the standard, 2.2 note 2: Chilgok
+-	임실	Imsil	the standard, 2.2 note 2: Imsil
+-	묵호	Mukho	the standard, 3.1.4: Mukho
+-	집현전	Jiphyeonjeon	the standard, 3.1.4: Jiphyeonjeon
+-	압구정	Apgujeong	the standard, 3.1 note: Apgujeong
+-	낙동강	Nakdonggang	the standard, 3.1 note: Nakdonggang
+-	죽변	Jukbyeon	the standard, 3.1 note: Jukbyeon
+-	낙성대	Nakseongdae	the standard, 3.1 note: Nakseongdae
+-	합정	Hapjeong	the standard, 3.1 note: Hapjeong
+-	팔당	Paldang	the standard, 3.1 note: Paldang
+-	샛별	Saetbyeol	the standard, 3.1 note: saetbyeol
+-	울산	Ulsan	the standard, 3.1 note: Ulsan
+-	중앙	Jungang	the standard, 3.2: Jung-ang
+-	반구대	Bangudae	the standard, 3.2: Ban-gudae
+-	세운	Seun	the standard, 3.2: Se-un
+-	해운대	Haeundae	the standard, 3.2: Hae-undae
+-	부산	Busan	the standard, 3.3: Busan
+-	세종	Sejong	the standard, 3.3: Sejong
+-	민용하	Minyongha	the standard, 3.4: Min Yongha
+-	송나리	Songnari	the standard, 3.4: Song Nari
+-	충청북도	Chungcheongbukdo	the standard, 3.5: Chungcheongbuk-do
+-	제주도	Jejudo	the standard, 3.5: Jeju-do
+-	의정부시	Uijeongbusi	the standard, 3.5: Uijeongbu-si
+-	양주군	Yangjugun	the standard, 3.5: Yangju-gun
+-	도봉구	Dobonggu	the standard, 3.5: Dobong-gu
+-	신창읍	Sinchangeup	the standard, 3.5: Sinchang-eup
+-	삼죽면	Samjungmyeon	the standard, 3.5: Samjuk-myeon
+-	인왕리	Inwangni	the standard, 3.5: Inwang-ri
+-	당산동	Dangsandong	the standard, 3.5: Dangsan-dong
+-	봉천	Bongcheon	the standard, 3.5: Bongcheon
+-	퇴계로	Toegyero	the standard, 3.5: Toegyero
+-	청주	Cheongju	the standard, 3.5 note: Cheongju
+-	함평	Hampyeong	the standard, 3.5 note: Hampyeong
+-	순창	Sunchang	the standard, 3.5 note: Sunchang
+-	남산	Namsan	the standard, 3.6: Namsan
+-	금강	Geumgang	the standard, 3.6: Geumgang
+-	독도	Dokdo	the standard, 3.6: Dokdo
+-	경복궁	Gyeongbokgung	the standard, 3.6: Gyeongbokgung
+-	무량수전	Muryangsujeon	the standard, 3.6: Muryangsujeon
+-	연화교	Yeonhwagyo	the standard, 3.6: Yeonhwagyo
+-	안압지	Anapji	the standard, 3.6: Anapji
+-	남한산성	Namhansanseong	the standard, 3.6: Namhansanseong
+-	화랑대	Hwarangdae	the standard, 3.6: Hwarangdae
+-	불국사	Bulguksa	the standard, 3.6: Bulguksa
+-	현충사	Hyeonchungsa	the standard, 3.6: Hyeonchungsa
+-	오죽헌	Ojukheon	the standard, 3.6: Ojukheon
+-	종묘	Jongmyo	the standard, 3.6: Jongmyo
+-	다보탑	Dabotap	the standard, 3.6: Dabotap
 # The same text in letters (normalization form D)
 -	박	Bak	an initial, a vowel, and a final, in letters
 -	가	Ga	an initial and a vowel, in letters
@@ -95,13 +100,13 @@ ko	盧	No	was Lu, the reading in Mandarin
 -	옷	Ot	the final s sounds as t, in letters
 -	값	Gap	two final consonants, in letters
 -	꽃	Kkot	a double initial, and the final ch, in letters
--	한복남	HanBokNam	three syllables, in letters
--	홍빛나	HongBitNa	the standard, 3.4.1: Hong Bitna, in letters
--	의정부	UiJeongBu	the vowel ui, in letters
+-	한복남	Hanbongnam	three syllables, in letters
+-	홍빛나	Hongbinna	the standard, 3.4.1: Hong Bitna, in letters
+-	의정부	Uijeongbu	the vowel ui, in letters
 -	원	Won	the vowel wo, in letters
 -	각	Gak	a final letter after a syllable without one: the same text as 각
--	박민	BakMin	the same, twice
-ko	박민수	BakMinSu	letters in the locale ko
+-	박민	Bangmin	the same, twice
+ko	박민수	Bangminsu	letters in the locale ko
 # A letter that makes no syllable is spelled by the tables, in small letters
 -	ᄀ	g	an initial on its own
 -	ᄅ	l	the initial rieul on its own
@@ -129,8 +134,8 @@ ko	박민수	BakMinSu	letters in the locale ko
 -	닫	Dat	final ㄷ is t
 -	닭	Dak	final ㄺ is k
 -	삶	Sam	final ㄻ is m
--	여덟	YeoDeol	final ㄼ is l
--	외곬	OeGol	final ㄽ is l
+-	여덟	Yeodeol	final ㄼ is l
+-	외곬	Oegol	final ㄽ is l
 -	핥	Hal	final ㄾ is l
 -	읊	Eup	final ㄿ is p
 -	싫	Sil	final ㅀ is l
@@ -138,10 +143,10 @@ ko	박민수	BakMinSu	letters in the locale ko
 -	있	It	final ㅆ is t
 -	낮	Nat	final ㅈ is t
 -	빛	Bit	final ㅊ is t
--	부엌	BuEok	final ㅋ is k
+-	부엌	Bueok	final ㅋ is k
 -	밭	Bat	final ㅌ is t
 -	앞	Ap	final ㅍ is p
--	히읗	HiEut	final ㅎ is t
+-	히읗	Hieut	final ㅎ is t
 -	강	Gang	final ㅇ is ng
 -	말	Mal	final ㄹ is l
 -	밤	Bam	final ㅁ is m
@@ -171,150 +176,171 @@ ko	박민수	BakMinSu	letters in the locale ko
 -	위	Wi	vowel
 -	으	Eu	vowel
 -	의	Ui	vowel
-# No sound change between two syllables: the decision for names
--	박민수	BakMinSu	a family name and a given name: not Bangminsu
--	종로	JongRo	the standard has Jongno, with the sound change
--	신라	SinRa	the standard has Silla
--	백암	BaekAm	the standard has Baegam: the final is not carried over to the vowel
--	독립문	DokRipMun	the standard has Dongnimmun
--	김 민준	Gim MinJun	a space stays
-# Real names
--	김민준	GimMinJun	a name
--	이서연	ISeoYeon	a name
--	박지훈	BakJiHun	a name
--	최은정	ChoeEunJeong	a name
--	정석훈	JeongSeokHun	a name
--	곽옥희	GwakOkHui	a name
--	백승엽	BaekSeungYeop	a name
--	류현진	RyuHyeonJin	a name
--	노태우	NoTaeU	a name
--	남궁민	NamGungMin	a name
--	황보혜정	HwangBoHyeJeong	a name
--	제갈량	JeGalRyang	a name
--	선우용여	SeonUYongYeo	a name
--	육영수	YukYeongSu	a name
--	옥택연	OkTaekYeon	a name
+# The sound changes between the syllables of a word (the standard, chapter 3, clause 1)
+-	종로	Jongno	r after ng is n
+-	종로구	Jongnogu	no hyphen before the unit of an address: the standard has Jongno-gu
+-	신라	Silla	n and r that meet are ll
+-	대관령	Daegwallyeong	the same
+-	별내	Byeollae	l and n that meet are ll
+-	백암	Baegam	a final before a vowel is g d b r
+-	한국어	Hangugeo	the same
+-	서울	Seoul	one capital for the word
+-	독립문	Dongnimmun	k before r is ng, and that r is n; p before m is m
+-	백마	Baengma	k before m is ng
+-	왕십리	Wangsimni	p before r is m, and that r is n
+-	신문로	Sinmunno	nn in the ending ro of a road
+-	강변로	Gangbyeonno	the same
+-	난로	Nallo	ll in a word of two syllables
+-	해돋이	Haedoji	d before i is j
+-	같이	Gachi	t before i is ch
+-	굳히다	Guchida	d and h before i are ch
+-	좋고	Joko	a final h and g are k
+-	놓다	Nota	a final h and d are t
+-	낳지	Nachi	a final h and j are ch
+-	좋아	Joa	a final h before a vowel is silent
+-	값이	Gapsi	the second of two finals goes to the vowel
+-	묵호	Mukho	h after k is written, as in a noun
+-	잡혀	Japhyeo	and so in a verb, where the standard has japyeo
+-	학여울	Hagyeoul	no sound is added between the parts of a compound: the standard has Hangnyeoul
+-	박민수	Bangminsu	a name is read as a word here. NameTransliterator gives Bakminsu
+-	김 민준	Gim Minjun	a space stays
+# Real names, read as words. NameTransliterator reads each syllable on its own
+-	김민준	Gimminjun	a name
+-	이서연	Iseoyeon	a name
+-	박지훈	Bakjihun	a name
+-	최은정	Choeeunjeong	a name
+-	정석훈	Jeongseokhun	a name
+-	곽옥희	Gwagokhui	a name
+-	백승엽	Baekseungyeop	a name
+-	류현진	Ryuhyeonjin	a name
+-	노태우	Notaeu	a name
+-	남궁민	Namgungmin	a name
+-	황보혜정	Hwangbohyejeong	a name
+-	제갈량	Jegallyang	a name
+-	선우용여	Seonuyongyeo	a name
+-	육영수	Yugyeongsu	a name
+-	옥택연	Oktaegyeon	a name
 # Han characters in the locale ko: read in Korean
-ko	朴敏洙	BakMinSu	박민수: one character, one syllable
-ko	李舜臣	ISunSin	이순신: 李 is 이 at the start of a word
-ko	朴正熙	BakJeongHui	박정희
-ko	金大中	GimDaeJung	김대중
-ko	盧武鉉	NoMuHyeon	노무현: 盧 is 노 at the start
-ko	李承晩	ISeungMan	이승만
-ko	尹東柱	YunDongJu	윤동주
-ko	安重根	AnJungGeun	안중근
-ko	柳寬順	YuGwanSun	유관순: 柳 is 유 at the start
-ko	鄭夢周	JeongMongJu	정몽주
-ko	李成桂	ISeongGye	이성계
-ko	金九	GimGu	김구
-ko	崔瑩	ChoeYeong	최영
-ko	姜邯贊	GangGamChan	강감찬
-ko	林慶業	ImGyeongEop	임경업: 林 is 임 at the start
-ko	梁世奉	YangSeBong	양세봉: 梁 is 양 at the start
-ko	呂運亨	YeoUnHyeong	여운형: 呂 is 여 at the start
-ko	廉想涉	YeomSangSeop	염상섭: 廉 is 염 at the start
-ko	羅雲奎	NaUnGyu	나운규: 羅 is 나 at the start
-ko	陸英修	YukYeongSu	육영수: 陸 is 육 at the start
-ko	車範根	ChaBeomGeun	차범근: 車 is 차
-ko	沈淸	SimCheong	심청: 沈 is 심 as a family name
-ko	南宮檍	NamGungEok	남궁억: a family name of two characters
-ko	諸葛亮	JeGalRyang	제갈량: 亮 keeps 량 inside the word
-ko	鮮于	SeonU	선우
-ko	皇甫	HwangBo	황보
-ko	司空	SaGong	사공
-ko	世宗	SeJong	세종
-ko	韓國	HanGuk	한국
-ko	大韓民國	DaeHanMinGuk	대한민국
-ko	釜山	BuSan	부산
+ko	朴敏洙	Bangminsu	박민수: one character, one syllable, read as a word
+ko	李舜臣	Isunsin	이순신: 李 is 이 at the start of a word
+ko	朴正熙	Bakjeonghui	박정희
+ko	金大中	Gimdaejung	김대중
+ko	盧武鉉	Nomuhyeon	노무현: 盧 is 노 at the start
+ko	李承晩	Iseungman	이승만
+ko	尹東柱	Yundongju	윤동주
+ko	安重根	Anjunggeun	안중근
+ko	柳寬順	Yugwansun	유관순: 柳 is 유 at the start
+ko	鄭夢周	Jeongmongju	정몽주
+ko	李成桂	Iseonggye	이성계
+ko	金九	Gimgu	김구
+ko	崔瑩	Choeyeong	최영
+ko	姜邯贊	Ganggamchan	강감찬
+ko	林慶業	Imgyeongeop	임경업: 林 is 임 at the start
+ko	梁世奉	Yangsebong	양세봉: 梁 is 양 at the start
+ko	呂運亨	Yeounhyeong	여운형: 呂 is 여 at the start
+ko	廉想涉	Yeomsangseop	염상섭: 廉 is 염 at the start
+ko	羅雲奎	Naungyu	나운규: 羅 is 나 at the start
+ko	陸英修	Yugyeongsu	육영수: 陸 is 육 at the start
+ko	車範根	Chabeomgeun	차범근: 車 is 차
+ko	沈淸	Simcheong	심청: 沈 is 심 as a family name
+ko	南宮檍	Namgungeok	남궁억: a family name of two characters
+ko	諸葛亮	Jegallyang	제갈량: 亮 keeps 량 inside the word
+ko	鮮于	Seonu	선우
+ko	皇甫	Hwangbo	황보
+ko	司空	Sagong	사공
+ko	世宗	Sejong	세종
+ko	韓國	Hanguk	한국
+ko	大韓民國	Daehanminguk	대한민국
+ko	釜山	Busan	부산
 # The initial sound rule: every example of the Korean orthography (한글 맞춤법 §10 to §12)
 # that is one word. The examples that are compounds, numbers, or counting words are in
 # measured-hanja.tsv, with what the crate gives.
-ko	女子	YeoJa	§10: 여자
-ko	紐帶	YuDae	§10: 유대
-ko	年歲	YeonSe	§10: 연세
-ko	泥土	ITo	§10: 이토
-ko	尿素	YoSo	§10: 요소
-ko	匿名	IkMyeong	§10: 익명
-ko	男女	NamNyeo	§10, note 1: 남녀
-ko	糖尿	DangNyo	§10, note 1: 당뇨
-ko	結紐	GyeolNyu	§10, note 1: 결뉴
-ko	隱匿	EunNik	§10, note 1: 은닉
-ko	良心	YangSim	§11: 양심
-ko	龍宮	YongGung	§11: 용궁
-ko	歷史	YeokSa	§11: 역사
-ko	流行	YuHaeng	§11: 유행
-ko	禮儀	YeUi	§11: 예의
-ko	理髮	IBal	§11: 이발
-ko	改良	GaeRyang	§11, note 1: 개량
-ko	善良	SeonRyang	§11, note 1: 선량
-ko	水力	SuRyeok	§11, note 1: 수력
-ko	協力	HyeopRyeok	§11, note 1: 협력
-ko	謝禮	SaRye	§11, note 1: 사례
-ko	婚禮	HonRye	§11, note 1: 혼례
-ko	臥龍	WaRyong	§11, note 1: 와룡
-ko	雙龍	SsangRyong	§11, note 1: 쌍룡
-ko	下流	HaRyu	§11, note 1: 하류
-ko	急流	GeupRyu	§11, note 1: 급류
-ko	道理	DoRi	§11, note 1: 도리
-ko	眞理	JinRi	§11, note 1: 진리
-ko	羅列	NaYeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 나열
-ko	分裂	BunYeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 분열
-ko	齒列	ChiYeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 치열
-ko	先烈	SeonYeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 선열
-ko	卑劣	BiYeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 비열
-ko	陳列	JinYeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 진열
-ko	規律	GyuYul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 규율
-ko	旋律	SeonYul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 선율
-ko	比率	BiYul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 비율
-ko	戰慄	JeonYul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 전율
-ko	失敗率	SilPaeYul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 실패율
-ko	百分率	BaekBunYul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 백분율
-ko	申砬	SinRip	§11, note 2: 신립
-ko	崔麟	ChoeRin	§11, note 2: 최린
-ko	蔡倫	ChaeRyun	§11, note 2: 채륜
-ko	河崙	HaRyun	§11, note 2: 하륜
-ko	樂園	NakWon	§12: 낙원
-ko	雷聲	NoeSeong	§12: 뇌성
-ko	來日	NaeIl	§12: 내일
-ko	樓閣	NuGak	§12: 누각
-ko	老人	NoIn	§12: 노인
-ko	陵墓	NeungMyo	§12: 능묘
-ko	快樂	KwaeRak	§12, note 1: 쾌락
-ko	極樂	GeukRak	§12, note 1: 극락
-ko	去來	GeoRae	§12, note 1: 거래
-ko	往來	WangRae	§12, note 1: 왕래
-ko	父老	BuRo	§12, note 1: 부로
-ko	年老	YeonRo	§12, note 1: 연로
-ko	地雷	JiRoe	§12, note 1: 지뢰
-ko	落雷	NakRoe	§12, note 1: 낙뢰
-ko	高樓	GoRu	§12, note 1: 고루
-ko	廣寒樓	GwangHanRu	§12, note 1: 광한루
-ko	東九陵	DongGuReung	§12, note 1: 동구릉
-ko	家庭欄	GaJeongRan	§12, note 1: 가정란
+ko	女子	Yeoja	§10: 여자
+ko	紐帶	Yudae	§10: 유대
+ko	年歲	Yeonse	§10: 연세
+ko	泥土	Ito	§10: 이토
+ko	尿素	Yoso	§10: 요소
+ko	匿名	Ingmyeong	§10: 익명
+ko	男女	Namnyeo	§10, note 1: 남녀
+ko	糖尿	Dangnyo	§10, note 1: 당뇨
+ko	結紐	Gyeollyu	§10, note 1: 결뉴
+ko	隱匿	Eunnik	§10, note 1: 은닉
+ko	良心	Yangsim	§11: 양심
+ko	龍宮	Yonggung	§11: 용궁
+ko	歷史	Yeoksa	§11: 역사
+ko	流行	Yuhaeng	§11: 유행
+ko	禮儀	Yeui	§11: 예의
+ko	理髮	Ibal	§11: 이발
+ko	改良	Gaeryang	§11, note 1: 개량
+ko	善良	Seollyang	§11, note 1: 선량
+ko	水力	Suryeok	§11, note 1: 수력
+ko	協力	Hyeomnyeok	§11, note 1: 협력
+ko	謝禮	Sarye	§11, note 1: 사례
+ko	婚禮	Hollye	§11, note 1: 혼례
+ko	臥龍	Waryong	§11, note 1: 와룡
+ko	雙龍	Ssangnyong	§11, note 1: 쌍룡
+ko	下流	Haryu	§11, note 1: 하류
+ko	急流	Geumnyu	§11, note 1: 급류
+ko	道理	Dori	§11, note 1: 도리
+ko	眞理	Jilli	§11, note 1: 진리
+ko	羅列	Nayeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 나열
+ko	分裂	Bunyeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 분열
+ko	齒列	Chiyeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 치열
+ko	先烈	Seonyeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 선열
+ko	卑劣	Biyeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 비열
+ko	陳列	Jinyeol	§11, note 1, 렬 and 률 after a vowel or ㄴ: 진열
+ko	規律	Gyuyul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 규율
+ko	旋律	Seonyul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 선율
+ko	比率	Biyul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 비율
+ko	戰慄	Jeonyul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 전율
+ko	失敗率	Silpaeyul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 실패율
+ko	百分率	Baekbunyul	§11, note 1, 렬 and 률 after a vowel or ㄴ: 백분율
+ko	申砬	Sillip	§11, note 2: 신립
+ko	崔麟	Choerin	§11, note 2: 최린
+ko	蔡倫	Chaeryun	§11, note 2: 채륜
+ko	河崙	Haryun	§11, note 2: 하륜
+ko	樂園	Nagwon	§12: 낙원
+ko	雷聲	Noeseong	§12: 뇌성
+ko	來日	Naeil	§12: 내일
+ko	樓閣	Nugak	§12: 누각
+ko	老人	Noin	§12: 노인
+ko	陵墓	Neungmyo	§12: 능묘
+ko	快樂	Kwaerak	§12, note 1: 쾌락
+ko	極樂	Geungnak	§12, note 1: 극락
+ko	去來	Georae	§12, note 1: 거래
+ko	往來	Wangnae	§12, note 1: 왕래
+ko	父老	Buro	§12, note 1: 부로
+ko	年老	Yeollo	§12, note 1: 연로
+ko	地雷	Jiroe	§12, note 1: 지뢰
+ko	落雷	Nangnoe	§12, note 1: 낙뢰
+ko	高樓	Goru	§12, note 1: 고루
+ko	廣寒樓	Gwanghallu	§12, note 1: 광한루
+ko	東九陵	Donggureung	§12, note 1: 동구릉
+ko	家庭欄	Gajeongnan	§12, note 1: 가정란
 ko	女	Yeo	§10: 녀 is 여 at the start of a word
-ko	能率	NeungRyul	능률: 률 stays after another final
-ko	合格率	HapGyeokRyul	합격률
-ko	江陵	GangReung	강릉
+ko	能率	Neungnyul	능률: 률 stays after another final
+ko	合格率	Hapgyeongnyul	합격률
+ko	江陵	Gangneung	강릉
 # 金: 김 at the start of a word, 금 inside one
 ko	金	Gim	the family name
-ko	金氏	GimSsi	김씨
-ko	李金姬	IGeumHui	이금희: 금 inside a word
-ko	黃金	HwangGeum	황금
-ko	金海 金氏	GimHae GimSsi	김해 김씨: each word starts anew
+ko	金氏	Gimssi	김씨
+ko	李金姬	Igeumhui	이금희: 금 inside a word
+ko	黃金	Hwanggeum	황금
+ko	金海 金氏	Gimhae Gimssi	김해 김씨: each word starts anew
 ko	金	Geum	U+F90A, the 金 that KS X 1001 holds for the reading 금
 ko	李	I	U+F9E1, the 李 that KS X 1001 holds for the reading 이
 # Where a word starts
 ko	李, 朴, 崔	I, Bak, Choe	after a comma and a space
 ko	(柳)	(Yu)	after a bracket
-ko	김李	GimRi	after Hangul a Han character is inside the word
-ko	김李	GimRi	the same after Hangul in letters
-ko	서울特別市	SeoUlTeukByeolSi	Hangul and Han characters in one word
-ko	朴氏와 李氏	BakSsiWa ISsi	Hangul between the words
+ko	김李	Gimni	after Hangul a Han character is inside the word
+ko	김李	Gimni	the same after Hangul in letters
+ko	서울特別市	Seoulteukbyeolsi	Hangul and Han characters in one word
+ko	朴氏와 李氏	Bakssiwa Issi	Hangul between the words
 ko	A李	AI	after a Latin letter a word starts
-ko	李󠄀成桂	ISeongGye	a variation selector (U+E0100) after a character does not end the word
+ko	李󠄀成桂	Iseonggye	a variation selector (U+E0100) after a character does not end the word
 # The iteration mark, and characters without a Korean reading
-ko	年々	YeonNyeon	연년: the mark repeats 年 as it sounds inside a word
-ko	代々	DaeDae	대대
+ko	年々	Yeonnyeon	연년: the mark repeats 年 as it sounds inside a word
+ko	代々	Daedae	대대
 ko	々		a mark with nothing to repeat is left out
 ko	张	?	a simplified character of China has no Korean reading: unmapped
 ko	朴张	Bak?	the characters around it are still read

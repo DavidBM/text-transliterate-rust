@@ -244,5 +244,214 @@ fn custom_rules_read_what_no_rule_can() {
     assert_eq!(japanese.family("髙").unwrap(), "Taka");
     assert!(japanese.family("田").is_err());
     assert!(converter("ja").with_rules(&[("", "x")]).is_err());
-    assert!(converter("ja").with_rules(&[("x", "é")]).is_err());
+}
+
+/// A rule can give the reading of a name in another script. The reading is
+/// converted like any text of that script, with every spelling in use.
+#[test]
+fn a_rule_can_give_a_reading_in_kana() {
+    let rules = [("佐藤", "さとう"), ("山田", "やまだ"), ("優子", "ゆうこ")];
+    let japanese = converter("ja").with_rules(&rules).unwrap();
+    assert_eq!(japanese.family("佐藤").unwrap(), "Satou");
+    assert_eq!(
+        japanese.family_variants("佐藤").unwrap(),
+        ["Satou", "Sato", "Satoh"]
+    );
+    assert_eq!(japanese.given_variants("優子").unwrap(), ["Yuuko", "Yuko"]);
+    // A name of which a rule reads one part.
+    assert_eq!(
+        japanese.family_variants("山田さとう").unwrap(),
+        ["Yamadasatou", "Yamadasato", "Yamadasatoh"]
+    );
+    // An unmapped character is reported where it stands in the name, also
+    // after a reading that is longer than what it replaces.
+    let error = japanese.family("ab佐藤x鈴").unwrap_err();
+    assert_eq!((error.character, error.byte_offset), ('鈴', 9));
+    // A reading that cannot be converted is an error at the place of the
+    // name that the rule took.
+    let unreadable = [("山", "山")];
+    let error = converter("ja")
+        .with_rules(&unreadable)
+        .unwrap()
+        .family("小山")
+        .unwrap_err();
+    assert_eq!((error.character, error.byte_offset), ('小', 0));
+    let error = converter("ja")
+        .with_rules(&unreadable)
+        .unwrap()
+        .family("あ山")
+        .unwrap_err();
+    assert_eq!((error.character, error.byte_offset), ('山', 3));
+}
+
+/// A rule that writes ASCII for a part of a name leaves the rest of the
+/// name its spellings.
+#[test]
+fn a_rule_for_a_part_of_a_name_keeps_the_spellings_of_the_rest() {
+    let rules = [("山田", "yamada")];
+    let japanese = converter("ja").with_rules(&rules).unwrap();
+    assert_eq!(
+        japanese.family_variants("山田さとう").unwrap(),
+        ["Yamadasatou", "Yamadasato", "Yamadasatoh"]
+    );
+    assert_eq!(japanese.family_variants("山田").unwrap(), ["Yamada"]);
+    // A name in letters with capitals keeps them.
+    let rules = [("ß", "ss")];
+    let german = converter("de").with_rules(&rules).unwrap();
+    assert_eq!(german.family("STRAßER").unwrap(), "STRAssER");
+}
+
+/// The long vowel mark of katakana writes the vowel a second time, and a
+/// name with one has the spellings of a name that hiragana write.
+#[test]
+fn a_long_vowel_mark_gives_the_spellings_of_a_long_vowel() {
+    let names = NameTransliterator::default();
+    assert_eq!(names.given_variants("ユーコ").unwrap(), ["Yuuko", "Yuko"]);
+    assert_eq!(
+        names.given_variants("ゆうこ").unwrap(),
+        names.given_variants("ユーコ").unwrap()
+    );
+    assert_eq!(
+        names.family_variants("サトー").unwrap(),
+        ["Satoo", "Sato", "Satoh", "Satou"]
+    );
+    assert_eq!(
+        names.given_variants("ケーコ").unwrap(),
+        ["Keeko", "Keko", "Keiko"]
+    );
+    assert_eq!(names.given_variants("マーク").unwrap(), ["Maaku", "Maku"]);
+    // Without a mark, a doubled `a` is two vowels.
+    assert_eq!(names.given_variants("まあや").unwrap(), ["Maaya"]);
+}
+
+/// Arabic and Hebrew do not write their short vowels. A common name has
+/// the spellings that its bearers use, from the tables of names.
+#[test]
+fn a_common_name_without_vowels_has_the_spellings_of_its_bearers() {
+    let names = NameTransliterator::default();
+    assert_eq!(names.given("محمد").unwrap(), "Mohamed");
+    let spellings = names.given_variants("محمد").unwrap();
+    for spelling in ["Mohamed", "Mohammed", "Mohammad", "Muhammad"] {
+        assert!(spellings.iter().any(|ours| ours == spelling), "{spelling}");
+    }
+    assert_eq!(names.family("حسين").unwrap(), "Hussein");
+    assert_eq!(names.given("יוסף").unwrap(), "Yosef");
+    assert_eq!(names.given("דוד").unwrap(), "David");
+    assert_eq!(names.family("כהן").unwrap(), "Cohen");
+    // Each word of a name is looked up on its own.
+    assert_eq!(names.given("محمد حسين").unwrap(), "Mohamed Hussein");
+    assert_eq!(names.given("דוד-משה").unwrap(), "David-Moshe");
+    // The spellings of two words are combined.
+    let both = names.given_variants("محمد حسين").unwrap();
+    assert!(both.iter().any(|name| name == "Muhammad Hussain"));
+    assert!(both.len() <= NameTransliterator::MAX_VARIANTS);
+    // A word with vowel marks is read as the marks say.
+    assert_eq!(names.given("مُحَمَّد").unwrap(), "Muhammad");
+    assert_eq!(names.given_variants("مُحَمَّد").unwrap(), ["Muhammad"]);
+    assert_eq!(names.given("יוֹסֵף").unwrap(), "Yosef");
+    // A name that the tables do not hold is spelled from its letters.
+    assert_eq!(names.family("نتنياهو").unwrap(), "Ntnyahu");
+    assert_eq!(names.family("נתניהו").unwrap(), "Ntnyhv");
+    // `Transliterator` reads the letters: a word of ordinary text is not
+    // always a name.
+    assert_eq!(Transliterator::default().transliterate("محمد"), "mhmd");
+}
+
+/// One name is typed in several ways, and all of them are found.
+#[test]
+fn an_arabic_name_is_found_however_it_is_typed() {
+    let names = NameTransliterator::default();
+    for (typed, spelling) in [
+        // With and without the hamza of the alif.
+        ("أحمد", "Ahmed"),
+        ("احمد", "Ahmed"),
+        ("إبراهيم", "Ibrahim"),
+        ("ابراهيم", "Ibrahim"),
+        // A final `ي` without its dots, as Egypt writes it.
+        ("علي", "Ali"),
+        ("على", "Ali"),
+        // The letters of a Persian keyboard.
+        ("علی", "Ali"),
+        ("کریم", "Karim"),
+        // The lengthening stroke and the doubling mark.
+        ("محـمد", "Mohamed"),
+        ("محمّد", "Mohamed"),
+    ] {
+        assert_eq!(names.given(typed).unwrap(), spelling, "{typed}");
+    }
+}
+
+/// `عبد` and the word after it are one name, and so are a word and the
+/// `الدين` after it. English writes them as one word more often than as
+/// two.
+#[test]
+fn two_arabic_words_that_are_one_name_are_spelled_together() {
+    let names = NameTransliterator::default();
+    for typed in ["عبد الله", "عبدالله", "عبد-الله", "عبد  الله"] {
+        assert_eq!(names.given(typed).unwrap(), "Abdullah", "{typed}");
+    }
+    assert_eq!(names.given("عبد الرحمن").unwrap(), "Abdulrahman");
+    let spellings = names.given_variants("عبد الرحمن").unwrap();
+    assert!(spellings.iter().any(|ours| ours == "Abdel Rahman"));
+    assert!(spellings.iter().any(|ours| ours == "Abderrahmane"));
+    assert_eq!(names.given("نور الدين").unwrap(), "Noureddine");
+    // The pair stands inside a longer name.
+    assert_eq!(
+        names.given("محمد عبد الله حسين").unwrap(),
+        "Mohamed Abdullah Hussein"
+    );
+    assert_eq!(names.family("Müller عبد الله").unwrap(), "Muller Abdullah");
+    // `عبد` before a word that makes no known name with it is a word of
+    // its own, and so is `عبد` at the end.
+    assert_eq!(names.given("عبد محمد").unwrap(), "Abdel Mohamed");
+    assert_eq!(names.given("محمد عبد").unwrap(), "Mohamed Abdel");
+    // Two other words are not joined, also where a name is typed like the
+    // two together.
+    assert_eq!(names.given("علي رضا").unwrap(), "Ali Reda");
+}
+
+/// The locale `fa` has the names of Iranians, who spell the names they
+/// share with the Arabs in their own way.
+#[test]
+fn persian_names_have_their_own_spellings() {
+    let persian = NameTransliterator::new("fa").unwrap();
+    for (name, spelling) in [
+        ("محمد", "Mohammad"),
+        ("حسین", "Hossein"),
+        ("رضا", "Reza"),
+        ("علیرضا", "Alireza"),
+        // With the joiner that Persian writes inside the name.
+        ("علی\u{200c}رضا", "Alireza"),
+        ("عبدالله", "Abdollah"),
+    ] {
+        assert_eq!(persian.given(name).unwrap(), spelling, "{name}");
+    }
+    // The Arabic table is not used for Persian, nor the Persian one for
+    // Arabic.
+    assert_eq!(NameTransliterator::default().given("رضا").unwrap(), "Reda");
+    assert_eq!(
+        NameTransliterator::new("ar")
+            .unwrap()
+            .given("حسين")
+            .unwrap(),
+        "Hussein"
+    );
+}
+
+/// A custom rule comes before the tables of names.
+#[test]
+fn a_custom_rule_comes_before_the_tables_of_names() {
+    let rules = [("محمد", "Mehmet"), ("الله", "ullah")];
+    let names = NameTransliterator::default().with_rules(&rules).unwrap();
+    assert_eq!(names.given("محمد").unwrap(), "Mehmet");
+    assert_eq!(names.given_variants("محمد").unwrap(), ["Mehmet"]);
+    // A rule that spells one word of a pair leaves the other word to be
+    // looked up on its own.
+    assert_eq!(names.given("عبد الله").unwrap(), "Abdel Ullah");
+    // A word that no rule touches is looked up as before.
+    assert_eq!(names.given("حسين").unwrap(), "Hussein");
+    // A rule can give a name in Arabic letters, which is then looked up.
+    let rules = [("Mhd", "محمد")];
+    let names = NameTransliterator::default().with_rules(&rules).unwrap();
+    assert_eq!(names.given("Mhd").unwrap(), "Mohamed");
 }

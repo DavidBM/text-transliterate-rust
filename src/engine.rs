@@ -69,7 +69,7 @@ mod context;
 #[rustfmt::skip]
 #[path = "generated_glibc.rs"]
 mod glibc;
-#[cfg(feature = "el")]
+#[cfg(feature = "script-greek")]
 #[path = "greek.rs"]
 mod greek;
 #[path = "icao.rs"]
@@ -117,6 +117,10 @@ struct RuleTable {
     /// The ASCII characters that start a rule in `sequences`, such as `a`
     /// for `a` + U+0308.
     ascii_starts: &'static [u8],
+    /// Bit set of UTF-8 lead bytes that any rule or sequence in this table
+    /// starts with.
+    #[cfg_attr(not(feature = "all-scripts"), allow(dead_code))]
+    lead_bytes: [u64; 4],
     /// The standard that the profile follows in code, if any.
     standard: Standard,
 }
@@ -203,6 +207,15 @@ impl RuleTable {
         self.output.get(start..)?.get(..length)
     }
 
+    /// Whether any single-character or sequence rule in this table starts
+    /// with UTF-8 `lead`.
+    #[cfg_attr(not(feature = "all-scripts"), allow(dead_code))]
+    fn touches(&self, lead: u8) -> bool {
+        self.lead_bytes
+            .get(usize::from(lead >> 6))
+            .is_some_and(|word| word.wrapping_shr(u32::from(lead & 63)) & 1 != 0)
+    }
+
     /// Finds the first sequence rule that `text` starts with. Returns its
     /// replacement and the text after the match.
     ///
@@ -211,19 +224,26 @@ impl RuleTable {
     /// Sicilian rules, `ḍḍ` matches before the single-character rule for
     /// `ḍ` is tried.
     fn sequence<'text>(&self, first: char, text: &'text str) -> Option<(&'static str, &'text str)> {
-        // Text that sorts after every rule cannot match, which spares the
-        // search for scripts the table does not cover.
-        let (last, _) = self.sequences.last()?;
-        if last.as_bytes().first()? < text.as_bytes().first()? {
+        // Text outside the first and last rule's lead byte cannot match,
+        // sparing the binary search for scripts the table does not cover.
+        let lead = *text.as_bytes().first()?;
+        let (first_rule, _) = self.sequences.first()?;
+        let (last_rule, _) = self.sequences.last()?;
+        if lead < *first_rule.as_bytes().first()? || *last_rule.as_bytes().first()? < lead {
             return None;
         }
+        let mut encoded = [0u8; 4];
+        let prefix = first.encode_utf8(&mut encoded).as_bytes();
+        // UTF-8 byte order matches scalar code-point order, and no character's
+        // UTF-8 encoding is a prefix of another's, so comparing bytes avoids
+        // decoding each candidate rule.
         let offset = self
             .sequences
-            .partition_point(|(input, _)| input.chars().next() < Some(first));
+            .partition_point(|(input, _)| input.as_bytes() < prefix);
         self.sequences
             .get(offset..)?
             .iter()
-            .take_while(|(input, _)| input.starts_with(first))
+            .take_while(|(input, _)| input.as_bytes().starts_with(prefix))
             .find_map(|&(input, replacement)| Some((replacement, text.strip_prefix(input)?)))
     }
 }
@@ -376,6 +396,54 @@ pub enum Unmapped {
     Drop,
 }
 
+/// What the text is, for the scripts that read the name of a person in
+/// another way than they read other words.
+///
+/// Set it with [`Transliterator::with_content`]. Text does not say which of
+/// its words are names, so the caller says it: a form has a field for the
+/// name and a field for the address, and each goes to its own converter.
+///
+/// Only Korean depends on it today. Its standard writes the sound changes
+/// between the syllables of a word, and writes none inside a name:
+///
+/// | | [`Content::Text`] | [`Content::Names`] |
+/// | --- | --- | --- |
+/// | `종로구`, a district | `Jongnogu` | `Jongrogu` |
+/// | `박민수`, a person | `Bangminsu` | `Bakminsu` |
+///
+/// Every other script is spelled the same with both. A new kind of content
+/// can be added in a minor release, so a `match` on this type needs a
+/// wildcard arm.
+///
+/// [`Content::Names`] changes how the text is read and nothing else: digits
+/// and punctuation stay, and capitals are those of the text. For a record
+/// of a person, [`NameTransliterator`] goes further: letters only, the
+/// capitals of a name, and every spelling in use.
+///
+/// # Examples
+///
+/// ```
+/// use text_transliterate::{Content, Transliterator};
+///
+/// # #[cfg(feature = "script-hangul")] {
+/// let text = Transliterator::default();
+/// let names = text.with_content(Content::Names);
+///
+/// assert_eq!(text.transliterate("독립문"), "Dongnimmun");
+/// assert_eq!(names.transliterate("박민수 (1984)"), "Bakminsu (1984)");
+/// # }
+/// ```
+#[derive(Clone, Copy, Debug, Default, Eq, Hash, PartialEq)]
+#[non_exhaustive]
+pub enum Content {
+    /// Ordinary text: sentences, addresses, the names of places and of
+    /// companies. This is the default.
+    #[default]
+    Text,
+    /// The names of people.
+    Names,
+}
+
 /// Converts `text` to ASCII with the neutral profile.
 ///
 /// The neutral profile uses the rules that every locale shares, so `ä`
@@ -479,9 +547,22 @@ pub struct Transliterator {
     /// neutral profile.
     profile: Option<&'static RuleTable>,
     unmapped: Unmapped,
+    /// Whether the text is the name of a person: [`Content::Names`].
+    /// [`NameTransliterator`] and [`Icao9303`] set it too. Korean is then
+    /// read a syllable at a time, as its standard says for names (the
+    /// `hangul` module).
+    names: bool,
 }
 
 impl Transliterator {
+    /// This converter for the names of people.
+    const fn for_names(self) -> Self {
+        Self {
+            names: true,
+            ..self
+        }
+    }
+
     /// Creates a converter with the rules of `locale`.
     ///
     /// The name can be a glibc locale name (`de_DE`, `sr_RS@latin`), the
@@ -553,6 +634,7 @@ impl Transliterator {
         Ok(Self {
             profile: glibc::profile(name)?,
             unmapped: Unmapped::Replace,
+            names: false,
         })
     }
 
@@ -571,6 +653,29 @@ impl Transliterator {
     #[must_use]
     pub const fn with_unmapped(mut self, unmapped: Unmapped) -> Self {
         self.unmapped = unmapped;
+        self
+    }
+
+    /// Says what the text is: ordinary text, or the names of people.
+    ///
+    /// The default is [`Content::Text`]. With [`Content::Names`], a Korean
+    /// name is read a syllable at a time, as the Revised Romanization says
+    /// for the name of a person. [`Content`] has the details.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// use text_transliterate::{Content, Transliterator};
+    ///
+    /// # #[cfg(feature = "script-hangul")] {
+    /// let names = Transliterator::default().with_content(Content::Names);
+    /// assert_eq!(names.transliterate("한복남"), "Hanboknam");
+    /// assert_eq!(Transliterator::default().transliterate("한복남"), "Hanbongnam");
+    /// # }
+    /// ```
+    #[must_use]
+    pub const fn with_content(mut self, content: Content) -> Self {
+        self.names = matches!(content, Content::Names);
         self
     }
 
@@ -804,8 +909,20 @@ impl Transliterator {
         rules: &[(&str, &str)],
     ) -> Result<(), S::Error> {
         #[cfg(feature = "all-scripts")]
-        if rules.is_empty() && self.profile.is_none() {
-            return self.append_neutral(text, output);
+        if rules.is_empty() {
+            match self.profile {
+                None => return self.append_neutral(text, output),
+                Some(profile)
+                    if profile.standard == Standard::None
+                        && !profile.touches(0xea)
+                        && !profile.touches(0xeb)
+                        && !profile.touches(0xec)
+                        && !profile.touches(0xed) =>
+                {
+                    return self.append_locale(profile, text, output);
+                }
+                _ => {}
+            }
         }
         self.append_general(text, output, rules)
     }
@@ -842,11 +959,13 @@ impl Transliterator {
                     continue;
                 }
             }
-            let (plain, rest) = self.plain_ascii(text, starts.as_ref());
-            if !plain.is_empty() {
-                output.write_str(plain)?;
-                text = rest;
-                continue;
+            if lead.is_ascii() {
+                let (plain, rest) = self.plain_ascii(text, starts.as_ref());
+                if !plain.is_empty() {
+                    output.write_str(plain)?;
+                    text = rest;
+                    continue;
+                }
             }
             let mut scalars = text.chars();
             let Some(first) = scalars.next() else {
@@ -879,7 +998,8 @@ impl Transliterator {
                 }
             }
             if reading::reads(standard, first) {
-                match self.read(first, context::before(input, text), text) {
+                let answer = self.read(first, context::before(input, text), text);
+                match &answer {
                     Reading::Spelled(spelled) => {
                         let letters = spelled.spelling.letters();
                         context::write(letters.as_str(), spelled.shape, output)?;
@@ -940,7 +1060,7 @@ impl Transliterator {
         {
             return Reading::Table;
         }
-        reading::read(self.standard(), before, text)
+        reading::read(self.standard(), self.names, before, text)
     }
 
     /// Splits `text` after its leading ASCII that no rule can change. That
@@ -958,7 +1078,7 @@ impl Transliterator {
         starts: Option<&RuleStarts>,
     ) -> (&'text str, &'text str) {
         let bytes = text.as_bytes();
-        let ascii = bytes.iter().take_while(|byte| byte.is_ascii()).count();
+        let ascii = ascii_run_len(bytes);
         let run = match starts {
             None => ascii,
             Some(starts) => {
@@ -1134,6 +1254,28 @@ impl Transliterator {
         }
         Ok(true)
     }
+}
+
+/// Counts the leading ASCII bytes of `bytes`, scanning eight bytes at a time.
+fn ascii_run_len(bytes: &[u8]) -> usize {
+    const HIGH_BITS: u64 = 0x8080_8080_8080_8080;
+    let mut len: usize = 0;
+    let mut rest = bytes;
+    while let Some((chunk, tail)) = rest.split_first_chunk::<8>() {
+        let high = u64::from_le_bytes(*chunk) & HIGH_BITS;
+        if high != 0 {
+            return len.saturating_add((high.trailing_zeros() / 8) as usize);
+        }
+        len = len.saturating_add(8);
+        rest = tail;
+    }
+    for byte in rest {
+        if !byte.is_ascii() {
+            break;
+        }
+        len = len.saturating_add(1);
+    }
+    len
 }
 
 /// Rewrites a locale name into the form that `glibc::profile` matches:

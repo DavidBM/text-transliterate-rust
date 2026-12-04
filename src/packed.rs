@@ -16,9 +16,11 @@
 //!         +----+----+----+----+----+----+----+-----+
 //! read    | replacement, zero padded    | m:l | 253 |  module and len
 //!         +----+----+----+----+----+----+----+-----+
-//! plain   | replacement, zero padded    | m:l | 252 |  module and len
+//! plain   | replacement (0..5)  | grp | m:l | 252 |  groups, module, len
 //!         +----+----+----+----+----+----+----+-----+
-//! joining | replacement, zero padded    | m:l | 251 |  module and len
+//! joining | replacement (0..5)  | grp | m:l | 251 |  groups, module, len
+//!         +----+----+----+----+----+----+----+-----+
+//! both    | replacement (0..5)  | grp | m:l | 250 |  groups, module, len
 //!         +----+----+----+----+----+----+----+-----+
 //! ```
 //!
@@ -37,18 +39,28 @@
 //! the spelling of the character on its own, which is written where the
 //! module leaves the character to the tables. Its seventh byte has the
 //! number of the module in the high five bits, and the length of the
-//! spelling in the low three: 0 to 6, or 7 for a character that the tables
-//! do not spell.
+//! spelling in the low three: 0 to 6. A length of 7 says that the spelling
+//! is not in the entry. Its first two bytes then index `OUTPUTS`, as in a
+//! long entry: zero for a character that the tables do not spell, and the
+//! place of a spelling of seven letters, such as `Kkwaeng` for `꽹`.
 //!
 //! A plain entry is such a character whose module writes the entry's
 //! spelling, and reads the character alone, unless the next character has a
-//! joining entry: `か` is `ka` before anything but a small kana or a voicing
-//! mark. The loop writes it like an inline entry after one look at the next
-//! character, and so most Japanese and Arabic text never calls a module.
+//! joining entry in a matching pair group: `か` is `ka` before anything but
+//! a small kana or a voicing mark, and `α` is `a` before anything but `υ` or
+//! `ύ`. Byte 5 holds two four-bit group masks: the groups this character can
+//! start in the high nibble, and the groups it can end in the low nibble. The
+//! loop calls the module only when `(first >> 4) & second != 0`.
 //!
 //! A joining entry is a read entry of a character that changes the reading
 //! of the one in front of it: a small kana, a voicing mark, an Arabic vowel
-//! mark.
+//! mark, or a Greek capital `Χ`.
+//!
+//! An entry of the kind "both" is a plain entry and a joining entry in one.
+//! The character is written from its entry like a plain one, and a plain
+//! character in front of it needs its module when their pair groups overlap.
+//! The second letter of a Greek pair is one: `υ` is `y` on its own, and
+//! makes `ο` and itself `ou`.
 //!
 //! The entries of characters below `DIRECT_LIMIT` (U+3100) are found by
 //! position in `PREFIX`. That covers Latin, Greek, Cyrillic, and kana. The
@@ -58,7 +70,13 @@
 //! [`Transliterator::append_neutral`] is the loop built on this table. It
 //! copies ASCII eight bytes at a time, and hands a long run of ASCII to the
 //! sink whole. The rest of its output is gathered in a buffer, an [`AsciiChunk`],
-//! so that the sink receives a few large writes.
+//! so that the sink receives a few large writes. It also handles
+//! `Content::Names`, writes fixed Greek pairs (`ου`, `γγ`, `γξ`, `γχ`)
+//! directly inside `append_plain`, and hands Hangul, Indic, and Arabic runs
+//! to streaming `write_run` writers that fill the chunk buffer directly.
+//! [`Transliterator::append_locale`] uses the same chunk buffer and packed
+//! table for `Standard::None` locales, consulting the locale table only on
+//! UTF-8 lead bytes that the locale overrides.
 
 use super::context::{self, Around, Shape};
 use super::reading;
@@ -84,6 +102,9 @@ const PLAIN: u8 = 252;
 
 /// The last byte of a joining entry.
 const JOINS: u8 = 251;
+
+/// The last byte of an entry that is plain and joining.
+const BOTH: u8 = 250;
 
 /// Returns the entry of one character.
 ///
@@ -123,8 +144,8 @@ pub(super) fn neutral_scalar(scalar: char) -> Option<&'static str> {
     match length {
         0..=7 => str::from_utf8(packed.get(..usize::from(length))?).ok(),
         CASED => str::from_utf8(packed.get(..usize::from(cased_length))?).ok(),
-        READ | PLAIN | JOINS => match usize::from(cased_length & 7) {
-            7 => None,
+        READ | PLAIN | JOINS | BOTH => match usize::from(cased_length & 7) {
+            7 => long_replacement(packed),
             read_length => str::from_utf8(packed.get(..read_length)?).ok(),
         },
         _ => long_replacement(packed),
@@ -166,6 +187,169 @@ impl Transliterator {
         }
     }
 
+    /// Converts `text` with a locale profile that has no coded standard
+    /// (`Standard::None`) and no custom rules.
+    ///
+    /// Gathers output in an [`AsciiChunk`] like [`append_neutral`](Self::append_neutral),
+    /// checks the profile only for UTF-8 lead bytes it actually overrides, and
+    /// writes every other character from the packed table.
+    pub(super) fn append_locale<S: Sink>(
+        &self,
+        profile: &'static RuleTable,
+        text: &str,
+        output: &mut S,
+    ) -> Result<(), S::Error> {
+        if text.len() < 128 {
+            let mut bytes = [0; 128];
+            self.append_locale_gathered(profile, text, AsciiChunk::new(&mut bytes, output))
+        } else {
+            let mut bytes = [0; 512];
+            self.append_locale_gathered(profile, text, AsciiChunk::new(&mut bytes, output))
+        }
+    }
+
+    /// The buffered loop of [`append_locale`](Self::append_locale).
+    fn append_locale_gathered<const SIZE: usize, S: Sink>(
+        &self,
+        profile: &'static RuleTable,
+        mut text: &str,
+        mut buffer: AsciiChunk<'_, SIZE, S>,
+    ) -> Result<(), S::Error> {
+        let input = text;
+        let has_ascii_sequences = !profile.ascii_starts.is_empty();
+        let has_non_ascii_sequences = profile
+            .sequences
+            .last()
+            .and_then(|(source, _)| source.as_bytes().first())
+            .is_some_and(|byte| !byte.is_ascii());
+        while let Some(&lead) = text.as_bytes().first() {
+            if lead.is_ascii() {
+                let word = leading_word(text.as_bytes());
+                let mut count = ascii_prefix_len(word);
+                if has_ascii_sequences
+                    && text
+                        .as_bytes()
+                        .get(count)
+                        .is_some_and(|next| !next.is_ascii())
+                    && count
+                        .checked_sub(1)
+                        .and_then(|last| word.get(last))
+                        .is_some_and(|byte| profile.ascii_starts.contains(byte))
+                {
+                    count = count.saturating_sub(1);
+                }
+                if count > 0 {
+                    let Some(rest) = text.get(count..) else { break };
+                    buffer.push(&word, count)?;
+                    text = rest;
+                    if !has_ascii_sequences && count == word.len() {
+                        text = Self::append_ascii_words(text, &mut buffer)?;
+                    }
+                    continue;
+                }
+                let first = char::from(lead);
+                if let Some((replacement, rest)) = profile.sequence(first, text) {
+                    let shape = self.sequence_shape(first, replacement, input, text, rest);
+                    if shape == Shape::Plain && replacement.is_ascii() && replacement.len() <= 8 {
+                        buffer.push(&packed_word(replacement.as_bytes()), replacement.len())?;
+                        text = rest;
+                        continue;
+                    }
+                    if self.append_replacement(replacement, shape, buffer.sink()?)? {
+                        text = rest;
+                        continue;
+                    }
+                }
+                buffer.push(&[lead, 0, 0, 0, 0, 0, 0, 0], 1)?;
+                text = text.get(1..).unwrap_or_default();
+                continue;
+            }
+            let mut scalars = text.chars();
+            let Some(scalar) = scalars.next() else { break };
+            if profile.touches(lead) {
+                if has_non_ascii_sequences {
+                    if let Some((replacement, rest)) = profile.sequence(scalar, text) {
+                        let shape = self.sequence_shape(scalar, replacement, input, text, rest);
+                        if shape == Shape::Plain && replacement.is_ascii() && replacement.len() <= 8
+                        {
+                            buffer.push(&packed_word(replacement.as_bytes()), replacement.len())?;
+                            text = rest;
+                            continue;
+                        }
+                        if self.append_replacement(replacement, shape, buffer.sink()?)? {
+                            text = rest;
+                            continue;
+                        }
+                    }
+                }
+                if let Some(local) = profile.scalar(scalar) {
+                    if local.is_ascii() {
+                        if !context::may_depend(local) && local.len() <= 8 {
+                            buffer.push(&packed_word(local.as_bytes()), local.len())?;
+                        } else if context::may_depend(local) {
+                            let before = context::before(input, text);
+                            let around = Around {
+                                before,
+                                after: scalars.as_str(),
+                            };
+                            buffer.write(local, self.shape(scalar, local, around))?;
+                        } else {
+                            buffer.sink()?.write_str(local)?;
+                        }
+                    } else {
+                        match supplemental(scalar) {
+                            Some(value) if context::may_depend(value) => {
+                                self.append_shaped(
+                                    scalar,
+                                    value,
+                                    input,
+                                    scalars.as_str(),
+                                    buffer.sink()?,
+                                )?;
+                            }
+                            Some(value) => buffer.sink()?.write_str(value)?,
+                            None => {
+                                let output = buffer.sink()?;
+                                if !self.append_candidate(scalar, output)? {
+                                    self.append_unmapped(
+                                        scalar,
+                                        context::before(input, text),
+                                        output,
+                                    )?;
+                                }
+                            }
+                        }
+                    }
+                    text = scalars.as_str();
+                    continue;
+                }
+            }
+            let packed = packed_scalar(scalar);
+            let [.., length] = *packed;
+            if length <= 7 {
+                buffer.push(packed, usize::from(length))?;
+                text = scalars.as_str();
+                continue;
+            }
+            text = if (BOTH..=READ).contains(&length) {
+                self.append_read(
+                    scalar,
+                    packed,
+                    input,
+                    text,
+                    &mut buffer,
+                    !has_ascii_sequences,
+                    false,
+                )?
+            } else {
+                let before = context::before(input, text);
+                self.append_unpacked(scalar, before, text, &mut buffer)?
+            };
+        }
+        buffer.sink()?;
+        Ok(())
+    }
+
     /// The loop of [`append_neutral`](Self::append_neutral).
     ///
     /// Each pass handles up to eight bytes of ASCII or one other character.
@@ -202,16 +386,16 @@ impl Transliterator {
                     text = scalars.as_str();
                     continue;
                 }
-                if length == PLAIN {
+                if length == PLAIN || length == BOTH {
                     if let Some(rest) = Self::append_plain(packed, scalars.as_str(), &mut buffer)? {
                         text = rest;
                         continue;
                     }
                 }
-                let before = context::before(input, text);
-                text = if (JOINS..=READ).contains(&length) {
-                    self.append_read(scalar, packed, before, text, &mut buffer)?
+                text = if (BOTH..=READ).contains(&length) {
+                    self.append_read(scalar, packed, input, text, &mut buffer, true, true)?
                 } else {
+                    let before = context::before(input, text);
                     self.append_unpacked(scalar, before, text, &mut buffer)?
                 };
             }
@@ -226,7 +410,8 @@ impl Transliterator {
     ///
     /// Returns the text to go on with. `None` says that nothing was
     /// written: a joining character follows the first, which therefore
-    /// needs its module.
+    /// needs its module. An entry that is plain and joining counts as
+    /// both here.
     ///
     /// The entry of each next character is looked up once, here, and is the
     /// entry that the next pass writes.
@@ -240,18 +425,68 @@ impl Transliterator {
         let mut at = None;
         // Each pass ends the run or goes on with a shorter `after`.
         loop {
+            // An ASCII byte is never a joiner; return at once so the caller's
+            // eight-byte ASCII scanner handles the run.
+            if after.as_bytes().first().is_some_and(u8::is_ascii) {
+                let [.., length, _] = *packed;
+                buffer.push(packed, usize::from(length & 7).min(5))?;
+                return Ok(Some(after));
+            }
             let mut following = after.chars();
             let next = following.next().map(packed_scalar);
-            if let Some([.., JOINS]) = next {
-                return Ok(at);
+            // Byte 5 holds start-group bits in its high nibble and end-group
+            // bits in its low nibble. Call the module only when they overlap.
+            if let Some(second_entry @ [.., second, _, JOINS | BOTH]) = next {
+                let [.., first, _, _] = *packed;
+                let overlap = (first >> 4) & second;
+                if overlap != 0 {
+                    #[cfg(feature = "script-greek")]
+                    if let Some((word, count)) =
+                        fixed_greek_pair(overlap, packed, second_entry, following.as_str())
+                    {
+                        buffer.push(word, count)?;
+                        let position = following.as_str();
+                        if position.as_bytes().first().is_some_and(u8::is_ascii) {
+                            return Ok(Some(position));
+                        }
+                        match following.next().map(packed_scalar) {
+                            Some(entry @ [.., PLAIN | BOTH]) => {
+                                at = Some(position);
+                                packed = entry;
+                                after = following.as_str();
+                                continue;
+                            }
+                            _ => return Ok(Some(position)),
+                        }
+                    }
+                    return Ok(at);
+                }
             }
             let [.., length, _] = *packed;
-            buffer.push(packed, usize::from(length & 7).min(6))?;
+            buffer.push(packed, usize::from(length & 7).min(5))?;
             match next {
-                Some(entry @ [.., PLAIN]) => {
+                Some(entry @ [.., PLAIN | BOTH]) => {
                     at = Some(after);
                     packed = entry;
                     after = following.as_str();
+                }
+                // An inline non-ASCII entry is already in hand; push it here
+                // and keep the plain run going if another plain character
+                // follows, avoiding a second decode and table lookup.
+                Some(entry @ [.., inline @ 0..=7]) => {
+                    buffer.push(entry, usize::from(*inline))?;
+                    let position = following.as_str();
+                    if position.as_bytes().first().is_some_and(u8::is_ascii) {
+                        return Ok(Some(position));
+                    }
+                    match following.next().map(packed_scalar) {
+                        Some(entry @ [.., PLAIN | BOTH]) => {
+                            at = Some(position);
+                            packed = entry;
+                            after = following.as_str();
+                        }
+                        _ => return Ok(Some(position)),
+                    }
                 }
                 _ => return Ok(Some(after)),
             }
@@ -287,32 +522,62 @@ impl Transliterator {
 
     /// Writes a character that a module of the `reading` module reads, and
     /// perhaps the characters after it that are read with it. `text` starts
-    /// with the character, whose entry is `packed`, and `before` is the
-    /// input up to it. Returns the text after what was read.
+    /// with the character, whose entry is `packed`, and `input` is the whole
+    /// input string of which `text` is a tail. Returns the text after what
+    /// was read.
     ///
     /// Where the module leaves the character to the tables, the entry's own
     /// spelling is written, like any other entry that is not inline.
     #[inline(never)]
+    #[allow(clippy::too_many_arguments)]
     fn append_read<'text, const SIZE: usize, S: Sink>(
         &self,
         scalar: char,
         packed: &[u8; 8],
-        before: &str,
+        input: &str,
         text: &'text str,
         buffer: &mut AsciiChunk<'_, SIZE, S>,
+        allow_hangul_run: bool,
+        allow_stream: bool,
     ) -> Result<&'text str, S::Error> {
-        // The entry names the module.
+        let before = context::before(input, text);
+        // The entry names the module. For Hangul words (not personal names),
+        // and for scripts with a streaming run writer on the neutral path,
+        // write straight into the free tail of the buffer.
         let [.., module, _] = *packed;
-        let Some(spelled) = reading::read_numbered(module >> 3, before, text) else {
+        let number = module >> 3;
+        if number == reading::HANGUL && !self.names && allow_hangul_run {
+            let window = buffer.free()?;
+            if let Some((written, rest)) = reading::hangul_run(before, text, window) {
+                buffer.advance(written);
+                return Ok(rest);
+            }
+        } else if number == reading::INDIC && allow_stream {
+            let window = buffer.free()?;
+            if let Some((written, rest)) = reading::indic_run(input, text, window) {
+                buffer.advance(written);
+                return Ok(rest);
+            }
+        } else if number == reading::ARABIC && allow_stream {
+            let window = buffer.free()?;
+            if let Some((written, rest)) = reading::arabic_run(input, text, window) {
+                buffer.advance(written);
+                return Ok(rest);
+            }
+        }
+        // Borrow the answer in place instead of moving it, so the caller reads
+        // its fields straight from the slot the module filled without
+        // reloading across stores of different widths.
+        let answer = reading::read_numbered(number, self.names, before, text);
+        let Some(spelled) = &answer else {
             // The module leaves the character to the tables, and the entry
             // holds their spelling. Most such spellings are written as they
             // are. One that takes its shape from the neighbours goes the
             // long way, like any other entry that is not inline.
             let length = usize::from(module & 7);
-            let plain = packed
-                .get(..length)
-                .and_then(|bytes| str::from_utf8(bytes).ok())
-                .filter(|value| length <= 6 && !context::may_depend(value));
+            let plain = packed.get(..length).filter(|bytes| {
+                length <= 6 && bytes.is_ascii() && !context::may_depend_bytes(bytes)
+            });
             return match plain {
                 Some(_) => {
                     buffer.push(packed, length)?;
@@ -321,10 +586,10 @@ impl Transliterator {
                 None => self.append_unpacked(scalar, before, text, buffer),
             };
         };
+        let (words, length) = spelled.spelling.words();
         if spelled.shape == Shape::Plain {
             // The letters go into the buffer a word at a time. A spelling
             // is ASCII, and nearly always shorter than one word.
-            let (words, length) = spelled.spelling.words();
             let mut written: usize = 0;
             for word in &words {
                 let count = length.saturating_sub(written).min(8);
@@ -334,6 +599,19 @@ impl Transliterator {
                     break;
                 }
             }
+        } else if length <= 8 && matches!(spelled.shape, Shape::Title | Shape::Upper) {
+            // Apply case directly to the single word without converting via
+            // `Letters` and `str::from_utf8`.
+            let [mut word, ..] = words;
+            if spelled.shape == Shape::Upper {
+                word.make_ascii_uppercase();
+            } else {
+                word.make_ascii_lowercase();
+                if let Some(first) = word.first_mut() {
+                    first.make_ascii_uppercase();
+                }
+            }
+            buffer.push(&word, length)?;
         } else {
             buffer.write(spelled.spelling.letters().as_str(), spelled.shape)?;
         }
@@ -465,6 +743,23 @@ impl<'a, const SIZE: usize, S: Sink> AsciiChunk<'a, SIZE, S> {
         }
     }
 
+    /// Lends out the free end of the array, for a module that writes a run
+    /// of ASCII letters straight into it, and passes what was pushed on to
+    /// the sink first when fewer than 64 bytes are free.
+    /// [`advance`](Self::advance) then takes what the module wrote.
+    fn free(&mut self) -> Result<&mut [u8], S::Error> {
+        if self.used > SIZE.saturating_sub(64) {
+            let used = mem::take(&mut self.used);
+            write_full(self.output, self.bytes.get(..used).unwrap_or_default())?;
+        }
+        Ok(self.bytes.get_mut(self.used..).unwrap_or_default())
+    }
+
+    /// Takes the first `written` bytes of [`free`](Self::free) as pushed.
+    fn advance(&mut self, written: usize) {
+        self.used = self.used.saturating_add(written).min(SIZE);
+    }
+
     /// Passes everything pushed so far on to the sink, then lends the sink
     /// out for direct writes.
     #[inline(always)]
@@ -495,6 +790,65 @@ fn write_ascii<S: Sink>(output: &mut S, bytes: &[u8]) -> Result<(), S::Error> {
 #[cold]
 fn write_full<S: Sink>(output: &mut S, bytes: &[u8]) -> Result<(), S::Error> {
     write_ascii(output, bytes)
+}
+
+/// Returns the fixed Latin spelling of a Greek pair (`ου`, `γγ`, `γξ`, `γχ`)
+/// directly from its two packed entries when no combining mark follows the
+/// second letter.
+///
+/// Group bit 0 (`0x01`) is exclusively Greek `{α, ε, η, ο}` + `{υ, ύ}` and
+/// group bit 1 (`0x02`) is exclusively `{γ, Γ}` + `{γ, ξ, χ}`, so checking
+/// `overlap` and the entries' first Latin bytes identifies these pairs
+/// unambiguously without calling `greek::read`.
+#[cfg(feature = "script-greek")]
+fn fixed_greek_pair(
+    overlap: u8,
+    first: &[u8; 8],
+    second: &[u8; 8],
+    after: &str,
+) -> Option<(&'static [u8; 8], usize)> {
+    // A combining mark in U+0300..=U+036F starts with 0xCC or 0xCD and may
+    // add a diaeresis that splits `ου`. Leave that to `greek::read`.
+    if matches!(after.as_bytes().first(), Some(0xcc | 0xcd)) {
+        return None;
+    }
+    let [a, ..] = *first;
+    let [b, ..] = *second;
+    if overlap & 1 != 0 {
+        return match (a, b) {
+            (b'o', _) => Some((b"ou\0\0\0\0\0\0", 2)),
+            (b'O', b'Y') => Some((b"OU\0\0\0\0\0\0", 2)),
+            (b'O', _) => Some((b"Ou\0\0\0\0\0\0", 2)),
+            _ => None,
+        };
+    }
+    if overlap & 2 != 0 {
+        return match (a, b) {
+            (b'g', b'g' | b'G') => Some((b"ng\0\0\0\0\0\0", 2)),
+            (b'g', b'x' | b'X') => Some((b"nx\0\0\0\0\0\0", 2)),
+            (b'g', b'c' | b'C') => Some((b"nch\0\0\0\0\0", 3)),
+            (b'G', b'g') => Some((b"Ng\0\0\0\0\0\0", 2)),
+            (b'G', b'G') => Some((b"NG\0\0\0\0\0\0", 2)),
+            (b'G', b'x') => Some((b"Nx\0\0\0\0\0\0", 2)),
+            (b'G', b'X') => Some((b"NX\0\0\0\0\0\0", 2)),
+            (b'G', b'c') => Some((b"Nch\0\0\0\0\0", 3)),
+            (b'G', b'C') => Some((b"NCH\0\0\0\0\0", 3)),
+            _ => None,
+        };
+    }
+    None
+}
+
+/// Packs up to eight ASCII bytes into an eight-byte word in a register,
+/// avoiding a byte-wise write followed by a word-wide reload on the stack.
+fn packed_word(bytes: &[u8]) -> [u8; 8] {
+    let mut word: u64 = 0;
+    let mut shift: u32 = 0;
+    for &byte in bytes {
+        word |= u64::from(byte).wrapping_shl(shift);
+        shift = shift.saturating_add(8);
+    }
+    word.to_le_bytes()
 }
 
 /// The first eight bytes of `bytes`. A shorter input is padded with `0xFF`,

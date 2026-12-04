@@ -35,23 +35,22 @@ assert_eq!(german.transliterate("Äpfel, ÄPFEL"), "Aepfel, AEPFEL");
 assert_eq!(transliterate("12½ Main St"), "12 1/2 Main St");
 ```
 
-Greek and Ukrainian follow the standards that their passports use, ELOT 743 and the Ukrainian standard of 2010:
+Greek and Ukrainian follow the standards that their passports use, ELOT 743 and the Ukrainian standard of 2010. Greek is read that way in every profile, and Ukrainian in its locale:
 
 ```rust
-let greek = Transliterator::new("el-GR").unwrap();
-assert_eq!(greek.transliterate("Ευάγγελος Παπαδόπουλος"), "Evangelos Papadopoulos");
-assert_eq!(greek.transliterate("Μπάμπης, ΘΕΟΔΩΡΟΣ"), "Bampis, THEODOROS");
+assert_eq!(transliterate("Ευάγγελος Παπαδόπουλος"), "Evangelos Papadopoulos");
+assert_eq!(transliterate("Μπάμπης, ΘΕΟΔΩΡΟΣ"), "Bampis, THEODOROS");
 
 let ukrainian = Transliterator::new("uk-UA").unwrap();
 assert_eq!(ukrainian.transliterate("Володимир Зеленський"), "Volodymyr Zelenskyi");
 assert_eq!(ukrainian.transliterate("Юрій Гаєвич, Знам'янка"), "Yurii Haievych, Znamianka");
 ```
 
-Scripts that spell a character by its neighbours are read that way. A small kana changes the syllable before it, a Korean syllable is spelled as it sounds, and an Indian consonant carries a vowel that is not written:
+Scripts that spell a character by its neighbours are read that way. A small kana changes the syllable before it, a Korean word is spelled as it sounds, and an Indian consonant carries a vowel that is not written:
 
 ```rust
 assert_eq!(transliterate("きょうこ, がっこう"), "kyouko, gakkou");
-assert_eq!(transliterate("박, 한복남"), "Bak, HanBokNam");
+assert_eq!(transliterate("박, 종로구, 독립문"), "Bak, Jongnogu, Dongnimmun");
 assert_eq!(transliterate("विजय शर्मा"), "vijay sharma");
 assert_eq!(transliterate("مُحَمَّد, שָׁלוֹם"), "muhammad, shalom");
 ```
@@ -114,11 +113,12 @@ A table gives one spelling per character. That is wrong for a script where a cha
 
 | Script | Follows | Examples |
 | --- | --- | --- |
-| Japanese kana | Hepburn, with long vowels as the kana write them | `きょうこ → kyouko`, `ファミリー → famiri`, `がっこう → gakkou`, `ﾔﾏﾀﾞ → yamada`, `いすゞ → isuzu`, `ジョン・スミス → jon sumisu` |
-| Hangul | the Revised Romanization of Korean, each syllable on its own | `박 → Bak`, `옷 → Ot`, `한복남 → HanBokNam`, also for text in decomposed letters |
+| Japanese kana | Hepburn, with long vowels as the kana write them | `きょうこ → kyouko`, `ファミリー → famirii`, `ユーコ → yuuko`, `がっこう → gakkou`, `ﾔﾏﾀﾞ → yamada`, `いすゞ → isuzu`, `ジョン・スミス → jon sumisu` |
+| Hangul | the Revised Romanization of Korean, with the sound changes between the syllables of a word | `박 → Bak`, `옷 → Ot`, `종로구 → Jongnogu`, `신라 → Silla`, `한국어 → Hangugeo`, also for text in decomposed letters |
+| Greek | ELOT 743, the standard of Greek passports | `Γεωργίου → Georgiou`, `Σταύρος → Stavros`, `Ευάγγελος → Evangelos`, `Μπάμπης → Bampis` |
 | Arabic | the United Nations system of 2017 | `مُحَمَّد → muhammad`, `فاطمة → fatmah`, `إبراهيم → ibrahim`, `يوسف → yusf` |
 | Hebrew | the Academy of the Hebrew Language, 2006 | `שָׁלוֹם → shalom`, `יוֹסֵף → yosef`, `בּ → b` |
-| Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam | the Hunterian system, in which India writes names | `विजय शर्मा → vijay sharma`, `कृष्ण → krishna`, `রবীন্দ্রনাথ → rabindranath`, `தமிழ் → tamil` |
+| Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam | the Hunterian system, in which India writes names | `विजय शर्मा → vijay sharma`, `कृष्ण → krishna`, `রবীন্দ্রনাথ → rabindranath`, `தமிழ் → tamil`, `முருகன் → murugan` |
 | Thai | the Royal Thai General System of Transcription (1999), a syllable at a time | `สมชาย → somchai`, `เทพ → thep`, `ประยุทธ์ → prayut`, `กรุงเทพ → krungthep` |
 | Armenian | BGN/PCGN 1981 | `Արտուր → Artur` |
 | Han | Mandarin, as the tables have it | `吕 → Lyu` as on a Chinese passport, and `佐々木 → ZuoZuoMu` |
@@ -128,7 +128,7 @@ A locale changes the reading where its language differs:
 | Locale | What changes | Examples |
 | --- | --- | --- |
 | `ja` | A kanji is unmapped. Its reading depends on the name, and no rule can tell it. Supply readings with `with_rules`. | `山田 → ??`, and an error from `try_transliterate` |
-| `ko` | Han characters are read in Korean, with the initial sound rule. | `金敏俊 → GimMinJun`, `李 → I`, `林 → Im` |
+| `ko` | Han characters are read in Korean, with the initial sound rule. | `金敏俊 → Gimminjun`, `李 → I`, `林 → Im` |
 | `zh-HK`, `yue` | Han characters are read in Cantonese, as the Hong Kong government spells names. | `陳大文 → ChanTaiMan`, `黃 → Wong`, `吳 → Ng` |
 | `fa` | The Arabic script as Persian reads it. | `رضا → rza`, `پرویز → prviz` |
 | `bg` | The Bulgarian Transliteration Act of 2009. | `Христо → Hristo`, `Мария → Maria`, `България → Bulgaria` |
@@ -142,17 +142,20 @@ A locale changes the reading where its language differs:
 
 Writing leaves things out, and a rule cannot put them back. Know these before you store the output:
 
-- **Arabic and Hebrew are written without their short vowels.** `محمد` is `mhmd` and `דוד` is `dvd`. With vowel marks, the reading is complete: `مُحَمَّد` is `muhammad`.
-- **Korean is spelled syllable by syllable**, which is the standard's rule for names: `한복남` is `HanBokNam`. Sound changes between syllables are not applied, so the place name `종로` is `JongRo` where the standard has `Jongno`. A family name and a given name are written without a space, and a rule across syllables would turn `박민수` into `Bangminsu`.
+- **Arabic and Hebrew are written without their short vowels.** `محمد` is `mhmd` and `דוד` is `dvd`. With vowel marks, the reading is complete: `مُحَمَّد` is `muhammad`. For the name of a person, `NameTransliterator` has tables of the common names with the spellings of their bearers: `Mohamed`, `Mohammed`, `Muhammad`, and `David`. A name outside the tables is still spelled from its letters.
+- **Korean is read as words, and the name of a person is not a word like others.** The standard writes the sound changes between the syllables of a word, and the crate does: `종로` is `Jongno` and `독립문` is `Dongnimmun`. The standard writes no such change inside the name of a person, and plain text does not say what is a name, so `transliterate` turns `박민수` into `Bangminsu`. Say that the text is a name, and it is read a syllable at a time: `Transliterator::default().with_content(Content::Names)` gives `Bakminsu`, and so does `NameTransliterator`, which also keeps letters only and gives every spelling in use. No hyphen is written before the unit of an address: `종로구` is `Jongnogu`, where the standard has `Jongno-gu`. A sound that only a speaker adds is not written either: `학여울` is `Hagyeoul`, and the standard has `Hangnyeoul`.
 - **Thai does not mark where a syllable or a word ends**, or which vowel stands between two consonants. The rules guess from the letters, and are right for most names. No space is added: `กรุงเทพ` is `krungthep`. A compound of Pali or Sanskrit words has a vowel between its parts that is not written. The crate knows 36 such word parts, so that `เพชรบุรี` is `phetchaburi`, and reads any other compound without that vowel.
-- **Japanese long vowels are written as the kana write them**: `さとう` is `satou`. A passport has `SATO`, and `NameTransliterator` gives that spelling as a variant.
+- **Japanese long vowels are written as the kana write them**: `さとう` is `satou`. The long vowel mark of katakana repeats the vowel before it, so `サトー` is `satoo` and `ユーコ` is `yuuko`. A passport has `SATO`, and `NameTransliterator` gives that spelling as a variant.
+- **Tamil writes `k` and `g` with one letter**, and likewise `t` and `d`, `p` and `b`, `s` and `ch`. The crate writes the voiced sound after a nasal and for `க` between vowels: `முருகன்` is `murugan`. At the start of a word it cannot know: `கணேசன்` is `kanesan`, and the name is Ganesan.
 - **A name is spelled as its bearer likes.** The rules give the regular spelling. `tests/data/measured-*.tsv` hold real names with their official spelling, and the tests count how many come out the same:
 
 | Sample | Same spelling |
 | --- | --- |
 | Korean family names and given names, by the standard | 236 of 236 |
-| The standard's own Korean examples, which include place names with sound changes | 60 of 83 |
-| Names of India: districts and members of parliament, 2,108 words in six languages | 1,496 (71%), from 494 before |
+| The standard's own Korean examples, which include place names with sound changes | 78 of 83, from 60 before |
+| The cities, counties, and districts of South Korea | 238 of 238 |
+| Names of India: districts and members of parliament, 2,108 words in six languages | 1,497 (71%), from 494 before |
+| Tamil names: 870 words from the names of members of parliament and of the assembly of Tamil Nadu | 303 (35%), from 275 before `k` between vowels was voiced |
 | The provinces and districts of Thailand, by the official list | 899 of 918 (98%), all 77 provinces, from 145 before |
 | Thai names the rules were not fitted to: 1,527 given and family names, with the spelling of Wikipedia's editors | 1,247 (82%) |
 | The 100 most common family names of Hong Kong, as the government spells them | 96 |
@@ -202,30 +205,55 @@ assert_eq!(taiwanese.given_variants("英文").unwrap(), ["Ying-wen", "Yingwen"])
 
 let russian = NameTransliterator::new("ru").unwrap();
 assert_eq!(russian.given_variants("Юлия").unwrap(), ["Yuliya", "Iuliia"]);
+
+// Arabic and Hebrew do not write their short vowels. A common name has the
+// spellings of the people who bear it, the most frequent first.
+assert_eq!(
+    names.given_variants("محمد").unwrap(),
+    ["Mohamed", "Mohammed", "Mohammad", "Mohamad", "Muhammad"]
+);
+assert_eq!(names.given("عبد الرحمن").unwrap(), "Abdulrahman");
+assert_eq!(names.family_variants("לוי").unwrap(), ["Levi", "Levy"]);
+let persian = NameTransliterator::new("fa").unwrap();
+assert_eq!(persian.given("محمد").unwrap(), "Mohammad");
 ```
 
 | Names | First spelling | Further spellings |
 | --- | --- | --- |
-| Japanese in kana | as the kana write it: `Satou`, `Nanba` | a long vowel without its second letter or with `h`, and `m` before `b m p`, as on passports: `Sato`, `Satoh`, `Namba` |
+| Japanese in kana | as the kana write it: `Satou`, `Nanba`, and `Satoo` for `サトー` | a long vowel without its second letter or with `h`, and `m` before `b m p`, as on passports: `Sato`, `Satoh`, `Namba`. A name with the long vowel mark also has the spelling that hiragana would give: `Satou` |
 | Korean | the Revised Romanization: `Gim`, `Minjun` | what passports show for 164 family names, most common first: `Kim`. The standard leaves family names open, and 99 of 100 people named `김` write `Kim` |
 | Chinese | Hanyu Pinyin, with the reading that a family name has as a name: `Zeng`, `Yuchi`, `Xiaoming` | `Lu` for `Lyu`, as passports had it before 2012, and the second reading of the few family names that have two |
 | Chinese, locale `zh-TW` | Wade-Giles as on most passports of Taiwan: `Chang`, `Ying-wen` | Hanyu Pinyin, which a citizen may choose |
 | Chinese, locales `zh-HK` and `yue` | Cantonese as the Hong Kong government spells it, one word per syllable: `Chan`, `Tai Man` | the other spellings in use for the same sound: `Dai Man` |
 | Cyrillic | the spelling of the locale: `Yuliya` | the two spellings of ICAO Doc 9303 that a passport can have: `Iuliia` |
+| Arabic without vowel marks | the spelling that most bearers of the name use: `Mohamed`, `Hussein`, `Fatima`. `عبد` and the word after it are one name, and so is a word with `الدين` after it: `Abdullah`, `Noureddine` | the other spellings in use, most common first, eight at most: `Mohammed`, `Mohammad`, `Mohamad`, `Muhammad`, and `Abdel Rahman` beside `Abdulrahman` |
+| Persian without vowel marks, locale `fa` | the spelling of Iranians: `Mohammad`, `Hossein`, `Reza` | the others in use: `Mohamad` |
+| Hebrew without points | the spelling that most bearers use: `Yosef`, `David`, `Cohen` | the others in use: `Yousef`, and `Levy` beside `Levi` |
+
+The Arabic, Persian, and Hebrew spellings are counted in the titles of Wikipedia: the English title of the article on a person is the name as its bearer writes it, and the title in the other language is the name in its own script. `tests/data/*-name-spellings.tsv` hold the counts and name the articles: 11,005 people of 18 Arab countries, 2,512 Iranians, and 3,279 Israelis. A word is in a table if five people or more of the sample have it, which gives 537 Arabic, 152 Persian, and 246 Hebrew words.
+
+- **The first spelling is the most frequent of the sample, and the sample is not the population.** Seven in ten of the Arabic articles are of footballers, and one in three is of a person from Morocco, Algeria, or Tunisia. So `محمد` is `Mohamed` first, and `Muhammad` is among the others. Search with all of them.
+- **A name outside the tables is spelled from its letters**, without its short vowels: `نتنياهو` is `Ntnyahu`. Of the words of the sample's own names, the tables hold 62% for Arabic (11,267 of 18,195), 37% for Persian, and 46% for Hebrew. They hold the common names and miss the rare ones, and most family names are rare.
+- **A word with vowel marks is read as the marks say**, and has one spelling: `مُحَمَّد` is `Muhammad`.
+- **Only `NameTransliterator` uses the tables.** In ordinary text a word such as `علي` is not always a name, so `Transliterator` reads the letters, and so does a lenient `Icao9303`.
 
 ### Names that no rule can read
 
 A Japanese name in kanji has a reading that only its bearer knows. With the locale `ja`, a kanji is an error, and you supply the readings you have:
 
 ```rust
-let readings = [("山田", "yamada"), ("太郎", "tarou")];
+let readings = [("山田", "やまだ"), ("佐藤", "さとう"), ("太郎", "tarou")];
 let japanese = NameTransliterator::new("ja").unwrap().with_rules(&readings).unwrap();
 assert_eq!(japanese.family("山田").unwrap(), "Yamada");
 assert_eq!(japanese.given("太郎").unwrap(), "Tarou");
-assert!(japanese.family("佐藤").is_err());
+// A reading in kana has every spelling of a name in kana.
+assert_eq!(japanese.family_variants("佐藤").unwrap(), ["Satou", "Sato", "Satoh"]);
+assert!(japanese.family("鈴木").is_err());
 ```
 
-`Transliterator::with_rules` takes the same rules for ordinary text.
+A rule gives the reading in kana or the spelling in ASCII. Write the reading in kana where you have it, as a dictionary of names does: the crate then spells it as it spells any name in kana, with the spellings in use. A rule that writes ASCII fixes the spelling of its part of the name, and the rest of the name keeps its spellings.
+
+`Transliterator::with_rules` takes rules for ordinary text. Their replacements are ASCII.
 
 ## Names as a passport's machine-readable zone has them
 
@@ -405,7 +433,8 @@ Each library's own output for a few edge cases. Every row comes from the benchma
 | Cyrillic | `русский` | `russkiy` | `russkiy` | `russkii` | `russkii` | `???????` | `russkij` | `russkij` |
 | Han | `北京` | `BeiJing` | `BeiJing` | `Bei Jing` | `Bei Jing␣` | `??` | `bei jing` | `bei jing` |
 | Kana | `きょうと` | `kyouto` | `kiyouto` | `kiyouto` | `kiyouto` | `????` | `kyouto` | `kyouto` |
-| Hangul | `박지성` | `BakJiSeong` | `BagJiSeong` | `bagjiseong` | `bagjiseong` | `???` | `bagjiseong` | `bagjiseong` |
+| Hangul | `독립문` | `Dongnimmun` | `DogLibMun` | `dogribmun` | `dogribmun` | `???` | `doglibmun` | `doglibmun` |
+| Greek | `Σταύρος` | `Stavros` | `Stayros` | `Stauros` | `Stauros` | `???????` | `Stauros` | `Stauros` |
 | Arabic | `مرحبا` | `mrhba` | `mrhb` | `mrHb` | `mrHb` | `?????` | `mrhba` | `mrhba` |
 | Arabic with vowel marks | `مُحَمَّد` | `muhammad` | `muhamad` | `muHamaWd` | `muHamaWd` | `????` | `muhamad` | `muhamad` |
 | Devanagari | `विजय शर्मा` | `vijay sharma` | `vijy srma` | `vijy shrmaa` | `vijy shrmaa` | `???? ?????` | `vijaya sarma` | `विजय शर्मा` |
@@ -417,7 +446,7 @@ Each library's own output for a few edge cases. Every row comes from the benchma
 
 `␣` marks a trailing space, and `–` means the library has no German rules. The ICU4X column runs the transliterators of Latin, kana, Han, Hangul, Cyrillic, Greek, and Arabic, so it leaves Devanagari and Thai as they are. Five differences are easy to miss:
 
-- **Characters that are read together.** `きょ` is one syllable, `kyo`, a Korean final consonant is spelled as it sounds, and an Indian consonant carries a vowel. The libraries that convert one character at a time write `kiyouto`, `BagJiSeong`, and `vijy srma`.
+- **Characters that are read together.** `きょ` is one syllable, `kyo`, a Korean final consonant is spelled as it sounds, and an Indian consonant carries a vowel. The libraries that convert one character at a time write `kiyouto`, `DogLibMun`, and `vijy srma`.
 - **Capitals.** A capital that becomes several letters has to match the word. AnyAscii writes `AeTHER`, and it, deunicode, and unidecode write `ZhUKOV`. With German rules, glibc writes `AEpfel`.
 - **Fractions.** `12½` reads as `121/2` in AnyAscii, deunicode, and unidecode.
 - **Decomposed input.** `a` followed by a combining diaeresis is the same letter as `ä`. glibc's German rules miss it.
@@ -431,7 +460,7 @@ That prints the columns for the Rust crates. The glibc and ICU4C columns need th
 
 ## Throughput
 
-The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.4–2.6×** the bulk throughput and **1.4–2.4×** on short phrases. Against AnyAscii, whose table of single characters it starts from, that is 1.8–2.9× and 1.6–2.8×. Values are decimal MB/s of UTF-8 input.
+The neutral `transliterate` function was the fastest library on every sample. Against the next fastest it delivered **1.6–2.5×** the bulk throughput and **1.6–2.4×** on short phrases. Against AnyAscii, whose table of single characters it starts from, that is 1.8–2.8× and 1.7–2.9×. Values are decimal MB/s of UTF-8 input.
 
 ![Bulk transliteration throughput of seven libraries on approximately 32 KiB inputs. Exact values are in the table below.](docs/assets/throughput-bulk.svg)
 
@@ -439,31 +468,35 @@ The neutral `transliterate` function was the fastest library on every sample. Ag
 
 | Sample | text-transliterate | AnyAscii | deunicode | unidecode | glibc iconv | ICU4C | ICU4X |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Bulk English prose | 5,521 | 2,150 | 329 | 401 | 639 | 6.6 | 0.15 |
-| Bulk Latin | 2,159 | 1,180 | 372 | 441 | 221 | 2.4 | 0.17 |
-| Bulk Cyrillic | 1,590 | 555 | 563 | 675 | 80 | 6.7 | 0.23 |
-| Bulk Han | 1,469 | 587 | 758 | 1,058 | 103 | 0.23 | 0.02 |
-| Bulk Kana | 1,483 | 805 | 891 | 1,088 | 106 | 2.1 | 0.14 |
-| Bulk Mixed | 1,234 | 641 | 490 | 555 | 118 | 0.79 | 0.02 |
-| Short English prose | 3,393 | 1,567 | 548 | 335 | 580 | 6.7 | 0.15 |
-| Short Latin | 1,301 | 794 | 345 | 327 | 191 | 3.4 | 0.17 |
-| Short Cyrillic | 1,136 | 458 | 496 | 456 | 77 | 7.3 | 0.23 |
-| Short Han | 1,154 | 418 | 491 | 479 | 97 | 0.18 | 0.02 |
-| Short Kana | 1,076 | 570 | 755 | 580 | 98 | 2.3 | 0.14 |
-| Short Mixed | 906 | 480 | 462 | 404 | 110 | 0.92 | 0.02 |
+| Bulk English prose | 5,343 | 2,169 | 327 | 396 | 635 | 6.6 | 0.15 |
+| Bulk Latin | 2,144 | 1,181 | 365 | 443 | 222 | 2.4 | 0.17 |
+| Bulk Cyrillic | 1,575 | 558 | 535 | 629 | 80 | 6.7 | 0.23 |
+| Bulk Han | 1,579 | 597 | 800 | 1,008 | 103 | 0.23 | 0.02 |
+| Bulk Kana | 1,670 | 796 | 859 | 987 | 106 | 2.1 | 0.14 |
+| Bulk Mixed | 1,303 | 637 | 479 | 537 | 117 | 0.79 | 0.02 |
+| Short English prose | 3,537 | 1,553 | 542 | 335 | 582 | 6.8 | 0.15 |
+| Short Latin | 1,312 | 782 | 314 | 316 | 193 | 3.5 | 0.17 |
+| Short Cyrillic | 1,121 | 439 | 465 | 426 | 77 | 7.3 | 0.24 |
+| Short Han | 1,177 | 410 | 512 | 473 | 99 | 0.17 | 0.02 |
+| Short Kana | 1,166 | 573 | 739 | 537 | 98 | 2.3 | 0.14 |
+| Short Mixed | 989 | 475 | 441 | 371 | 110 | 0.92 | 0.02 |
 
 English prose is plain text with typographic quotes and dashes, so nearly all of it is ASCII. A run of ASCII that goes on for long enough is copied to the output in one piece, which puts that row far ahead of the others. The charts show the five script samples.
 
-**Scripts that are read by rules are slower.** In Arabic, Hebrew, Thai, and the scripts of India, a character is spelled by its neighbours, and the crate reads each one with the rules of its script. A library that looks up one character at a time is faster there, and writes `smchay` for `สมชาย`. Most kana and Arabic consonants need no rule and take the fast way, which is why the Kana and Mixed rows above stay ahead.
+**Scripts that are read by rules are slower than the others.** In Korean, Greek, Arabic, Hebrew, Thai, and the scripts of India, a character is spelled by its neighbours, and the crate reads each one with the rules of its script. Greek is ahead of the other libraries all the same, and Korean and Arabic are near them. Devanagari and Thai take longer than in a library that looks up one character at a time, which writes `smchay` for `สมชาย` and `DogLibMun` for `독립문`. Most kana and Arabic consonants need no rule and take the fast way, which is why the Kana and Mixed rows above stay ahead.
 
 | Sample | text-transliterate | AnyAscii | deunicode | unidecode | ICU4C |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Bulk Arabic | 264 | 548 | 548 | 705 | 4.2 |
-| Bulk Devanagari | 222 | 788 | 814 | 941 | 2.6 |
-| Bulk Thai | 137 | 810 | 834 | 949 | 2.7 |
-| Short Arabic | 233 | 524 | 547 | 534 | 6.6 |
-| Short Devanagari | 213 | 739 | 752 | 646 | 3.4 |
-| Short Thai | 127 | 755 | 752 | 542 | 3.4 |
+| Bulk Korean | 632 | 651 | 692 | 827 | 1.8 |
+| Bulk Greek | 899 | 514 | 543 | 643 | 2.0 |
+| Bulk Arabic | 565 | 547 | 555 | 705 | 4.2 |
+| Bulk Devanagari | 369 | 738 | 789 | 836 | 2.6 |
+| Bulk Thai | 136 | 768 | 864 | 893 | 2.7 |
+| Short Korean | 550 | 520 | 611 | 502 | 2.2 |
+| Short Greek | 800 | 464 | 508 | 524 | 2.6 |
+| Short Arabic | 447 | 518 | 507 | 471 | 6.7 |
+| Short Devanagari | 340 | 701 | 732 | 593 | 3.5 |
+| Short Thai | 130 | 699 | 731 | 524 | 3.5 |
 
 <details>
 <summary>Benchmark method and reproduction commands</summary>

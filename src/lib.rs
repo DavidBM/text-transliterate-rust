@@ -53,7 +53,8 @@
 //! # }
 //!
 //! # #[cfg(feature = "el")] {
-//! // Greek follows ELOT 743, the standard of Greek passports.
+//! // Greek follows ELOT 743, the standard of Greek passports. Every
+//! // profile reads Greek this way, so the locale is not needed for it.
 //! let greek = Transliterator::new("el_GR")?;
 //! assert_eq!(greek.transliterate("Ευάγγελος Μπάμπης"), "Evangelos Bampis");
 //! # }
@@ -100,8 +101,14 @@
 //! assert_eq!(transliterate("きょうこ"), "kyouko");
 //! assert_eq!(transliterate("がっこう"), "gakkou");
 //! assert_eq!(transliterate("ｼﾞｮﾝ・ｽﾐｽ"), "jon sumisu");
-//! // Korean: a syllable is spelled as it sounds, also in decomposed text.
+//! // The long vowel mark repeats the vowel before it.
+//! assert_eq!(transliterate("ユーコ"), "yuuko");
+//! // Korean: a syllable is spelled as it sounds, also in decomposed text,
+//! // and a word with the sound changes between its syllables.
 //! assert_eq!(transliterate("박"), "Bak");
+//! assert_eq!(transliterate("종로구, 독립문"), "Jongnogu, Dongnimmun");
+//! // Greek: the pairs of letters that ELOT 743 reads together.
+//! assert_eq!(transliterate("Γεωργίου Σταύρος"), "Georgiou Stavros");
 //! // Arabic: alif is a long vowel, and a doubling mark doubles its letter.
 //! assert_eq!(transliterate("مُحَمَّد"), "muhammad");
 //! // Hebrew: a letter is read with its points.
@@ -122,7 +129,7 @@
 //!
 //! # #[cfg(feature = "all-locales")] {
 //! // Korean reads a Han character in Korean, and Hong Kong in Cantonese.
-//! assert_eq!(Transliterator::new("ko")?.transliterate("金敏俊"), "GimMinJun");
+//! assert_eq!(Transliterator::new("ko")?.transliterate("金敏俊"), "Gimminjun");
 //! assert_eq!(Transliterator::new("zh-HK")?.transliterate("陳大文"), "ChanTaiMan");
 //! // No rule can read a Japanese name in kanji, so a kanji is unmapped.
 //! assert!(Transliterator::new("ja")?.try_transliterate("山田").is_err());
@@ -140,9 +147,14 @@
 //! ```
 //!
 //! Writing leaves things out that no rule can put back. Arabic and Hebrew
-//! are written without their short vowels, so `محمد` is `mhmd`. A script
-//! that marks no syllables or words is read by rules that are right most
-//! of the time. The README says how often, measured on real names.
+//! are written without their short vowels, so `محمد` is `mhmd` here, and
+//! `Mohamed` from [`NameTransliterator`], which knows the common names. A
+//! script that marks no syllables or words is read by rules that are right
+//! most of the time. The README says how often, measured on real names.
+//!
+//! Korean is read as words, with the sound changes between the syllables
+//! of a word: `종로` is `Jongno`. The name of a person has none, by the
+//! same standard. Convert a name with [`NameTransliterator`].
 //!
 //! Two kinds of replacement are fitted to their neighbours, in every
 //! profile:
@@ -175,6 +187,10 @@
 //! assert_eq!(names.family_variants("さとう")?, ["Satou", "Sato", "Satoh"]);
 //! assert_eq!(names.family_variants("김")?, ["Gim", "Kim"]);
 //! assert_eq!(names.given("민준")?, "Minjun");
+//! // A common Arabic or Hebrew name, which is written without its vowels.
+//! assert_eq!(names.given("محمد")?, "Mohamed");
+//! assert_eq!(names.given("عبد الله")?, "Abdullah");
+//! assert_eq!(names.given("יוסף")?, "Yosef");
 //!
 //! let chinese = NameTransliterator::new("zh-CN")?;
 //! assert_eq!(chinese.family("曾")?, "Zeng");
@@ -390,7 +406,7 @@ mod engine;
 mod error;
 
 pub use engine::{
-    transliterate, try_transliterate, CustomTransliterator, Icao9303, NameTransliterator,
+    transliterate, try_transliterate, Content, CustomTransliterator, Icao9303, NameTransliterator,
     Transliterator, Unmapped,
 };
 pub use error::{CustomRuleError, Icao9303Error, TransliterationError, UnmappedCharacter};

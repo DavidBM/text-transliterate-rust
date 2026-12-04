@@ -28,14 +28,15 @@ loosen a test or a lint to get a change through.
 | `src/engine.rs` | The conversion loop, the output sinks, the public types |
 | `src/packed.rs` | The fast loop for the neutral profile with every script built in |
 | `src/context.rs` | The rules that look at neighbouring characters: capitals and fractions. Also the sets of letters, marks, and separators |
-| `src/greek.rs`, `src/ukrainian.rs` | The national standards that are code: ELOT 743 and the Ukrainian standard of 2010 |
+| `src/greek.rs`, `src/ukrainian.rs` | The national standards that are code: ELOT 743 and the Ukrainian standard of 2010. The pairs of Greek letters are read in every profile, as a module of `src/reading.rs` |
 | `src/reading.rs` | Scripts whose characters are spelled by their neighbours. It says how to add one. Its modules: `kana.rs`, `hangul.rs`, `arabic.rs`, `hebrew.rs`, `indic.rs`, `thai.rs`, `armenian.rs`, and for single locales `hanja.rs` (Korean), `cantonese.rs` (Hong Kong), `bulgarian.rs`, `han.rs` |
-| `src/name.rs` | `NameTransliterator`: names of people. Its data: `chinese_names.rs`, `wade_giles.rs`, `generated_korean_names.rs` |
+| `src/name.rs` | `NameTransliterator`: names of people. Its data: `chinese_names.rs`, `wade_giles.rs`, `generated_korean_names.rs`, `generated_name_spellings.rs` |
+| `tests/data/*-name-spellings.tsv` | How people spell their names: Korean family names from passports, and Arabic, Persian, and Hebrew names from the titles of Wikipedia. The tables of the name API are made from these counts |
 | `tests/data/reading-*.tsv`, `tests/reading.rs` | Inputs of each script with their output, and what each line shows |
 | `tests/data/names-people.tsv`, `tests/name.rs` | Names with every spelling that `NameTransliterator` gives |
 | `tests/data/measured-*.tsv`, `tests/measured.rs` | Real names with their official spelling, and how many the crate gets right. A change of a rule shows here what it does to real names |
-| `tools/hangul.py`, `hanja.py`, `cantonese.py`, `pinyin_u.py`, `korean_names.py` | Parts of the generator: each builds one table from `data/source/` and says how it chooses |
-| `tools/wade_giles.py`, `family_names.py`, `hk_counts.py` | Checks and one-time counts behind hand-written tables. Each says how to run it |
+| `tools/hangul.py`, `hanja.py`, `cantonese.py`, `pinyin_u.py`, `korean_names.py`, `name_spellings.py` | Parts of the generator: each builds one table from `data/source/` or `tests/data/` and says how it chooses |
+| `tools/wade_giles.py`, `family_names.py`, `hk_counts.py`, `wikipedia_names.py` | Checks and one-time counts behind hand-written tables and samples. Each says how to run it |
 | `src/icao.rs` | `Icao9303`: names by ICAO Doc 9303. Its tables are written by hand, with the reason for each departure from the printed standard |
 | `tests/data/icao-9303.tsv` | Every row of the two ICAO tables, as printed and as the crate writes it. `tests/icao.rs` checks each one |
 | `tests/icao_modes.rs`, `tests/data/icao-digests.tsv` | Every combination of the settings of `Icao9303`, its invariants, and a digest of its output. `UPDATE_SNAPSHOT=1 cargo test --all-features --test icao_modes` records new digests |
@@ -115,8 +116,12 @@ do.
   depends on its neighbours must be decided by the same test in the
   generator (`context_sensitive`) and in `src/context.rs` (`kind`).
 - A character that is read in code (`src/reading.rs`) costs twenty to forty
-  times a table lookup. The lists `PLAIN` and `JOINERS` in the generator
-  let the fast loop skip the module where the table's spelling is certain.
+  times a table lookup. The lists `PLAIN`, `JOINERS`, and `PLAIN_JOINERS`
+  in the generator — together with the byte-5 pair-group masks — let the fast
+  loop skip the module where the table's spelling is certain (covering kana,
+  Greek, Arabic, and unpointed Hebrew). Hangul, Indic, and Arabic also have
+  streaming `write_run` entry points (`src/generated_hangul.rs` holds the
+  generated Hangul junction tables).
   Read "Speed" in `src/reading.rs` before you add to them.
 - Every public item has documentation and a tested example. Internal
   functions say what they do and why.

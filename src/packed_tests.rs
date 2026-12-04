@@ -2,7 +2,7 @@
 //! serve as the reference for every character.
 
 use super::super::reading::Reading;
-use super::super::{compact_supplemental, Standard, Strict, Unmapped};
+use super::super::{compact_supplemental, Content, Standard, Strict, Unmapped};
 use super::*;
 
 use alloc::{boxed::Box, format, string::String, vec};
@@ -128,6 +128,7 @@ fn the_fast_loop_matches_the_general_loop_on_every_output_path() {
         for engine in [
             Transliterator::default(),
             Transliterator::default().with_unmapped(Unmapped::Drop),
+            Transliterator::default().with_content(Content::Names),
         ] {
             let mut expected = String::new();
             let Ok(()) = general(&engine, &text, &mut expected);
@@ -269,6 +270,7 @@ fn corrupt_tables_read_as_unmapped_instead_of_panicking() {
                 output: "\u{e9}",
                 sequences: &[("", "empty input")],
                 ascii_starts: &[],
+                lead_bytes: [u64::MAX; 4],
                 standard: crate::engine::Standard::None,
             };
             for scalar in [
@@ -309,15 +311,23 @@ fn packed_tables_have_valid_pages_and_ascii_replacements() {
             // The title-case form: no capital after the first letter.
             assert!(!entry[1..cased].iter().any(u8::is_ascii_uppercase));
         } else if length == 253 || length == 251 {
-            // A length of 7 is a character that the tables do not spell.
             let read = usize::from(entry[6] & 7);
-            assert!(entry[..read.min(6)].is_ascii());
-            assert!((1..=8).contains(&(entry[6] >> 3)));
-        } else if length == 252 {
+            if read == 7 {
+                // The spelling is not in the entry: an index into the
+                // outputs, which is zero where the tables have none.
+                let index = usize::from(u16::from_le_bytes([entry[0], entry[1]]));
+                assert!(index < scalars::OUTPUTS.len(), "invalid output {index}");
+                assert!(index == 0 || scalars::OUTPUTS[index].len() > 6);
+            } else {
+                assert!(length == 253 || read <= 5);
+                assert!(entry[..read].is_ascii());
+            }
+            assert!((1..=9).contains(&(entry[6] >> 3)));
+        } else if length == 252 || length == 250 {
             let plain = usize::from(entry[6] & 7);
-            assert!(plain <= 6);
+            assert!(plain <= 5);
             assert!(entry[..plain].is_ascii());
-            assert!((1..=8).contains(&(entry[6] >> 3)));
+            assert!((1..=9).contains(&(entry[6] >> 3)));
         } else {
             assert!(length <= 7);
             assert!(entry[..length].is_ascii());
@@ -340,7 +350,7 @@ fn an_entry_is_long_exactly_when_it_is_too_long_or_depends_on_its_neighbours() {
         let kind = context::kind(scalar, value);
         dependent += usize::from(kind.is_some());
         // A character that is read in code has its own kind of entry.
-        if (251..=253).contains(&entry[7]) {
+        if (250..=253).contains(&entry[7]) {
             continue;
         }
         assert_eq!(
@@ -387,7 +397,7 @@ fn an_entry_is_a_read_entry_exactly_when_a_module_reads_the_character() {
         let reads = reading::reads(Standard::None, scalar);
         read += usize::from(reads);
         let kind = packed_scalar(scalar)[7];
-        assert_eq!((251..=253).contains(&kind), reads, "{scalar:?}");
+        assert_eq!((250..=253).contains(&kind), reads, "{scalar:?}");
         // The entry names the module that reads the character.
         if reads {
             assert_eq!(
@@ -409,7 +419,7 @@ fn a_module_spells_a_character_on_its_own_as_the_tables_do() {
             continue;
         }
         let text = String::from(scalar);
-        match reading::read(Standard::None, "", &text) {
+        match reading::read(Standard::None, false, "", &text) {
             Reading::Spelled(spelled) => {
                 assert_eq!(spelled.rest, "", "{scalar:?}");
                 assert_eq!(
@@ -440,7 +450,7 @@ fn numbers(seed: u64) -> impl FnMut(usize) -> usize {
 fn read_characters() -> alloc::vec::Vec<char> {
     let mut characters: alloc::vec::Vec<char> = (0x80..=0x10ffff)
         .filter_map(char::from_u32)
-        .filter(|scalar| (251..=253).contains(&packed_scalar(*scalar)[7]))
+        .filter(|scalar| (250..=253).contains(&packed_scalar(*scalar)[7]))
         .collect();
     characters.extend([
         ' ', 'a', 'B', '\'', '-', '1', '\u{200c}', '\u{200d}', 'é', '你',
@@ -461,7 +471,7 @@ fn a_plain_character_is_spelled_by_the_tables_in_every_surrounding() {
     let mut plain = 0;
     for &scalar in all
         .iter()
-        .filter(|scalar| packed_scalar(**scalar)[7] == 252)
+        .filter(|scalar| matches!(packed_scalar(**scalar)[7], 250 | 252))
     {
         plain += 1;
         let expected = neutral_scalar(scalar).unwrap();
@@ -472,10 +482,14 @@ fn a_plain_character_is_spelled_by_the_tables_in_every_surrounding() {
                 || !reading::reads(Standard::None, *other)
         };
         let neighbours: alloc::vec::Vec<char> = all.iter().copied().filter(near).collect();
+        let entry = packed_scalar(scalar);
         let nexts = neighbours
             .iter()
             .copied()
-            .filter(|next| packed_scalar(*next)[7] != 251)
+            .filter(|next| {
+                let next_entry = packed_scalar(*next);
+                !(matches!(next_entry[7], 250 | 251) && ((entry[5] >> 4) & next_entry[5]) != 0)
+            })
             .map(Some)
             .chain([None]);
         for next in nexts {
@@ -493,7 +507,7 @@ fn a_plain_character_is_spelled_by_the_tables_in_every_surrounding() {
                         text.push(neighbours[below(neighbours.len())]);
                     }
                 }
-                match reading::read(Standard::None, &text[..before], &text[before..]) {
+                match reading::read(Standard::None, false, &text[..before], &text[before..]) {
                     Reading::Table => {}
                     Reading::Spelled(spelled) => {
                         assert_eq!(spelled.rest, &text[after..], "{text:?} at {before}");
@@ -520,6 +534,7 @@ fn the_fast_loop_matches_the_general_loop_on_characters_read_in_code() {
     let all = read_characters();
     let mut below = numbers(0x2545_f491_4f6c_dd1d);
     let engine = Transliterator::default();
+    let names = Transliterator::default().with_content(Content::Names);
     for round in 0..400_000 {
         // Half of the texts stay within one script, where the rules meet.
         let centre = all[below(all.len())];
@@ -539,5 +554,208 @@ fn the_fast_loop_matches_the_general_loop_on_characters_read_in_code() {
         let mut expected = String::new();
         let Ok(()) = general(&engine, &text, &mut expected);
         assert_eq!(engine.transliterate(&text), expected, "{text:?}");
+        if round % 4 == 0 {
+            let mut expected_names = String::new();
+            let Ok(()) = general(&names, &text, &mut expected_names);
+            assert_eq!(names.transliterate(&text), expected_names, "names {text:?}");
+        }
+    }
+}
+
+/// The buffered locale loop matches the general loop on every `Standard::None`
+/// locale across mixed scripts, sequences, fractions, capitals, and names.
+#[cfg(feature = "all-locales")]
+#[test]
+fn the_buffered_locale_loop_matches_the_general_loop() {
+    let locales = [
+        "de", "da", "ru", "hr", "mk", "mn", "sr", "az", "ka", "scn", "be",
+    ];
+    let mut random = Random(0x517c_c1b7_2722_0a95);
+    let fixed = [
+        "Grüße aus Köln. Die Straße endet in einer Sackgasse. Ma\u{308}dchen und A\u{308}PFEL. ",
+        "Привет мир. Москва. Объект и подъезд. 12½ ２½ ḍḍ ḌḌ Ḍḍ ",
+        "독립문 한복남 a\u{308}한글 αä αυ απ مرحبا שלום 🚀 \u{10ffff}",
+    ];
+    for locale in locales {
+        for engine in [
+            Transliterator::new(locale).unwrap(),
+            Transliterator::new(locale)
+                .unwrap()
+                .with_content(Content::Names),
+            Transliterator::new(locale)
+                .unwrap()
+                .with_unmapped(Unmapped::Drop),
+        ] {
+            for &sample in &fixed {
+                let mut expected = String::new();
+                let Ok(()) = general(&engine, sample, &mut expected);
+                assert_eq!(
+                    engine.transliterate(sample),
+                    expected,
+                    "{locale} {sample:?}"
+                );
+            }
+            for round in 0..200 {
+                let text = random.text(1 + round % 6);
+                let mut expected = String::new();
+                let Ok(()) = general(&engine, &text, &mut expected);
+                assert_eq!(engine.transliterate(&text), expected, "{locale} {text:?}");
+            }
+        }
+    }
+}
+
+/// Every fixed Greek pair handled inside `append_plain` (`ου`, `γγ`, `γξ`, `γχ`,
+/// in every case combination, with and without combining marks and trailing
+/// characters) matches the general loop.
+#[test]
+fn fixed_greek_pairs_in_append_plain_match_the_general_loop() {
+    let engine = Transliterator::default();
+    let pairs = [
+        ("ο", "υ"),
+        ("ο", "ύ"),
+        ("ο", "Υ"),
+        ("ο", "Ύ"),
+        ("Ο", "υ"),
+        ("Ο", "ύ"),
+        ("Ο", "Υ"),
+        ("Ο", "Ύ"),
+        ("γ", "γ"),
+        ("γ", "Γ"),
+        ("Γ", "γ"),
+        ("Γ", "Γ"),
+        ("γ", "ξ"),
+        ("γ", "Ξ"),
+        ("Γ", "ξ"),
+        ("Γ", "Ξ"),
+        ("γ", "χ"),
+        ("γ", "Χ"),
+        ("Γ", "χ"),
+        ("Γ", "Χ"),
+    ];
+    let prefixes = ["", "α", "π", "A", " "];
+    let suffixes = [
+        "",
+        " ",
+        "α",
+        "υ",
+        "γ",
+        "π",
+        "β",
+        "a",
+        "\u{301}",
+        "\u{308}",
+        "\u{344}",
+        "\u{308}α",
+    ];
+    for &(first, second) in &pairs {
+        for &prefix in &prefixes {
+            for &suffix in &suffixes {
+                let mut text = String::new();
+                text.push_str(prefix);
+                text.push_str(first);
+                text.push_str(second);
+                text.push_str(suffix);
+                let mut expected = String::new();
+                let Ok(()) = general(&engine, &text, &mut expected);
+                assert_eq!(engine.transliterate(&text), expected, "{text:?}");
+            }
+        }
+    }
+}
+
+/// The streaming Indic and Arabic run writers match the general loop across
+/// scripts, marks, multi-letter rules, cross-script boundaries, and tight
+/// output buffers that force mid-word resumption.
+#[test]
+fn streaming_indic_and_arabic_runs_match_the_general_loop() {
+    let engine = Transliterator::default();
+    let indic_samples = [
+        "विजय शर्मा और लता मंगेशकर। महात्मा गांधी। गाँव। क़िला फ़ारसी।",
+        "কাজী নজরুল ইসলাম অ্যাডাম গাঁও বাংলা।",
+        "ਸਿੰਘ ਗੁਰੂ ਨਾਨਕ ਸਿੱਖ ਮਹਿਤਾ ਫ਼ਤਿਹ।",
+        "અમદાવાદ ગુજરાત સુરત।",
+        "ଓଡ଼ିଶା ଭୁବନେଶ୍ୱର କଟକ।",
+        "இராமன் முருகன் கிருஷ்ணன் குமார் சேகர் மகா மோகன் ஃபாதர்।",
+        "తెలుగు విజయవాడ రామయ్య రెడ్డీ।",
+        "ಕನ್ನಡ ಬೆಂಗಳೂರು ಅಯ್ಯ ರೆಡ್ಡಿ।",
+        "മലയാളം കേരളം കൊച്ചി തിരുവനന്തപുരം।",
+        "नमस्ते\u{200d}भारत नमस्ते\u{200c}भारत विजय বাংলা മലയാളം",
+    ];
+    let arabic_samples = [
+        "مرحبا بالعالم. محمد علي وفاطمة في القاهرة. عبد الله.",
+        "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ الشَّمْسُ وَالْقَمَرُ",
+        "إيمان إِسم أَحمد ؤ رَؤُوف مُؤمن رئيس فائز بئر شيء شُكراً",
+        "مروة فاطمة حياة عليّ مو مي رياض جواد يحيى ديوان نايف داود الوليد",
+        "ا\u{654}حمد ا\u{653}دم ا\u{655}يمان و\u{654} ي\u{654} ك\u{64e}\u{64f}ت\u{650}ب كـتـاب",
+    ];
+
+    for sample in indic_samples.iter().chain(arabic_samples.iter()) {
+        let mut expected = String::new();
+        let Ok(()) = general(&engine, sample, &mut expected);
+        assert_eq!(engine.transliterate(sample), expected, "{sample:?}");
+    }
+
+    // Exercise tight buffer sizes directly on `indic_run` and `arabic_run` so
+    // stopping mid-word and resuming preserves backward context identically.
+    for &size in &[24usize, 25, 26, 31, 32, 48] {
+        for &sample in &indic_samples {
+            let mut actual = String::new();
+            let mut rest = sample;
+            while !rest.is_empty() {
+                let mut buf = alloc::vec![0u8; size];
+                if let Some((written, after)) = reading::indic_run(sample, rest, &mut buf) {
+                    actual.push_str(core::str::from_utf8(&buf[..written]).unwrap());
+                    rest = after;
+                } else {
+                    let ch = rest.chars().next().unwrap();
+                    let next = &rest[ch.len_utf8()..];
+                    let before = context::before(sample, rest);
+                    let mut piece = String::new();
+                    let Ok(()) = general(&engine, &rest[..ch.len_utf8()], &mut piece);
+                    if let reading::Reading::Spelled(spelled) =
+                        reading::read(Standard::None, false, before, rest)
+                    {
+                        actual.push_str(spelled.spelling.letters().as_str());
+                        rest = spelled.rest;
+                    } else {
+                        actual.push_str(&piece);
+                        rest = next;
+                    }
+                }
+            }
+            let mut expected = String::new();
+            let Ok(()) = general(&engine, sample, &mut expected);
+            assert_eq!(actual, expected, "indic size={size} {sample:?}");
+        }
+        for &sample in &arabic_samples {
+            let mut actual = String::new();
+            let mut rest = sample;
+            while !rest.is_empty() {
+                let mut buf = alloc::vec![0u8; size];
+                if let Some((written, after)) = reading::arabic_run(sample, rest, &mut buf) {
+                    actual.push_str(core::str::from_utf8(&buf[..written]).unwrap());
+                    rest = after;
+                } else {
+                    let ch = rest.chars().next().unwrap();
+                    let next = &rest[ch.len_utf8()..];
+                    let before = context::before(sample, rest);
+                    if let reading::Reading::Spelled(spelled) =
+                        reading::read(Standard::None, false, before, rest)
+                    {
+                        actual.push_str(spelled.spelling.letters().as_str());
+                        rest = spelled.rest;
+                    } else {
+                        let mut piece = String::new();
+                        let Ok(()) = general(&engine, &rest[..ch.len_utf8()], &mut piece);
+                        actual.push_str(&piece);
+                        rest = next;
+                    }
+                }
+            }
+            let mut expected = String::new();
+            let Ok(()) = general(&engine, sample, &mut expected);
+            assert_eq!(actual, expected, "arabic size={size} {sample:?}");
+        }
     }
 }

@@ -6,7 +6,8 @@
 //! fails when any of them moves.
 //!
 //! The digest covers every character on its own and beside a letter, and
-//! every pair of characters in the scripts that are read in context. Longer
+//! every pair of characters in the scripts that are read in context. Of
+//! Hangul it has the pairs of syllables that show each sound change. Longer
 //! readings are in the `data/reading-*.tsv` files, which `tests/reading.rs`
 //! checks line by line.
 //!
@@ -58,10 +59,11 @@ const PROFILES: [&str; 26] = [
 ];
 
 /// The scripts whose characters are spelled by their neighbours, as spans
-/// of code points: Armenian, Hebrew, Arabic, the nine scripts of India,
-/// Thai, the letters of Hangul, and kana with its half-width forms. The
-/// output is recorded for every pair of characters of one span.
-const READ_TOGETHER: [(u32, u32); 16] = [
+/// of code points: Greek, Armenian, Hebrew, Arabic, the nine scripts of
+/// India, Thai, the letters of Hangul, and kana with its half-width forms.
+/// The output is recorded for every pair of characters of one span.
+const READ_TOGETHER: [(u32, u32); 17] = [
+    (0x370, 0x3ff),
     (0x531, 0x587),
     (0x591, 0x5f4),
     (0x620, 0x6ff),
@@ -118,6 +120,22 @@ fn output(locale: &str) -> String {
             }
             converter.transliterate_into(&text, &mut output);
         }
+    }
+    // The syllables of Hangul are too many for every pair. What two of them
+    // do to each other is decided by the final consonant of the first and
+    // by the initial consonant and the vowel of the second, so the pairs
+    // recorded are `가` with each of the 27 finals and without one, before
+    // each of the 399 syllables that have no final.
+    for left in (0..28).filter_map(|last| char::from_u32(0xac00 + last)) {
+        let mut text = String::new();
+        for right in (0..399).filter_map(|open| char::from_u32(0xac00 + open * 28)) {
+            writeln!(
+                text,
+                "{left}{right} {left}{right}{left} {right}{left}{right}"
+            )
+            .unwrap();
+        }
+        converter.transliterate_into(&text, &mut output);
     }
     output
 }

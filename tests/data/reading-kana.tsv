@@ -18,17 +18,17 @@
 -	ジョン	jon	katakana
 -	キャンセル	kyanseru	katakana
 -	ヴァイオリン	vaiorin	vu and a small a
--	ファミリー	famiri	fu and a small a; the long vowel mark is not written
+-	ファミリー	famirii	fu and a small a; the long vowel mark repeats the vowel
 -	フィリピン	firipin	fu and a small i
--	フェリー	feri	fu and a small e
--	フォーク	foku	fu and a small o
--	ティー	ti	te and a small i
--	ディズニー	dizuni	de and a small i
--	トゥール	turu	to and a small u
+-	フェリー	ferii	fu and a small e
+-	フォーク	fooku	fu and a small o
+-	ティー	tii	te and a small i
+-	ディズニー	dizunii	de and a small i
+-	トゥール	tuuru	to and a small u
 -	ドゥ	du	do and a small u
 -	デュエット	dyuetto	de and a small yu
 -	テュ	tyu	te and a small yu
--	フュージョン	fyujon	fu and a small yu
+-	フュージョン	fyuujon	fu and a small yu
 -	ヴュ	vyu	vu and a small yu
 -	ウィキ	wiki	u and a small i
 -	ウェブ	webu	u and a small e
@@ -36,8 +36,8 @@
 -	シェア	shea	shi and a small e
 -	ジェット	jetto	ji and a small e
 -	チェス	chesu	chi and a small e
--	イェール	yeru	i and a small e
--	ツァー	tsa	tsu and a small a
+-	イェール	yeeru	i and a small e
+-	ツァー	tsaa	tsu and a small a
 -	ツェッペリン	tsepperin	tsu and a small e
 -	クァルテット	kwarutetto	ku and a small a
 -	グヮ	gwa	gu and a small wa
@@ -87,7 +87,15 @@
 -	おおの	oono	a long o as the kana write it
 -	ゆうこ	yuuko	a long u as the kana write it
 -	いのうえ	inoue	vowels that meet and are no long vowel
--	ラーメン	ramen	the long vowel mark is not written
+-	ラーメン	raamen	the long vowel mark repeats the vowel before it
+-	ユーコ	yuuko	as the hiragana of the same name do: ゆうこ
+-	サトー	satoo	a long o is oo with the mark, and ou where the kana write う
+-	コーヒー	koohii	two marks in a word
+-	らーめん	raamen	the mark after hiragana
+-	ｶﾞｰﾙ	gaaru	the mark of half width, after a voiced kana
+-	キャー	kyaa	after a small kana
+-	あーー	aaa	every mark repeats the vowel
+-	ンー	n	no vowel stands before the mark, and it is not written
 -	なんば	nanba	n before b stays n
 -	しんいち	shinichi	n before a vowel
 -	こんにちは	konnichiha	a particle is spelled as it is written

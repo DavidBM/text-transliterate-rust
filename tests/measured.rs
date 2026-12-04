@@ -1,8 +1,10 @@
 //! How often the crate gives the spelling that people and governments use.
 //!
 //! `data/measured-indic.tsv` holds real names in the scripts of India with
-//! their spelling in English, and `data/measured-thai.tsv` the official
-//! names of the provinces and districts of Thailand. No rule gets all of
+//! their spelling in English, `data/measured-tamil.tsv` more words of Tamil
+//! names, and `data/measured-thai.tsv` the official names of the provinces
+//! and districts of Thailand. The `data/*-name-spellings.tsv` files hold
+//! Arabic, Persian, and Hebrew names with the spellings of their bearers. No rule gets all of
 //! them: a name is spelled as its bearer likes, and a Thai compound has
 //! vowels that only a reader who knows the word can add. The tests count
 //! how many come out the same, and fail when a count moves, so that a
@@ -12,7 +14,7 @@
 #![cfg(all(feature = "all-scripts", feature = "all-locales"))]
 
 use std::collections::BTreeMap;
-use text_transliterate::Transliterator;
+use text_transliterate::{NameTransliterator, Transliterator};
 
 /// A spelling without capitals, spaces, and punctuation.
 fn folded(spelling: &str) -> String {
@@ -64,7 +66,7 @@ fn the_names_of_india_are_measured_as_recorded() {
         ("Punjabi people", (101, 135)),
         ("Punjabi places", (19, 24)),
         ("Tamil people", (24, 56)),
-        ("Tamil places", (14, 38)),
+        ("Tamil places", (15, 38)),
         ("Telugu people", (171, 225)),
         ("Telugu places", (26, 54)),
     ];
@@ -72,7 +74,105 @@ fn the_names_of_india_are_measured_as_recorded() {
     assert_eq!(found, recorded);
     let right: usize = found.iter().map(|(_, (right, _))| right).sum();
     let all: usize = found.iter().map(|(_, (_, all))| all).sum();
-    assert_eq!((right, all), (1496, 2108));
+    assert_eq!((right, all), (1497, 2108));
+}
+
+/// Words of the names of Tamil politicians. Tamil writes `k` and `g` with
+/// one letter, and `t` and `d`, and `p` and `b`, so a rule can only follow
+/// the more frequent sound. The first count is the words that come out in
+/// their most frequent English spelling, the second those that come out in
+/// any spelling of the sample.
+#[test]
+fn tamil_words_are_measured_as_recorded() {
+    let neutral = Transliterator::default();
+    let (mut first, mut any, mut all) = (0, 0, 0);
+    for line in include_str!("data/measured-tamil.tsv")
+        .lines()
+        .filter(|line| !line.starts_with('#') && !line.is_empty())
+    {
+        let columns: Vec<&str> = line.split('\t').collect();
+        let [input, official, _count, spellings] = columns[..] else {
+            panic!("a line does not have four columns: {line:?}");
+        };
+        let output = folded(&neutral.transliterate(input));
+        first += usize::from(output == folded(official));
+        any += usize::from(
+            spellings
+                .split(' ')
+                .filter_map(|spelling| spelling.split(':').next())
+                .any(|spelling| folded(spelling) == output),
+        );
+        all += 1;
+    }
+    assert_eq!((first, any, all), (303, 312, 870));
+}
+
+/// What the tables of names that are written without vowels do for the
+/// people they were counted from. Each line of a `*-name-spellings.tsv` file
+/// is a word of a name with the spellings of its bearers. The counts are of
+/// bearers: how many there are, for how many the name API has a spelling
+/// with vowels, how many find their own spelling among its spellings, and
+/// how many have the first one.
+///
+/// The tables are made from these files, so this says how much of a sample
+/// the tables hold, and not how they do on other names.
+fn names_without_vowels(file: &'static str, locale: Option<&str>) -> [usize; 4] {
+    let names = locale.map_or_else(NameTransliterator::default, |locale| {
+        NameTransliterator::new(locale).unwrap()
+    });
+    let plain = locale.map_or_else(Transliterator::default, |locale| {
+        Transliterator::new(locale).unwrap()
+    });
+    let mut counts = [0; 4];
+    for line in file
+        .lines()
+        .filter(|line| !line.starts_with('#') && !line.is_empty())
+    {
+        let columns: Vec<&str> = line.split('\t').collect();
+        let [word, _first, _titles, spellings] = columns[..] else {
+            panic!("a line does not have four columns: {line:?}");
+        };
+        let written = names.given_variants(word).unwrap();
+        // A word that is not in the table is spelled from its letters, as
+        // `Transliterator` spells it.
+        let listed = folded(&written[0]) != folded(&plain.transliterate(word));
+        for spelling in spellings.split(", ") {
+            let (spelling, bearers) = spelling.rsplit_once(':').unwrap();
+            let bearers: usize = bearers.parse().unwrap();
+            let place = written
+                .iter()
+                .position(|ours| folded(ours) == folded(spelling));
+            counts[0] += bearers;
+            counts[1] += if listed { bearers } else { 0 };
+            counts[2] += if listed && place.is_some() {
+                bearers
+            } else {
+                0
+            };
+            counts[3] += if listed && place == Some(0) {
+                bearers
+            } else {
+                0
+            };
+        }
+    }
+    counts
+}
+
+#[test]
+fn the_tables_of_names_without_vowels_are_measured_as_recorded() {
+    assert_eq!(
+        names_without_vowels(include_str!("data/arabic-name-spellings.tsv"), None),
+        [18195, 11267, 10308, 7223]
+    );
+    assert_eq!(
+        names_without_vowels(include_str!("data/persian-name-spellings.tsv"), Some("fa")),
+        [4486, 1658, 1628, 1575]
+    );
+    assert_eq!(
+        names_without_vowels(include_str!("data/hebrew-name-spellings.tsv"), None),
+        [6020, 2781, 2648, 2438]
+    );
 }
 
 /// How many names of a Thai data file come out as listed, and how many

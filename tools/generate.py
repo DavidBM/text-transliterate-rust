@@ -42,6 +42,7 @@ import cantonese
 import hangul
 import hanja
 import korean_names
+import name_spellings
 import pinyin_u
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -446,11 +447,11 @@ LOCALE_RULES = {
 # which sends the fast loop to the module. `reading::reads` in the engine
 # names the same characters, and a test compares the two.
 READ_IN_CODE = {
-    # Hiragana, katakana, and half-width katakana, with their voicing marks
-    # and iteration marks.
+    # Hiragana, katakana, and half-width katakana, with their voicing marks,
+    # iteration marks, and the long vowel mark.
     "kana": [
-        (0x3041, 0x3096), (0x3099, 0x309E), (0x30A1, 0x30FA), (0x30FD, 0x30FE),
-        (0xFF66, 0xFF6F), (0xFF71, 0xFF9F),
+        (0x3041, 0x3096), (0x3099, 0x309E), (0x30A1, 0x30FA), (0x30FC, 0x30FE),
+        (0xFF66, 0xFF9F),
     ],
     # The letters of the Arabic block, each read with the marks after it and
     # by its place in the word.
@@ -467,19 +468,33 @@ READ_IN_CODE = {
         (0x0A70, 0x0A75), (0x0A80, 0x0AE3), (0x0AF9, 0x0AF9), (0x0B00, 0x0B63), (0x0B71, 0x0B71),
         (0x0B80, 0x0BE3), (0x0C00, 0x0C63), (0x0C80, 0x0CE3), (0x0D00, 0x0D63), (0x0D7A, 0x0D7F),
     ],
-    # The Hebrew letters, each read with its points, and the Yiddish double
-    # yod.
-    "hebrew": [(0x05D0, 0x05EA), (0x05F2, 0x05F2)],
+    # The Hebrew letters, each read with its points, the Yiddish double yod,
+    # and the Hebrew points and accents that `hebrew::point` reads with the
+    # letter in front of them (see PLAIN and JOINERS).
+    "hebrew": [
+        (0x0591, 0x05AF), (0x05B0, 0x05BD), (0x05BF, 0x05BF), (0x05C1, 0x05C2), (0x05C7, 0x05C7),
+        (0x05D0, 0x05EA), (0x05F2, 0x05F2),
+    ],
     # The consonants, the vowels, and the marks of Thai, which are read a
     # syllable at a time.
     "thai": [(0x0E01, 0x0E3A), (0x0E40, 0x0E4E)],
     # `ո`, which is `u` together with the `ւ` after it.
     "armenian": [(0x0548, 0x0548), (0x0578, 0x0578)],
-    # The letters of Hangul that make a syllable together, in text that is
-    # in normalization form D: an initial with its vowel, and a final.
-    "hangul": [(0x1100, 0x1112), (0x11A8, 0x11C2)],
+    # The syllables of Hangul, each read with the syllables beside it, and
+    # the letters that make a syllable together in text that is in
+    # normalization form D: an initial with its vowel, and a final.
+    "hangul": [(0x1100, 0x1112), (0x11A8, 0x11C2), (0xAC00, 0xD7A3)],
     # The mark that repeats the Han character before it.
     "han": [(0x3005, 0x3005), (0x303B, 0x303B)],
+    # The Greek letters that ELOT 743 reads two at a time: `ου` is `ou`,
+    # `αυ` is `av` or `af`, `γγ` is `ng`, and `μπ` is `b` at the start of a
+    # word. These are the first and the second letters of those pairs.
+    "greek": [
+        (0x038E, 0x038E), (0x0391, 0x0391), (0x0393, 0x0393), (0x0395, 0x0395), (0x0397, 0x0397),
+        (0x039C, 0x039C), (0x039E, 0x03A0), (0x03A5, 0x03A5), (0x03A7, 0x03A7), (0x03B1, 0x03B1),
+        (0x03B3, 0x03B3), (0x03B5, 0x03B5), (0x03B7, 0x03B7), (0x03BC, 0x03BC), (0x03BE, 0x03C0),
+        (0x03C5, 0x03C5), (0x03C7, 0x03C7), (0x03CD, 0x03CD),
+    ],
 }
 # Characters of READ_IN_CODE that their module spells as the table does,
 # and reads alone, unless the next character is one of JOINERS: `か` is `ka`
@@ -510,6 +525,36 @@ PLAIN = {
         (0x066E, 0x066F), (0x0672, 0x06CB), (0x06CD, 0x06D3), (0x06D5, 0x06D5), (0x06EE, 0x06EF),
         (0x06FA, 0x06FC), (0x06FF, 0x06FF),
     ],
+    # The first letters of the Greek pairs, in both cases: `α ε η ο μ`. Each
+    # is read alone unless the second letter of a pair follows it at once.
+    # `γ` is such a first letter too, and is in PLAIN_JOINERS.
+    "greek": [
+        (0x0391, 0x0391), (0x0395, 0x0395), (0x0397, 0x0397), (0x039C, 0x039C), (0x039F, 0x039F),
+        (0x03B1, 0x03B1), (0x03B5, 0x03B5), (0x03B7, 0x03B7), (0x03BC, 0x03BC), (0x03BF, 0x03BF),
+    ],
+    # The 14 Hebrew consonants (`ד ח ט ל ם מ ן נ ס ף ק ר ש ת`) that
+    # `hebrew::read` spells as the table does whenever no Hebrew point or
+    # accent follows. Not `פ` (word-initial `p` without points), not `ב כ`
+    # (hard at word start), not `א ע ה ו י` (position/vowel rules), not
+    # `ג ז צ ץ` (geresh rules).
+    "hebrew": [
+        (0x05D3, 0x05D3), (0x05D7, 0x05D8), (0x05DC, 0x05E1), (0x05E3, 0x05E3), (0x05E7, 0x05EA),
+    ],
+}
+# Characters that are both: spelled by the table like a character of PLAIN,
+# and a joiner for a character of PLAIN in front of them. The second letter
+# of a Greek pair is read alone wherever it does not follow a first letter,
+# and Greek text has one in every few letters. As JOINERS they would each
+# cost a call to the module that ends at the table.
+PLAIN_JOINERS = {
+    # `γ`, which is the first and the second letter of `γγ`, and the other
+    # second letters: `υ ύ ξ χ π` in both cases. Not the capital `Χ`, whose
+    # spelling `Ch` takes its case from the neighbours: it is in JOINERS.
+    "greek": [
+        (0x038E, 0x038E), (0x0393, 0x0393), (0x039E, 0x039E), (0x03A0, 0x03A0), (0x03A5, 0x03A5),
+        (0x03B3, 0x03B3), (0x03BE, 0x03BE), (0x03C0, 0x03C0), (0x03C5, 0x03C5), (0x03C7, 0x03C7),
+        (0x03CD, 0x03CD),
+    ],
 }
 # The number of each module of READ_IN_CODE, which a character's entry in
 # the packed table holds, so that the fast loop goes to the module without
@@ -517,7 +562,29 @@ PLAIN = {
 # a test compares the two.
 MODULE_NUMBERS = {
     "arabic": 1, "armenian": 2, "han": 3, "hangul": 4, "hebrew": 5, "indic": 6, "kana": 7, "thai": 8,
+    "greek": 9,
 }
+# Pair groups for byte 5 of PLAIN, JOINERS, and PLAIN_JOINERS entries.
+# Byte 5 holds two 4-bit masks: the high nibble lists the pair groups that a
+# character can start, and the low nibble lists the groups it can end. The fast
+# loop calls the module only when `(first >> 4) & second != 0`.
+#   bit 0 (0x01): Greek `α ε η ο` + `υ ύ` (both cases)
+#   bit 1 (0x02): Greek `γ` + `γ ξ χ` (both cases)
+#   bit 2 (0x04): Greek `μ` + `π` (both cases)
+#   bit 3 (0x08): script joiners (kana plain + small/voicing; Arabic plain + marks)
+GREEK_PAIR_GROUPS = (
+    # Group 0: vowel + upsilon
+    (0x01, (0x0391, 0x0395, 0x0397, 0x039F, 0x03B1, 0x03B5, 0x03B7, 0x03BF),
+           (0x038E, 0x03A5, 0x03C5, 0x03CD)),
+    # Group 1: gamma + gamma/xi/chi
+    (0x02, (0x0393, 0x03B3),
+           (0x0393, 0x039E, 0x03A7, 0x03B3, 0x03BE, 0x03C7)),
+    # Group 2: mu + pi
+    (0x04, (0x039C, 0x03BC),
+           (0x03A0, 0x03C0)),
+)
+SCRIPT_JOIN_GROUP = 0x08
+
 # Characters of READ_IN_CODE that change the reading of the character in
 # front of them. A character of PLAIN needs its module in front of one of
 # these, and nowhere else.
@@ -532,6 +599,13 @@ JOINERS = {
     ],
     # The marks that `arabic::read` reads with the letter in front of them.
     "arabic": [(0x064B, 0x0655), (0x0670, 0x0670)],
+    # The points and accents that `hebrew::read` reads with the letter in
+    # front of them.
+    "hebrew": [
+        (0x0591, 0x05AF), (0x05B0, 0x05BD), (0x05BF, 0x05BF), (0x05C1, 0x05C2), (0x05C7, 0x05C7),
+    ],
+    # The capital `Χ`, the second letter of `ΓΧ`.
+    "greek": [(0x03A7, 0x03A7)],
 }
 # Spellings of the script tables that differ from AnyAscii's, as reason ->
 # {character: spelling}. `REASONS` says what each reason means. These are the
@@ -971,7 +1045,10 @@ def emit_table(name, mapping, standard="None"):
     output = bytearray()
     offsets = {}
     sequences = {}
+    lead_bytes = [0, 0, 0, 0]
     for key, replacement in sorted(mapping.items()):
+        lead = key.encode("utf-8")[0]
+        lead_bytes[lead >> 6] |= 1 << (lead & 63)
         if len(key) != 1:
             # The engine can copy an ASCII run up to its last character.
             if key[0].isascii() and key[1].isascii():
@@ -995,12 +1072,14 @@ def emit_table(name, mapping, standard="None"):
     sequences = sorted(sequences.items(), key=lambda pair: (pair[0][0], -len(pair[0]), pair[0]))
     entries = [f"({rust_string(source)}, {rust_string(value)})" for source, value in sequences]
     ascii_starts = sorted({ord(source[0]) for source, _ in sequences if source[0].isascii()})
+    lead_words = ", ".join(f"0x{word:016x}" for word in lead_bytes)
     return "\n".join([
         "RuleTable {",
         f'    records: include_bytes!("generated/{name}.keys"),',
         f'    output: include_str!("generated/{name}.values"),',
         f"    sequences: &[{', '.join(entries)}],",
         f"    ascii_starts: &{ascii_starts},",
+        f"    lead_bytes: [{lead_words}],",
         f"    standard: crate::engine::Standard::{standard},",
         "}",
     ])
@@ -1022,9 +1101,16 @@ def emit_default_scalars(base, fallback, uppercase):
                      with the number of the module in its high five bits
                      (MODULE_NUMBERS) and the length in its low three, which
                      is 7 for a character without a replacement
-        length 252   the same, for a character of PLAIN: the module is only
-                     needed when the next character has an entry of 251
-        length 251   the same as 253, for a character of JOINERS
+        length 252   five bytes of replacement, zero padded, one byte of pair
+                     group bits (start groups in high nibble, end groups in
+                     low), then module:len. The module is only needed when the
+                     next character has an entry of 251 or 250 whose low
+                     nibble overlaps this character's high nibble
+        length 251   same byte 5..7 layout, for a character of JOINERS
+        length 250   same byte 5..7 layout, for a character of PLAIN_JOINERS
+
+    A read entry whose spelling is longer than six bytes holds its index in
+    OUTPUTS in the first two bytes, and 7 as its length.
 
     A replacement that depends on its neighbours (`context_sensitive`) never
     gets an inline entry, because the fast loop writes those without a look
@@ -1080,21 +1166,70 @@ def emit_default_scalars(base, fallback, uppercase):
     }
     if not joiners <= scripted.keys() or joiners & plain:
         raise ValueError("JOINERS lists a character that is not read in code, or that is in PLAIN")
+    both = {
+        point for spans in PLAIN_JOINERS.values() for first, last in spans for point in range(first, last + 1)
+    }
+    if not both <= scripted.keys() or both & (plain | joiners) or any(chr(point) not in effective for point in both):
+        raise ValueError("PLAIN_JOINERS lists a character that is not read in code, that is in another list, or that the tables do not spell")
+    # Pair-group bitmask for byte 5 of PLAIN, JOINERS, and PLAIN_JOINERS.
+    pair_bits = defaultdict(int)
+    for bit, starts, ends in GREEK_PAIR_GROUPS:
+        for point in starts:
+            pair_bits[point] |= bit << 4
+        for point in ends:
+            pair_bits[point] |= bit
+    for module, spans in PLAIN.items():
+        if module == "greek":
+            continue
+        for first, last in spans:
+            for point in range(first, last + 1):
+                pair_bits[point] |= SCRIPT_JOIN_GROUP << 4
+    for module, spans in JOINERS.items():
+        if module == "greek":
+            continue
+        for first, last in spans:
+            for point in range(first, last + 1):
+                pair_bits[point] |= SCRIPT_JOIN_GROUP
+    for point in plain:
+        if (pair_bits[point] >> 4) == 0 or (pair_bits[point] & 0x0F) != 0:
+            raise ValueError(f"PLAIN U+{point:04X} has invalid pair group bits 0x{pair_bits[point]:02X}")
+    for point in joiners:
+        if (pair_bits[point] & 0x0F) == 0 or (pair_bits[point] >> 4) != 0:
+            raise ValueError(f"JOINERS U+{point:04X} has invalid pair group bits 0x{pair_bits[point]:02X}")
+    for point in both:
+        if (pair_bits[point] & 0x0F) == 0:
+            raise ValueError(f"PLAIN_JOINERS U+{point:04X} has invalid pair group bits 0x{pair_bits[point]:02X}")
+    # The fast loop writes these from their entries without a look around.
+    for point in plain | both:
+        if context_sensitive(chr(point), effective[chr(point)], uppercase):
+            raise ValueError(f"U+{point:04X} is written from its entry, and its spelling depends on its neighbours")
     # A character that is read in code and has no spelling of its own still
-    # gets a read entry: a length of 255 says that the tables have nothing.
+    # gets a read entry: a length of 7 says that the tables have nothing.
     for point in scripted:
         if chr(point) not in effective:
             block, position = divmod(point, block_size)
-            blocks[block][position] = b"\0" * 6 + bytes([scripted[point] << 3 | 7, 251 if point in joiners else 253])
+            groups = pair_bits[point] if point in joiners else 0
+            blocks[block][position] = b"\0" * 5 + bytes([groups, scripted[point] << 3 | 7, 251 if point in joiners else 253])
     outputs = [""]
     indexes = {}
     for source, replacement in sorted(effective.items()):
         data = replacement.encode("ascii")
         if ord(source) in scripted:
-            if len(data) > 6:
-                raise ValueError(f"U+{ord(source):04X} is read in code, and its spelling does not fit a scripted entry")
-            kind = 252 if ord(source) in plain else 251 if ord(source) in joiners else 253
-            packed = data.ljust(6, b"\0") + bytes([scripted[ord(source)] << 3 | len(data), kind])
+            point = ord(source)
+            kind = 252 if point in plain else 251 if point in joiners else 250 if point in both else 253
+            if kind != 253:
+                if len(data) > 5:
+                    raise ValueError(f"U+{point:04X} leaves no room in byte 5 for pair group bits")
+                packed = data.ljust(5, b"\0") + bytes([pair_bits[point], scripted[point] << 3 | len(data), kind])
+            elif len(data) > 6:
+                # The spelling does not fit the entry, which holds its place
+                # in OUTPUTS. Only the module of the character writes it.
+                if replacement not in indexes:
+                    indexes[replacement] = len(outputs)
+                    outputs.append(replacement)
+                packed = struct.pack("<H", indexes[replacement]) + b"\0" * 4 + bytes([scripted[point] << 3 | 7, kind])
+            else:
+                packed = data.ljust(6, b"\0") + bytes([scripted[point] << 3 | len(data), kind])
         elif len(data) <= 7 and not context_sensitive(source, replacement, uppercase):
             packed = data.ljust(7, b"\0") + bytes([len(data)])
         elif len(data) <= 6 and replacement == title_case(replacement) and cased(source, replacement, uppercase):
@@ -1247,6 +1382,10 @@ def generate(locales, fallback, ranges, anyascii):
     (GENERATED / "cantonese.bin").write_bytes(table)
     (ROOT / "tests" / "data" / "cantonese-digest.tsv").write_text(digest, encoding="utf-8")
     korean_names.main()
+    # The packed junction tables for reading Hangul words directly into a buffer.
+    hangul.emit_tables(ROOT / "src" / "generated_hangul.rs")
+    # Common names of Arabic, Persian, and Hebrew, which do not write their vowels.
+    name_spellings.main()
     emit_default_scalars(tables["base"], fallback, uppercase)
     files = [NOTICE, "use super::RuleTable;"]
     # `all-glibc` is the name that `all-locales` had before version 7.

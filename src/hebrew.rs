@@ -106,6 +106,7 @@
 
 use super::Spelled;
 use super::Spelling;
+use super::Word;
 use crate::engine::context::Shape;
 
 /// How many points and accents are read with one letter. A letter of the
@@ -280,33 +281,35 @@ impl Points {
     }
 }
 
-/// Latin letters that are known when the crate is compiled, as text and as
-/// a spelling that is ready to be handed out.
+/// Latin letters that are known when the crate is compiled, packed into one
+/// machine word ([`Word`]).
 ///
-/// A spelling made here is finished when the crate is compiled, and is
-/// handed out as one block of 32 bytes. Nearly every letter of a text is
-/// spelled by one.
+/// Holding eight bytes instead of a `&str` and a full [`Spelling`] shrinks
+/// [`CONSONANTS`] sixfold (1 KB instead of 6 KB) and lets callers append a
+/// spelling in one shift via [`Spelling::push_word`].
 #[derive(Clone, Copy, Debug)]
-struct Latin {
-    text: &'static str,
-    /// `Spelling::of(text)`.
-    ready: Spelling,
-}
+struct Latin(Word);
 
 impl Latin {
-    /// Whether [`Self::of`] can hold `text`: it is ASCII, and not longer
-    /// than a spelling. Every use of `of` checks this when the crate is
-    /// compiled.
+    /// Whether [`Self::of`] can hold `text`: ASCII and at most seven bytes.
+    /// Every use of `of` checks this when the crate is compiled.
     const fn fits(text: &str) -> bool {
-        text.is_ascii() && text.len() <= Spelling::CAPACITY
+        Word::fits(text)
     }
 
     /// The letters `text`, which [`Self::fits`].
-    ///
-    /// The spelling is made when the crate is compiled.
     const fn of(text: &'static str) -> Self {
-        let ready = Spelling::of(text);
-        Self { text, ready }
+        Self(Word::of(text))
+    }
+
+    /// The packed word of these letters.
+    const fn word(self) -> Word {
+        self.0
+    }
+
+    /// These letters as a finished [`Spelling`].
+    const fn ready(self) -> Spelling {
+        self.0.spelling()
     }
 }
 
@@ -940,23 +943,23 @@ impl<'before, 'text> Place<'before, 'text> {
     fn consonant(self, latin: &Latin) -> Spelling {
         if self.points == Points::NONE {
             // Without points, the spelling is ready.
-            return latin.ready;
+            return latin.ready();
         }
-        self.pointed(latin.text)
+        self.pointed(latin.word())
     }
 
     /// [`Self::consonant`] for a letter with points.
     #[inline]
-    fn pointed(self, text: &str) -> Spelling {
+    fn pointed(self, word: Word) -> Spelling {
         let mut spelling = Spelling::new();
         if self.furtive() {
-            spelling.push("a");
-            spelling.push(text);
+            spelling.push_byte(b'a');
+            spelling.push_word(word);
             return spelling;
         }
-        spelling.push(text);
-        if text.len() == 1 && self.doubled() {
-            spelling.push(text);
+        spelling.push_word(word);
+        if word.len() == 1 && self.doubled() {
+            spelling.push_word(word);
         }
         spelling.push(self.vowel());
         spelling
@@ -983,7 +986,7 @@ impl<'before, 'text> Place<'before, 'text> {
     #[inline(always)]
     fn stop(self, written: bool) -> Spelling {
         let mut spelling = if written {
-            latin!("'").ready
+            latin!("'").ready()
         } else {
             Spelling::new()
         };
@@ -1016,7 +1019,7 @@ impl<'before, 'text> Place<'before, 'text> {
             .previous
             .is_some_and(|previous| previous.joins_h(self.before));
         if joins && (!bare || !self.last()) {
-            let mut spelling = latin!("'h").ready;
+            let mut spelling = latin!("'h").ready();
             if self.points != Points::NONE {
                 spelling.push(self.vowel());
             }
@@ -1036,18 +1039,18 @@ impl<'before, 'text> Place<'before, 'text> {
                 // `מִצְוֹת`: the letter before has its own point, so this
                 // one is a consonant with a vowel.
                 if points.has(Points::AFTER_VAV) || follows_vowel {
-                    latin!("vo").ready
+                    latin!("vo").ready()
                 } else {
-                    latin!("o").ready
+                    latin!("o").ready()
                 }
             }
             // `צִוָּה` has a vowel of its own. `צִוּוּי` has two of these, the
             // first a double consonant.
             None if points.dagesh() => {
                 if previous.is_some_and(Points::full) {
-                    latin!("vv").ready
+                    latin!("vv").ready()
                 } else {
-                    latin!("u").ready
+                    latin!("u").ready()
                 }
             }
             // `שָׁלֹום`, with the holam on the letter before.
@@ -1081,7 +1084,7 @@ impl<'before, 'text> Place<'before, 'text> {
         }
         if before == Some(Vowel::Hiriq) {
             // `נַהֲרִיָּה`: `y` is not doubled after `i`.
-            let mut spelling = latin!("y").ready;
+            let mut spelling = latin!("y").ready();
             spelling.push(self.vowel());
             return spelling;
         }
@@ -1215,7 +1218,7 @@ fn plain<'text>(latin: &Latin, before: &str, text: &'text str) -> Option<Spelled
     if point(after).is_none() {
         // Most letters of a text are consonants without points. Their
         // spelling is ready, and nothing around them is looked at.
-        return Some(spelled((latin.ready, after)));
+        return Some(spelled((latin.ready(), after)));
     }
     pointed(before, text)
 }
@@ -1249,8 +1252,8 @@ fn geresh<'text>(before: &str, text: &'text str) -> Option<Spelled<'text>> {
 fn double_yod<'text>(_: &str, text: &'text str) -> Option<Spelled<'text>> {
     let after = text.get(2..)?;
     Some(spelled(match after.strip_prefix('\u{5b7}') {
-        Some(rest) => (latin!("ay").ready, rest),
-        None => (latin!("ey").ready, after),
+        Some(rest) => (latin!("ay").ready(), rest),
+        None => (latin!("ey").ready(), after),
     }))
 }
 

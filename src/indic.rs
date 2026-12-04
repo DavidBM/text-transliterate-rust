@@ -94,6 +94,7 @@
 //! | Oriya | `ଓଡ଼ିଶା` `ଯାଜପୁର` | `odisha` `jajapur` | `ଡ଼` is `d`, as in the name of the state since 2011; `ଯ` is `j` |
 //! | Tamil | `தங்கம்` `அன்பு` `பாண்டியன்` | `tangam` `anbu` `pandiyan` | `k t p` and the retroflex `t` are `g d b d` after their nasal. One Tamil letter stands for both sounds |
 //! | Tamil | `நாடு` `முத்து` `செல்வம்` | `nadu` `muthu` `selvam` | the retroflex `t` is `d` between vowels; the dental one is `th`, and `t` at the start of a word; `ச` is `s` |
+//! | Tamil | `முருகன்` `சிவகுமார்` `மகேஷ்` | `murugan` `sivakumar` `mahesh` | `k` is `g` between vowels. It stays `k` in Krishnan, Kumar, and Sekar, and is `h` in Maha, Mahe, and Mohan |
 //! | Tamil | `வெற்றி` `மன்றம்` | `vetri` `mandram` | `ற்ற` is `tr` and `ன்ற` is `ndr` |
 //! | Tamil | `ராஜேந்திரன்` `கிருஷ்ணன்` | `rajendran` `krishnan` | Tamil writes a vowel into `ndr` and `kr`. It is left out in these two |
 //! | Telugu, Kannada | `పార్వతీపురం` `రెడ్డి` | `parvathipuram` `reddy` | the dental `t` is `th` between vowels and after `r`; the name Reddy |
@@ -148,8 +149,9 @@
 //! - It does not write long vowels double. `दीपक` is `dipak`, as Hunterian
 //!   has it, and many people write Deepak.
 //! - It cannot tell the sounds that one Tamil letter stands for where no
-//!   rule decides: `மதுரை` is `mathurai`, not Madurai, and `முருகன்` is
-//!   `murukan`, not Murugan.
+//!   rule decides: `மதுரை` is `mathurai`, not Madurai, and `கணேசன்` is
+//!   `kanesan`, not Ganesan. A name from Sanskrit keeps the sound it had
+//!   there, and the Tamil letters do not show it.
 //! - It does not restore the letters of another language. `ज` without a dot
 //!   is `j` also where an Urdu name has `z`, and the Bengali vowel that is
 //!   spoken `o` is written `a`, except in `oy`.
@@ -159,9 +161,57 @@
 //!   Sinhala and the other scripts of the region.
 
 use super::Spelled;
-use super::Spelling;
+use super::Word;
 use crate::engine::context::Shape;
 use core::cell::Cell;
+
+/// Packs a short ASCII literal into a [`Word`] at compile time.
+macro_rules! word {
+    ($text:literal) => {
+        const {
+            assert!(Word::fits($text));
+            Word::of($text)
+        }
+    };
+}
+
+/// An optional [`Word`] packed into eight bytes, with bit 63 marking `Some`.
+///
+/// Storing this in [`Entry`] instead of `Option<&'static str>` shrinks each
+/// table entry from 24 bytes to 16 bytes (saving ~9 KB across the nine script
+/// blocks) and avoids string-slice loads when building a [`super::Spelling`].
+#[derive(Clone, Copy, Debug)]
+struct OptionalWord(u64);
+
+impl OptionalWord {
+    /// No spelling.
+    const NONE: Self = Self(0);
+
+    /// Packs `text` into `Some(Word)`, checking at compile time that it fits.
+    const fn some(text: &str) -> Self {
+        assert!(Word::fits(text));
+        let (bits, count) = Word::of(text).parts();
+        Self(bits | ((count as u64) << 56) | (1_u64 << 63))
+    }
+
+    /// Converts an `Option<&str>` into an [`OptionalWord`] at compile time.
+    const fn of(text: Option<&str>) -> Self {
+        match text {
+            Some(text) => Self::some(text),
+            None => Self::NONE,
+        }
+    }
+
+    /// Extracts the packed [`Word`], or `None` when absent.
+    const fn get(self) -> Option<Word> {
+        if self.0 & (1_u64 << 63) == 0 {
+            return None;
+        }
+        let bits = self.0 & 0x00ff_ffff_ffff_ffff;
+        let count = ((self.0 >> 56) & 0x7f) as usize;
+        Some(Word::from_parts(bits, count))
+    }
+}
 
 /// Whose habits the reader follows where the languages of one script
 /// differ. A profile chooses one by its locale.
@@ -717,7 +767,7 @@ struct Entry {
     /// Its Latin letters where no neighbour changes them: the consonant
     /// without its vowel, the vowel letter, or the vowel sign. `None` is a
     /// character that is spelled by another rule or by the tables.
-    latin: Option<&'static str>,
+    latin: OptionalWord,
 }
 
 /// The entry of the character at `offset` of `script`. `None` is a
@@ -735,10 +785,10 @@ const fn entry(script: Script, offset: u8) -> Option<Entry> {
         quality: quality(script, offset),
         turn: turn(script, offset),
         latin: match kind {
-            Kind::Consonant => plain(script, offset),
-            Kind::Vowel => vowel(script, offset),
-            Kind::Sign => Some(sign(script, offset)),
-            _ => None,
+            Kind::Consonant => OptionalWord::of(plain(script, offset)),
+            Kind::Vowel => OptionalWord::of(vowel(script, offset)),
+            Kind::Sign => OptionalWord::some(sign(script, offset)),
+            _ => OptionalWord::NONE,
         },
     })
 }
@@ -1189,7 +1239,7 @@ struct Site<'text> {
     sign: Option<u8>,
     /// The letters of its vowel. They are empty where the consonant has a
     /// virama, and where its unwritten vowel is silent.
-    vowel: &'static str,
+    vowel: Word,
     /// The text after the consonant and its sign or virama. It is `None`
     /// for a consonant that is named and not read: the one after an addak.
     after: Option<&'text [u8]>,
@@ -1276,14 +1326,14 @@ fn aspirate(offset: u8) -> u8 {
 /// `site` is where it stands, which changes a few letters. `None` is a
 /// place with no consonant in its script.
 #[inline]
-fn sound(usage: Usage, entry: &Entry, site: &Site) -> Option<&'static str> {
-    let plain = entry.latin?;
+fn sound(usage: Usage, entry: &Entry, site: &Site) -> Option<Word> {
+    let plain = entry.latin.get()?;
     let offset = entry.offset;
     // Sanskrit spelling doubles a consonant after `r`, and the doubled
     // letter is written once: `varddhan` is Vardhan.
     if let Next::Virama(Some(second)) = site.next {
         if (second == offset || second == aspirate(offset)) && site.joined() == Some(RA) {
-            return Some("");
+            return Some(Word::EMPTY);
         }
     }
     // Most consonants have no rule of their own.
@@ -1297,7 +1347,7 @@ fn sound(usage: Usage, entry: &Entry, site: &Site) -> Option<&'static str> {
 /// [`turn`] names for it. `plain` is what it is where no neighbour changes
 /// it, and `site` is where it stands.
 #[inline(never)]
-fn turned(usage: Usage, entry: &Entry, site: &Site, plain: &'static str) -> &'static str {
+fn turned(usage: Usage, entry: &Entry, site: &Site, plain: Word) -> Word {
     use Script::{
         Bengali, Devanagari, Gujarati, Gurmukhi, Kannada, Malayalam, Oriya, Tamil, Telugu,
     };
@@ -1309,154 +1359,157 @@ fn turned(usage: Usage, entry: &Entry, site: &Site, plain: &'static str) -> &'st
         // Tamil has one letter for the sounds that the other scripts
         // write with four or five.
         Turn::TamilKa => match site.joined() {
-            Some(NGA) => "g",
+            Some(NGA) => word!("g"),
+            None if next == Next::Vowel && site.lenis() => tamil_ka(site),
             _ => plain,
         },
         Turn::TamilCa => match (site.joined(), next) {
-            (Some(NYA), _) => "j",
-            (_, Next::Virama(Some(CA))) => "",
-            (Some(CA | TTA | RRA), _) | (_, Next::Virama(_)) => "ch",
+            (Some(NYA), _) => word!("j"),
+            (_, Next::Virama(Some(CA))) => Word::EMPTY,
+            (Some(CA | TTA | RRA), _) | (_, Next::Virama(_)) => word!("ch"),
             _ => plain,
         },
         Turn::TamilTta => {
             // After a vowel, with a vowel or nothing after it.
             if site.joined() == Some(NNA) || (site.lenis() && next == Next::Vowel) {
-                "d"
+                word!("d")
             } else {
                 plain
             }
         }
         Turn::TamilTa => match (site.behind(), next) {
-            (_, Next::Virama(Some(TA))) => "",
+            (_, Next::Virama(Some(TA))) => Word::EMPTY,
             // `ndira`, with its `i` left out, is the `ndr` of Chandran.
-            (Behind::Joined(NA), _) if site.sign == Some(SIGN_I) && vowel.is_empty() => "d",
-            (Behind::Start, _) => "t",
+            (Behind::Joined(NA), _) if site.sign == Some(SIGN_I) && vowel.is_empty() => word!("d"),
+            (Behind::Start, _) => word!("t"),
             _ => plain,
         },
         Turn::TamilPa => match site.joined() {
-            Some(MA | NNA | NNNA) => "b",
+            Some(MA | NNA | NNNA) => word!("b"),
             _ => plain,
         },
         Turn::Rra => match (script, site.joined(), next) {
-            (_, _, Next::Virama(Some(RRA))) => "t",
-            (Tamil, Some(RRA), _) => "r",
-            (Tamil, Some(NNNA), _) => "dr",
-            (Malayalam, Some(RRA | NA), _) => "t",
+            (_, _, Next::Virama(Some(RRA))) => word!("t"),
+            (Tamil, Some(RRA), _) => word!("r"),
+            (Tamil, Some(NNNA), _) => word!("dr"),
+            (Malayalam, Some(RRA | NA), _) => word!("t"),
             _ => plain,
         },
         Turn::MalayalamCa => match next {
-            Next::Virama(Some(CA)) => "",
+            Next::Virama(Some(CA)) => Word::EMPTY,
             _ => plain,
         },
         Turn::MalayalamTa => match next {
-            Next::Virama(Some(TA)) => "",
+            Next::Virama(Some(TA)) => Word::EMPTY,
             _ => plain,
         },
         Turn::MalayalamTta => {
             if site.joined() == Some(NNA)
                 || (site.lenis() && !matches!(next, Next::Virama(Some(_))))
             {
-                "d"
+                word!("d")
             } else {
                 plain
             }
         }
         Turn::MalayalamPa => match site.joined() {
-            Some(MA) => "b",
+            Some(MA) => word!("b"),
             _ => plain,
         },
         Turn::Nga => match next {
-            Next::Virama(Some(NGA)) if script == Malayalam => "",
-            Next::Virama(Some(KA | KHA | GA | GHA)) => "n",
+            Next::Virama(Some(NGA)) if script == Malayalam => Word::EMPTY,
+            Next::Virama(Some(KA | KHA | GA | GHA)) => word!("n"),
             _ => plain,
         },
         Turn::Nya => match (script, next) {
-            (Malayalam, Next::Virama(Some(NYA))) => "",
-            (_, Next::Virama(_)) => "n",
+            (Malayalam, Next::Virama(Some(NYA))) => Word::EMPTY,
+            (_, Next::Virama(_)) => word!("n"),
             _ => match (script, site.joined()) {
-                (Devanagari, Some(JA)) if usage == Usage::Marathi => "ny",
-                (Devanagari | Bengali | Gurmukhi | Oriya, Some(JA)) if !sanskrit => "y",
-                (_, Some(JA)) => "n",
+                (Devanagari, Some(JA)) if usage == Usage::Marathi => word!("ny"),
+                (Devanagari | Bengali | Gurmukhi | Oriya, Some(JA)) if !sanskrit => word!("y"),
+                (_, Some(JA)) => word!("n"),
                 _ => plain,
             },
         },
         Turn::Ja => match (next, script) {
-            (Next::Virama(Some(NYA)), _) if sanskrit => "j",
-            (Next::Virama(Some(NYA)), Devanagari) if usage == Usage::Marathi => "d",
-            (Next::Virama(Some(NYA)), Kannada | Malayalam | Tamil) => "j",
-            (Next::Virama(Some(NYA)), _) => "g",
+            (Next::Virama(Some(NYA)), _) if sanskrit => word!("j"),
+            (Next::Virama(Some(NYA)), Devanagari) if usage == Usage::Marathi => word!("d"),
+            (Next::Virama(Some(NYA)), Kannada | Malayalam | Tamil) => word!("j"),
+            (Next::Virama(Some(NYA)), _) => word!("g"),
             _ => plain,
         },
         Turn::Va => match (site.joined(), site.behind()) {
             // Rao is written `ravu` in Telugu and `rav` in Kannada.
-            _ if script == Telugu && site.sign == Some(SIGN_U) && vowel.is_empty() => "o",
+            _ if script == Telugu && site.sign == Some(SIGN_U) && vowel.is_empty() => word!("o"),
             (_, Behind::Vowel(Quality::Open))
                 if script == Kannada && next == Next::Virama(None) && site.last() =>
             {
-                "o"
+                word!("o")
             }
-            _ if sanskrit => "v",
+            _ if sanskrit => word!("v"),
             // `rv` and `lv` keep the `v`: Parvati.
-            (Some(RA | RRA | LA | LLA | VA), _) => "v",
+            (Some(RA | RRA | LA | LLA | VA), _) => word!("v"),
             // `w` after another consonant: Swami, Ishwar.
-            (Some(_), _) => "w",
-            (None, Behind::Start) => "v",
+            (Some(_), _) => word!("w"),
+            (None, Behind::Start) => word!("v"),
             // `ao` and `aon` at the end of a word: Rao, Unnao, gaon.
             (None, Behind::Vowel(Quality::Open))
                 if vowel.is_empty() && matches!(script, Devanagari | Gujarati) && site.last() =>
             {
-                "o"
+                word!("o")
             }
             (None, Behind::Nasalised(Quality::Open))
                 if vowel.is_empty() && script == Devanagari && site.last() =>
             {
-                "on"
+                word!("on")
             }
             // `w` before `a` inside a word: Tiwari, Pawar.
-            (None, _) if matches!(script, Devanagari | Gurmukhi) && vowel == "a" => "w",
+            (None, _) if matches!(script, Devanagari | Gurmukhi) && vowel == word!("a") => {
+                word!("w")
+            }
             _ => plain,
         },
         Turn::BengaliBa => match site.joined() {
             Some(MA | BA | RA | LA) | None => plain,
-            Some(_) => "w",
+            Some(_) => word!("w"),
         },
         Turn::EasternYa => match site.joined() {
-            Some(_) => "y",
+            Some(_) => word!("y"),
             None => plain,
         },
         // Telugu and Kannada names end in `-aiah`.
         Turn::SouthernYa => {
             if next == Next::Virama(Some(YA)) && site.lenis() && site.closing() {
-                "i"
-            } else if vowel == "ah" && site.joined() == Some(YA) {
-                ""
+                word!("i")
+            } else if vowel == word!("ah") && site.joined() == Some(YA) {
+                Word::EMPTY
             } else {
                 plain
             }
         }
         Turn::SouthernTa => {
             if next == Next::Vowel && (site.lenis() || site.joined() == Some(RA)) {
-                "th"
+                word!("th")
             } else {
                 plain
             }
         }
         Turn::KannadaSha => match next {
-            Next::Virama(Some(RA)) => "s",
+            Next::Virama(Some(RA)) => word!("s"),
             _ => plain,
         },
         // The letter is `f` in the names of today: Faridabad, Fatehpur.
-        Turn::NorthernPha if !sanskrit => "f",
+        Turn::NorthernPha if !sanskrit => word!("f"),
         Turn::NorthernPha | Turn::Aspirate => {
             if next == Next::Virama(Some(offset)) {
                 match offset {
-                    KHA => "k",
-                    GHA => "g",
-                    JHA => "j",
-                    TTHA | THA => "t",
-                    DDHA | DHA => "d",
-                    PHA => "p",
-                    _ => "b",
+                    KHA => word!("k"),
+                    GHA => word!("g"),
+                    JHA => word!("j"),
+                    TTHA | THA => word!("t"),
+                    DDHA | DHA => word!("d"),
+                    PHA => word!("p"),
+                    _ => word!("b"),
                 }
             } else {
                 plain
@@ -1468,8 +1521,8 @@ fn turned(usage: Usage, entry: &Entry, site: &Site, plain: &'static str) -> &'st
 /// Reads the vowel sign `first` and the second part of the vowel after
 /// it, where a vowel is written in two parts: the Tamil `o` is the sign of
 /// `e` and the sign of `aa`. `rest` is the text after the first sign.
-fn signs<'text>(script: Script, first: &Entry, rest: &'text [u8]) -> (&'static str, &'text [u8]) {
-    let single = (first.latin.unwrap_or(""), rest);
+fn signs<'text>(script: Script, first: &Entry, rest: &'text [u8]) -> (Word, &'text [u8]) {
+    let single = (first.latin.get().unwrap_or(Word::EMPTY), rest);
     if matches!(
         script,
         Script::Devanagari | Script::Gurmukhi | Script::Gujarati
@@ -1481,14 +1534,14 @@ fn signs<'text>(script: Script, first: &Entry, rest: &'text [u8]) -> (&'static s
         _ => return single,
     };
     match (first.offset, second) {
-        (SIGN_SHORT_E | SIGN_E, SIGN_AA) => ("o", after),
-        (SIGN_SHORT_E | SIGN_E, AU_LENGTH) => ("au", after),
-        (SIGN_SHORT_E | SIGN_E, AI_LENGTH) => ("ai", after),
+        (SIGN_SHORT_E | SIGN_E, SIGN_AA) => (word!("o"), after),
+        (SIGN_SHORT_E | SIGN_E, AU_LENGTH) => (word!("au"), after),
+        (SIGN_SHORT_E | SIGN_E, AI_LENGTH) => (word!("ai"), after),
         // Kannada writes `o` as `e` and `uu`, and a long vowel with a
         // length mark.
         (SIGN_SHORT_E, SIGN_UU) if script == Script::Kannada => match front(script, after) {
-            Some((length, after)) if length.offset == LENGTH => ("o", after),
-            _ => ("o", after),
+            Some((length, after)) if length.offset == LENGTH => (word!("o"), after),
+            _ => (word!("o"), after),
         },
         (_, LENGTH) if matches!(script, Script::Telugu | Script::Kannada) => (single.0, after),
         _ => single,
@@ -1731,7 +1784,7 @@ fn later_syllable(script: Script, before: &[u8]) -> bool {
 ///   The `y` stays where the `i` belongs to the first syllable of the word
 ///   or to `pr` and its like, as in Riya and Priya.
 /// - nothing between `u` or `o` and `a` in Bengali: Barua, Noakhali.
-fn glide(usage: Usage, entry: &Entry, site: &Site) -> Option<&'static str> {
+fn glide(usage: Usage, entry: &Entry, site: &Site) -> Option<Word> {
     let Entry { script, offset, .. } = *entry;
     if !matches!(offset, YA | YYA) || southern(script) || usage == Usage::Sanskrit {
         return None;
@@ -1741,12 +1794,28 @@ fn glide(usage: Usage, entry: &Entry, site: &Site) -> Option<&'static str> {
         Behind::Bare | Behind::Vowel(Quality::Open)
             if site.inside && site.vowel.is_empty() && first_syllable(script, site.before) =>
         {
-            Some("i")
+            Some(word!("i"))
         }
-        Behind::Vowel(Quality::ShortI) if long && later_syllable(script, site.before) => Some(""),
-        Behind::Vowel(Quality::Round) if long && script == Script::Bengali => Some(""),
+        Behind::Vowel(Quality::ShortI) if long && later_syllable(script, site.before) => {
+            Some(Word::EMPTY)
+        }
+        Behind::Vowel(Quality::Round) if long && script == Script::Bengali => Some(Word::EMPTY),
         _ => None,
     }
+}
+
+/// Outcome of reading one consonant in [`consonant_step`].
+struct Step<'text> {
+    /// Latin letters of the consonant.
+    sound: Word,
+    /// Latin letters of the consonant's vowel.
+    vowel: Word,
+    /// Remaining UTF-8 bytes after the consonant and its signs.
+    rest: &'text [u8],
+    /// Known [`Behind`] state after this consonant, if directly determined.
+    behind: Option<Behind>,
+    /// Already-decoded following consonant entry and tail, when available.
+    next: Option<(&'static Entry, &'text [u8])>,
 }
 
 /// Reads a consonant with what belongs to it: its dot, and a virama or a
@@ -1759,40 +1828,64 @@ fn consonant<'text>(
     before: &[u8],
     first: &'static Entry,
     rest: &'text [u8],
-    forced: Option<&'static str>,
-) -> Option<(&'static str, &'static str, &'text [u8])> {
+    forced: Option<Word>,
+) -> Option<(Word, Word, &'text [u8])> {
+    let step = consonant_step(usage, before, None, first, rest, forced)?;
+    Some((step.sound, step.vowel, step.rest))
+}
+
+/// One consonant step shared by [`consonant`] and [`write_run`].
+///
+/// Accepts an already-known [`Behind`] state in `seen` (skipping the backward
+/// scan when present) and also returns the [`Behind`] state after this
+/// consonant plus any already-decoded following consonant entry.
+fn consonant_step<'text>(
+    usage: Usage,
+    before: &[u8],
+    seen: Option<Behind>,
+    first: &'static Entry,
+    rest: &'text [u8],
+    forced: Option<Word>,
+) -> Option<Step<'text>> {
     let script = first.script;
     let Unit { entry, rest, tail } = unit(first, rest);
     let mut site = Site {
         script,
         before,
-        seen: Cell::new(None),
+        seen: Cell::new(seen),
         next: Next::Vowel,
         sign: None,
-        vowel: "",
+        vowel: Word::EMPTY,
         after: Some(rest),
         inside: matches!(tail, Ahead::Consonant(_)),
     };
-    let rest = match tail {
+    let (rest, next_behind, next_entry) = match tail {
         Ahead::Virama(after) => {
             site.next = Next::Virama(letter(script, after).map(|(second, _)| second.offset));
             site.after = Some(after);
-            after
+            (after, Some(Behind::Joined(entry.offset)), None)
         }
         Ahead::Sign(sign, after) => {
-            let (vowel, after) = signs(script, sign, after);
+            let (vowel, after_signs) = signs(script, sign, after);
             site.sign = Some(sign.offset);
-            site.after = Some(after);
-            site.vowel = respelled_sign(usage, entry, sign.offset, &site, after).unwrap_or(vowel);
-            after
+            site.after = Some(after_signs);
+            site.vowel =
+                respelled_sign(usage, entry, sign.offset, &site, after_signs).unwrap_or(vowel);
+            let next_behind =
+                (after_signs.len() == after.len()).then_some(Behind::Vowel(sign.quality));
+            (after_signs, next_behind, None)
         }
         _ => {
             site.vowel = match unwritten(usage, entry, &site, tail) {
                 Some(vowel) => vowel,
-                None if carries_vowel(usage, entry, &site, tail) => "a",
-                None => "",
+                None if carries_vowel(usage, entry, &site, tail) => word!("a"),
+                None => Word::EMPTY,
             };
-            rest
+            let next_entry = match tail {
+                Ahead::Consonant(next) => next,
+                _ => None,
+            };
+            (rest, Some(Behind::Bare), next_entry)
         }
     };
     let sound = match forced {
@@ -1802,7 +1895,13 @@ fn consonant<'text>(
             None => sound(usage, entry, &site)?,
         },
     };
-    Some((sound, site.vowel, rest))
+    Some(Step {
+        sound,
+        vowel: site.vowel,
+        rest,
+        behind: next_behind,
+        next: next_entry,
+    })
 }
 
 /// Whether `follower` is a `ha` of Gurmukhi that carries the short `i` and
@@ -1831,7 +1930,7 @@ fn ha_with_i(follower: Option<(&'static Entry, &[u8])>) -> bool {
 /// - Telugu and Kannada names end in `-aiah`, written `-ayya`. The `ah` is
 ///   given here, and the `i` in [`sound`].
 /// - Bengali writes `oy` at the end of a word as `ay`: Bijoy.
-fn unwritten(usage: Usage, entry: &Entry, site: &Site, tail: Ahead) -> Option<&'static str> {
+fn unwritten(usage: Usage, entry: &Entry, site: &Site, tail: Ahead) -> Option<Word> {
     if usage == Usage::Sanskrit {
         return None;
     }
@@ -1842,12 +1941,12 @@ fn unwritten(usage: Usage, entry: &Entry, site: &Site, tail: Ahead) -> Option<&'
         _ => None,
     };
     match script {
-        Script::Gurmukhi if ha_with_i(follower) => Some("e"),
+        Script::Gurmukhi if ha_with_i(follower) => Some(word!("e")),
         Script::Gurmukhi if offset == DA && site.behind() == Behind::Nasal(TIPPI) => {
             let (first, after) = follower?;
             let ra = unit(first, after);
             (ra.entry.offset == RA && matches!(ra.tail, Ahead::End | Ahead::Consonant(_)))
-                .then_some("e")
+                .then_some(word!("e"))
         }
         Script::Telugu | Script::Kannada
             if offset == YA && site.last() && site.behind() == Behind::Joined(YA) =>
@@ -1857,12 +1956,12 @@ fn unwritten(usage: Usage, entry: &Entry, site: &Site, tail: Ahead) -> Option<&'
                 behind(script, before),
                 Behind::Bare | Behind::Vowel(Quality::Open)
             )
-            .then_some("ah")
+            .then_some(word!("ah"))
         }
         Script::Bengali if site.inside || site.behind() != Behind::Start => {
             let (first, after) = follower?;
             let yya = unit(first, after);
-            (yya.entry.offset == YYA && matches!(yya.tail, Ahead::End)).then_some("o")
+            (yya.entry.offset == YYA && matches!(yya.tail, Ahead::End)).then_some(word!("o"))
         }
         _ => None,
     }
@@ -1883,7 +1982,7 @@ fn respelled_sign(
     first: u8,
     site: &Site,
     after: &[u8],
-) -> Option<&'static str> {
+) -> Option<Word> {
     if usage == Usage::Sanskrit {
         return None;
     }
@@ -1894,30 +1993,75 @@ fn respelled_sign(
         (Script::Gurmukhi, HA, SIGN_I)
             if site.behind() == Behind::Bare && !matches!(ahead(script, after), Ahead::Mark) =>
         {
-            Some("")
+            Some(Word::EMPTY)
         }
         (Script::Gurmukhi, _, SIGN_I) => match next() {
-            Some((ha, rest)) if ha.offset == HA && bare(rest) => Some("e"),
+            Some((ha, rest)) if ha.offset == HA && bare(rest) => Some(word!("e")),
             _ => None,
         },
         (Script::Tamil, TA, SIGN_I) if site.behind() == Behind::Joined(NA) => match next() {
-            Some((ra, _)) if ra.offset == RA => Some(""),
+            Some((ra, _)) if ra.offset == RA => Some(Word::EMPTY),
             _ => None,
         },
         (Script::Telugu, VA, SIGN_U) if site.behind() == Behind::Vowel(Quality::Open) => {
-            matches!(ahead(script, after), Ahead::End).then_some("")
+            matches!(ahead(script, after), Ahead::End).then_some(Word::EMPTY)
         }
         (Script::Telugu | Script::Kannada, DDA, SIGN_I) if site.behind() == Behind::Joined(DDA) => {
-            matches!(ahead(script, after), Ahead::End).then_some("y")
+            matches!(ahead(script, after), Ahead::End).then_some(word!("y"))
         }
-        (Script::Tamil, KA, SIGN_I) => after.starts_with(KIRUSH.as_bytes()).then_some(""),
+        (Script::Tamil, KA, SIGN_I) => after.starts_with(KIRUSH.as_bytes()).then_some(Word::EMPTY),
         (Script::Tamil, RA, SIGN_U) => (site.before.ends_with(KI.as_bytes())
             && after.starts_with(SH.as_bytes()))
-        .then_some("i"),
+        .then_some(word!("i")),
         _ => None,
     }
 }
 
+/// The Tamil `ka` between two vowels, which is not doubled there.
+///
+/// It is `g`: Murugan, Arumugam, Nagarajan. Three word parts of Sanskrit
+/// keep `k`, because they are words of their own at the end of a name:
+/// Krishnan, Kumar, and Sekar. In three others the letter stands for `h`:
+/// Maha and Mahe at the start of a word, and Mohan.
+///
+/// The Tamil part of `tests/data/measured-tamil.tsv` says how often this
+/// is right.
+fn tamil_ka(site: &Site) -> Word {
+    let after = site.after.unwrap_or_default();
+    let starts = |letters: &str| after.starts_with(letters.as_bytes());
+    let ends = |letters: &str| site.before.ends_with(letters.as_bytes());
+    match site.sign {
+        Some(SIGN_I) if starts(KIRUSH) => word!("k"),
+        Some(SIGN_U) if starts(MAR) || starts(MAAR) => word!("k"),
+        None if ends(SE) && starts(RA_LETTER) => word!("k"),
+        Some(SIGN_AA | SIGN_E) if site.before == MA_LETTER.as_bytes() => word!("h"),
+        Some(SIGN_AA | SIGN_E) if ends(MA_LETTER) && !tamil_before(site.before) => word!("h"),
+        None if ends(MO) && starts(NA_LETTER) => word!("h"),
+        _ => word!("g"),
+    }
+}
+
+/// Whether a Tamil letter or sign stands before the last character of
+/// `before`.
+fn tamil_before(before: &[u8]) -> bool {
+    matches!(without_character(before), [.., 0xe0, 0xae | 0xaf, _])
+}
+
+/// The Tamil letter `ma`, which starts Maha.
+const MA_LETTER: &str = "\u{bae}";
+/// The Tamil letters `mar`, which follow `ku` in Kumaran.
+const MAR: &str = "\u{bae}\u{bb0}";
+/// The Tamil letters `maar`, which follow `ku` in Kumar.
+const MAAR: &str = "\u{bae}\u{bbe}\u{bb0}";
+/// The Tamil letters `se`, which stand before the `k` of Sekar.
+const SE: &str = "\u{b9a}\u{bc7}";
+/// The Tamil letter `ra`, which follows the `k` of Sekar.
+const RA_LETTER: &str = "\u{bb0}";
+/// The Tamil letters `mo`, which stand before the `h` of Mohan, with the
+/// sign of `o` as one character.
+const MO: &str = "\u{bae}\u{bcb}";
+/// The Tamil letter `na` that ends a word, which follows the `h` of Mohan.
+const NA_LETTER: &str = "\u{ba9}";
 /// The Tamil letters `ru` and `sh` that follow `ki` in `kirush`, which is
 /// how Tamil writes the start of Krishna.
 const KIRUSH: &str = "\u{bb0}\u{bc1}\u{bb7}\u{bcd}";
@@ -1941,8 +2085,8 @@ fn vowel_letter<'text>(
     entry: &Entry,
     before: &[u8],
     rest: &'text [u8],
-) -> Option<(&'static str, &'text [u8])> {
-    let plain = (entry.latin?, rest);
+) -> Option<(Word, &'text [u8])> {
+    let plain = (entry.latin.get()?, rest);
     if usage == Usage::Sanskrit {
         return Some(plain);
     }
@@ -1952,11 +2096,11 @@ fn vowel_letter<'text>(
             if rest.starts_with("\u{bb0}\u{bbe}".as_bytes())
                 && behind(script, before) == Behind::Start =>
         {
-            ("", rest)
+            (Word::EMPTY, rest)
         }
         (Script::Bengali, 0x05 | 0x0f) => {
             match rest.strip_prefix("\u{9cd}\u{9af}\u{9be}".as_bytes()) {
-                Some(after) => ("a", after),
+                Some(after) => (word!("a"), after),
                 None => plain,
             }
         }
@@ -1964,7 +2108,7 @@ fn vowel_letter<'text>(
             if before.ends_with("\u{981}".as_bytes())
                 && matches!(ahead(script, rest), Ahead::End) =>
         {
-            ("on", rest)
+            (word!("on"), rest)
         }
         _ => plain,
     })
@@ -1972,16 +2116,16 @@ fn vowel_letter<'text>(
 
 /// The Latin letter of the nasal sign at `offset`. `before` is the text up
 /// to it and `rest` the text after it.
-fn nasal(script: Script, usage: Usage, offset: u8, before: &[u8], rest: &[u8]) -> &'static str {
+fn nasal(script: Script, usage: Usage, offset: u8, before: &[u8], rest: &[u8]) -> Word {
     let next = letter(script, rest);
     let second = next.map(|(second, _)| second.offset);
     if usage == Usage::Sanskrit || southern(script) {
         return match second {
-            _ if script == Script::Telugu && offset == CANDRABINDU => "n",
-            Some(KA | KHA | GA | GHA) => "n",
-            _ if script == Script::Malayalam => "m",
-            Some(CA..=JHA | TTA..=DDHA | TA..=DHA) => "n",
-            _ => "m",
+            _ if script == Script::Telugu && offset == CANDRABINDU => word!("n"),
+            Some(KA | KHA | GA | GHA) => word!("n"),
+            _ if script == Script::Malayalam => word!("m"),
+            Some(CA..=JHA | TTA..=DDHA | TA..=DHA) => word!("n"),
+            _ => word!("m"),
         };
     }
     let after = next.map(|(_, after)| after);
@@ -1991,29 +2135,29 @@ fn nasal(script: Script, usage: Usage, offset: u8, before: &[u8], rest: &[u8]) -
             if matches!(after, Some(after) if matches!(ahead(script, after), Ahead::End))
                 && matches!(behind(script, before), Behind::Vowel(Quality::Open)) =>
         {
-            ""
+            Word::EMPTY
         }
         (Script::Bengali, CANDRABINDU, None) if matches!(rest.strip_prefix("\u{993}".as_bytes()), Some(after) if matches!(ahead(script, after), Ahead::End)) => {
-            ""
+            Word::EMPTY
         }
         // A chandrabindu makes the vowel nasal and is `n` everywhere.
-        (_, CANDRABINDU, _) => "n",
-        (_, _, Some(KA | KHA | GA | GHA)) => "n",
-        (Script::Bengali, ANUSVARA, _) => "ng",
+        (_, CANDRABINDU, _) => word!("n"),
+        (_, _, Some(KA | KHA | GA | GHA)) => word!("n"),
+        (Script::Bengali, ANUSVARA, _) => word!("ng"),
         // The tippi doubles `m` and `n`, but not before two consonants.
         (Script::Gurmukhi, TIPPI, Some(MA | NA)) if matches!(after, Some(after) if matches!(ahead(script, after), Ahead::Virama(_))) => {
-            ""
+            Word::EMPTY
         }
-        (_, _, Some(PA | PHA | BA | BHA | MA)) => "m",
-        (Script::Devanagari, ANUSVARA, Some(HA)) if usage != Usage::Marathi => "ng",
-        _ => "n",
+        (_, _, Some(PA | PHA | BA | BHA | MA)) => word!("m"),
+        (Script::Devanagari, ANUSVARA, Some(HA)) if usage != Usage::Marathi => word!("ng"),
+        _ => word!("n"),
     }
 }
 
 /// The letter that the addak of Gurmukhi writes in front of `rest`: the
 /// consonant that follows, if that is written with one letter. English
 /// spelling does not double `kh` or `dh`: Sikh, Sidhu.
-fn doubled(script: Script, usage: Usage, before: &[u8], rest: &[u8]) -> Option<&'static str> {
+fn doubled(script: Script, usage: Usage, before: &[u8], rest: &[u8]) -> Option<Word> {
     let (entry, _) = letter(script, rest)?;
     // The consonant is spelled as one that stands alone.
     let site = Site {
@@ -2022,14 +2166,14 @@ fn doubled(script: Script, usage: Usage, before: &[u8], rest: &[u8]) -> Option<&
         seen: Cell::new(Some(Behind::Other)),
         next: Next::Vowel,
         sign: None,
-        vowel: "",
+        vowel: Word::EMPTY,
         after: None,
         inside: false,
     };
     let sound = sound(usage, entry, &site)?;
     Some(match sound.len() {
         1 => sound,
-        _ => "",
+        _ => Word::EMPTY,
     })
 }
 
@@ -2050,20 +2194,19 @@ fn after_aytham(rest: &[u8]) -> Option<(&'static Entry, &[u8])> {
 #[inline]
 fn spelled<'text>(
     text: &'text str,
-    sound: &str,
-    vowel: &str,
+    sound: Word,
+    vowel: Word,
     rest: &[u8],
 ) -> Option<Spelled<'text>> {
     // The text is cut where a character ends, so this never fails.
     let rest = text.get(text.len().saturating_sub(rest.len())..)?;
-    let mut spelled = Spelled {
-        spelling: Spelling::new(),
+    let mut spelling = sound.spelling();
+    spelling.push_word(vowel);
+    Some(Spelled {
+        spelling,
         shape: Shape::Plain,
         rest,
-    };
-    spelled.spelling.push(sound);
-    spelled.spelling.push(vowel);
-    Some(spelled)
+    })
 }
 
 /// Reads the character at the start of `text` with the signs after it that
@@ -2087,7 +2230,7 @@ pub(super) fn read<'text>(before: &str, text: &'text str, usage: Usage) -> Optio
             let (first, rest, forced) = match entry.kind {
                 Kind::Aytham => {
                     let (first, rest) = after_aytham(rest)?;
-                    (first, rest, Some("f"))
+                    (first, rest, Some(word!("f")))
                 }
                 _ => (entry, rest, None),
             };
@@ -2095,11 +2238,163 @@ pub(super) fn read<'text>(before: &str, text: &'text str, usage: Usage) -> Optio
         }
         Kind::Vowel => {
             let (vowel, rest) = vowel_letter(usage, entry, before, rest)?;
-            (vowel, "", rest)
+            (vowel, Word::EMPTY, rest)
         }
-        Kind::Nasal => (nasal(script, usage, entry.offset, before, rest), "", rest),
-        Kind::Doubler => (doubled(script, usage, before, rest)?, "", rest),
+        Kind::Nasal => (
+            nasal(script, usage, entry.offset, before, rest),
+            Word::EMPTY,
+            rest,
+        ),
+        Kind::Doubler => (doubled(script, usage, before, rest)?, Word::EMPTY, rest),
         _ => return None,
     };
     spelled(text, sound, vowel, rest)
+}
+
+/// Copies `sound` and `vowel` straight into `out` starting at `*used`,
+/// packing both into a single eight-byte store when they fit together.
+fn write_words(out: &mut [u8], used: &mut usize, sound: Word, vowel: Word) {
+    let (sb, sl) = sound.parts();
+    let (vb, vl) = vowel.parts();
+    let total = sl.wrapping_add(vl);
+    if total == 0 {
+        return;
+    }
+    let at = *used;
+    if total <= 8 {
+        let packed = sb | vb.wrapping_shl((sl as u32).wrapping_mul(8));
+        if let Some(dst) = out.get_mut(at..).and_then(<[u8]>::first_chunk_mut::<8>) {
+            *dst = packed.to_le_bytes();
+            *used = at.saturating_add(total);
+            return;
+        }
+    }
+    if sl > 0 {
+        if let Some(dst) = out.get_mut(at..).and_then(<[u8]>::first_chunk_mut::<8>) {
+            *dst = sb.to_le_bytes();
+            *used = at.saturating_add(sl);
+        }
+    }
+    if vl > 0 {
+        let at = *used;
+        if let Some(dst) = out.get_mut(at..).and_then(<[u8]>::first_chunk_mut::<8>) {
+            *dst = vb.to_le_bytes();
+            *used = at.saturating_add(vl);
+        }
+    }
+}
+
+/// Reads consecutive Indic syllables at the start of `text` straight into
+/// `out`, carrying the [`Behind`] context and already-decoded next consonant
+/// across steps. `input` is the whole input string of which `text` is a tail.
+///
+/// Crosses a single ASCII byte (such as a space between words) when another
+/// Indic character follows it. Returns the bytes written and the text after
+/// the last character read, or `None` if nothing was consumed.
+pub(super) fn write_run<'text>(
+    input: &str,
+    text: &'text str,
+    out: &mut [u8],
+) -> Option<(usize, &'text str)> {
+    let input_bytes = input.as_bytes();
+    let mut cur = text.as_bytes();
+    let mut used = 0;
+    let mut seen: Option<Behind> = None;
+    let mut cached: Option<(&'static Entry, &'text [u8])> = None;
+    let mut active_script: Option<Script> = None;
+
+    while out.len().saturating_sub(used) >= 24 {
+        let (entry, rest) = match cached.take() {
+            Some(next) => next,
+            None => match cur {
+                [0xe0, second, third, rest @ ..] => {
+                    let Some(entry) = decoded(*second, *third) else {
+                        break;
+                    };
+                    if active_script.is_some_and(|script| script != entry.script) {
+                        seen = Some(Behind::Start);
+                    }
+                    active_script = Some(entry.script);
+                    (entry, rest)
+                }
+                [ascii, 0xe0, second, third, rest @ ..] if ascii.is_ascii() && used > 0 => {
+                    let Some(entry) = decoded(*second, *third) else {
+                        break;
+                    };
+                    if let Some(slot) = out.get_mut(used) {
+                        *slot = *ascii;
+                        used = used.wrapping_add(1);
+                    } else {
+                        break;
+                    }
+                    seen = Some(Behind::Start);
+                    active_script = Some(entry.script);
+                    cur = cur.get(1..).unwrap_or_default();
+                    (entry, rest)
+                }
+                _ => break,
+            },
+        };
+        let before_len = input_bytes.len().saturating_sub(cur.len());
+        let before = input_bytes.get(..before_len).unwrap_or_default();
+        match entry.kind {
+            Kind::Consonant => {
+                let Some(step) = consonant_step(Usage::Common, before, seen, entry, rest, None)
+                else {
+                    break;
+                };
+                write_words(out, &mut used, step.sound, step.vowel);
+                cur = step.rest;
+                seen = step.behind;
+                cached = step.next;
+            }
+            Kind::Vowel => {
+                let Some((vowel, after)) = vowel_letter(Usage::Common, entry, before, rest) else {
+                    break;
+                };
+                write_words(out, &mut used, vowel, Word::EMPTY);
+                seen = (after.len() == rest.len()).then_some(Behind::Vowel(entry.quality));
+                cur = after;
+            }
+            Kind::Nasal => {
+                let sound = nasal(entry.script, Usage::Common, entry.offset, before, rest);
+                write_words(out, &mut used, sound, Word::EMPTY);
+                seen = None;
+                cur = rest;
+            }
+            Kind::Aytham => {
+                let Some((first, after_first)) = after_aytham(rest) else {
+                    break;
+                };
+                let Some(step) = consonant_step(
+                    Usage::Common,
+                    before,
+                    seen,
+                    first,
+                    after_first,
+                    Some(word!("f")),
+                ) else {
+                    break;
+                };
+                write_words(out, &mut used, step.sound, step.vowel);
+                cur = step.rest;
+                seen = step.behind;
+                cached = step.next;
+            }
+            Kind::Doubler => {
+                let Some(sound) = doubled(entry.script, Usage::Common, before, rest) else {
+                    break;
+                };
+                write_words(out, &mut used, sound, Word::EMPTY);
+                seen = Some(Behind::Other);
+                cur = rest;
+            }
+            _ => break,
+        }
+    }
+    if cur.len() == text.len() {
+        return None;
+    }
+    let rest = text.get(text.len().saturating_sub(cur.len())..)?;
+    Some((used, rest))
 }

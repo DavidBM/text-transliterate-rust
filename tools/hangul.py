@@ -13,19 +13,21 @@ A precomposed syllable, U+AC00 to U+D7A3, is an initial consonant, a vowel,
 and a final consonant, which can be missing. `syllable` spells each part
 from the three tables below and joins them, with a capital first.
 
-Each syllable is spelled on its own. Its final consonant is written as it
-sounds at the end of a word, which is the standard's rule for personal names
-(chapter 3, clause 4: "이름에서 일어나는 음운 변화는 표기에 반영하지 않는다",
-sound changes inside a name are not shown: 한복남 Han Boknam, 홍빛나
-Hong Bitna). No sound change between two syllables is applied.
+Here each syllable is spelled on its own. Its final consonant is written as
+it sounds at the end of a word, which is the standard's rule for personal
+names (chapter 3, clause 4: "이름에서 일어나는 음운 변화는 표기에 반영하지
+않는다", sound changes inside a name are not shown: 한복남 Han Boknam, 홍빛나
+Hong Bitna). The tables hold these spellings, for a syllable that stands
+alone. The sound changes between the syllables of a word are code:
+`src/hangul.rs` reads a word as a whole.
 
 `tools/generate.py` fills the tables with `syllable`. Run this file to see
-which examples of the standard the syllable-by-syllable rule does not
-reproduce:
+which examples of the standard a syllable on its own does not reproduce:
 
     python3 tools/hangul.py
 """
 
+import pathlib
 import sys
 
 FIRST = 0xAC00
@@ -128,6 +130,164 @@ FINALS = (
 )
 
 assert len(INITIALS) == 19 and len(VOWELS) == 21 and len(FINALS) == 28
+
+# The 28 finals before a vowel, in the order of FINALS (표준 발음법 §13, §14, §12.4).
+# Kept identical to `LINKED` in `src/hangul.rs`, and tested against `hangul::written`.
+LINKED = (
+    "", "g", "kk", "ks", "n", "nj", "n", "d", "r", "lg", "lm", "lb", "ls", "lt",
+    "lp", "r", "m", "b", "ps", "s", "ss", "ng", "j", "ch", "k", "t", "p", "",
+)
+assert len(LINKED) == 28
+
+INITIAL_G = 0
+INITIAL_N = 2
+INITIAL_D = 3
+INITIAL_R = 5
+INITIAL_M = 6
+INITIAL_S = 9
+INITIAL_NONE = 11
+INITIAL_J = 12
+INITIAL_H = 18
+
+FINAL_NJ = 5
+FINAL_NH = 6
+FINAL_D = 7
+FINAL_LT = 13
+FINAL_LH = 15
+FINAL_J = 22
+FINAL_T = 25
+FINAL_H = 27
+
+
+def _breathed(last):
+    return last in (FINAL_H, FINAL_NH, FINAL_LH)
+
+
+def _coda(last, next_initial, palatal):
+    """The final of a syllable before `next_initial` (and `palatal` vowel `ㅣ`/`ㅕ`)."""
+    plain = FINALS[last][1]
+    if last == 0:
+        return ""
+    if next_initial == INITIAL_NONE:
+        if last == FINAL_D and palatal:
+            return "j"
+        if last == FINAL_T and palatal:
+            return "ch"
+        if last == FINAL_LT and palatal:
+            return "lch"
+        return LINKED[last]
+    if next_initial == INITIAL_H:
+        if last == FINAL_D and palatal:
+            return ""
+        if last == FINAL_J:
+            return ""
+        if last == FINAL_NJ:
+            return "n"
+        return plain
+    if next_initial in (INITIAL_G, INITIAL_D, INITIAL_J, INITIAL_S) and _breathed(last):
+        if last == FINAL_NH:
+            return "n"
+        if last == FINAL_LH:
+            return "l"
+        return ""
+    if next_initial in (INITIAL_N, INITIAL_M, INITIAL_R):
+        if plain == "k":
+            return "ng"
+        if plain == "t":
+            return "n"
+        if plain == "p":
+            return "m"
+        if plain == "n" and next_initial == INITIAL_R:
+            return "l"
+        return plain
+    return plain
+
+
+def _onset(initial, palatal, prev_last):
+    """The initial of a syllable after a syllable ending in `prev_last`."""
+    plain = INITIALS[initial][1]
+    if prev_last == 0:
+        return plain
+    prev_closing = FINALS[prev_last][1]
+    if initial == INITIAL_R:
+        return "l" if prev_closing in ("l", "n") else "n"
+    if initial == INITIAL_N and prev_closing == "l":
+        return "l"
+    if initial == INITIAL_G and _breathed(prev_last):
+        return "k"
+    if initial == INITIAL_D and _breathed(prev_last):
+        return "t"
+    if initial == INITIAL_J and _breathed(prev_last):
+        return "ch"
+    if initial == INITIAL_H:
+        if prev_last == FINAL_D and palatal:
+            return "ch"
+        if prev_last in (FINAL_J, FINAL_NJ):
+            return "ch"
+        return plain
+    return plain
+
+
+def _pack(letters, limit):
+    """Packs up to `limit` ASCII bytes little-endian into an integer."""
+    encoded = letters.encode("ascii")
+    if len(encoded) > limit:
+        raise ValueError(f"{letters!r} exceeds {limit} bytes")
+    return sum(byte << (8 * index) for index, byte in enumerate(encoded))
+
+
+def emit_tables(path):
+    """Writes `src/generated_hangul.rs`: the packed junction, vowel, and final
+    tables used by `hangul::write_run`."""
+    junctions = []
+    for last in range(28):
+        for initial in range(19):
+            for palatal in (False, True):
+                letters = _coda(last, initial, palatal) + _onset(initial, palatal, last)
+                junctions.append(_pack(letters, 4) | (len(letters) << 56))
+    vowels = [
+        _pack(spelling, 3) | (len(spelling) << 24)
+        for _, spelling in VOWELS
+    ]
+    finals = [
+        _pack(spelling, 2) | (len(spelling) << 24)
+        for _, spelling in FINALS
+    ]
+    lines = [
+        "// Generated by tools/hangul.py. Do not edit.",
+        "// Run `python3 tools/generate.py` to rebuild.",
+        "",
+        "/// Packed coda + onset letters between two Hangul syllables, indexed by",
+        "/// `previous_final * 38 + initial * 2 + palatal`, where `palatal` is 1",
+        "/// when the next vowel is `ㅣ` or `ㅕ`. The letters sit in the lowest",
+        "/// bytes (at most four), and the count sits in the highest byte.",
+        "pub(super) static JUNCTIONS: [u64; 1064] = [",
+    ]
+    for index in range(0, len(junctions), 8):
+        row = ", ".join(f"0x{value:016x}" for value in junctions[index:index + 8])
+        lines.append(f"    {row},")
+    lines.extend([
+        "];",
+        "",
+        "/// Packed vowel spellings in Unicode order, with the byte count in the",
+        "/// highest byte.",
+        "pub(super) static VOWEL_WORDS: [u32; 21] = [",
+    ])
+    for index in range(0, len(vowels), 8):
+        row = ", ".join(f"0x{value:08x}" for value in vowels[index:index + 8])
+        lines.append(f"    {row},")
+    lines.extend([
+        "];",
+        "",
+        "/// Packed word-final spellings in Unicode order, with the byte count in",
+        "/// the highest byte.",
+        "pub(super) static FINAL_WORDS: [u32; 28] = [",
+    ])
+    for index in range(0, len(finals), 8):
+        row = ", ".join(f"0x{value:08x}" for value in finals[index:index + 8])
+        lines.append(f"    {row},")
+    lines.append("];")
+    pathlib.Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def parts(code_point):

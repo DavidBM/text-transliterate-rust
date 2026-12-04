@@ -1,0 +1,27 @@
+# Greek, as every profile reads it: the pairs of letters of ELOT 743, the standard of Greek
+# passports (src/greek.rs). The locale `el` reads the same and is tested with the examples of
+# the standard in tests/greek.rs.
+#
+# Columns: locale (`-` is the neutral profile), input, output, what the line shows.
+-	Γεωργίου	Georgiou	ου is ou
+-	Παπαδόπουλος	Papadopoulos	the same
+-	Σταύρος	Stavros	αυ is av before a vowel and before a voiced consonant
+-	Αυτοκίνητο	Aftokinito	and af before a voiceless consonant
+-	Ευάγγελος	Evangelos	ευ is ev, and γγ is ng
+-	Ευτυχία	Eftychia	ευ is ef before a voiceless consonant
+-	Αχιλλεύς	Achillefs	the same with an accent
+-	ηύρα	ivra	ηυ is iv
+-	Μπάμπης	Bampis	μπ is b at the start of a word and mp inside
+-	Λάμπρος	Lampros	μπ inside a word
+-	Σφίγξ	Sfinx	γξ is nx
+-	Έγχρωμος	Enchromos	γχ is nch
+-	Αγγελική	Angeliki	γγ in a name
+-	Γκίκας	Gkikas	γκ is gk
+-	ΓΕΩΡΓΙΟΥ ΑΥΓΗ	GEORGIOU AVGI	capitals
+-	αϋπνία	aypnia	a diaeresis parts the pair
+-	άυλος	aylos	an accent on the first letter parts it too
+-	α υ	a y	letters of two words are no pair
+-	Οὐρανός	Oyranos	a limit: a letter with a breathing is read on its own, as in `el`
+de	Γεωργίου Σταύρος	Georgiou Stavros	a locale of another language reads Greek in the same way
+ru	Ευάγγελος Μπάμπης	Evangelos Bampis	the same
+el	Γεωργίου Σταύρος	Georgiou Stavros	the locale of Greek

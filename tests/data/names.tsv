@@ -17,14 +17,14 @@
 #   symbols    The characters listed in anyascii-differences.tsv.
 # A locale line differs wherever the locale has rules of its own. Hungarian,
 # Luxembourgish, Amharic, and Vietnamese have none, and their lines show that.
-Greek	-	Δημήτρης Παπαδόπουλος	Dimitris Papadopoylos	=
+Greek	-	Δημήτρης Παπαδόπουλος	Dimitris Papadopoulos	Dimitris Papadopoylos
 Greek	-	Γεώργιος Σεφέρης	Georgios Seferis	=
-Greek	-	Ελένη Καραΐνδρου	Eleni Karaindroy	=
+Greek	-	Ελένη Καραΐνδρου	Eleni Karaindrou	Eleni Karaindroy
 Greek	-	Μαρία Κάλλας	Maria Kallas	=
-Greek	-	Θεόδωρος Αγγελόπουλος	Theodoros Aggelopoylos	=
+Greek	-	Θεόδωρος Αγγελόπουλος	Theodoros Angelopoulos	Theodoros Aggelopoylos
 Greek	-	Χρήστος Ψαρράς	Christos Psarras	=
 Greek	-	Ξενοφών Ζολώτας	Xenofon Zolotas	=
-Greek	-	Αικατερίνη Σακελλαροπούλου	Aikaterini Sakellaropoyloy	=
+Greek	-	Αικατερίνη Σακελλαροπούλου	Aikaterini Sakellaropoulou	Aikaterini Sakellaropoyloy
 Greek	-	Μίκης Θεοδωράκης	Mikis Theodorakis	=
 Greek	-	Οδυσσέας Ελύτης	Odysseas Elytis	=
 Greek, capitals	-	ΘΕΟΔΩΡΟΣ ΨΑΡΡΑΣ	THEODOROS PSARRAS	ThEODOROS PsARRAS
@@ -187,9 +187,9 @@ Chinese	-	李小龙	LiXiaoLong	=
 Japanese, kanji	-	山田太郎	ShanTianTaiLang	=
 Japanese, kana	-	たなか ゆき	tanaka yuki	=
 Japanese, kana	-	サトウ ハナコ	satou hanako	=
-Korean	-	김대중	GimDaeJung	=
-Korean	-	박지성	BakJiSeong	BagJiSeong
-Korean	-	이순신	ISunSin	=
+Korean	-	김대중	Gimdaejung	GimDaeJung
+Korean	-	박지성	Bakjiseong	BagJiSeong
+Korean	-	이순신	Isunsin	ISunSin
 Amharic	-	ኃይለ ሥላሴ	hayle slase	=
 Address	-	12½ Main St	12 1/2 Main St	121/2 Main St
 Address	-	Flat 3¾, ½ Moon Lane	Flat 3 3/4, 1/2 Moon Lane	Flat 33/4, 1/2 Moon Lane

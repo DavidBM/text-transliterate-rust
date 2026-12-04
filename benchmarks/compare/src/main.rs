@@ -172,7 +172,8 @@ fn examples() {
         ("Cyrillic", "русский", false),
         ("Han", "北京", false),
         ("Kana", "きょうと", false),
-        ("Hangul", "박지성", false),
+        ("Hangul", "독립문", false),
+        ("Greek", "Σταύρος", false),
         ("Arabic", "مرحبا", false),
         ("Arabic with vowel marks", "مُحَمَّد", false),
         ("Devanagari", "विजय शर्मा", false),
@@ -227,7 +228,7 @@ fn main() {
         return;
     }
     let short = std::env::var_os("SHORT").is_some();
-    let corpora: [(&str, &str, Convert); 10] = [
+    let corpora: [(&str, &str, Convert); 12] = [
         (
             "ascii",
             "All that glitters is not gold. A quick trip to the city. ",
@@ -266,7 +267,17 @@ fn main() {
         ),
         // Scripts that the crate reads by rules, a character with its
         // neighbours. The ICU4X chain of the harness has no rules for the
-        // last two, and its figures for them are not reported.
+        // last two, and its figures for these samples are not reported.
+        (
+            "hangul",
+            "대한민국의 수도는 서울특별시이다. 종로구 세종대로와 독립문, 한국어와 한글. ",
+            icu4x_all,
+        ),
+        (
+            "greek",
+            "Η Αθήνα είναι η πρωτεύουσα της Ελλάδας. Ο Γεώργιος Παπαδόπουλος μένει στην οδό Αγίου Παύλου. ",
+            icu4x_all,
+        ),
         (
             "arabic",
             "مرحبا بالعالم. محمد علي وفاطمة في القاهرة. ",

@@ -1,0 +1,2636 @@
+# How Israelis spell their names in Latin letters: the words of names in the Hebrew script,
+# each with the spellings of its bearers and how many bear each. tools/name_spellings.py
+# makes the table of the name API from these counts.
+#
+# Source: Wikipedia, fetched on 2026-12-04 through its API with tools/wikipedia_names.py. Each
+# count is of articles in 42 categories of the English Wikipedia: the members of each
+# Knesset from the 1st to the 25th, and Israeli men's footballers, women's footballers, men's
+# basketball players, women's basketball players, men's judoka, male film actors, film
+# actresses, male television actors, television actresses, male singers, women singers,
+# generals, businesspeople, diplomats, politicians, judges, and journalists. 3,279 articles
+# have a title in Hebrew too (the interlanguage link). The English title is the name as its
+# bearer writes it, and the Hebrew title the name in its own script. One Israeli in five is
+# an Arab, so the sample has Arabic names in Hebrew letters, such as `מוחמד`.
+#
+# The two titles are cut into words. A title is dropped when it has another number of words
+# in the two languages, which leaves 3,174 titles, and a word when it is an initial. No line
+# was chosen or removed by hand. Where a person goes by another name in English, a word
+# stands beside one that is not the same name: the generator keeps a spelling only if two
+# titles or more have it.
+#
+# Columns: the word, its most frequent spelling, the number of titles with the word, and
+# every spelling with its count, with a comma between two spellings.
+אבא	Abba	3	Abba:2, Aba:1
+אבדיה	Avdija	1	Avdija:1
+אבה	Abba	1	Abba:1
+אבו	Abu	22	Abu:22
+אבוהב	Abuhav	1	Abuhav:1
+אבוחצירא	Abuhatzira	1	Abuhatzira:1
+אבוטבול	Abutbul	5	Abutbul:5
+אבולעפיה	Abulafia	2	Abulafia:1, Aboulafia:1
+אבוקסיס	Abukasis	1	Abukasis:1
+אבוקרט	Abukarat	2	Abukarat:2
+אבטבי	Avtabi	1	Avtabi:1
+אבי	Avi	30	Avi:29, Abby:1
+אביאל	Aviel	1	Aviel:1
+אביב	Aviv	4	Aviv:4
+אביבי	Avivi	3	Avivi:3
+אביגדור	Avigdor	6	Avigdor:6
+אביגיל	Avigail	1	Avigail:1
+אבידור	Avidor	1	Avidor:1
+אבידן	Avidan	1	Avidan:1
+אבידר	Avidar	1	Avidar:1
+אביזוהר	Avizohar	1	Avizohar:1
+אביחי	Avihai	4	Avihai:2, Avichai:2
+אביטל	Avital	8	Avital:8
+אביטן	Avitan	2	Avitan:2
+אביסידריס	Avisidris	1	Avisidris:1
+אביעד	Aviad	1	Aviad:1
+אביעזר	Aviezer	1	Aviezer:1
+אביר	Abir	1	Abir:1
+אבירם	Aviram	1	Aviram:1
+אבירמה	Avirama	1	Avirama:1
+אבישי	Avishai	4	Avishai:2, Avishay:2
+אבישר	Avishar	1	Avishar:1
+אביתר	Evyatar	1	Evyatar:1
+אבן	Eban	2	Eban:1, Even:1
+אבני	Avni	3	Avni:3
+אבניאל	Avniel	1	Avniel:1
+אבנר	Avner	3	Avner:3
+אבנרי	Avnery	1	Avnery:1
+אבס	Abas	1	Abas:1
+אבסדזה	Abesadze	1	Abesadze:1
+אבקסיס	Abecassis	1	Abecassis:1
+אבראהים	Ibrahim	2	Ibrahim:2
+אברבנל	Abarbanel	1	Abarbanel:1
+אברהם	Avraham	56	Avraham:47, Abraham:4, Albert:2, Avram:1, Adolf:1, Avi:1
+אברהמי	Avrahami	2	Avrahami:2
+אברי	Avri	1	Avri:1
+אבריאל	Avriel	2	Avriel:2
+אברמוב	Abramov	1	Abramov:1
+אברמוביץ	Abramowicz	1	Abramowicz:1
+אבשלום	Avshalom	1	Avshalom:1
+אבתיסאם	Ibtisam	1	Ibtisam:1
+אגבאריה	Agbaria	1	Agbaria:1
+אגבדיש	Agvadish	1	Agvadish:1
+אגם	Agam	1	Agam:1
+אגמון	Agmon	1	Agmon:1
+אדהם	Adham	1	Adham:1
+אדווה	Adva	1	Adva:1
+אדורם	Adoram	1	Adoram:1
+אדטו	Adato	1	Adato:1
+אדי	Edi	1	Edi:1
+אדיב	Adiv	1	Adiv:1
+אדיסו	Adisu	1	Adisu:1
+אדיר	Adir	3	Adir:3
+אדליי	Adeleye	1	Adeleye:1
+אדלר	Adler	1	Adler:1
+אדלשטיין	Edelstein	2	Edelstein:2
+אדם	Adam	5	Adam:5
+אדמונד	Edmond	1	Edmond:1
+אדמס	Adams	1	Adams:1
+אדמסו	Adamso	1	Adamso:1
+אדן	Adan	2	Adan:1, Eden:1
+אדרי	Edri	7	Edri:7
+אדריאן	Adrian	2	Adrian:2
+אהובה	Ahuva	1	Ahuva:1
+אהוד	Ehud	7	Ehud:7
+אהרון	Aharon	7	Aharon:6, Aaron:1
+אהרוני	Aharoni	4	Aharoni:4
+אהרן	Aharon	15	Aharon:15
+אובריים	Overeem	1	Overeem:1
+אודי	Udi	5	Udi:4, Ehud:1
+אודיה	Odeya	1	Odeya:1
+אודליה	Odelya	1	Odelya:1
+אוהד	Ohad	7	Ohad:7
+אוואט	Aouate	1	Aouate:1
+אוולין	Evelin	2	Evelin:1, Evelyn:1
+אווקה	Awaka	1	Awaka:1
+אוורקרק	Ouwerkerk	2	Ouwerkerk:2
+אוזן	Uzan	3	Uzan:3
+אוחיון	Ohayon	4	Ohayon:4
+אוחנה	Ohana	5	Ohana:5
+אוחנון	Ohanon	1	Ohanon:1
+אוטו	Otto	1	Otto:1
+אולגה	Olga	1	Olga:1
+אולמן	Ulman	2	Ulman:1, Ullman:1
+אולמרט	Olmert	2	Olmert:2
+אולסי	Aulcie	1	Aulcie:1
+אולסק	Olsak	1	Olsak:1
+און	On	1	On:1
+אונא	Unna	1	Unna:1
+אונגר	Unger	1	Unger:1
+אוננה	Onana	1	Onana:1
+אוסאמה	Osama	1	Osama:1
+אוסטוינד	Ostvind	1	Ostvind:1
+אוסטפלד	Ostfeld	1	Ostfeld:1
+אוסמה	Osama	1	Osama:1
+אוסמו	Osmo	1	Osmo:1
+אוסנת	Osnat	1	Osnat:1
+אוסקר	Oscar	1	Oscar:1
+אופיר	Ofir	13	Ofir:11, Ophir:2
+אופל	Opal	1	Opal:1
+אופק	Ofek	2	Ofek:2
+אור	Or	14	Or:10, Orr:3, Lior:1
+אוראל	Orel	2	Orel:2
+אורבך	Orbach	2	Orbach:2
+אורה	Ora	1	Ora:1
+אורון	Oron	1	Oron:1
+אורטל	Ortal	1	Ortal:1
+אורי	Uri	31	Uri:24, Ori:7
+אוריאל	Uriel	4	Uriel:4
+אורית	Orit	5	Orit:5
+אורלב	Orlev	1	Orlev:1
+אורלי	Orly	4	Orly:3, Orli:1
+אורלנד	Orland	1	Orland:1
+אורן	Oren	9	Oren:9
+אורנה	Orna	5	Orna:5
+אושיק	Oshik	1	Oshik:1
+אושעיה	Oshaya	1	Oshaya:1
+אושר	Osher	2	Osher:2
+אושרי	Oshri	5	Oshri:5
+אזברגה	Azbarga	1	Azbarga:1
+אזולאי	Azulay	6	Azulay:3, Azulai:2, Azoulay:1
+אזניה	Osnia	1	Osnia:1
+אחימאיר	Ahimeir	1	Ahimeir:1
+אחמד	Ahmed	12	Ahmed:8, Ahmad:4
+אטאס	Attas	1	Attas:1
+אטיאס	Atias	3	Atias:3
+אטקין	Etkin	1	Etkin:1
+איאד	Eyad	2	Eyad:2
+איב	Yiv	1	Yiv:1
+איבגי	Ivgy	3	Ivgy:2, Ivgi:1
+איגור	Igor	3	Igor:2, Egor:1
+אידוב	Idov	1	Idov:1
+אידלמן	Idelman	1	Idelman:1
+אידלסון	Idelson	1	Idelson:1
+איה	Aya	1	Aya:1
+איוב	Ayoob	2	Ayoob:1, Ayoub:1
+איווניר	Ivanir	1	Ivanir:1
+איוניר	Ivanir	1	Ivanir:1
+איזין	Eisin	1	Eisin:1
+איזנברג	Eizenberg	2	Eizenberg:1, Eisenberg:1
+איזנקוט	Eisenkot	1	Eisenkot:1
+אייב	Abe	1	Abe:1
+אייבן	Ivan	1	Ivan:1
+אייזן	Ayzen	1	Ayzen:1
+אייזנהארט	Eisenhardt	1	Eisenhardt:1
+אייזנר	Eisner	1	Eisner:1
+אייזק	Isaac	1	Isaac:1
+אייכלר	Eichler	1	Eichler:1
+אייל	Eyal	13	Eyal:12, Eial:1
+איילה	Ayela	2	Ayela:1, Ayala:1
+איילנד	Eiland	1	Eiland:1
+איילת	Ayelet	5	Ayelet:5
+איימוס	Amos	1	Amos:1
+איימן	Ayman	2	Ayman:2
+איינאו	Ayano	1	Ayano:1
+איינבינדר	Einbinder	1	Einbinder:1
+איינשטיין	Einstein	1	Einstein:1
+אייש	Ayish	1	Ayish:1
+איכילוב	Ichilov	1	Ichilov:1
+איל	Eyal	3	Eyal:3
+אילוז	Iluz	4	Iluz:2, Ilos:1, Illouz:1
+אילון	Eylon	7	Eylon:3, Ayalon:2, Eilon:1, Elon:1
+אילטוב	Ilatov	1	Ilatov:1
+איליי	Ilay	2	Ilay:2
+אילין	Ilin	1	Ilin:1
+אילן	Ilan	7	Ilan:7
+אילנה	Ilana	3	Ilana:1, Elana:1, Illana:1
+אילנית	Ilanit	2	Ilanit:2
+אימאן	Iman	1	Iman:1
+אינברום	Inbrum	1	Inbrum:1
+איסייב	Isaev	1	Isaev:1
+איסר	Isser	1	Isser:1
+איפראימוב	Ifraimov	1	Ifraimov:1
+איציק	Itzik	9	Itzik:9
+איריס	Iris	1	Iris:1
+אירנה	Irena	1	Irena:1
+איתי	Itay	7	Itay:5, Itai:2
+איתם	Eitam	1	Eitam:1
+איתמר	Itamar	6	Itamar:5, Ithamar:1
+איתן	Eitan	20	Eitan:15, Eytan:3, Eithan:1, Ethan:1
+אכטל	Achtel	1	Achtel:1
+אכרם	Akram	1	Akram:1
+אל	El	1	El:1
+אלאלוף	Alaluf	1	Alaluf:1
+אלבז	Elbaz	1	Elbaz:1
+אלברט	Albert	1	Albert:1
+אלברמן	Alberman	1	Alberman:1
+אלגרבלי	Elgrably	1	Elgrably:1
+אלדד	Eldad	1	Eldad:1
+אלדר	Eldar	1	Eldar:1
+אלדרוטי	Alderoti	1	Alderoti:1
+אלהואשלה	Alhwashla	1	Alhwashla:1
+אלהרר	Elharrar	1	Elharrar:1
+אלו	Elo	1	Elo:1
+אלוהים	Elohim	1	Elohim:1
+אלול	Elul	1	Elul:1
+אלון	Alon	17	Alon:14, Elon:2, Allon:1
+אלונה	Alona	4	Alona:3, Alena:1
+אלוני	Aloni	4	Aloni:4
+אלוש	Alush	1	Alush:1
+אלחנן	Elhanan	1	Elhanan:1
+אלטיט	Altit	1	Altit:1
+אלטמן	Altman	2	Altman:2
+אלטר	Alter	1	Alter:1
+אלי	Eli	34	Eli:32, Ali:1, Elie:1
+אליאב	Eliav	1	Eliav:1
+אליאור	Elior	1	Elior:1
+אליאל	Eliel	1	Eliel:1
+אליאס	Elias	3	Elias:3
+אליאסי	Eliasi	1	Eliasi:1
+אליהו	Eliyahu	22	Eliyahu:19, Eliahu:2, Eli:1
+אליחן	Elihen	1	Elihen:1
+אלימלך	Elimelech	4	Elimelech:4
+אלינב	Elinav	1	Elinav:1
+אלינה	Alina	2	Alina:1, Elina:1
+אליניב	Elyaniv	1	Elyaniv:1
+אליסה	Alyssa	1	Alyssa:1
+אליעד	Eliad	1	Eliad:1
+אליעזר	Eliezer	16	Eliezer:16
+אליקים	Elyakim	2	Elyakim:2
+אלירן	Eliran	5	Eliran:5
+אלישבע	Elisheva	1	Elisheva:1
+אלישה	Alysha	1	Alysha:1
+אלישי	Elishay	1	Elishay:1
+אלישע	Elisha	3	Elisha:3
+אלישר	Elyashar	1	Elyashar:1
+אלכס	Alex	7	Alex:7
+אלכסנדר	Alexander	6	Alexander:6
+אלכסנדרה	Alexandra	1	Alexandra:1
+אללו	Alalu	1	Alalu:1
+אללוף	Elalouf	1	Elalouf:1
+אללי	Alali	1	Alali:1
+אלמגור	Almagor	1	Almagor:1
+אלמדון	Almadon	1	Almadon:1
+אלמוג	Almog	5	Almog:5
+אלמוגי	Almogi	1	Almogi:1
+אלמוז	Almoz	1	Almoz:1
+אלמושנינו	Almoshnino	1	Almoshnino:1
+אלמליח	Elmaliach	3	Elmaliach:1, Elmaliah:1, Elmalih:1
+אלמצרי	Almasri	1	Almasri:1
+אלמקייס	Elmkies	1	Elmkies:1
+אלנתן	Elnatan	1	Elnatan:1
+אלעד	Elad	5	Elad:5
+אלעזר	Elazar	3	Elazar:3
+אלעזרא	Elezra	1	Elezra:1
+אלפי	Alfi	1	Alfi:1
+אלפסי	Alfasi	2	Alfasi:2
+אלפרד	Alfred	1	Alfred:1
+אלקבץ	Elkabetz	2	Elkabetz:2
+אלקוקין	Alkukin	1	Alkukin:1
+אלקיים	Elkayam	2	Elkayam:2
+אלקין	Elkin	1	Elkin:1
+אלקלעי	Alkalai	1	Alkalai:1
+אלקסלסי	Elkaslasy	2	Elkaslasy:1, Elkaslassy:1
+אלראי	Alroy	1	Alroy:1
+אלרואי	Alroey	1	Alroey:1
+אלתרמן	Alterman	1	Alterman:1
+אמה	Emma	1	Emma:1
+אמויאל	Amoyal	1	Amoyal:1
+אמונה	Emuna	1	Emuna:1
+אמוץ	Amotz	1	Amotz:1
+אמוראי	Amorai	1	Amorai:1
+אמייה	Imaye	1	Imaye:1
+אמיל	Emile	1	Emile:1
+אמילי	Emilie	1	Emilie:1
+אמיר	Amir	16	Amir:16
+אמירה	Amira	1	Amira:1
+אמנון	Amnon	9	Amnon:9
+אמסלם	Amsalem	5	Amsalem:5
+אמציה	Amatsia	2	Amatsia:1, Amatzia:1
+אמר	Amar	1	Amar:1
+אמרי	Emri	1	Emri:1
+אנגל	Anghel	1	Anghel:1
+אנגלנדר	Englander	1	Englander:1
+אנדריי	Andrey	1	Andrey:1
+אנטבי	Antebi	1	Antebi:1
+אנטון	Anton	2	Anton:2
+אנטוניו	Tony	1	Tony:1
+אנטמן	Antman	3	Antman:3
+אניה	Ania	1	Ania:1
+אניס	Anis	1	Anis:1
+אנס	Anas	2	Anas:2
+אנסטסיה	Anastassia	1	Anastassia:1
+אנסקי	Ansky	2	Ansky:2
+אנקוריון	Ankorion	1	Ankorion:1
+אנקרי	Ankri	1	Ankri:1
+אנשיל	Anshel	1	Anshel:1
+אסא	Assa	1	Assa:1
+אסולין	Assulin	2	Assulin:1, Asulin:1
+אסוס	Assous	1	Assous:1
+אסי	Asi	9	Asi:5, Assi:4
+אסייג	Asayag	2	Asayag:2
+אסלאם	Islam	1	Islam:1
+אסמאעיל	Ismaeel	1	Ismaeel:1
+אסנת	Osnat	1	Osnat:1
+אסעד	Assad	3	Assad:3
+אסף	Assaf	7	Assaf:5, Asaf:2
+אספה	Asefa	1	Asefa:1
+אסתי	Esti	2	Esti:2
+אסתר	Esther	5	Esther:4, Ester:1
+אסתרון	Esteron	1	Esteron:1
+אסתרינה	Esterina	1	Esterina:1
+אפי	Effi	2	Effi:1, Efi:1
+אפיק	Afik	1	Afik:1
+אפל	Appel	1	Appel:1
+אפללו	Aflalo	1	Aflalo:1
+אפק	Afek	2	Afek:2
+אפרוני	Efroni	1	Efroni:1
+אפריים	Efraim	1	Efraim:1
+אפרים	Efraim	7	Efraim:7
+אפרת	Efrat	5	Efrat:5
+אפרתי	Efrati	1	Efrati:1
+אצילי	Atzili	1	Atzili:1
+אקהויז	Ekhoiz	1	Ekhoiz:1
+אקוניס	Akunis	1	Akunis:1
+אקי	Aki	1	Aki:1
+אקירוב	Akirov	1	Akirov:1
+אקסברד	Exbard	1	Exbard:1
+אראל	Erel	3	Erel:2, Arel:1
+אראלה	Erela	1	Erela:1
+ארבייטמן	Arbeitman	1	Arbeitman:1
+ארבל	Arbel	1	Arbel:1
+ארגוב	Argov	1	Argov:1
+ארד	Arad	5	Arad:5
+ארדיטי	Arditi	3	Arditi:2, Arditti:1
+ארדן	Erdan	1	Erdan:1
+ארואסטי	Aroesti	1	Aroesti:1
+ארז	Erez	7	Erez:7
+ארזי	Arazi	1	Arazi:1
+ארי	Ari	4	Ari:4
+אריאב	Ariav	1	Ariav:1
+אריאל	Ariel	9	Ariel:9
+ארידור	Aridor	1	Aridor:1
+אריה	Aryeh	18	Aryeh:11, Arie:5, Arieh:1, Arye:1
+אריק	Arik	5	Arik:4, Eric:1
+ארל	Earl	1	Earl:1
+ארליך	Erlich	3	Erlich:3
+ארם	Erem	1	Erem:1
+ארמלי	Armeli	1	Armeli:1
+ארן	Aran	1	Aran:1
+ארנולד	Arnold	1	Arnold:1
+ארנון	Arnon	1	Arnon:1
+ארנס	Arens	1	Arens:1
+ארצי	Artzi	3	Artzi:3
+ארקדי	Arkady	1	Arkady:1
+ארשיד	Arshid	1	Arshid:1
+ארתור	Arthur	1	Arthur:1
+אש	Ash	1	Ash:1
+אשד	Eshed	1	Eshed:1
+אשטה	Ashta	1	Ashta:1
+אשכול	Eshkol	1	Eshkol:1
+אשכנזי	Ashkenazi	4	Ashkenazi:4
+אשל	Eshel	1	Eshel:1
+אשר	Asher	3	Asher:3
+אשרוב	Asherov	1	Asherov:1
+אשרף	Ashraf	1	Ashraf:1
+אשרת	Oshrat	1	Oshrat:1
+אשש	Ashash	1	Ashash:1
+אתי	Eti	3	Eti:2, Etti:1
+באדיר	Badir	1	Badir:1
+באייה	Baye	1	Baye:1
+באסל	Basel	1	Basel:1
+בארי	Barry	1	Barry:1
+באריירו	Bareiro	1	Bareiro:1
+בארמור	Barmore	1	Barmore:1
+בארקן	Barkan	1	Barkan:1
+בבה	Beba	2	Beba:1, Babah:1
+בבו	Zari	1	Zari:1
+בבייב	Babayev	1	Babayev:1
+בגין	Begin	1	Begin:1
+בדיאן	Badian	1	Badian:1
+בדישי	Badishi	1	Badishi:1
+בדר	Bader	2	Bader:2
+בדש	Badash	3	Badash:3
+בהיינה	Bahaina	1	Bahaina:1
+בהיר	Bahir	1	Bahir:1
+בהלול	Bahloul	1	Bahloul:1
+בוארון	Boaron	3	Boaron:3
+בוב	Bob	1	Bob:1
+בוגרשוב	Boger	1	Boger:1
+בודו	Bodo	1	Bodo:1
+בוהדנה	Bohadana	1	Bohadana:1
+בוזגלו	Buzaglo	5	Buzaglo:5
+בוחבוט	Bohbot	1	Bohbot:1
+בוטבול	Butbul	1	Butbul:1
+בוטרייט	Boatwright	1	Boatwright:1
+בוים	Boim	1	Boim:1
+בוכבינדר	Buchbinder	1	Buchbinder:1
+בוכמן	Bukhman	1	Bukhman:1
+בומבה	Bomba	1	Bomba:1
+בונד	Bond	1	Bond:1
+בונדר	Bondar	1	Bondar:1
+בונזי	Bonezzi	1	Bonezzi:1
+בוני	Boni	1	Boni:1
+בונני	Bonanni	1	Bonanni:1
+בוסו	Buso	1	Buso:1
+בוסקילה	Buskila	1	Buskila:1
+בועז	Boaz	5	Boaz:5
+בוקסנבוים	Buchsenbaum	1	Buchsenbaum:1
+בוקר	Boker	1	Boker:1
+בוקשטיין	Bukstein	1	Bukstein:1
+בורבה	Borba	1	Borba:1
+בורג	Burg	2	Burg:2
+בורדיון	Bourdillon	1	Bourdillon:1
+בוריס	Boris	1	Boris:1
+בורסטון	Burston	1	Burston:1
+בורקו	Velibor	1	Velibor:1
+בורשטיין	Burstein	3	Burstein:2, Burstyn:1
+בזק	Bezek	1	Bezek:1
+ביבי	Bibi	3	Bibi:3
+ביברס	Bibars	1	Bibars:1
+ביטון	Biton	16	Biton:12, Bitton:4
+ביטן	Bitan	1	Bitan:1
+ביילין	Beilin	2	Beilin:2
+ביין	Bein	1	Bein:1
+בילסקי	Bielski	2	Bielski:2
+בינדר	Binder	1	Binder:1
+בינו	Bino	1	Bino:1
+בינשטוק	Bienstock	1	Bienstock:1
+ביסמוט	Bismuth	1	Bismuth:1
+ביקל	Bickel	1	Bickel:1
+בירד	Bird	1	Bird:1
+בירוק	Biruk	1	Biruk:1
+בירם	Beram	1	Beram:1
+בירן	Biran	1	Biran:1
+בית	Beit	1	Beit:1
+בכר	Bakhar	5	Bakhar:3, Bachar:1, Behar:1
+בכרי	Bakri	2	Bakri:2
+בלאט	Blatt	2	Blatt:2
+בלבול	Balbul	1	Balbul:1
+בלדב	Baladev	1	Baladev:1
+בלדוט	Baldout	1	Baldout:1
+בלו	Bello	2	Bello:1, Blu:1
+בלוט	Bluth	1	Bluth:1
+בלומנטל	Blumenthal	2	Blumenthal:2
+בלוריאן	Blorian	1	Blorian:1
+בלוש	Baloush	1	Baloush:1
+בלחסן	Belhassen	1	Belhassen:1
+בלטקסה	Baltaxa	1	Baltaxa:1
+בליאק	Beliak	1	Beliak:1
+בלייברג	Bleiberg	1	Bleiberg:1
+בלייזר	Blayzer	1	Blayzer:1
+בליך	Blich	1	Blich:1
+בלילי	Balili	1	Balili:1
+בלילתי	Balilty	1	Balilty:1
+במבי	Bambi	1	Bambi:1
+בן	Ben	37	Ben:35, Miron:1, Bin:1
+בנאי	Banai	6	Banai:6
+בנבנישתי	Benbinisti	2	Benbinisti:1, Benbenishti:1
+בנדו	Benado	1	Benado:1
+בנדורי	Bendori	1	Bendori:1
+בנדק	Benedek	1	Benedek:1
+בנו	Benno	1	Benno:1
+בנט	Bennett	1	Bennett:1
+בנטוב	Bentov	1	Bentov:1
+בני	Benny	8	Benny:6, Benyamin:1, Beni:1
+בניהו	Benayahu	1	Benayahu:1
+בניון	Benayoun	1	Benayoun:1
+בניזרי	Benizri	1	Benizri:1
+בנימין	Binyamin	14	Binyamin:9, Benjamin:4, Beny:1
+בנין	Banin	1	Banin:1
+בנלולו	Benlulu	1	Benlulu:1
+בנצי	Bentzi	1	Bentzi:1
+בנקס	Banks	1	Banks:1
+בסאם	Bassam	1	Bassam:1
+בסט	Basat	1	Basat:1
+בסיוק	Basyuk	1	Basyuk:1
+בסיס	Basis	1	Basis:1
+בסרגליק	Besserglick	1	Besserglick:1
+בסתוני	Bastuni	1	Bastuni:1
+בעז	Boaz	1	Boaz:1
+בצלאל	Bezalel	3	Bezalel:2, Betzalel:1
+בק	Beck	1	Beck:1
+בקון	Bakon	1	Bakon:1
+בקי	Becky	1	Becky:1
+בקל	Beckel	1	Beckel:1
+בקר	Becker	1	Becker:1
+בר	Bar	12	Bar:11, Beer:1
+בראדלי	Bradley	1	Bradley:1
+בראון	Broun	1	Broun:1
+בראונשטיין	Braunshtain	1	Braunshtain:1
+בראל	Barel	1	Barel:1
+בראשי	Barashi	1	Barashi:1
+בראשידה	Brasheedah	1	Brasheedah:1
+ברביבאי	Barbivai	1	Barbivai:1
+ברבירו	Barbiro	1	Barbiro:1
+ברגר	Berger	3	Berger:3
+ברד	Barad	2	Barad:1, Brad:1
+ברדה	Barda	3	Barda:3
+ברדוגו	Bardugo	2	Bardugo:2
+ברדע	Bardea	1	Bardea:1
+ברהום	Barhom	2	Barhom:2
+ברודי	Brody	1	Brody:1
+ברוורמן	Braverman	1	Braverman:1
+ברוט	Brot	1	Brot:1
+ברוך	Baruch	8	Baruch:7, Barouch:1
+ברוכי	Baruchi	1	Baruchi:1
+ברוכיאן	Baruchyan	1	Baruchyan:1
+ברומר	Brumer	2	Brumer:2
+ברונפמן	Bronfman	1	Bronfman:1
+ברונשטיין	Bronstein	1	Bronstein:1
+ברוש	Brosh	1	Brosh:1
+ברושי	Broshi	1	Broshi:1
+ברזילי	Barzilai	1	Barzilai:1
+ברזניץ	Breznitz	1	Breznitz:1
+ברטו	Barreto	1	Barreto:1
+ברטוב	Bartov	1	Bartov:1
+ברטונוב	Bertonov	1	Bertonov:1
+בריאן	Brian	1	Brian:1
+בריבו	Baribo	1	Baribo:1
+בריהון	Berihon	1	Berihon:1
+בריזון	Brizon	1	Brizon:1
+בריילובסקי	Brailovsky	2	Brailovsky:2
+ברימר	Brimer	1	Brimer:1
+בריסקר	Brisker	2	Brisker:2
+בריק	Brick	2	Brick:1, Brik:1
+ברכה	Barakeh	1	Barakeh:1
+ברל	Berl	2	Berl:2
+ברמן	Berman	2	Berman:2
+ברנדווין	Brandwein	1	Brandwein:1
+ברנס	Baranes	1	Baranes:1
+ברנסלי	Bernsley	1	Bernsley:1
+ברנע	Barnea	1	Barnea:1
+ברנר	Brener	2	Brener:2
+ברנשטיין	Bernstein	1	Bernstein:1
+ברסלר	Bressler	1	Bressler:1
+ברסקי	Barsky	1	Barsky:1
+ברעם	Baram	3	Baram:3
+ברץ	Baratz	1	Baratz:1
+ברק	Barak	11	Barak:11
+ברקאי	Barkai	1	Barkai:1
+ברקו	Berko	2	Berko:1, Bercu:1
+ברקי	Barqui	1	Barqui:1
+ברקמן	Berkman	1	Berkman:1
+ברקת	Barkat	2	Barkat:2
+ברשצקי	Barshazki	1	Barshazki:1
+בש	Bash	1	Bash:1
+בשארה	Bishara	1	Bishara:1
+בשן	Bashan	1	Bashan:1
+גאגולה	Gagula	1	Gagula:1
+גאול	Gaul	1	Gaul:1
+גאולה	Geulah	2	Geulah:1, Geula:1
+גאון	Gaon	1	Gaon:1
+גאל	Gael	1	Gael:1
+גאנדלמן	Gandelman	1	Gandelman:1
+גאנם	Ghanem	1	Ghanem:1
+גבאי	Gabai	6	Gabai:3, Gabay:2, Gabbay:1
+גבי	Gabi	8	Gabi:7, Gaby:1
+גביש	Gavish	2	Gavish:2
+גבע	Geva	1	Geva:1
+גבעתי	Givaty	1	Givaty:1
+גברי	Gavri	1	Gavri:1
+גבריאל	Gavriel	3	Gavriel:3
+גבריאלי	Gavrieli	1	Gavrieli:1
+גבתי	Gvati	1	Gvati:1
+גד	Gad	6	Gad:6
+גדות	Gadot	2	Gadot:2
+גדי	Gadi	8	Gadi:8
+גדיר	Ghadir	1	Ghadir:1
+גדליה	Gedalia	1	Gedalia:1
+גדליהו	Gedalyahu	1	Gedalyahu:1
+גדעון	Gideon	15	Gideon:14, Gidi:1
+גדרון	Gidron	1	Gidron:1
+גואטה	Guetta	4	Guetta:3, Gueta:1
+גוב	Gov	1	Gov:1
+גוברין	Govrin	1	Govrin:1
+גודמן	Goodman	1	Goodman:1
+גודס	Goodes	1	Goodes:1
+גוזלן	Gozlan	1	Gozlan:1
+גוט	Gutt	2	Gutt:2
+גוטליב	Gotlieb	2	Gotlieb:1, Gotliv:1
+גוטמן	Gutman	3	Gutman:2, Guttman:1
+גולדבלט	Goldblatt	1	Goldblatt:1
+גולדברג	Goldberg	3	Goldberg:3
+גולדה	Golda	1	Golda:1
+גולדמן	Goldman	3	Goldman:3
+גולדנברג	Goldenberg	2	Goldenberg:2
+גולדפוס	Goldfuss	1	Goldfuss:1
+גולדפרב	Goldfarb	1	Goldfarb:1
+גולדקנופף	Goldknopf	1	Goldknopf:1
+גולדשטיין	Goldstein	5	Goldstein:5
+גולדשמידט	Goldschmidt	2	Goldschmidt:2
+גולומב	Golomb	1	Golomb:1
+גולן	Golan	14	Golan:14
+גולסה	Golasa	2	Golasa:2
+גומז	Gomez	1	Gomez:1
+גוני	Goni	2	Goni:1, Guni:1
+גונן	Gonen	2	Gonen:2
+גוסינסקי	Gusinsky	1	Gusinsky:1
+גופמן	Gofman	1	Gofman:1
+גופר	Goffer	1	Goffer:1
+גור	Gur	5	Gur:4, Goor:1
+גורדון	Gordon	2	Gordon:2
+גורדין	Gordin	1	Gordin:1
+גורדנה	Gordana	1	Gordana:1
+גורי	Guri	2	Guri:2
+גורלובסקי	Gorlovsky	1	Gorlovsky:1
+גורמן	Gurman	1	Gurman:1
+גורן	Goren	5	Goren:5
+גורנשטיין	Gorenstein	1	Gorenstein:1
+גורפינקל	Gurfinkel	1	Gurfinkel:1
+גורקה	Gorka	1	Gorka:1
+גורש	Goresh	1	Goresh:1
+גז	Guez	1	Guez:1
+גזית	Gazit	2	Gazit:2
+גזל	Gazal	1	Gazal:1
+גטאס	Ghattas	1	Ghattas:1
+גיא	Guy	22	Guy:21, Gai:1
+גיבלבר	Givelber	1	Givelber:1
+גיגי	Gigi	2	Gigi:2
+גידי	Gidi	2	Gidi:2
+גיורא	Giora	5	Giora:5
+גיטא	Gita	1	Gita:1
+גיל	Gil	6	Gil:6
+גילאון	Gilon	1	Gilon:1
+גילה	Gila	5	Gila:5
+גילי	Gili	3	Gili:2, Gil:1
+גינדין	Gindin	1	Gindin:1
+גינזבורג	Ginzburg	4	Ginzburg:4
+גינצבורג	Ginzburg	1	Ginzburg:1
+גינת	Ginat	1	Ginat:1
+גל	Gal	12	Gal:12
+גלאון	Galon	1	Galon:1
+גלאם	Glam	1	Glam:1
+גלוך	Gloukh	1	Gloukh:1
+גלוסקא	Glosca	1	Glosca:1
+גלזר	Glazer	4	Glazer:4
+גלי	Gali	1	Gali:1
+גליה	Galia	1	Galia:1
+גליל	Galil	1	Galil:1
+גלילי	Galili	2	Galili:2
+גליק	Glick	1	Glick:1
+גליקמן	Glickman	1	Glickman:1
+גלית	Galit	2	Galit:2
+גלמן	Gellman	1	Gellman:1
+גלנט	Gallant	1	Gallant:1
+גלנטי	Galanti	1	Galanti:1
+גלס	Glass	1	Glass:1
+גלעד	Gilad	5	Gilad:4, Gilead:1
+גלעדי	Gilady	1	Gilady:1
+גלעזר	Galezer	1	Galezer:1
+גלר	Geller	2	Geller:2
+גלרון	Galron	1	Galron:1
+גמון	Gamon	1	Gamon:1
+גמליאל	Gamliel	2	Gamliel:2
+גנאח	Ganah	1	Ganah:1
+גנאים	Ghnaim	3	Ghnaim:2, Ganayem:1
+גנדה	Ganda	1	Ganda:1
+גנדי	Gennady	1	Gennady:1
+גנון	Ganon	1	Ganon:1
+גנור	Ganor	1	Ganor:1
+גנחובסקי	Ganhovsky	1	Ganhovsky:1
+גנטוס	Gantous	1	Gantous:1
+גנץ	Gantz	1	Gantz:1
+גפן	Gefen	2	Gefen:1, Geffen:1
+גפני	Gafney	2	Gafney:1, Gafni:1
+גראד	Grad	1	Grad:1
+גרובגלס	Grobglas	1	Grobglas:1
+גרונדמן	Grundman	1	Grundman:1
+גרוסמן	Grossman	2	Grossman:2
+גרופמן	Grofman	1	Grofman:1
+גרופר	Gropper	2	Gropper:1, Grupper:1
+גרטי	Garti	1	Garti:1
+גרי	Gary	2	Gary:2
+גריאני	Gariani	1	Gariani:1
+גרידי	Garidi	1	Garidi:1
+גרייב	Ghrayib	1	Ghrayib:1
+גרייבר	Graiver	1	Graiver:1
+גרימברג	Grimberg	1	Grimberg:1
+גרין	Green	2	Green:2
+גרינברג	Greenberg	2	Greenberg:2
+גרינפילד	Greenfield	1	Greenfield:1
+גריפין	Griffin	2	Griffin:2
+גרמן	German	1	German:1
+גרנות	Granot	2	Granot:2
+גרנט	Grant	2	Grant:2
+גרסטנפלד	Gerstenfeld	1	Gerstenfeld:1
+גרשגורן	Gershgoren	1	Gershgoren:1
+גרשום	Gershom	1	Gershom:1
+גרשון	Gershon	7	Gershon:7
+גרשוני	Guershoni	1	Guershoni:1
+גרשטיין	Gerstein	1	Gerstein:1
+דאגלס	Douglass	1	Douglass:1
+דאוסון	Dawson	1	Dawson:1
+דאנה	Dana	1	Dana:1
+דאפה	Dappa	1	Dappa:1
+דב	Dov	14	Dov:14
+דבאח	Dabbah	1	Dabbah:1
+דבור	Dabour	2	Dabour:1, Dabbur:1
+דבורה	Dvora	5	Dvora:2, Debbie:1, Devora:1, Devorah:1
+דבורין	Dvorin	1	Dvorin:1
+דבוש	Dabush	1	Dabush:1
+דבי	Debbi	1	Debbi:1
+דביר	Dvir	1	Dvir:1
+דגו	Dego	2	Dego:2
+דגמי	Digmi	1	Digmi:1
+דגן	Dagan	6	Dagan:5, Degan:1
+דגני	Dgani	2	Dgani:1, Degani:1
+דדו	Dado	1	Dado:1
+דדי	Dedi	3	Dedi:2, David:1
+דדיה	Dadia	1	Dadia:1
+דהאמשה	Dahamshi	1	Dahamshi:1
+דהאן	Dahan	2	Dahan:2
+דהן	Dahan	4	Dahan:4
+דואן	Duan	1	Duan:1
+דואני	Duani	2	Duani:2
+דואר	Duer	1	Duer:1
+דובב	Dovev	1	Dovev:1
+דובדבני	Duvdevani	1	Duvdevani:1
+דובי	Dovi	1	Dovi:1
+דוברין	Dobrin	1	Dobrin:1
+דוברת	Dovrat	3	Dovrat:3
+דוד	David	51	David:50, Mickey:1
+דודו	Dudu	7	Dudu:6, David:1
+דודי	Dudi	4	Dudi:2, David:1, Dudu:1
+דודינה	Dodina	1	Dodina:1
+דוהן	Dohan	1	Dohan:1
+דוטארי	Dutari	1	Dutari:1
+דויד	David	1	David:1
+דוידה	Davida	2	Davida:2
+דוידזאדה	Davidzada	1	Davidzada:1
+דוידי	Davidi	2	Davidi:2
+דוידסון	Davidson	1	Davidson:1
+דויטש	Deutsch	1	Deutsch:1
+דולב	Dolev	2	Dolev:2
+דומב	Domb	1	Domb:1
+דור	Dor	10	Dor:10
+דורה	Dora	1	Dora:1
+דורון	Doron	18	Doron:18
+דותן	Dotan	1	Dotan:1
+דזי	Desi	1	Desi:1
+דזר	Dezer	1	Dezer:1
+דיא	Dia	1	Dia:1
+דיאב	Diab	2	Diab:1, Diyab:1
+דיאמנט	Diamant	1	Diamant:1
+דיבה	Diba	1	Diba:1
+דיברתולומיאו	DiBartolomeo	1	DiBartolomeo:1
+דיון	Deon	1	Deon:1
+דייוויד	David	4	David:4
+דיין	Dayan	13	Dayan:13
+דיכטר	Dichter	1	Dichter:1
+דילמוני	Dilmoni	1	Dilmoni:1
+דין	Dean	2	Dean:2
+דינה	Dina	3	Dina:3
+דינור	Dinur	1	Dinur:1
+דיניץ	Dinitz	1	Dinitz:1
+דינשטיין	Dinstein	2	Dinstein:2
+דיציאן	Dycian	1	Dycian:1
+דלה	Dela	1	Dela:1
+דלזל	Dalzell	1	Dalzell:1
+דליה	Dalia	4	Dalia:3, Daliah:1
+דלל	Dellal	1	Dellal:1
+דמארי	Damari	3	Damari:3
+דמתי	Damti	1	Damti:1
+דן	Dan	15	Dan:14, Dunne:1
+דנה	Dana	2	Dana:2
+דנון	Danon	1	Danon:1
+דני	Danny	26	Danny:15, Dani:5, Dan:3, Denny:1, Deni:1, Daniel:1
+דניאל	Daniel	23	Daniel:19, Danielle:3, Levy:1
+דניאלה	Daniella	2	Daniella:2
+דנין	Danin	1	Danin:1
+דנינו	Danino	3	Danino:3
+דניס	Denis	1	Denis:1
+דנקר	Danker	2	Danker:2
+דסה	Dasa	2	Dasa:2
+דפנה	Dafna	1	Dafna:1
+דקל	Dekel	2	Dekel:2
+דקלה	Dikla	2	Dikla:2
+דר	Volodarsky	2	Volodarsky:1, Dar:1
+דראושה	Darawshe	1	Darawshe:1
+דרובלס	Drobles	1	Drobles:1
+דרוויש	Darweesh	1	Darweesh:1
+דרוקמן	Drukman	1	Drukman:1
+דרוקר	Drucker	3	Drucker:3
+דרור	Dror	5	Dror:5
+דרורי	Drori	3	Drori:3
+דרייגור	Draigor	1	Draigor:1
+דריק	Derrick	1	Derrick:1
+דריקס	Driks	1	Driks:1
+דרמר	Dermer	1	Dermer:1
+דרניצקי	Dranitzki	1	Dranitzki:1
+דרעי	Deri	1	Deri:1
+האוול	Howell	1	Howell:1
+האוזנר	Hausner	1	Hausner:1
+האוזר	Hauser	1	Hauser:1
+האס	Haas	1	Haas:1
+האשם	Hashem	1	Hashem:1
+הבר	Haber	1	Haber:1
+הגואל	Hagoel	1	Hagoel:1
+הגרי	Hagari	1	Hagari:1
+הדיה	Hadiya	1	Hadiya:1
+הדס	Hadas	1	Hadas:1
+הדר	Hadar	4	Hadar:4
+הובר	Huber	1	Huber:1
+הוברמן	Hoberman	1	Hoberman:1
+הויברגר	Heuberger	1	Heuberger:1
+הוכנבוים	Hochenboim	1	Hochenboim:1
+הולצמן	Holtzman	1	Holtzman:1
+הוניג	Honig	1	Honig:1
+הופמייסטר	Hofmayster	1	Hofmayster:1
+הופמן	Hoffman	2	Hoffman:2
+הורביץ	Hurvitz	1	Hurvitz:1
+הורוביץ	Horowitz	2	Horowitz:2
+הורן	Horn	1	Horn:1
+היבה	Heba	1	Heba:1
+היידגר	Heidegger	1	Heidegger:1
+היידמן	Heidman	1	Heidman:1
+היינה	Heine	1	Heine:1
+הילאל	Hilal	1	Hilal:1
+הילה	Hilla	3	Hilla:2, Hila:1
+הימלבלוי	Himelbloy	1	Himelbloy:1
+הימן	Hayman	1	Hayman:1
+הירש	Hirsh	3	Hirsh:2, Hirsch:1
+הירשזון	Hirschson	1	Hirschson:1
+הישאם	Hisham	4	Hisham:4
+הכהן	Hacohen	2	Hacohen:2
+הכרמלי	Hacarmeli	1	Hacarmeli:1
+הלוי	Halevi	7	Halevi:4, Halevy:2, haLevi:1
+הלל	Hillel	5	Hillel:5
+הלפרט	Halpert	1	Halpert:1
+הלפרין	Halperin	2	Halperin:2
+הלקין	Halkin	1	Halkin:1
+המאירי	Hameiri	1	Hameiri:1
+המר	Hammer	1	Hammer:1
+הן	Hen	1	Hen:1
+הנגבי	Hanegbi	2	Hanegbi:2
+הנדל	Hendel	2	Hendel:2
+הנדלזלץ	Handelzalts	1	Handelzalts:1
+הנדלמן	Handelman	1	Handelman:1
+הנפלד	Henefeld	1	Henefeld:1
+הס	Hess	1	Hess:1
+העצני	Haetzni	1	Haetzni:1
+הקטין	Haktin	1	Haktin:1
+הראל	Harel	9	Harel:9
+הרדי	Hardy	1	Hardy:1
+הרוש	Harush	6	Harush:6
+הרינג	Herring	1	Herring:1
+הרכבי	Harkabi	2	Harkabi:1, Harkavi:1
+הרליץ	Herlitz	1	Herlitz:1
+הרמן	Harman	1	Harman:1
+הרפז	Harpaz	1	Harpaz:1
+הרצוג	Herzog	2	Herzog:2
+הרצי	Herzi	1	Herzi:1
+הרצל	Herzl	4	Herzl:4
+הרצפלד	Herzfeld	1	Herzfeld:1
+הררי	Harari	2	Harari:2
+הררית	Harareet	1	Harareet:1
+הרשלום	Harshalom	1	Harshalom:1
+הרשקוביץ	Hershkowitz	1	Hershkowitz:1
+השכל	Haskel	1	Haskel:1
+השל	Heshel	1	Heshel:1
+ואאל	Wael	1	Wael:1
+ואטורי	Vaturi	1	Vaturi:1
+ואליד	Walid	2	Walid:1, Waleed:1
+ואן	van	4	van:3, Vaan:1
+ואסל	Wasil	1	Wasil:1
+וארון	Varon	1	Varon:1
+וארן	Varenne	1	Varenne:1
+והבה	Vehava	2	Vehava:1, Wahabi:1
+וובה	Vladimir	1	Vladimir:1
+ווטסון	Watson	1	Watson:1
+וולבלום	Velblum	1	Velblum:1
+וולדיגר	Waldiger	1	Waldiger:1
+וולך	Vollach	1	Vollach:1
+וולף	Wolf	4	Wolf:4
+וורטמן	Wurtman	1	Wurtman:1
+וורצמן	Wortzman	1	Wortzman:1
+וורקמן	Workman	1	Workman:1
+ויאם	Weaam	1	Weaam:1
+וידור	Vidor	1	Vidor:1
+ויטל	Vital	2	Vital:2
+ויינברג	Weinberg	1	Weinberg:1
+ויינרמן	Weinerman	1	Weinerman:1
+וייס	Weiss	4	Weiss:3, Weisz:1
+וייסמן	Weissman	1	Weissman:1
+וייר	Vaier	1	Vaier:1
+וילבוש	Wilbusch	1	Wilbusch:1
+וילי	Willy	3	Willy:2, Willie:1
+ויליאמס	Williams	1	Williams:1
+ויליס	Willis	1	Willis:1
+וילן	Vilan	1	Vilan:1
+וילנאי	Vilnai	1	Vilnai:1
+וילנסקה	Vilenska	1	Vilenska:1
+וילנר	Vilner	2	Vilner:2
+וילף	Wilf	1	Wilf:1
+וינברג	Weinberg	1	Weinberg:1
+וינטר	Winter	1	Winter:1
+וינר	Winner	1	Winner:1
+וינשטוק	Weinstock	1	Weinstock:1
+וינשטיין	Weinstein	1	Weinstein:1
+ויסוקר	Vissoker	2	Vissoker:1, Visoker:1
+ויצמן	Weizman	3	Weizman:2, Weitzman:1
+ויקו	Vico	1	Vico:1
+ויקטור	Victor	4	Victor:4
+ויקטוריה	Victoria	1	Victoria:1
+ויקי	Vicky	2	Vicky:1, Viki:1
+וירוב	Veruv	1	Veruv:1
+וירשובסקי	Virshubski	1	Virshubski:1
+ולדימיר	Vladimir	2	Vladimir:2
+ולדמן	Waldman	1	Waldman:1
+וליד	Waleed	1	Waleed:1
+ונדרמולן	Vandermolen	1	Vandermolen:1
+ונונו	Vanunu	1	Vanunu:1
+וסיהון	Vassihon	1	Vassihon:1
+וסרלאוף	Wasserlauf	1	Wasserlauf:1
+וקנין	Vaknin	1	Vaknin:1
+וקסמן	Waxman	1	Waxman:1
+ורד	Vered	3	Vered:3
+ורדי	Vardi	1	Vardi:1
+ורדיגר	Verdiger	1	Verdiger:1
+ורהפטיג	Warhaftig	1	Warhaftig:1
+ורטה	Verta	1	Verta:1
+ורטהיימר	Wertheimer	2	Wertheimer:2
+ורטמן	Wertman	1	Wertman:1
+ורמוט	Vermouth	1	Vermouth:1
+ורשבסקי	Warschawski	1	Warschawski:1
+ושאחי	Washahi	1	Washahi:1
+ותד	Wattad	1	Wattad:1
+זאבי	Zeevi	1	Zeevi:1
+זאהי	Zahi	2	Zahi:2
+זאנה	Zana	1	Zana:1
+זבולון	Zevulun	3	Zevulun:2, Zvulun:1
+זבידאת	Zbidat	1	Zbidat:1
+זביטי	Zviti	1	Zviti:1
+זגורי	Zaguri	1	Zaguri:1
+זדה	Zada	1	Zada:1
+זהבה	Zehava	1	Zehava:1
+זהבי	Zahavi	4	Zahavi:3, Zehavi:1
+זהר	Zohar	1	Zohar:1
+זהרירה	Zaharira	1	Zaharira:1
+זוארץ	Zoaretz	2	Zoaretz:1, Zuaretz:1
+זוהיר	Zouheir	1	Zouheir:1
+זוהר	Zohar	9	Zohar:9
+זווילי	Zvili	1	Zvili:1
+זוזובסקי	Zuzovsky	1	Zuzovsky:1
+זוכוביצקי	Schujovitzky	1	Schujovitzky:1
+זומר	Sommer	1	Sommer:1
+זוסמן	Zoosman	1	Zoosman:1
+זועבי	Zoabi	4	Zoabi:3, Zuabi:1
+זועמוט	Zuamut	1	Zuamut:1
+זורע	Zorea	1	Zorea:1
+זורר	Zurer	1	Zurer:1
+זחאלקה	Zahalka	2	Zahalka:2
+זיאד	Zayyad	1	Zayyad:1
+זיגר	Seiger	1	Seiger:1
+זידאן	Zidan	1	Zidan:1
+זיו	Ziv	8	Ziv:8
+זיוה	Ziva	1	Ziva:1
+זיוון	Zivan	1	Zivan:1
+זייגרמן	Zeigerman	1	Zeigerman:1
+זייד	Zaid	1	Zaid:1
+זיידאן	Zeidan	1	Zeidan:1
+זיידל	Seidel	1	Seidel:1
+זילברברג	Zilberberg	1	Zilberberg:1
+זילברמן	Zilberman	1	Zilberman:1
+זינגר	Singer	2	Singer:2
+זינה	Zina	1	Zina:1
+זינו	Zino	1	Zino:1
+זיני	Zini	1	Zini:1
+זיסמן	Zysman	2	Zysman:1, Zisman:1
+זיקרי	Zikri	1	Zikri:1
+זיתוני	Zeitouni	1	Zeitouni:1
+זכאי	Zakai	3	Zakai:2, Zachai:1
+זכור	Zakour	1	Zakour:1
+זכין	Zakin	1	Zakin:1
+זכריה	Zacharia	2	Zacharia:1, Zecharia:1
+זלוטיקמן	Zlotikman	1	Zlotikman:1
+זלמן	Zalman	5	Zalman:5
+זלמנסון	Zalmanson	1	Zalmanson:1
+זלצר	Seltzer	1	Seltzer:1
+זמיר	Zamir	6	Zamir:6
+זנדברג	Zandberg	3	Zandberg:2, Sandberg:1
+זנטי	Zenati	1	Zenati:1
+זסנו	Zasno	1	Zasno:1
+זעירא	Zeira	1	Zeira:1
+זק	Zack	1	Zack:1
+זקן	Zaken	2	Zaken:2
+זר	Zar	1	Zar:1
+זרגרי	Zargari	1	Zargari:1
+זרח	Zorach	1	Zorach:1
+זריהן	Zrihan	1	Zrihan:1
+זרמון	Zarmon	1	Zarmon:1
+זרקו	Zarko	1	Zarko:1
+חביב	Haviv	2	Haviv:2
+חביבי	Habibi	1	Habibi:1
+חבשי	Habshi	1	Habshi:1
+חגואל	Hagoel	1	Hagoel:1
+חגי	Hagai	4	Hagai:2, Hagay:1, Haggai:1
+חדד	Haddad	6	Haddad:4, Hadad:2
+חדידה	Hadida	1	Hadida:1
+חואקין	Joaquin	1	Joaquin:1
+חוגי	Hugi	2	Hugi:2
+חודדה	Hudeda	1	Hudeda:1
+חודורוב	Hodorov	1	Hodorov:1
+חוזז	Hozez	2	Hozez:2
+חוטובלי	Hotovely	1	Hotovely:1
+חוסיין	Hussein	1	Hussein:1
+חוסניה	Hussniya	1	Hussniya:1
+חופי	Hofi	1	Hofi:1
+חושי	Hushi	1	Hushi:1
+חזה	Haza	1	Haza:1
+חזום	Chazom	3	Chazom:3
+חזוני	Hazony	1	Hazony:1
+חזות	Hazut	1	Hazut:1
+חזי	Hezi	1	Hezi:1
+חזיזה	Haziza	1	Haziza:1
+חזן	Hazan	8	Hazan:7, Chazan:1
+חזני	Hasani	1	Hasani:1
+חזקיהו	Hizkiyahu	1	Hizkiyahu:1
+חטואל	Hatuel	1	Hatuel:1
+חיה	Haya	1	Haya:1
+חיטמן	Hitman	1	Hitman:1
+חיים	Haim	38	Haim:33, Chaim:5
+חיימוב	Haimov	1	Haimov:1
+חייק	Hayik	2	Hayik:1, Hayek:1
+חייקה	Haika	1	Haika:1
+חייקין	Haikin	1	Haikin:1
+חילו	Hilu	2	Hilu:1, Hilou:1
+חילי	Hili	1	Hili:1
+חיליק	Yehiel	1	Yehiel:1
+חירם	Hiram	1	Hiram:1
+חלאילה	Khalaily	1	Khalaily:1
+חלבי	Halabi	1	Halabi:1
+חלדי	Haldi	1	Haldi:1
+חלי	Chelli	1	Chelli:1
+חליבה	Haliva	1	Haliva:1
+חליבנר	Halivner	1	Halivner:1
+חליוה	Haliva	1	Haliva:1
+חליחל	Hleihel	1	Hleihel:1
+חלף	Halaf	1	Halaf:1
+חלפון	Halfon	4	Halfon:4
+חמאד	Hamad	1	Hamad:1
+חמד	Hamad	4	Hamad:3, Hemed:1
+חמדאן	Hamdan	1	Hamdan:1
+חמו	Hemmo	1	Hemmo:1
+חמודי	Hamudi	1	Hamudi:1
+חמזה	Hamza	1	Hamza:1
+חמי	Hemi	2	Hemi:1, Chemi:1
+חן	Hen	9	Hen:7, Chen:2
+חנא	Hanna	5	Hanna:2, Hana:2, Haneh:1
+חנה	Hanna	5	Hanna:2, Hannah:1, Chana:1, Hana:1
+חנוך	Hanoch	2	Hanoch:2
+חנוכי	Hanochi	2	Hanochi:2
+חני	Hani	2	Hani:1, Hanny:1
+חנין	Khenin	2	Khenin:1, Haneen:1
+חנית	Hanit	1	Hanit:1
+חנן	Hanan	9	Hanan:8, Chanan:1
+חסארמה	Hasarma	1	Hasarma:1
+חסון	Hasson	3	Hasson:3
+חסיד	Hasid	1	Hasid:1
+חסיה	Hasya	1	Hasya:1
+חסיין	Hussein	1	Hussein:1
+חסין	Hassin	1	Hassin:1
+חסן	Hassan	8	Hassan:7, Hasan:1
+חפץ	Hefez	1	Hefez:1
+חרבי	Harbi	1	Harbi:1
+חרזי	Harazi	2	Harazi:2
+חריף	Harif	1	Harif:1
+חריפאי	Harifai	1	Harifai:1
+חריש	Harish	1	Harish:1
+חרמון	Hermon	1	Hermon:1
+חרמש	Hermesh	1	Hermesh:1
+חשאי	Hashai	1	Hashai:1
+חת	Het	1	Het:1
+טאהא	Taha	4	Taha:4
+טאובר	Tauber	1	Tauber:1
+טאלב	Taleb	1	Taleb:1
+טאקו	Tako	1	Tako:1
+טבוך	Tavoch	1	Tavoch:1
+טביב	Taviv	1	Taviv:1
+טבנקין	Tabenkin	1	Tabenkin:1
+טבק	Tabak	1	Tabak:1
+טברטקו	Tvrtko	1	Tvrtko:1
+טברסקי	Tversky	1	Tversky:1
+טבת	Teveth	1	Teveth:1
+טגה	Taga	1	Taga:1
+טובה	Tova	2	Tova:2
+טובול	Tubul	1	Tubul:1
+טובי	Tubi	2	Tubi:1, Toubi:1
+טוביה	Tuvia	1	Tuvia:1
+טוואטחה	Tawatha	1	Tawatha:1
+טוויל	Twil	1	Twil:1
+טוטו	Toto	1	Toto:1
+טויטו	Twito	1	Twito:1
+טולדנו	Toledano	2	Toledano:2
+טולידאנו	Toledano	1	Toledano:1
+טום	Tom	2	Tom:2
+טונה	Tuna	1	Tuna:1
+טועמה	Tuama	2	Tuama:1, Toameh:1
+טופול	Topol	2	Topol:1, Margalith:1
+טופולנסקי	Topolansky	1	Topolansky:1
+טופורובסקי	Toporovsky	1	Toporovsky:1
+טוריאל	Turiel	1	Turiel:1
+טורנשיין	Turenshine	1	Turenshine:1
+טורק	Turk	1	Turk:1
+טטיאנה	Tania	1	Tania:1
+טיאר	Tiar	1	Tiar:1
+טיבי	Tibi	2	Tibi:2
+טיבייב	Tiviaev	1	Tiviaev:1
+טיוס	Tyus	1	Tyus:1
+טייב	Tayeb	3	Tayeb:2, Taieb:1
+טייכנר	Teichner	1	Teichner:1
+טימוטי	Timothy	1	Timothy:1
+טימור	Timur	2	Timur:1, Timor:1
+טיראן	Tiran	1	Tiran:1
+טיש	Tish	1	Tish:1
+טישמן	Tishman	1	Tishman:1
+טל	Tal	25	Tal:25
+טלב	Taleb	2	Taleb:1, Talab:1
+טלבי	Talbi	1	Talbi:1
+טלי	Tali	4	Tali:3, Tally:1
+טליה	Talia	2	Talia:2
+טלמור	Talmor	1	Talmor:1
+טלסניקוב	Talesnikov	1	Talesnikov:1
+טלקר	Talker	1	Talker:1
+טמיר	Tamir	1	Tamir:1
+טמם	Tamam	1	Tamam:1
+טמקין	Temkin	1	Temkin:1
+טננבאום	Tenenbaum	2	Tenenbaum:1, Tennenbaum:1
+טסה	Tassa	1	Tassa:1
+טסלר	Tessler	1	Tessler:1
+טפירו	Tapiro	1	Tapiro:1
+טרופר	Tropper	1	Tropper:1
+טרוצקי	Trocki	1	Trocki:1
+טרטמן	Tartman	1	Tartman:1
+טרטצקי	Tartazky	1	Tartazky:1
+טרי	Terry	2	Terry:2
+טריף	Tarif	1	Tarif:1
+טרכטנברג	Trajtenberg	1	Trajtenberg:1
+טרנר	Turner	1	Turner:1
+יאיר	Yair	15	Yair:14, Jonah:1
+יאן	Jan	1	Jan:1
+יאנג	Young	1	Young:1
+יאנגו	Giangos	1	Giangos:1
+יאני	Yanni	1	Yanni:1
+יאסינוב	Yasinov	1	Yasinov:1
+יאסר	Yasir	1	Yasir:1
+יבגני	Evgeny	1	Evgeny:1
+יבגניה	Evgenia	1	Evgenia:1
+יבזורי	Yivzori	1	Yivzori:1
+יבין	Yavin	1	Yavin:1
+יברקן	Yevarkan	1	Yevarkan:1
+יגאל	Yigal	15	Yigal:11, Igal:2, Mark:1, Yigael:1
+יגורי	Yaguri	1	Yaguri:1
+ידיד	Yedid	1	Yedid:1
+ידידיה	Yedidia	2	Yedidia:2
+ידין	Yadin	3	Yadin:3
+ידלין	Yadlin	2	Yadlin:2
+ידעי	Yadai	1	Yadai:1
+יהב	Yahav	3	Yahav:3
+יהוא	Yehu	1	Yehu:1
+יהודה	Yehuda	20	Yehuda:19, Yehudah:1
+יהודית	Yehudit	3	Yehudit:2, Judith:1
+יהונתן	Jonathan	4	Jonathan:2, Yehonatan:2
+יהורם	Yehoram	1	Yehoram:1
+יהושע	Yehoshua	11	Yehoshua:8, Joshua:3
+יהושפט	Yehoshafat	1	Yehoshafat:1
+יהלום	Yahalom	1	Yahalom:1
+יהלי	Yali	1	Yali:1
+יואב	Yoav	11	Yoav:11
+יואל	Yoel	6	Yoel:5, Joel:1
+יואש	Yoash	1	Yoash:1
+יובל	Yuval	19	Yuval:18, Yovel:1
+יוברט	Hubert	1	Hubert:1
+יוגב	Yogev	5	Yogev:5
+יוחאי	Yohai	2	Yohai:1, Yohay:1
+יוחנן	Yohanan	5	Yohanan:4, Yochanan:1
+יולי	Yuli	3	Yuli:3
+יוליה	Yulia	2	Yulia:2
+יון	Yon	1	Yon:1
+יונה	Yona	6	Yona:6
+יוני	Yoni	3	Yoni:3
+יונס	Yonas	2	Yonas:1, Younis:1
+יונתן	Yonatan	6	Yonatan:4, Jonathan:2
+יוסוף	Yussuf	1	Yussuf:1
+יוסי	Yossi	22	Yossi:20, Yosef:2
+יוסף	Yosef	43	Yosef:36, Yousef:3, Yusef:1, Yussef:1, Tommy:1, Youssef:1
+יוספטל	Yoseftal	2	Yoseftal:2
+יוספי	Yosefi	1	Yosefi:1
+יוספסברג	Yosefsberg	1	Yosefsberg:1
+יועז	Yoaz	1	Yoaz:1
+יוראי	Yorai	1	Yorai:1
+יורי	Yuri	2	Yuri:2
+יוריס	Joris	1	Joris:1
+יורם	Yoram	6	Yoram:6
+יותם	Yotam	2	Yotam:2
+יזבק	Yazbak	1	Yazbak:1
+יזהר	Yizhar	4	Yizhar:4
+יזרעאלי	Israeli	1	Israeli:1
+יחזקאל	Yehezkel	8	Yehezkel:7, Ezequiel:1
+יחיא	Yahya	1	Yahya:1
+יחיאל	Yehiel	8	Yehiel:6, Yechiel:2
+ייני	Yeini	1	Yeini:1
+ילין	Jelin	1	Jelin:1
+ים	Yam	2	Yam:2
+ימפולסקי	Yampolsky	1	Yampolsky:1
+ינאי	Janay	4	Janay:1, Yanai:1, Yannay:1, Yannai:1
+ינון	Yinon	4	Yinon:3, Inon:1
+יניב	Yaniv	8	Yaniv:8
+ינקו	Yanko	2	Yanko:2
+ינקי	Yanki	1	Yanki:1
+יעל	Yael	10	Yael:10
+יעקב	Yaakov	16	Yaakov:10, Yaacov:3, Jacob:2, Yacov:1
+יעקבי	Yaacobi	1	Yaacobi:1
+יעקובי	Yaakobi	1	Yaakobi:1
+יערי	Yaari	1	Yaari:1
+יפה	Yoffe	2	Yoffe:1, Yafeh:1
+יפעת	Yifat	3	Yifat:3
+יפרח	Ifrach	2	Ifrach:1, Yifrah:1
+יפתח	Yiftach	5	Yiftach:3, Yeftah:1, Yiftah:1
+יצחק	Yitzhak	52	Yitzhak:40, Itzhak:8, Isaak:1, Manamto:1, Itzik:1, Isaac:1
+יצחקי	Yitzhaki	4	Yitzhaki:2, Yitzhaky:2
+יציב	Yatziv	1	Yatziv:1
+יצפאן	Yatzpan	1	Yatzpan:1
+יקותיאל	Yekutiel	1	Yekutiel:1
+יקותיאלי	Yekutieli	1	Yekutieli:1
+יקיר	Yakir	1	Yakir:1
+ירדן	Yarden	2	Yarden:2
+ירוחם	Yeruham	1	Yeruham:1
+ירון	Yaron	10	Yaron:10
+ירושלמי	Yerushalmi	1	Yerushalmi:1
+ירחמיאל	Yerahmiel	1	Yerahmiel:1
+יריב	Yariv	2	Yariv:2
+ירין	Yarin	2	Yarin:2
+ישי	Yishai	6	Yishai:4, Ishai:1, Isai:1
+ישעיהו	Yeshayahu	2	Yeshayahu:2
+ישראל	Israel	29	Israel:16, Yisrael:13
+ישראלוב	Israelov	1	Israelov:1
+ישראלי	Israeli	1	Israeli:1
+יששכרוף	Issacharoff	1	Issacharoff:1
+יתום	Yatom	2	Yatom:2
+כבביה	Cababia	1	Cababia:1
+כבהא	Kabha	1	Kabha:1
+כבירי	Kabiri	1	Kabiri:1
+כבל	Cabel	1	Cabel:1
+כדיר	Kadir	1	Kadir:1
+כהן	Cohen	69	Cohen:69
+כהנא	Kahana	3	Kahana:2, Kahane:1
+כוכב	Kochav	2	Kochav:2
+כוכבי	Kohavi	2	Kohavi:2
+כחילה	Kachila	2	Kachila:2
+כחלון	Kahlon	3	Kahlon:3
+כיאל	Kayal	1	Kayal:1
+כיוואן	Kiwan	1	Kiwan:1
+כיוף	Keouf	1	Keouf:1
+כליבאת	Kalibat	1	Kalibat:1
+כליפא	Kalifa	1	Kalifa:1
+כליפי	Klifi	1	Klifi:1
+כלפה	Kalfa	1	Kalfa:1
+כלפון	Kalfon	1	Kalfon:1
+כמאל	Kamal	1	Kamal:1
+כנעאן	Kanan	1	Kanan:1
+כנפו	Knafo	2	Knafo:2
+כסה	Kesse	1	Kesse:1
+כסיף	Cassif	1	Cassif:1
+כספי	Casspi	3	Casspi:3
+כספית	Caspit	1	Caspit:1
+כפיר	Kfir	3	Kfir:3
+כפרי	Kafrit	1	Kafrit:1
+כץ	Katz	12	Katz:11, Kats:1
+כצנלסון	Katznelson	1	Katznelson:1
+כריס	Chris	1	Chris:1
+כרכבי	Karkabi	1	Karkabi:1
+כרם	Karem	4	Karem:2, Karam:1, Kerem:1
+כרמון	Carmon	1	Carmon:1
+כרמל	Carmel	1	Carmel:1
+כרמלה	Carmela	1	Carmela:1
+כשר	Kasher	1	Kasher:1
+לאה	Lea	2	Lea:1, Leah:1
+לאוב	Loeub	1	Loeub:1
+לאומי	Leumi	1	Leumi:1
+לאון	Leon	1	Leon:1
+לאוניד	Leonid	1	Leonid:1
+לאיוס	Layous	1	Layous:1
+לאלא	Lala	1	Lala:1
+לב	Lev	2	Lev:2
+לבו	Levo	1	Levo:1
+לבון	Lavon	1	Lavon:1
+לביא	Lavi	11	Lavi:9, Lavie:2
+לביאה	Levie	1	Levie:1
+לביב	Labib	1	Labib:1
+לבייב	Leviev	1	Leviev:1
+לבן	Lavan	3	Lavan:1, Laben:1, LaVon:1
+לבנבראון	Levenbraun	1	Levenbraun:1
+לבנה	Levana	1	Levana:1
+לבנובסקי	Labanowski	2	Labanowski:2
+לבני	Livni	3	Livni:3
+לבנת	Livnat	1	Livnat:1
+לברן	Levran	1	Levran:1
+להט	Lahat	1	Lahat:1
+לו	Lou	1	Lou:1
+לואי	Loai	2	Loai:2
+לואיס	Lewis	1	Lewis:1
+לואל	Loel	1	Loel:1
+לובאני	Lubany	1	Lubany:1
+לובוצקי	Lubotzky	1	Lubotzky:1
+לובלסקי	Lubelsky	1	Lubelsky:1
+לוגסי	Lugasi	2	Lugasi:2
+לודן	Luden	1	Luden:1
+לוונטל	Leventhal	1	Leventhal:1
+לוונשטיין	Loewenstein	1	Loewenstein:1
+לוז	Luz	2	Luz:2
+לוזון	Luzon	2	Luzon:2
+לוטם	Lotem	2	Lotem:2
+לוטן	Lotan	1	Lotan:1
+לוי	Levi	37	Levi:20, Levy:17
+לויטה	Levita	1	Levita:1
+לוין	Levin	7	Levin:6, Levine:1
+לונדון	London	1	London:1
+לוניה	Lonia	1	Lonia:1
+לוסי	Lucy	2	Lucy:2
+לופא	Michael	1	Michael:1
+לוק	Look	1	Look:1
+לוקה	Luka	1	Luka:1
+לוקר	Locker	1	Locker:1
+לורד	Lord	1	Lord:1
+לורינץ	Lorincz	1	Lorincz:1
+לזימי	Lazimi	1	Lazimi:1
+לזרוב	Lazarov	1	Lazarov:1
+לחמן	Lahman	1	Lahman:1
+לי	Lee	3	Lee:2, Li:1
+ליאון	Leon	3	Leon:3
+ליאור	Lior	13	Lior:13
+ליאל	Liel	1	Liel:1
+ליבאי	Libai	1	Libai:1
+ליבוביץ	Leibovitch	1	Leibovitch:1
+ליבנה	Livneh	1	Livneh:1
+ליבסקינד	Liebskind	1	Liebskind:1
+ליבסקר	Libsker	1	Libsker:1
+ליברמן	Lieberman	1	Lieberman:1
+ליבשיץ	Livschitz	1	Livschitz:1
+לידור	Lidor	1	Lidor:1
+ליה	Lia	3	Lia:3
+ליהי	Lihi	2	Lihi:2
+ליטינצקי	Litinetsky	1	Litinetsky:1
+ליטמן	Litman	1	Litman:1
+ליטני	Litani	1	Litani:1
+ליידנר	Leidner	1	Leidner:1
+לייני	Laine	1	Laine:1
+לייקין	Lakin	1	Lakin:1
+לייש	Laish	1	Laish:1
+ליליאן	Lillian	1	Lillian:1
+לים	Leem	1	Leem:1
+לימונד	Limonad	1	Limonad:1
+לימור	Limor	3	Limor:3
+לין	Lin	3	Lin:1, Lynn:1, Linn:1
+לינדה	Linda	1	Linda:1
+לינוי	Linoy	1	Linoy:1
+לינקר	Linker	1	Linker:1
+ליסב	Lisav	1	Lisav:1
+ליעד	Liad	1	Liad:1
+ליף	Leaf	2	Leaf:2
+ליפין	Lippin	1	Lippin:1
+ליפמן	Lipman	1	Lipman:1
+ליפשיץ	Lifshitz	1	Lifshitz:1
+ליצמן	Litzman	1	Litzman:1
+לירוי	Liroy	1	Liroy:1
+לירון	Liron	4	Liron:4
+לירז	Liraz	1	Liraz:1
+לירן	Liran	6	Liran:5, Truelove:1
+לישינסקי	Leshinsky	1	Leshinsky:1
+לם	Lam	1	Lam:1
+למדן	Lamdan	1	Lamdan:1
+למקין	Lemkin	1	Lemkin:1
+לנגנטל	Langental	1	Langental:1
+לנדא	Landa	1	Landa:1
+לנדאו	Landau	3	Landau:3
+לנדבר	Landver	1	Landver:1
+לנדסברג	Landesberg	1	Landesberg:1
+לנקין	Lankin	1	Lankin:1
+לנקרי	Lancry	1	Lancry:1
+לנר	Laner	1	Laner:1
+לס	Lass	1	Lass:1
+לסלאו	Laszlo	1	Laszlo:1
+לסקוב	Laskov	1	Laskov:1
+לסקי	Lasky	1	Lasky:1
+לסרי	Lasri	2	Lasri:2
+לפיד	Lapid	3	Lapid:2, Lapide:1
+לקט	Leket	1	Leket:1
+לקס	Lax	1	Lax:1
+לרמן	Hazuharoui	1	Hazuharoui:1
+מאור	Maor	6	Maor:6
+מאורער	Maurer	1	Maurer:1
+מאזן	Mazen	1	Mazen:1
+מאי	May	1	May:1
+מאיה	Maya	6	Maya:6
+מאיופיס	Mayofis	1	Mayofis:1
+מאיירס	Meyers	1	Meyers:1
+מאיר	Meir	30	Meir:29, Maor:1
+מאירי	Meiri	1	Meiri:1
+מאלוביק	Malovic	1	Malovic:1
+מאסלה	Massala	1	Massala:1
+מארון	Maroun	1	Maroun:1
+מארק	Mark	3	Mark:3
+מאשה	Masha	1	Masha:1
+מגבו	Magbo	1	Magbo:1
+מגל	Magal	1	Magal:1
+מגן	Magen	1	Magen:1
+מגרלשוילי	Megrelashvili	1	Megrelashvili:1
+מדמון	Madmon	2	Madmon:2
+מדר	Madar	1	Madar:1
+מהא	Maha	1	Maha:1
+מהלל	Mahalal	1	Mahalal:1
+מהראן	Mahran	3	Mahran:2, Maharan:1
+מהרטה	Mehereta	1	Mehereta:1
+מואב	Moav	1	Moav:1
+מואטי	Moatti	1	Moatti:1
+מוגרבי	Mugrabi	1	Mugrabi:1
+מודי	Modi	1	Modi:1
+מוויס	Mwais	1	Mwais:1
+מוזי	Muzie	1	Muzie:1
+מוחמד	Mohammad	14	Mohammad:4, Mohammed:4, Muhammad:2, Muhammed:2, Mohamed:1, Muhamad:1
+מוטי	Moti	9	Moti:6, Motti:3
+מויאל	Moyal	2	Moyal:2
+מויססקו	Moisescu	1	Moisescu:1
+מוכתרי	Muchtari	1	Muchtari:1
+מולא	Mulla	1	Mulla:1
+מולה	Molla	1	Molla:1
+מולי	Mooley	2	Mooley:1, Muli:1
+מוני	Moni	1	Moni:1
+מוניר	Munir	1	Munir:1
+מוסא	Musa	2	Musa:2
+מוסי	Mossi	1	Mossi:1
+מוסינזון	Mossinson	1	Mossinson:1
+מוסקו	Mosko	1	Mosko:1
+מוסקונה	Moskona	1	Moskona:1
+מוסרי	Mosseri	2	Mosseri:2
+מועדי	Muadi	1	Muadi:1
+מופז	Mofaz	1	Mofaz:1
+מופיד	Mufid	1	Mufid:1
+מוצי	Moshe	1	Moshe:1
+מוקדי	Mokady	1	Mokady:1
+מור	Mor	4	Mor:4
+מוראד	Murad	1	Murad:1
+מורגן	Morgan	1	Morgan:1
+מורי	Mori	1	Mori:1
+מוריס	Moris	1	Moris:1
+מורן	Moran	6	Moran:6
+מורנו	Moreno	1	Moreno:1
+מושונוב	Moshonov	2	Moshonov:2
+מושיאשוילי	Moshiashvili	1	Moshiashvili:1
+מושל	Moshel	1	Moshel:1
+מזוז	Mazuz	1	Mazuz:1
+מזור	Mazur	2	Mazur:1, Mazor:1
+מזרחי	Mizrahi	14	Mizrahi:13, Mizrachi:1
+מזרסקי	Mazarsky	1	Mazarsky:1
+מחאמיד	Mahamid	2	Mahamid:1, Mahameed:1
+מחלוף	Machloof	1	Machloof:1
+מחמוד	Mahmoud	5	Mahmoud:3, Mahmmoud:1, Mahmud:1
+מחפוד	Mahpud	1	Mahpud:1
+מט	Matt	1	Matt:1
+מטאנס	Mtanes	1	Mtanes:1
+מטטוב	Matatov	1	Matatov:1
+מטי	Matti	2	Matti:2
+מטילדה	Mathilda	1	Mathilda:1
+מטלון	Matalon	1	Matalon:1
+מטקלוב	Metkalov	1	Metkalov:1
+מיבר	Meivar	1	Meivar:1
+מיגל	Miguel	1	Miguel:1
+מיה	Maya	2	Maya:2
+מיטל	Meital	3	Meital:2, Maytal:1
+מיילי	Maili	1	Maili:1
+מייק	Mike	2	Mike:2
+מייקל	Michael	3	Michael:3
+מיכאל	Michael	22	Michael:21, Michel:1
+מיכאלה	Michaela	1	Michaela:1
+מיכאלי	Michaeli	7	Michaeli:7
+מיכה	Micha	5	Micha:2, Mike:1, Micah:1, Michael:1
+מיכל	Michal	9	Michal:9
+מילביצקי	Milwidsky	1	Milwidsky:1
+מילוא	Milo	2	Milo:2
+מילי	Mili	2	Mili:2
+מילמן	Milman	1	Milman:1
+מילנר	Milner	1	Milner:1
+מילר	Miller	4	Miller:4
+מילשטיין	Milshtein	1	Milshtein:1
+מימון	Maimon	4	Maimon:4
+מימוני	Maimoni	2	Maimoni:2
+מימר	Mimer	1	Mimer:1
+מינץ	Mintz	1	Mintz:1
+מיעארי	Miari	1	Miari:1
+מיקו	Menachem	1	Menachem:1
+מיקוניס	Mikunis	1	Mikunis:1
+מיקי	Miki	11	Miki:6, Mickey:4, Michael:1
+מירב	Meirav	2	Meirav:2
+מירום	Meirom	1	Meirom:1
+מירון	Miron	1	Miron:1
+מירי	Miri	7	Miri:7
+מישא	Misha	1	Misha:1
+מישאלוף	Mishaelof	1	Mishaelof:1
+מישל	Michel	3	Michel:2, Michele:1
+מישלב	Mishleb	1	Mishleb:1
+מישרקי	Mishraki	1	Mishraki:1
+מכלוף	Makhlouf	1	Makhlouf:1
+מכליס	Machlis	1	Machlis:1
+מכנס	Machnes	3	Machnes:3
+מכרם	Makram	1	Makram:1
+מלאני	Melanie	1	Melanie:1
+מלדה	Malede	1	Malede:1
+מלול	Malul	4	Malul:4
+מלי	Meli	1	Meli:1
+מליחי	Malichi	1	Malichi:1
+מלינובסקי	Malinovsky	1	Malinovsky:1
+מליניאק	Maliniak	1	Maliniak:1
+מליקה	Melika	1	Melika:1
+מליקסון	Melikson	1	Melikson:1
+מלכאי	Malkai	1	Malkai:1
+מלכה	Malka	7	Malka:7
+מלכי	Malki	1	Malki:1
+מלכיאור	Melchior	1	Melchior:1
+מלכיאלי	Malchieli	1	Malchieli:1
+מלמד	Melamed	4	Melamed:4
+מלמוד	Malmoud	1	Malmoud:1
+מלמיליאן	Malmilian	1	Malmilian:1
+מלקו	Melaku	1	Melaku:1
+ממו	Mamo	1	Mamo:1
+ממן	Maman	2	Maman:2
+מנבר	Manbar	1	Manbar:1
+מנדלבליט	Mandelblit	1	Mandelblit:1
+מנדלמן	Mandelman	1	Mandelman:1
+מנדלר	Mandler	1	Mandler:1
+מנואל	Manuel	1	Manuel:1
+מנוחין	Menuhin	1	Menuhin:1
+מנור	Manor	3	Manor:3
+מנחם	Menachem	15	Menachem:10, Menahem:4, Meni:1
+מנחמי	Menahemi	1	Menahemi:1
+מני	Meni	1	Meni:1
+מנליס	Manelis	1	Manelis:1
+מנסור	Mansour	1	Mansour:1
+מנע	Mena	1	Mena:1
+מנפרד	Manfred	1	Manfred:1
+מנצור	Mansour	1	Mansour:1
+מנקו	Menco	1	Menco:1
+מנשה	Menashe	2	Menashe:2
+מנשרוב	Mansharov	1	Mansharov:1
+מסאי	Messay	1	Messay:1
+מסאלחה	Massalha	1	Massalha:1
+מסינגר	Messinger	1	Messinger:1
+מסיקה	Mesika	4	Mesika:4
+מסעד	Masaad	1	Masaad:1
+מסעוד	Masud	1	Masud:1
+מסקי	Meskie	1	Meskie:1
+מעוז	Maoz	1	Maoz:1
+מעיין	Maayan	2	Maayan:2
+מצא	Matza	1	Matza:1
+מצנע	Mitzna	1	Mitzna:1
+מקונן	Mekonnen	1	Mekonnen:1
+מקל	Mekel	1	Mekel:1
+מקלב	Maklev	1	Maklev:1
+מקס	Max	1	Max:1
+מקסים	Maxim	3	Maxim:2, Max:1
+מרב	Merav	1	Merav:1
+מרגוליס	Margulies	1	Margulies:1
+מרגי	Margi	1	Margi:1
+מרגלית	Margalit	3	Margalit:2, Topol:1
+מרדכי	Mordechai	21	Mordechai:21
+מרואן	Marwan	1	Marwan:1
+מרון	Maron	3	Maron:2, Meron:1
+מרזל	Marzel	1	Marzel:1
+מריאן	Marian	1	Marian:1
+מריאנו	Mariano	2	Mariano:2
+מרידור	Meridor	3	Meridor:3
+מריה	Maria	1	Maria:1
+מריו	Mario	1	Mario:1
+מריח	Mreeh	1	Mreeh:1
+מרילי	Marili	2	Marili:1, Merili:1
+מרים	Miriam	2	Miriam:2
+מרינה	Marina	1	Marina:1
+מרכוס	Marcus	2	Marcus:2
+מרלין	Merlin	1	Merlin:1
+מרסייה	Mercier	1	Mercier:1
+מרסל	Mordechai	1	Mordechai:1
+מרסר	Mercer	1	Mercer:1
+מרעי	Merey	2	Merey:1, Mari:1
+מרציאנו	Marciano	3	Marciano:3
+מרק	Mark	3	Mark:3
+מרקו	Marco	1	Marco:1
+מרשה	Marcia	1	Marcia:1
+משה	Moshe	65	Moshe:64, Daniel:1
+משולם	Meshulam	1	Meshulam:1
+משומר	Meshumar	1	Meshumar:1
+משל	Meshel	1	Meshel:1
+משעור	Mashour	1	Mashour:1
+משען	Mishan	1	Mishan:1
+משעני	Mishani	1	Mishani:1
+משפחת	Reichmann	1	Reichmann:1
+משפתי	Mishpati	2	Mishpati:2
+משקביץ	Mashkevitch	1	Mashkevitch:1
+מתי	Mattityahu	3	Mattityahu:1, Mati:1, Matti:1
+מתן	Matan	8	Matan:8
+מתניה	Matania	1	Matania:1
+מתתיהו	Matityahu	1	Matityahu:1
+נאדיה	Nadia	1	Nadia:1
+נאהיה	Nahyeh	1	Nahyeh:1
+נאוה	Nava	2	Nava:2
+נאווי	Nawi	1	Nawi:1
+נאור	Naor	9	Naor:9
+נאות	Naot	1	Naot:1
+נאיה	Naya	1	Naya:1
+נאתכו	Natcho	2	Natcho:1, Natkho:1
+נבו	Nevo	1	Nevo:1
+נבון	Navon	3	Navon:3
+נגוסה	Neguise	1	Neguise:1
+נגר	Nagar	1	Nagar:1
+נדב	Nadav	3	Nadav:3
+נהאיה	Nihaya	1	Nihaya:1
+נהוראי	Nehorai	2	Nehorai:1, Nehoray:1
+נהרי	Nahari	2	Nahari:2
+נואף	Nawaf	1	Nawaf:1
+נובוגרוצקי	Novogrodsky	1	Novogrodsky:1
+נודלמן	Nudelman	2	Nudelman:2
+נוה	Naveh	2	Naveh:2
+נוזהת	Nuzhat	1	Nuzhat:1
+נוי	Noy	2	Noy:2
+נויין	Nguyen	1	Nguyen:1
+נוימן	Neuman	2	Neuman:1, Neumann:1
+נוימרק	Neumark	1	Neumark:1
+נויפלד	Neufeld	1	Neufeld:1
+נומה	Numa	2	Numa:2
+נוני	Nuni	1	Nuni:1
+נוסבאום	Nussbaum	1	Nussbaum:1
+נוסובסקי	Nossovsky	1	Nossovsky:1
+נועה	Noa	5	Noa:5
+נועם	Noam	8	Noam:8
+נוף	Nof	1	Nof:1
+נוקד	Noked	1	Noked:1
+נורוק	Nurock	1	Nurock:1
+נוריאל	Nuriel	1	Nuriel:1
+נוריאלי	Nurieli	1	Nurieli:1
+נורית	Nurit	3	Nurit:3
+נורמן	Norman	1	Norman:1
+נורקין	Norkin	1	Norkin:1
+נחום	Nahum	10	Nahum:9, Nachum:1
+נחושתן	Nehoshtan	1	Nehoshtan:1
+נחמה	Nehama	1	Nehama:1
+נחמיאס	Nachmias	4	Nachmias:2, Nahmias:2
+נחמיה	Nehemiah	1	Nehemiah:1
+נחמן	Nachman	5	Nachman:4, Nahman:1
+נחמני	Nahmani	1	Nahmani:1
+נחמקין	Nehemkin	1	Nehemkin:1
+נחשון	Nachshon	1	Nachshon:1
+נטלי	Natalie	1	Natalie:1
+נטע	Neta	5	Neta:4, Netta:1
+נטשה	Natasha	1	Natasha:1
+ניב	Niv	7	Niv:7
+ניבין	Niven	1	Niven:1
+נידם	Nidam	1	Nidam:1
+ניל	Nil	1	Nil:1
+נילי	Nili	1	Nili:1
+נינה	Nina	1	Nina:1
+נינו	Nino	1	Nino:1
+נינט	Ninet	1	Ninet:1
+ניסו	Nisso	2	Nisso:2
+ניסים	Nissim	5	Nissim:4, Nisim:1
+ניסן	Nissan	3	Nissan:3
+ניסנקורן	Nissenkorn	1	Nissenkorn:1
+ניצה	Nitza	1	Nitza:1
+ניצן	Nitzan	8	Nitzan:8
+ניצני	Nitzani	1	Nitzani:1
+ניק	Nik	2	Nik:1, Nick:1
+ניקו	Nico	1	Nico:1
+ניקיטה	Nikita	2	Nikita:2
+ניר	Nir	15	Nir:15
+נירה	Nira	1	Nira:1
+נלי	Nelly	1	Nelly:1
+נמיר	Namir	2	Namir:2
+נמני	Nimni	3	Nimni:3
+נמרוד	Nimrod	4	Nimrod:4
+נס	Ness	2	Ness:1, Nass:1
+נסאר	Nassar	2	Nassar:2
+נסטרנקו	Nesterenko	1	Nesterenko:1
+נסים	Nissim	6	Nissim:6
+נסרין	Nisreen	1	Nisreen:1
+נעים	Naim	3	Naim:3
+נעימי	Naimy	1	Naimy:1
+נעם	Noam	4	Noam:4
+נעמה	Naama	1	Naama:1
+נעמי	Naomi	4	Naomi:4
+נפאע	Nafa	2	Nafa:2
+נפאר	Nafar	1	Nafar:1
+נפתלי	Naftali	4	Naftali:4
+נצנת	Netsanet	1	Netsanet:1
+נצר	Netzer	1	Netzer:1
+נקב	Nakav	1	Nakav:1
+נקדימון	Nakdimon	1	Nakdimon:1
+נרקיס	Narkiss	1	Narkiss:1
+נשר	Nesher	1	Nesher:1
+נתי	Nati	1	Nati:1
+נתיב	Nativ	1	Nativ:1
+נתן	Natan	4	Natan:3, Nathan:1
+נתנאל	Netanel	2	Netanel:2
+נתניהו	Netanyahu	1	Netanyahu:1
+סאבו	Sabu	1	Sabu:1
+סאלח	Saleh	6	Saleh:4, Salah:2
+סאלם	Salem	1	Salem:1
+סאמי	Sami	1	Sami:1
+סאן	Sun	1	Sun:1
+סאסי	Sassi	1	Sassi:1
+סארי	Sari	1	Sari:1
+סבאח	Sabbah	1	Sabbah:1
+סבג	Sabag	3	Sabag:2, Sebag:1
+סבוראי	Svoray	1	Svoray:1
+סבטלובה	Svetlova	1	Svetlova:1
+סבידור	Savidor	1	Savidor:1
+סביליה	Sivilia	1	Sivilia:1
+סביר	Savir	1	Savir:1
+סבן	Saban	3	Saban:2, Sebban:1
+סבע	Saba	1	Saba:1
+סגל	Segal	5	Segal:3, Sagall:2
+סגלוביץ	Segalovitz	1	Segalovitz:1
+סגרון	Sagron	1	Sagron:1
+סדן	Sadan	1	Sadan:1
+סו	Sue	1	Sue:1
+סואן	Suan	1	Suan:1
+סובה	Sova	1	Sova:1
+סובר	Sover	1	Sover:1
+סוויד	Sweid	2	Sweid:2
+סוויסה	Suissa	1	Suissa:1
+סוזאיב	Susayeff	1	Susayeff:1
+סויד	Swid	1	Swid:1
+סויסה	Swisa	2	Swisa:1, Suissa:1
+סוכות	Sukkot	1	Sukkot:1
+סולודקין	Solodkin	1	Solodkin:1
+סולודר	Solodar	1	Solodar:1
+סולומון	Solomon	3	Solomon:3
+סולטן	Sultan	1	Sultan:1
+סולי	Shlomo	1	Shlomo:1
+סומן	Somen	1	Somen:1
+סון	Son	1	Son:1
+סונדוס	Sondos	1	Sondos:1
+סוף	Suf	1	Suf:1
+סופה	Sofa	1	Sofa:1
+סופי	Sofi	1	Sofi:1
+סופר	Sofer	3	Sofer:3
+סורינוב	Sorinov	1	Sorinov:1
+סורקין	Sorkin	1	Sorkin:1
+סורקיס	Surkis	1	Surkis:1
+סושרד	Suchard	1	Suchard:1
+סטו	Stu	1	Stu:1
+סטודינסקי	Studinski	1	Studinski:1
+סטודמאייר	Stoudemire	1	Stoudemire:1
+סטויאנוב	Stoinov	2	Stoinov:1, Stoyanov:1
+סטוניס	Stonis	1	Stonis:1
+סטופ	Stupp	1	Stupp:1
+סטיב	Steve	3	Steve:3
+סטיבן	Steven	1	Steven:1
+סטלה	Stella	1	Stella:1
+סטלמך	Stelmach	1	Stelmach:1
+סטס	Stas	1	Stas:1
+סטף	Stef	1	Stef:1
+סטרול	Strool	1	Strool:1
+סטרוק	Strook	1	Strook:1
+סטריק	Strick	1	Strick:1
+סטרשקו	Strashko	1	Strashko:1
+סיאם	Siam	1	Siam:1
+סיון	Sivan	4	Sivan:4
+סייד	Sayed	2	Sayed:2
+סיידה	Saida	1	Saida:1
+סיידר	Seiderre	1	Seiderre:1
+סיימון	Simon	1	Simon:1
+סיכסק	Sikseck	1	Sikseck:1
+סילבי	Silvi	1	Silvi:1
+סילבן	Sylven	3	Sylven:1, Sylvan:1, Silvan:1
+סילבס	Silvas	1	Silvas:1
+סילבר	Silver	1	Silver:1
+סילמן	Silman	1	Silman:1
+סימון	Simon	3	Simon:3
+סימונס	Simmons	1	Simmons:1
+סימנדיריס	Simantiris	1	Simantiris:1
+סימס	Sims	2	Sims:1, Simms:1
+סינטאיהו	Sintayehu	1	Sintayehu:1
+סיני	Sinai	1	Sinai:1
+סיסלי	Sisley	1	Sisley:1
+סיף	Seif	1	Seif:1
+סירושטיין	Siroshtein	1	Siroshtein:1
+סלאלחה	Salalha	1	Salalha:1
+סלאם	Sallam	1	Sallam:1
+סלאמה	Salameh	1	Salameh:1
+סלבני	Slawny	1	Slawny:1
+סלובודאן	Slobodan	1	Slobodan:1
+סלווין	Selwyn	1	Selwyn:1
+סלומינסקי	Slomiansky	1	Slomiansky:1
+סלים	Salim	2	Salim:1, Saleem:1
+סלימאן	Suliman	3	Suliman:1, Sulliman:1, Suleiman:1
+סלליך	Sallalich	1	Sallalich:1
+סלמה	Salama	1	Salama:1
+סלמוביץ	Salmovitz	1	Salmovitz:1
+סלמי	Salami	1	Salami:1
+סלמן	Salman	1	Salman:1
+סלע	Sela	1	Sela:1
+סלקטר	Selecter	1	Selecter:1
+סמו	Semo	1	Semo:1
+סמואל	Samuel	1	Samuel:1
+סמי	Sammy	3	Sammy:2, Sami:1
+סמיר	Samir	1	Samir:1
+סמית	Smith	1	Smith:1
+סנדי	Sendi	1	Sendi:1
+סנדל	Sendel	1	Sendel:1
+סנדרה	Sandra	1	Sandra:1
+סנה	Sneh	2	Sneh:2
+סנהדראי	Sanhadray	1	Sanhadray:1
+סנטה	Senetta	1	Senetta:1
+סניור	Senior	1	Senior:1
+סעד	Saad	2	Saad:2
+סעדה	Saada	2	Saada:2
+סעדי	Saadi	1	Saadi:1
+סעדיה	Saadia	1	Saadia:1
+סעיד	Said	3	Said:3
+סער	Saar	4	Saar:4
+ספולסקי	Spolsky	1	Spolsky:1
+ספונדר	Sponder	1	Sponder:1
+ספונוב	Safonov	1	Safonov:1
+ספורי	Safouri	1	Safouri:1
+ספי	Sefi	1	Sefi:1
+ספיר	Sapir	2	Sapir:2
+ספנסר	Spencer	1	Spencer:1
+ספר	Saffar	1	Saffar:1
+סקוורר	Skverer	1	Skverer:1
+סקל	Sakel	1	Sakel:1
+סרדינס	Sardines	1	Sardines:1
+סרדל	Serdal	1	Serdal:1
+סרוסי	Sarusi	1	Sarusi:1
+סרור	Srur	1	Srur:1
+סרטני	Sartani	1	Sartani:1
+סרלין	Serlin	1	Serlin:1
+סרסור	Sarsour	1	Sarsour:1
+סתיו	Stav	7	Stav:7
+עאבד	Abed	1	Abed:1
+עאהד	Ahad	1	Ahad:1
+עאיד	Ayid	1	Ayid:1
+עבאס	Abbas	5	Abbas:4, Abaas:1
+עבד	Abed	5	Abed:3, Abd:2
+עבדאללה	Abdallah	3	Abdallah:2, Abdullah:1
+עבדה	Abada	1	Abada:1
+עבו	Ebo	1	Ebo:1
+עבוד	Abboud	1	Abboud:1
+עבודי	Abudi	1	Abudi:1
+עביד	Abaid	1	Abaid:1
+עגייב	Agayev	1	Agayev:1
+עדה	Ada	2	Ada:2
+עדו	Iddo	1	Iddo:1
+עדי	Adi	15	Adi:15
+עדיאל	Adiel	1	Adiel:1
+עדן	Eden	8	Eden:8
+עדנה	Edna	2	Edna:2
+עדרי	Edri	1	Edri:1
+עואודה	Awawdeh	1	Awawdeh:1
+עובד	Oved	1	Oved:1
+עובדיה	Ovadia	1	Ovadia:1
+עובייד	Obeid	1	Obeid:1
+עודד	Oded	11	Oded:11
+עודה	Odeh	1	Odeh:1
+עוואד	Awaed	1	Awaed:1
+עווד	Awad	1	Awad:1
+עוז	Oz	5	Oz:5
+עוזי	Uzi	8	Uzi:8
+עוזיאל	Uziel	2	Uziel:2
+עומר	Omer	15	Omer:15
+עומרי	Omri	5	Omri:5
+עופר	Ofer	18	Ofer:15, Offer:3
+עופרי	Ofri	2	Ofri:2
+עזאם	Azam	1	Azam:1
+עזו	Azo	1	Azo:1
+עזוז	Azuz	2	Azuz:2
+עזמי	Azmi	2	Azmi:2
+עזר	Ezer	1	Ezer:1
+עזרא	Ezra	4	Ezra:4
+עזרוני	Ezroni	1	Ezroni:1
+עזריאל	Azriel	1	Azriel:1
+עזריה	Azaria	3	Azaria:3
+עזרן	Azran	2	Azran:2
+עטאא	Ataa	1	Ataa:1
+עטאונה	Atauna	1	Atauna:1
+עטיה	Atia	1	Atia:1
+עטייה	Atiya	1	Atiya:1
+עטר	Atar	3	Atar:3
+עטרי	Atari	3	Atari:3
+עטשי	Atashi	1	Atashi:1
+עיאש	Ayash	1	Ayash:1
+עידו	Ido	9	Ido:9
+עידית	Idit	1	Idit:1
+עידן	Idan	19	Idan:19
+עילאי	Ilay	2	Ilay:2
+עילי	Ilay	1	Ilay:1
+עילם	Eilam	2	Eilam:2
+עימאד	Imad	1	Imad:1
+עינב	Einav	2	Einav:2
+עיני	Eni	1	Eni:1
+עינת	Einat	1	Einat:1
+עיסא	Issa	1	Issa:1
+עיסאווי	Issawi	1	Issawi:1
+עיסאם	Issam	1	Issam:1
+עיסאת	Eissat	1	Eissat:1
+עירית	Irit	1	Irit:1
+עלאא	Alaa	1	Alaa:1
+עלי	Ali	6	Ali:5, Eli:1
+עליאן	Alian	1	Alian:1
+עליזה	Aliza	3	Aliza:2, Aleeza:1
+עלמה	Alma	1	Alma:1
+עמאר	Amar	3	Amar:3
+עמאשה	Amasha	1	Amasha:1
+עמדי	Amedi	1	Amedi:1
+עמוס	Amos	12	Amos:12
+עמור	Amor	1	Amor:1
+עמי	Ami	7	Ami:7
+עמיאל	Amiel	2	Amiel:2
+עמיד	Ameed	1	Ameed:1
+עמידרור	Amidror	1	Amidror:1
+עמיחי	Amichai	3	Amichai:2, Amihai:1
+עמיר	Amir	6	Amir:6
+עמירה	Amira	2	Amira:2
+עמירם	Amiram	1	Amiram:1
+עמירן	Amiran	1	Amiran:1
+עמית	Amit	17	Amit:17
+עמנואל	Emmanuel	9	Emmanuel:5, Emanuel:3, Manu:1
+עמר	Amer	3	Amer:1, Amar:1, Omer:1
+עמרי	Omri	3	Omri:3
+עמרם	Amram	1	Amram:1
+ענאן	Anan	1	Anan:1
+ענבל	Inbal	1	Inbal:1
+ענבר	Inbar	2	Inbar:2
+ענברי	Inbari	1	Inbari:1
+ענזה	Anza	1	Anza:1
+ענת	Anat	11	Anat:11
+עסאקלה	Asakla	1	Asakla:1
+עסיס	Asis	1	Asis:1
+עפו	Afu	1	Afu:1
+עפיף	Afif	1	Afif:1
+עפר	Ofer	2	Ofer:2
+עפרה	Ofra	1	Ofra:1
+עפרון	Efron	1	Efron:1
+עפרוני	Efroni	1	Efroni:1
+עציון	Etzion	1	Etzion:1
+עציוני	Etzioni	1	Etzioni:1
+עצמון	Atzmon	3	Atzmon:3
+עקיבא	Akiva	2	Akiva:2
+עקל	Akel	1	Akel:1
+עראר	Arar	1	Arar:1
+ערבה	Arava	1	Arava:1
+ערי	Eri	1	Eri:1
+ערן	Eran	7	Eran:7
+עשהאל	Asael	1	Asael:1
+עשור	Asor	1	Asor:1
+עשת	Eshet	2	Eshet:2
+עתניאל	Otniel	1	Otniel:1
+פאדי	Fadi	1	Fadi:1
+פאינה	Faina	1	Faina:1
+פאלי	Paly	1	Paly:1
+פאני	Fani	1	Fani:1
+פאעור	Faour	1	Faour:1
+פארוק	Faruk	1	Faruk:1
+פארמר	Farmar	1	Farmar:1
+פארס	Fares	3	Fares:1, Faras:1, Faris:1
+פביאן	Fabian	3	Fabian:3
+פדידה	Fadida	4	Fadida:4
+פדלון	Fadlon	1	Fadlon:1
+פדר	Feder	1	Feder:1
+פהר	Fehr	1	Fehr:1
+פוגל	Fogel	2	Fogel:2
+פודגוראנו	Podgoreanu	1	Podgoreanu:1
+פודי	Mordechai	1	Mordechai:1
+פוליאקוב	Poliakov	4	Poliakov:4
+פולני	Polani	1	Polani:1
+פולק	Pollack	1	Pollack:1
+פולקמן	Folkman	1	Folkman:1
+פונדק	Pundak	2	Pundak:2
+פוקס	Fuchs	4	Fuchs:3, Fox:1
+פורדר	Foerder	1	Foerder:1
+פורז	Poraz	1	Poraz:1
+פורטמן	Portman	1	Portman:1
+פורמן	Forman	1	Forman:1
+פורר	Forer	1	Forer:1
+פורת	Porat	2	Porat:2
+פז	Paz	1	Paz:1
+פחימה	Fahima	1	Fahima:1
+פטין	Fateen	1	Fateen:1
+פיבן	Piven	1	Piven:1
+פיזנטי	Pizanti	1	Pizanti:1
+פיטוסי	Pitusi	1	Pitusi:1
+פיטשון	Pitshon	1	Pitshon:1
+פייגה	Fayge	1	Fayge:1
+פייגלין	Feiglin	1	Feiglin:1
+פייגנבוים	Feigenbaum	2	Feigenbaum:2
+פיינגולד	Feingold	1	Feingold:1
+פיינרמן	Feinerman	1	Feinerman:1
+פייר	Fair	1	Fair:1
+פילצר	Filtser	1	Filtser:1
+פינדרוס	Pindrus	1	Pindrus:1
+פיני	Pini	6	Pini:5, Pinhas:1
+פיניאן	Pinyan	1	Pinyan:1
+פיניש	Finish	2	Finish:2
+פינקל	Finkel	1	Finkel:1
+פינקלמן	Finkelman	1	Finkelman:1
+פינקלשטיין	Finkelstein	2	Finkelstein:2
+פיק	Pick	2	Pick:2
+פיראס	Firas	2	Firas:2
+פירון	Piron	1	Piron:1
+פירסטנברג	Furstenberg	1	Furstenberg:1
+פישמן	Fishman	1	Fishman:1
+פישר	Fischer	2	Fischer:2
+פכר	Perach	1	Perach:1
+פלאח	Falah	1	Falah:1
+פלג	Peleg	4	Peleg:4
+פלד	Peled	7	Peled:7
+פלדמן	Feldman	2	Feldman:2
+פלומין	Flomin	1	Flomin:1
+פלוסקוב	Ploskov	1	Ploskov:1
+פלטין	Palatin	1	Palatin:1
+פליישר	Fleisher	1	Fleisher:1
+פליקס	Felix	2	Felix:2
+פלמור	Palmor	1	Palmor:1
+פלסנר	Plesner	1	Plesner:1
+פלקון	Falkon	1	Falkon:1
+פלש	Flash	1	Flash:1
+פנאן	Fanan	1	Fanan:1
+פנחס	Pinchas	7	Pinchas:4, Pinhas:3
+פנחסי	Pinhasi	1	Pinhasi:1
+פנינה	Pnina	3	Pnina:3
+פניני	Pnini	1	Pnini:1
+פנץ	Panz	1	Panz:1
+פסו	Peso	1	Peso:1
+פסח	Pesach	2	Pesach:1, Pesah:1
+פסל	Passal	1	Passal:1
+פסר	Peser	1	Peser:1
+פפה	Pepe	1	Pepe:1
+פפי	Papi	1	Papi:1
+פפר	Pfeffer	2	Pfeffer:2
+פקר	Packer	1	Packer:1
+פרדה	Preda	2	Preda:2
+פרדי	Freddy	2	Freddy:2
+פרומן	Fruman	1	Fruman:1
+פרומקין	Frumkin	1	Frumkin:1
+פרוש	Porush	2	Porush:2
+פרח	Perah	1	Perah:1
+פרחי	Farchi	1	Farchi:1
+פרי	Peri	4	Peri:3, Perry:1
+פרידלנד	Friedland	1	Friedland:1
+פרידמן	Friedman	6	Friedman:4, Fridman:1, Freedman:1
+פרימו	Primo	1	Primo:1
+פריצנר	Fritzner	1	Fritzner:1
+פריצקי	Paritzky	1	Paritzky:1
+פריש	Frish	1	Frish:1
+פרישמן	Frishman	1	Frishman:1
+פרישר	Fryszer	1	Fryszer:1
+פרל	Pearl	1	Pearl:1
+פרלמן	Perlman	1	Perlman:1
+פרלשטיין	Perlstein	1	Perlstein:1
+פרמינגר	Preminger	1	Preminger:1
+פרנסיסקו	Francisco	1	Francisco:1
+פרנסס	Frances	1	Frances:1
+פרנק	Frank	1	Frank:1
+פרנקל	Frenkel	2	Frenkel:2
+פרס	Peres	2	Peres:2
+פרסיץ	Persitz	1	Persitz:1
+פרץ	Peretz	16	Peretz:16
+פרקש	Farkash	1	Farkash:1
+פת	Patt	1	Patt:1
+פתל	Petel	1	Petel:1
+צאלח	Saleh	1	Saleh:1
+צבי	Zvi	21	Zvi:19, Tzvi:2
+צביה	Tzvia	1	Tzvia:1
+צביקה	Zvika	5	Zvika:2, Svika:1, Zvi:1, Tzvika:1
+צבן	Tzaban	1	Tzaban:1
+צברי	Tzabari	2	Tzabari:2
+צגאי	Tzagai	1	Tzagai:1
+צגה	Tsega	1	Tsega:1
+צדוק	Zadok	3	Zadok:2, Tzadok:1
+צדיק	Zadik	1	Zadik:1
+צדק	Tzedek	1	Tzedek:1
+צדקה	Tsedaka	1	Tsedaka:1
+צופית	Tzufit	1	Tzufit:1
+צוקר	Zucker	1	Zucker:1
+צור	Tzur	12	Tzur:11, Tsur:1
+צורי	Tsuri	1	Tsuri:1
+צוריאל	Tzuriel	1	Tzuriel:1
+צחי	Tzahi	7	Tzahi:3, Tzachi:2, Zahi:1, Zachi:1
+צידון	Tzidon	1	Tzidon:1
+ציון	Zion	6	Zion:6
+ציזלינג	Zisling	1	Zisling:1
+ציטה	Zita	1	Zita:1
+צימרמן	Zimmerman	1	Zimmerman:1
+צינקר	Tzinker	1	Tzinker:1
+ציפי	Tzipi	2	Tzipi:2
+צלי	Tzali	1	Tzali:1
+צליל	Tzlil	1	Tzlil:1
+צלישר	Tchalisher	1	Tchalisher:1
+צלניקר	Zelniker	1	Zelniker:1
+צלנר	Zellner	1	Zellner:1
+צמח	Tzemah	2	Tzemah:2
+צעירי	Zhairi	2	Zhairi:2
+צפורה	Tzipora	1	Tzipora:1
+צפורי	Tzipori	1	Tzipori:1
+צפיר	Tzafir	1	Tzafir:1
+צפרוני	Tsifroni	1	Tsifroni:1
+צרפתי	Tzarfati	4	Tzarfati:3, Sarfati:1
+צרצור	Sarsur	1	Sarsur:1
+קאבלה	Kabla	1	Kabla:1
+קאדין	Khadeen	1	Khadeen:1
+קאלה	Kale	1	Kale:1
+קאניוק	Kanyuk	1	Kanyuk:1
+קאפון	Capone	1	Capone:1
+קאר	Carr	1	Carr:1
+קארה	Kara	1	Kara:1
+קארין	Karin	3	Karin:2, Karine:1
+קארצב	Kartsev	1	Kartsev:1
+קבדה	Caveda	1	Caveda:1
+קבוצת	XT	1	XT:1
+קביליו	Kabilio	1	Kabilio:1
+קדוסי	Kadousi	1	Kadousi:1
+קדוש	Kadosh	3	Kadosh:2, Kadoch:1
+קדיש	Kadish	1	Kadish:1
+קהלני	Kahalani	1	Kahalani:1
+קהת	Kahat	1	Kahat:1
+קובארי	Kovari	1	Kovari:1
+קובו	Kovo	1	Kovo:1
+קובי	Kobi	9	Kobi:9
+קוזוקין	Kozokin	1	Kozokin:1
+קוזנצוב	Kuznetsov	1	Kuznetsov:1
+קוטלר	Kotler	1	Kotler:1
+קול	Kol	2	Kol:1, Koll:1
+קולאוטי	Colautti	1	Colautti:1
+קולה	Kula	1	Kula:1
+קולט	Colette	1	Colette:1
+קוליוחין	Kolyohin	1	Kolyohin:1
+קוליק	Kulik	1	Kulik:1
+קוליקוב	Kulikov	1	Kulikov:1
+קולמן	Colman	1	Colman:1
+קולס	Kulas	1	Kulas:1
+קולק	Kollek	1	Kollek:1
+קולר	Koler	1	Koler:1
+קולשוב	Koulechov	1	Koulechov:1
+קונורטי	Konorti	1	Konorti:1
+קוניו	Cunio	1	Cunio:1
+קונסטנטין	Konstantini	1	Konstantini:1
+קונסטנטינוס	Konstantinos	1	Konstantinos:1
+קופל	Kopel	1	Kopel:1
+קופמן	Kofman	2	Kofman:1, Kaufman:1
+קופרברג	Koperberg	1	Koperberg:1
+קופרווסר	Kuperwasser	1	Kuperwasser:1
+קוק	Kook	1	Kook:1
+קוקיה	Kokia	1	Kokia:1
+קורי	Cory	1	Cory:1
+קוריאט	Koriat	1	Koriat:1
+קורין	Korine	1	Korine:1
+קורל	Koral	1	Koral:1
+קורמן	Degani	1	Degani:1
+קורן	Koren	7	Koren:4, Coren:2, Corren:1
+קורנובסקי	Kornowski	1	Kornowski:1
+קורניק	Kornick	1	Kornick:1
+קורנפיין	Kornfein	1	Kornfein:1
+קורפו	Corfu	1	Corfu:1
+קורצקי	Koretski	1	Koretski:1
+קורקולינה	Kurkulina	1	Kurkulina:1
+קושמרו	Kushmaro	1	Kushmaro:1
+קושניר	Kushnir	4	Kushnir:4
+קזרנובסקי	Kazarnovski	1	Kazarnovski:1
+קטי	Keti	1	Keti:1
+קטן	Katan	1	Katan:1
+קטש	Kattash	2	Kattash:1, Katash:1
+קידר	Kedar	2	Kedar:2
+קייס	Qays	1	Qays:1
+קייסי	Keisi	1	Keisi:1
+קינדה	Kinda	1	Kinda:1
+קינן	Keinan	1	Keinan:1
+קיסר	Kessar	1	Kessar:1
+קיציס	Kitzis	1	Kitzis:1
+קיריל	Kirill	1	Kirill:1
+קירל	Kirel	1	Kirel:1
+קירשנבאום	Kirschenbaum	1	Kirschenbaum:1
+קיש	Kisch	1	Kisch:1
+קלאי	Kalay	1	Kalay:1
+קלארק	Clark	1	Clark:1
+קלדרון	Calderon	2	Calderon:2
+קלטינס	Keltjens	1	Keltjens:1
+קלטר	Kleter	1	Kleter:1
+קליבנוב	Klivnov	1	Klivnov:1
+קליימן	Klaiman	1	Klaiman:1
+קליין	Klein	4	Klein:4
+קליינמן	Kleinman	1	Kleinman:1
+קליינר	Kleiner	2	Kleiner:2
+קלינגהופר	Klinghoffer	1	Klinghoffer:1
+קלינגר	Klinger	1	Klinger:1
+קלינה	Kalina	1	Kalina:1
+קליפי	Klifi	1	Klifi:1
+קליש	Kalish	1	Kalish:1
+קלמי	Klemi	1	Klemi:1
+קלמן	Kalman	2	Kalman:2
+קלמר	Kelmer	1	Kelmer:1
+קלנר	Kallner	1	Kallner:1
+קלפר	Klapper	1	Klapper:1
+קלר	Keller	1	Keller:1
+קלרה	Clara	1	Clara:1
+קם	Kam	2	Kam:1, Kamm:1
+קמבוס	Cambos	1	Cambos:1
+קמחי	Kimhi	1	Kimhi:1
+קמין	Kamin	1	Kamin:1
+קמינסקי	Kaminsky	1	Kaminsky:1
+קנב	Kanev	1	Kanev:1
+קנדה	Kende	1	Kende:1
+קנדיל	Kanadil	2	Kanadil:1, Kandil:1
+קנולר	Knoller	1	Knoller:1
+קני	Ken	1	Ken:1
+קניג	Kenig	1	Kenig:1
+קנייבסקי	Kanevsky	1	Kanevsky:1
+קניקובסקי	Kanichowsky	1	Kanichowsky:1
+קנצפולסקי	Kancepolsky	1	Kancepolsky:1
+קנר	Kanner	1	Kanner:1
+קסום	Kasoum	1	Kasoum:1
+קסטרו	Castro	1	Castro:1
+קסיס	Kassis	1	Kassis:1
+קסל	Kessel	1	Kessel:1
+קסניה	Ksenia	1	Ksenia:1
+קפטה	Kapeta	1	Kapeta:1
+קפילוטו	Kapiloto	1	Kapiloto:1
+קפלון	Kaplun	1	Kaplun:1
+קפלינסקי	Kaplinsky	1	Kaplinsky:1
+קפלן	Kaplan	2	Kaplan:2
+קצב	Katzav	2	Katzav:1, Katsav:1
+קצור	Katzur	1	Katzur:1
+קקון	Kakoun	1	Kakoun:1
+קרא	Kara	1	Kara:1
+קראוס	Kraus	1	Kraus:1
+קרגולה	Karagula	1	Karagula:1
+קרגמן	Kargman	1	Kargman:1
+קרויזר	Kroizer	1	Kroizer:1
+קרול	Karol	1	Karol:1
+קרטס	Kertesz	1	Kertesz:1
+קרטר	Carter	2	Carter:2
+קריאף	Kriaf	1	Kriaf:1
+קריב	Kariv	2	Kariv:2
+קריביצקי	Kraus	1	Kraus:1
+קרים	Krim	1	Krim:1
+קרין	Karin	1	Karin:1
+קרינגטון	Carrington	1	Carrington:1
+קרלוס	Carlos	1	Carlos:1
+קרמרמן	Kremerman	1	Kremerman:1
+קרן	Keren	5	Keren:5
+קרני	Karni	2	Karni:2
+קרעי	Karhi	1	Karhi:1
+קרפין	Karpin	1	Karpin:1
+קרקו	Karako	1	Karako:1
+קשוע	Kashua	1	Kashua:1
+קשטן	Kashtan	1	Kashtan:1
+קשת	Keshet	1	Keshet:1
+ראדי	Radi	1	Radi:1
+ראובן	Reuven	11	Reuven:10, Reuben:1
+ראובני	Reuveni	1	Reuveni:1
+ראול	Raul	1	Raul:1
+ראיין	Ryan	1	Ryan:1
+ראלב	Raleb	1	Raleb:1
+ראלי	Raly	1	Raly:1
+ראש	Rosh	1	Rosh:1
+רבאח	Rabah	1	Rabah:1
+רביב	Raviv	4	Raviv:4
+רביבו	Revivo	5	Revivo:5
+רביד	Ravid	3	Ravid:3
+רבין	Rabin	1	Rabin:1
+רבינוביץ	Rabinovitz	1	Rabinovitz:1
+רביעה	Rabia	1	Rabia:1
+רביץ	Ravitz	1	Ravitz:1
+רבניצקי	Rawnitzki	1	Rawnitzki:1
+רבקה	Rivka	3	Rivka:3
+רגב	Regev	2	Regev:2
+רדא	Rada	1	Rada:1
+רדלר	Radler	1	Radler:1
+רהב	Rahav	1	Rahav:1
+רואש	Roash	1	Roash:1
+רובי	Robi	3	Robi:1, Roby:1, Ruby:1
+רוביל	Rubel	1	Rubel:1
+רובין	Rubin	3	Rubin:3
+רובינשטיין	Rubinstein	4	Rubinstein:4
+רוברט	Robert	3	Robert:3
+רוברטו	Roberto	1	Roberto:1
+רוברטס	Roberts	2	Roberts:2
+רוגל	Rogel	1	Rogel:1
+רוגרס	Rogers	1	Rogers:1
+רודברג	Rudberg	1	Rudberg:1
+רודוסלסקי	Rudoselsky	1	Rudoselsky:1
+רודי	Rudy	1	Rudy:1
+רודנסקי	Rodensky	1	Rodensky:1
+רוה	Raveh	1	Raveh:1
+רווח	Revach	1	Revach:1
+רוזוליו	Rosolio	2	Rosolio:2
+רוזין	Rozin	2	Rozin:2
+רוזינה	Rozina	1	Rozina:1
+רוזן	Rosen	5	Rosen:5
+רוזנבאום	Rosenbaum	1	Rosenbaum:1
+רוזנבוים	Rosenbaum	1	Rosenbaum:1
+רוזנבלום	Rosenblum	2	Rosenblum:2
+רוזנבלט	Rosenblatt	1	Rosenblatt:1
+רוזנברג	Rosenberg	1	Rosenberg:1
+רוזנטל	Rosenthal	3	Rosenthal:3
+רוזנפלד	Rosenfeld	3	Rosenfeld:2, Rozenfeld:1
+רוזפלט	Rosefelt	1	Rosefelt:1
+רוחמה	Ruhama	1	Ruhama:1
+רוט	Roth	2	Roth:2
+רוטבליט	Rotblit	1	Rotblit:1
+רוטמן	Rotman	4	Rotman:3, Rothman:1
+רוטשילד	Rothschild	1	Rothschild:1
+רוי	Roy	4	Roy:3, Roi:1
+רויטל	Revital	2	Revital:2
+רוינה	Ruina	1	Ruina:1
+רוכן	Rokan	1	Rokan:1
+רול	Rol	2	Rol:1, Roll:1
+רולנדה	Rolanda	1	Rolanda:1
+רולניק	Rolnik	1	Rolnik:1
+רום	Rom	1	Rom:1
+רומי	Rumi	2	Rumi:1, Romi:1
+רומן	Roman	4	Roman:4
+רומנו	Romano	1	Romano:1
+רון	Ron	7	Ron:7
+רוני	Roni	14	Roni:8, Ronnie:2, Ronny:2, Ronald:1, Veronica:1
+רונית	Ronit	2	Ronit:2
+רונן	Ronen	13	Ronen:12, Ronnen:1
+רונצקי	Rontzki	1	Rontzki:1
+רוסו	Russo	1	Russo:1
+רוסלן	Ruslan	1	Ruslan:1
+רוסתם	Rostam	1	Rostam:1
+רועי	Roei	13	Roei:6, Roi:3, Roy:3, Roey:1
+רופא	Roffe	1	Roffe:1
+רוקח	Rokach	1	Rokach:1
+רות	Ruth	3	Ruth:3
+רותם	Rotem	6	Rotem:6
+רז	Raz	9	Raz:9
+רזבוזוב	Razvozov	1	Razvozov:1
+רחביה	Rehavia	1	Rehavia:1
+רחבעם	Rehavam	1	Rehavam:1
+רחל	Rachel	6	Rachel:6
+רחמון	Rahmoun	1	Rahmoun:1
+רחמים	Rahamim	5	Rahamim:4, Rachamim:1
+ריא	Raiya	1	Raiya:1
+ריאן	Ryan	1	Ryan:1
+ריבאל	Reebal	1	Reebal:1
+ריבלין	Rivlin	2	Rivlin:2
+ריבר	Rieber	1	Rieber:1
+ריגר	Riger	2	Riger:1, Rieger:1
+ריטה	Rita	2	Rita:2
+רייזר	Reiser	1	Reiser:1
+רייטן	Rayten	1	Rayten:1
+רייכמן	family	2	family:1, Reichman:1
+רייכרט	Reichert	1	Reichert:1
+ריימונד	Reymond	1	Reymond:1
+רייסר	Reisser	1	Reisser:1
+רימלט	Rimalt	1	Rimalt:1
+רינאוי	Rinawie	1	Rinawie:1
+רינה	Rina	1	Rina:1
+רינת	Rinat	1	Rinat:1
+ריסקין	Riskin	1	Riskin:1
+ריף	Reef	3	Reef:2, Riff:1
+ריפתין	Riftin	1	Riftin:1
+ריקי	Riki	1	Riki:1
+ריקן	Rikan	1	Rikan:1
+רכטמן	Rechtman	1	Rechtman:1
+רכטר	Rechter	1	Rechter:1
+רלף	Ralph	1	Ralph:1
+רם	Ram	2	Ram:2
+רמה	Rama	1	Rama:1
+רמון	Ramon	1	Ramon:1
+רמז	Remez	3	Remez:3
+רמזי	Ramzi	1	Ramzi:1
+רמי	Rami	5	Rami:4, Abraham:1
+רן	Ran	12	Ran:12
+רנד	Rand	1	Rand:1
+רני	Rani	1	Rani:1
+רנין	Ranin	1	Ranin:1
+רנר	Rener	1	Rener:1
+רסאן	Ghassan	1	Ghassan:1
+רעות	Reut	1	Reut:1
+רעיה	Raya	1	Raya:1
+רפאל	Rafael	8	Rafael:7, Rafi:1
+רפאלוב	Refaelov	1	Refaelov:1
+רפאלי	Refaeli	2	Refaeli:1, Rafaeli:1
+רפואה	Refua	1	Refua:1
+רפטור	Repetur	1	Repetur:1
+רפי	Rafi	11	Rafi:11
+רפיק	Rafik	1	Rafik:1
+רפעת	Rifaat	1	Rifaat:1
+רפפורט	Rapaport	1	Rapaport:1
+רצאבי	Rassabi	1	Rassabi:1
+רצון	Ratzon	2	Ratzon:2
+רקנאטי	Recanati	2	Recanati:1, Rakanti:1
+רש	Rush	1	Rush:1
+רשף	Reshef	3	Reshef:3
+שאבו	Shabo	1	Shabo:1
+שאג	Shag	1	Shag:1
+שאדי	Shadi	1	Shadi:1
+שאול	Shaul	11	Shaul:9, Saul:2
+שאנן	Shanan	1	Shanan:1
+שארפ	Sharp	2	Sharp:2
+שבח	Shevah	2	Shevah:2
+שבחון	Shivhon	1	Shivhon:1
+שביט	Shavit	2	Shavit:2
+שבירו	Shviro	1	Shviro:1
+שבת	Shabat	1	Shabat:1
+שבתאי	Shabtai	5	Shabtai:4, Shabtay:1
+שבתי	Shabtai	2	Shabtai:2
+שגב	Segev	3	Segev:3
+שגיא	Sagi	6	Sagi:6
+שגיב	Sagiv	2	Sagiv:2
+שגל	Shagal	1	Shagal:1
+שגרן	Chagrin	2	Chagrin:2
+שדה	Sade	5	Sade:4, Sadeh:1
+שהד	Shahd	1	Shahd:1
+שהם	Shoham	1	Shoham:1
+שהר	Sahar	1	Sahar:1
+שואף	Shoef	1	Shoef:1
+שובל	Shoval	2	Shoval:2
+שוהם	Shoham	2	Shoham:2
+שווגר	Schwager	1	Schwager:1
+שווייצר	Schweitzer	2	Schweitzer:2
+שוורץ	Schwartz	6	Schwartz:5, Schwarz:1
+שוחט	Shochat	1	Shochat:1
+שוטבין	Shoutvin	1	Shoutvin:1
+שוכמן	Szuchman	1	Szuchman:1
+שולי	Shuli	2	Shuli:2
+שולמית	Shulamit	1	Shulamit:1
+שולמן	Shulman	2	Shulman:1, Schulmann:1
+שום	Shum	2	Shum:2
+שומר	Shomer	2	Shomer:2
+שון	Sean	7	Sean:4, Shon:2, Shawn:1
+שוסטק	Shostak	1	Shostak:1
+שוסטר	Schuster	1	Schuster:1
+שועה	Shua	1	Shua:1
+שופמן	Shofman	1	Shofman:1
+שוקי	Shuki	2	Shuki:2
+שוקן	Schocken	2	Schocken:2
+שוקר	Shoker	1	Shoker:1
+שוקרני	Shukrani	1	Shukrani:1
+שורוק	Shuruk	1	Shuruk:1
+שורש	Shoresh	1	Shoresh:1
+שוש	Shosh	1	Shosh:1
+שושה	Shosha	1	Shosha:1
+שושן	Shushan	4	Shushan:2, Diamant:1, Shoshan:1
+שושנה	Shoshana	4	Shoshana:4
+שזר	Shazar	1	Shazar:1
+שחאדה	Shehadeh	2	Shehadeh:2
+שחור	Shahor	1	Shahor:1
+שחל	Shahal	1	Shahal:1
+שחף	Shahaf	2	Shahaf:2
+שחר	Shahar	8	Shahar:8
+שטבון	Chetboun	1	Chetboun:1
+שטיין	Stein	2	Stein:2
+שטיינהאור	Steinhauer	1	Steinhauer:1
+שטייניץ	Steinitz	1	Steinitz:1
+שטיינשניידר	Steinschneider	1	Steinschneider:1
+שטראובר	Strauber	1	Strauber:1
+שטראוס	Strauss	3	Strauss:3
+שטרימלינג	Strimling	1	Strimling:1
+שטרית	Shitrit	6	Shitrit:3, Sheetrit:2, Shetreet:1
+שטרכמן	Strahman	1	Strahman:1
+שטרן	Stern	6	Stern:6
+שטרקמן	Starkman	2	Starkman:1, Starkmann:1
+שי	Shay	21	Shay:11, Shai:10
+שיבלי	Shibli	1	Shibli:1
+שיזף	Sheizaf	2	Sheizaf:1, Shezaf:1
+שיימן	Scheimann	1	Scheimann:1
+שיין	Shain	1	Shain:1
+שיינברג	Scheinberg	2	Scheinberg:2
+שיינה	Shayna	1	Shayna:1
+שיינזינגר	Shainzinger	1	Shainzinger:1
+שיינפלד	Sheinfeld	1	Sheinfeld:1
+שייע	Yehoshua	2	Yehoshua:2
+שייקה	Shaike	2	Shaike:2
+שייר	Scheyer	1	Scheyer:1
+שיכמן	Shikhman	1	Shikhman:1
+שילה	Shilo	2	Shilo:1, Shiloh:1
+שילוח	Shiloach	2	Shiloach:1, Shiloah:1
+שילון	Shilon	3	Shilon:3
+שילנסקי	Shilansky	1	Shilansky:1
+שינה	Shina	1	Shina:1
+שינמן	Scheinman	1	Scheinman:1
+שינפלד	Sheinfeld	1	Sheinfeld:1
+שיסל	Shissel	1	Shissel:1
+שיף	Schiff	1	Schiff:1
+שיפמן	Shiffman	1	Shiffman:1
+שיקלי	Chikli	1	Chikli:1
+שיר	Shir	3	Shir:3
+שירה	Shira	5	Shira:5
+שירז	Shiraz	1	Shiraz:1
+שירזי	Shirazi	2	Shirazi:2
+שירי	Shiri	3	Shiri:2, Shiry:1
+שירלי	Shirley	1	Shirley:1
+שיש	Shish	1	Shish:1
+שכטר	Shechter	2	Shechter:2
+שכטרמן	Shekhterman	1	Shekhterman:1
+שכיב	Shachiv	1	Shachiv:1
+שלביה	Shelbia	1	Shelbia:1
+שלג	Sheleg	1	Sheleg:1
+שלגי	Shalgi	1	Shalgi:1
+שלו	Shalev	4	Shalev:4
+שלום	Shalom	14	Shalom:14
+שלומזון	Shalomzon	1	Shalomzon:1
+שלומי	Shlomi	10	Shlomi:10
+שלומית	Shlomit	1	Shlomit:1
+שלוש	Chelouche	1	Chelouche:1
+שלח	Shelah	3	Shelah:2, Schelach:1
+שלי	Shelly	1	Shelly:1
+שליטא	Shalita	1	Shalita:1
+שלכטר	Schlachter	1	Schlachter:1
+שלמה	Shlomo	32	Shlomo:32
+שלף	Shelef	2	Shelef:2
+שלפנברג	Schlefenberg	1	Schlefenberg:1
+שמאי	Shamai	1	Shamai:1
+שמואל	Shmuel	31	Shmuel:24, Samuel:3, Shmulik:2, Mila:1, Shamuel:1
+שמואלוף	Shemoelof	1	Shemoelof:1
+שמואלי	Shmueli	1	Shmueli:1
+שמולי	Shmuli	1	Shmuli:1
+שמוליק	Shmulik	3	Shmulik:3
+שמחה	Simcha	6	Simcha:4, Simha:2
+שמחון	Simhon	2	Simhon:2
+שמחוני	Simhoni	2	Simhoni:1, Simhonit:1
+שמחי	Simchi	1	Simchi:1
+שמטוב	Shemtov	1	Shemtov:1
+שמיל	Shmil	1	Shmil:1
+שמיר	Shamir	5	Shamir:5
+שמני	Shamni	1	Shamni:1
+שמעון	Shimon	22	Shimon:21, Simon:1
+שמעוני	Shimoni	1	Shimoni:1
+שמר	Shemer	1	Shemer:1
+שמרון	Shimron	1	Shimron:1
+שמריהו	Shmaryahu	1	Shmaryahu:1
+שמריך	Shimrich	1	Shimrich:1
+שמש	Shemesh	2	Shemesh:2
+שמשון	Shimshon	2	Shimshon:2
+שנאן	Shanan	2	Shanan:1, Shnaan:1
+שנהר	Shenhar	1	Shenhar:1
+שני	Shani	4	Shani:4
+שניאור	Schneor	2	Schneor:1, Shneior:1
+שניידרמן	Sznajderman	1	Sznajderman:1
+שניצר	Schnitzer	1	Schnitzer:1
+שניר	Snir	3	Snir:3
+שנלר	Schneller	1	Schneller:1
+שנער	Shenar	1	Shenar:1
+שעבאן	Shaban	1	Shaban:1
+שף	Sheff	1	Sheff:1
+שפונגין	Spungin	1	Spungin:1
+שפט	Shafat	1	Shafat:1
+שפטל	Sheftel	1	Sheftel:1
+שפי	Shefi	1	Shefi:1
+שפיגל	Spiegel	2	Spiegel:2
+שפיגלר	Spiegler	1	Spiegler:1
+שפייזר	Speiser	1	Speiser:1
+שפיק	Shafik	1	Shafik:1
+שפיר	Shafir	2	Shafir:1, Shaffir:1
+שפירא	Shapira	4	Shapira:4
+שפע	Shefa	2	Shefa:2
+שפק	Shpak	1	Shpak:1
+שפר	Sheffer	5	Sheffer:2, Shefer:2, Scheffer:1
+שפרה	Shifra	1	Shifra:1
+שפרינצק	Sprinzak	2	Sprinzak:2
+שפרירה	Safrira	1	Safrira:1
+שקד	Shaked	2	Shaked:2
+שקל	Shekel	1	Shekel:1
+שקלים	Shkalim	2	Shkalim:1, Shekalim:1
+שקמה	Shikma	1	Shikma:1
+שר	Sher	1	Sher:1
+שרגא	Shraga	3	Shraga:3
+שרגאי	Shragai	1	Shragai:1
+שרה	Sarah	5	Sarah:4, Sara:1
+שרון	Sharon	15	Sharon:15
+שרוני	Sharoni	1	Sharoni:1
+שרי	Sarai	3	Sarai:2, Shari:1
+שריאל	Sariel	1	Sariel:1
+שריד	Sarid	1	Sarid:1
+שרייבר	Schreiber	1	Schreiber:1
+שריף	Shareef	1	Shareef:1
+שריקי	Shriki	1	Shriki:1
+שריר	Sharir	1	Sharir:1
+שרית	Sarit	1	Sarit:1
+שרם	Shrem	1	Shrem:1
+שרן	Sheran	2	Sheran:1, Sharren:1
+שרנסקי	Sharansky	1	Sharansky:1
+שרעבי	Sharabi	4	Sharabi:4
+שרף	Scharf	4	Scharf:2, Saraf:1, Sherf:1
+שרפמן	Sharfman	1	Sharfman:1
+שרצקי	Sheratzky	1	Sheratzky:1
+שרת	Sharett	1	Sharett:1
+ששון	Sasson	6	Sasson:5, Shason:1
+תאופיק	Tawfik	3	Tawfik:2, Tawfeek:1
+תאי	Tai	2	Tai:2
+תאמר	Tamer	1	Tamer:1
+תבורי	Taburi	1	Taburi:1
+תגר	Tagar	1	Tagar:1
+תהלה	Tehila	1	Tehila:1
+תום	Tom	4	Tom:4
+תומאס	Thomas	1	Thomas:1
+תומר	Tomer	14	Tomer:14
+תומרקין	Tumarkin	1	Tumarkin:1
+תופיק	Tawfik	1	Tawfik:1
+תיבון	Tibon	1	Tibon:1
+תיכון	Tichon	1	Tichon:1
+תירוש	Tirosh	1	Tirosh:1
+תירם	Tiram	1	Tiram:1
+תלמי	Talmi	2	Talmi:2
+תמוז	Tamuz	1	Tamuz:1
+תמיר	Tamir	13	Tamir:13
+תמם	Tamam	1	Tamam:1
+תמר	Tamar	5	Tamar:4, Tamara:1
+תמרי	Tamari	2	Tamari:2
+תנחום	Tanhum	1	Tanhum:1
+תפוחי	Tapoohi	1	Tapoohi:1
+תקווה	Tikva	2	Tikva:2
+תשבי	Tishby	1	Tishby:1
+תשובה	Tshuva	1	Tshuva:1

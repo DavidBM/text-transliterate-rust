@@ -11,13 +11,18 @@
 //! | `がっこう` `まっちゃ` | `gakkou` `matcha` | `っ` doubles the consonant after it, and is `t` before `ch` |
 //! | `か` + U+3099, `ﾊﾟ` | `ga` `pa` | a voicing mark changes the consonant of the kana before it |
 //! | `こゝろ` `いすゞ` | `kokoro` `isuzu` | an iteration mark repeats the kana before it, `ゞ` with a voiced consonant |
+//! | `ユーコ` `ラーメン` `らーめん` | `yuuko` `raamen` `raamen` | the long vowel mark `ー` repeats the vowel before it |
 //!
 //! Hiragana, katakana, and half-width katakana are read alike.
 //!
 //! Long vowels are written as the kana write them: `さとう` is `satou` and
 //! `おおの` is `oono`. Hepburn writes `satō`, and a passport `SATO`, but kana
 //! alone do not tell a long vowel from two vowels that meet: `いのうえ` is
-//! `Inoue`. The long vowel mark `ー` is not written, as in the tables.
+//! `Inoue`. The long vowel mark is written in the same way, as the vowel
+//! that it makes long, so that a name has one spelling in both kinds of
+//! kana: `ユーコ` and `ゆうこ` are both `yuuko`. After `o` the mark writes
+//! `o` where hiragana mostly write `う`: `サトー` is `satoo`, and `さとう` is
+//! `satou`. A mark with no vowel before it is not written.
 //!
 //! `ん` is always `n`. A particle is spelled as it is written: `は` is `ha`.
 
@@ -325,6 +330,35 @@ fn repeated(before: &str) -> Option<char> {
     hiragana(last).map(unmarked)
 }
 
+/// Whether `scalar` is the long vowel mark, of full or of half width.
+fn is_long_mark(scalar: char) -> bool {
+    matches!(scalar, 'ー' | '\u{ff70}')
+}
+
+/// The vowel that a long vowel mark at the end of `before` makes long: the
+/// vowel of the kana before the mark. `None` where no kana with a vowel
+/// stands there, as after `ん` and at the start of a word.
+///
+/// A second and a third mark in a row repeat the same vowel. The search
+/// goes no further back than that, so a long run of marks costs no more
+/// than any other text.
+fn lengthened(before: &str) -> Option<u8> {
+    let mut scalars = before.chars().rev();
+    let mut last = scalars.next()?;
+    for _ in 0..2 {
+        if !is_long_mark(last) {
+            break;
+        }
+        last = scalars.next()?;
+    }
+    // A voicing mark belongs to the kana in front of it.
+    if mark(last.encode_utf8(&mut [0; 4])).is_some() {
+        last = scalars.next()?;
+    }
+    let vowel = syllable(hiragana(last)?)?.vowel;
+    (vowel != 0).then_some(vowel)
+}
+
 /// Reads the kana at the start of `text`, with the kana and marks after it
 /// that belong to the same syllable. `before` is the input up to `text`.
 ///
@@ -346,6 +380,11 @@ pub(super) fn read<'text>(before: &str, text: &'text str) -> Option<Spelled<'tex
             kana
         };
         return Some(spelled(syllable(kana)?.spelling(), scalars.as_str()));
+    }
+    if is_long_mark(first) {
+        let mut spelling = Spelling::new();
+        spelling.push_byte(lengthened(before)?);
+        return Some(spelled(spelling, scalars.as_str()));
     }
     let (kana, rest) = letter(text)?;
     let kana = syllable(kana)?;

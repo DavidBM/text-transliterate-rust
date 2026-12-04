@@ -27,14 +27,39 @@
 //!
 //! # Speed
 //!
-//! A call to a module costs twenty to forty times a table lookup. Two lists
-//! of the generator keep most Japanese and Arabic text away from the
-//! modules. `PLAIN` names the characters that a module spells as the table
-//! does unless a character of `JOINERS` follows, and the fast loop writes
-//! those from the table. Add a character to `PLAIN` only if its module has
-//! no rule for it that looks at another letter. A test tries each one in
-//! many surroundings, but it cannot try every word: the Arabic `ل` passed
-//! it, and is read with the letters after it in `الله`.
+//! A call to a module costs twenty to forty times a table lookup. Three lists
+//! of the generator keep most Japanese, Arabic, Greek, and unpointed Hebrew
+//! text away from the modules. `PLAIN` names the characters that a module
+//! spells as the table does unless a character of `JOINERS` follows in a
+//! matching pair group, and the fast loop writes those from the table. Add a
+//! character to `PLAIN` only if its module has no rule for it that looks at
+//! another letter. A test tries each one in many surroundings, but it cannot
+//! try every word: the Arabic `ل` passed it, and is read with the letters
+//! after it in `الله`.
+//!
+//! `PLAIN_JOINERS` names the characters that are both. A Greek `υ` on its
+//! own is `y` from the table, and after `ο` it is the second letter of the
+//! pair `ου`. Byte 5 of a plain or joining entry holds four-bit start and end
+//! group masks, so `α` followed by `π` or `γ` stays in the table without
+//! calling the Greek module, and fixed Greek pairs (`ου`, `γγ`, `γξ`, `γχ`)
+//! are written straight from `append_plain` when no combining mark follows.
+//!
+//! For scripts whose characters depend on their neighbours throughout a word,
+//! the neutral fast loop uses streaming `write_run` entry points that write
+//! straight into the output chunk buffer:
+//!
+//! - Hangul (`hangul::write_run`) reads consecutive precomposed words from
+//!   generated junction tables (`src/generated_hangul.rs`) at one eight-byte
+//!   store per syllable, falling back to `hangul::read` for names, conjoining
+//!   jamo, and the `-로` road-name rule.
+//! - Indic (`indic::write_run`) carries backward context and decoded
+//!   lookahead across syllables in a word.
+//! - Arabic (`arabic::write_run`) carries the preceding letter and marks
+//!   across a word and has a direct path for unpointed `ا`.
+//!
+//! Short static spellings in Arabic, Hebrew, and Indic tables are stored as a
+//! packed [`Word`] (eight bytes) and appended in one shift via
+//! [`Spelling::push_word`].
 
 // A build with some of the scripts leaves parts of this unused.
 #![cfg_attr(not(feature = "all-scripts"), allow(dead_code, unused_variables))]
@@ -82,6 +107,72 @@ mod korean_tests;
 #[path = "thai.rs"]
 mod thai;
 
+/// Up to seven ASCII letters packed little-endian into a single `u64`, with
+/// the byte count in the highest byte.
+///
+/// Modules store short compile-time spellings as a [`Word`] instead of
+/// `&'static str` or a full [`Spelling`], shrinking static tables and letting
+/// callers append them with a single [`Spelling::with_word`] shift.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(super) struct Word(u64);
+
+impl Word {
+    /// An empty word (zero letters).
+    pub(super) const EMPTY: Self = Self(0);
+
+    /// Whether `text` fits in a [`Word`]: ASCII and at most seven bytes.
+    pub(super) const fn fits(text: &str) -> bool {
+        text.is_ascii() && text.len() <= 7
+    }
+
+    /// Packs up to seven ASCII bytes into a word at compile time.
+    pub(super) const fn of(text: &str) -> Self {
+        let mut rest = text.as_bytes();
+        let mut bits: u64 = 0;
+        let mut shift: u32 = 0;
+        let mut len: u64 = 0;
+        while let [byte, after @ ..] = rest {
+            if *byte < 0x80 && len < 7 {
+                bits |= (*byte as u64).wrapping_shl(shift);
+                shift = shift.wrapping_add(8);
+                len = len.wrapping_add(1);
+            }
+            rest = after;
+        }
+        Self(bits | len.wrapping_shl(56))
+    }
+
+    /// Builds a [`Word`] from pre-packed low bytes and a byte count (`0..=7`).
+    pub(super) const fn from_parts(bits: u64, count: usize) -> Self {
+        let count = if count > 7 { 7 } else { count } as u64;
+        Self((bits & 0x00ff_ffff_ffff_ffff) | count.wrapping_shl(56))
+    }
+
+    /// How many letters are packed in this word.
+    pub(super) const fn len(self) -> usize {
+        (self.0 >> 56) as usize
+    }
+
+    /// Whether this word holds no letters.
+    pub(super) const fn is_empty(self) -> bool {
+        self.len() == 0
+    }
+
+    /// The packed letters in the low bytes and their count, ready for
+    /// [`Spelling::with_word`].
+    pub(super) const fn parts(self) -> (u64, usize) {
+        (self.0 & 0x00ff_ffff_ffff_ffff, self.len())
+    }
+
+    /// Turns this word directly into a [`Spelling`].
+    pub(super) const fn spelling(self) -> Spelling {
+        Spelling {
+            words: [self.0 & 0x00ff_ffff_ffff_ffff, 0, 0],
+            length: (self.0 >> 56) as u8,
+        }
+    }
+}
+
 /// The Latin letters for the characters that a module read: up to 24 ASCII
 /// letters on the stack.
 ///
@@ -95,8 +186,9 @@ pub(super) struct Spelling {
     /// The letters, eight to a word, the first in the lowest byte. The
     /// bytes after the last letter are zero.
     words: [u64; 3],
-    /// How many letters there are.
-    length: usize,
+    /// How many letters there are. Kept as a byte so `Spelled` fits the
+    /// shape in the padding beside it.
+    length: u8,
 }
 
 impl Spelling {
@@ -132,11 +224,12 @@ impl Spelling {
         if !byte.is_ascii() {
             return self;
         }
+        let length = self.length as usize;
         // The place of the letter in its word, in bits.
-        let shift = ((self.length & 7) as u32).wrapping_mul(8);
+        let shift = ((length & 7) as u32).wrapping_mul(8);
         let letter = (byte as u64).wrapping_shl(shift);
         let [first, second, third] = self.words;
-        let words = match self.length >> 3 {
+        let words = match length >> 3 {
             0 => [first | letter, second, third],
             1 => [first, second | letter, third],
             2 => [first, second, third | letter],
@@ -146,6 +239,53 @@ impl Spelling {
             words,
             length: self.length.saturating_add(1),
         }
+    }
+
+    /// This spelling with up to eight more letters at once. `word` holds
+    /// them as a spelling does, the first in the lowest byte, and `count`
+    /// says how many they are.
+    ///
+    /// A module that knows its letters as words adds them this way, without
+    /// a step for each letter. A byte that is not ASCII loses its highest
+    /// bit, so that the output is ASCII whatever a module does. Letters
+    /// that do not fit are left out.
+    #[inline]
+    pub(super) const fn with_word(self, word: u64, count: usize) -> Self {
+        let length = self.length as usize;
+        let room = Self::CAPACITY.saturating_sub(length);
+        let most = if room < 8 { room } else { 8 };
+        let count = if count < most { count } else { most };
+        // The bytes of the letters that are kept.
+        let kept = match (count as u32).wrapping_mul(8) {
+            bits @ 0..=63 => 1_u64.wrapping_shl(bits).wrapping_sub(1),
+            _ => u64::MAX,
+        };
+        let word = word & kept & 0x7f7f_7f7f_7f7f_7f7f;
+        // The place of the first letter in its word, in bits. The letters
+        // that pass the end of that word start the next one.
+        let shift = ((length & 7) as u32).wrapping_mul(8);
+        let low = word.wrapping_shl(shift);
+        let high = match shift {
+            0 => 0,
+            shift => word.wrapping_shr(64_u32.wrapping_sub(shift)),
+        };
+        let [first, second, third] = self.words;
+        let words = match length >> 3 {
+            0 => [first | low, second | high, third],
+            1 => [first, second | low, third | high],
+            2 => [first, second, third | low],
+            _ => return self,
+        };
+        Self {
+            words,
+            length: self.length.saturating_add(count as u8),
+        }
+    }
+
+    /// Appends a packed [`Word`] in one shift, without a loop over bytes.
+    pub(super) fn push_word(&mut self, word: Word) {
+        let (bits, count) = word.parts();
+        *self = self.with_word(bits, count);
     }
 
     /// Appends `text`, which the modules keep ASCII.
@@ -171,7 +311,7 @@ impl Spelling {
     /// How many letters the spelling has.
     #[inline]
     pub(super) const fn len(&self) -> usize {
-        self.length
+        self.length as usize
     }
 
     /// Whether the spelling has no letters.
@@ -186,7 +326,7 @@ impl Spelling {
     pub(super) fn words(&self) -> ([[u8; 8]; 3], usize) {
         (
             self.words.map(u64::to_le_bytes),
-            self.length.min(Self::CAPACITY),
+            usize::from(self.length).min(Self::CAPACITY),
         )
     }
 
@@ -250,6 +390,8 @@ enum Script {
     Arabic,
     #[cfg(feature = "script-armenian")]
     Armenian,
+    #[cfg(feature = "script-greek")]
+    Greek,
     #[cfg(feature = "script-han")]
     Han,
     #[cfg(feature = "script-hangul")]
@@ -287,6 +429,8 @@ pub(super) fn number(scalar: char) -> u8 {
         Some(Script::Kana) => 7,
         #[cfg(feature = "script-southeast-asian")]
         Some(Script::Thai) => 8,
+        #[cfg(feature = "script-greek")]
+        Some(Script::Greek) => 9,
         None => 0,
         #[allow(unreachable_patterns)]
         Some(_) => 0,
@@ -301,12 +445,23 @@ pub(super) fn number(scalar: char) -> u8 {
 #[inline]
 fn script(scalar: char) -> Option<Script> {
     match u32::from(scalar) >> 8 {
+        // The Greek letters that can be one of two that are read together.
+        #[cfg(feature = "script-greek")]
+        0x03 if super::greek::reads(scalar) => Some(Script::Greek),
         0x05 => match scalar {
             #[cfg(feature = "script-armenian")]
             'ո' | 'Ո' => Some(Script::Armenian),
-            // The Hebrew letters, and the Yiddish double yod.
+            // The Hebrew letters, the Yiddish double yod, and the Hebrew
+            // points and accents (so a plain letter in front of a point is
+            // known to need the module, matching `JOINERS` in the generator).
             #[cfg(feature = "script-hebrew")]
-            'א'..='ת' | '\u{5f2}' => Some(Script::Hebrew),
+            '\u{591}'..='\u{5af}'
+            | '\u{5b0}'..='\u{5bd}'
+            | '\u{5bf}'
+            | '\u{5c1}'..='\u{5c2}'
+            | '\u{5c7}'
+            | 'א'..='ת'
+            | '\u{5f2}' => Some(Script::Hebrew),
             _ => None,
         },
         0x06 => match scalar {
@@ -361,6 +516,9 @@ fn script(scalar: char) -> Option<Script> {
             '\u{1100}'..='\u{1112}' | '\u{11a8}'..='\u{11c2}' => Some(Script::Hangul),
             _ => None,
         },
+        // The syllables of Korean, each read with the ones beside it.
+        #[cfg(feature = "script-hangul")]
+        0xac..=0xd7 if matches!(scalar, '가'..='힣') => Some(Script::Hangul),
         0x30 | 0xff => match scalar {
             #[cfg(feature = "script-han")]
             '々' | '〻' => Some(Script::Han),
@@ -368,9 +526,8 @@ fn script(scalar: char) -> Option<Script> {
             'ぁ'..='ゖ'
             | '\u{3099}'..='ゞ'
             | 'ァ'..='ヺ'
-            | 'ヽ'..='ヾ'
-            | '\u{ff66}'..='\u{ff6f}'
-            | '\u{ff71}'..='\u{ff9f}' => Some(Script::Kana),
+            | 'ー'..='ヾ'
+            | '\u{ff66}'..='\u{ff9f}' => Some(Script::Kana),
             _ => None,
         },
         _ => None,
@@ -445,7 +602,15 @@ fn reads_han(_: Standard, _: char) -> bool {
 
 /// Reads the character at the start of `text` with the module of its script.
 /// `before` is the input up to `text`, and `standard` is the profile's.
-pub(super) fn read<'text>(standard: Standard, before: &str, text: &'text str) -> Reading<'text> {
+///
+/// `names` says that the text is the name of a person, which changes how
+/// Korean is read: every syllable on its own (the `hangul` module).
+pub(super) fn read<'text>(
+    standard: Standard,
+    names: bool,
+    before: &str,
+    text: &'text str,
+) -> Reading<'text> {
     let Some(first) = text.chars().next() else {
         return Reading::Table;
     };
@@ -453,8 +618,8 @@ pub(super) fn read<'text>(standard: Standard, before: &str, text: &'text str) ->
         return Reading::Spelled(spelled);
     }
     match script(first) {
-        Some(script) => read_with(script, standard, before, text),
-        None if reads_han(standard, first) => read_han(standard, before, text),
+        Some(script) => read_with(script, standard, names, before, text),
+        None if reads_han(standard, first) => read_han(standard, names, before, text),
         None => Reading::Table,
     }
 }
@@ -469,6 +634,7 @@ pub(super) fn read<'text>(standard: Standard, before: &str, text: &'text str) ->
 #[inline]
 pub(super) fn read_numbered<'text>(
     number: u8,
+    names: bool,
     before: &str,
     text: &'text str,
 ) -> Option<Spelled<'text>> {
@@ -480,7 +646,13 @@ pub(super) fn read_numbered<'text>(
         #[cfg(feature = "script-han")]
         3 => han::read(before, text),
         #[cfg(feature = "script-hangul")]
-        4 => hangul::read(before, text),
+        4 => {
+            if names {
+                hangul::read(before, text, true)
+            } else {
+                hangul::read_run(before, text)
+            }
+        }
         #[cfg(feature = "script-hebrew")]
         5 => hebrew::read(before, text),
         #[cfg(feature = "script-indic")]
@@ -489,8 +661,86 @@ pub(super) fn read_numbered<'text>(
         7 => kana::read(before, text),
         #[cfg(feature = "script-southeast-asian")]
         8 => thai::read(before, text),
+        #[cfg(feature = "script-greek")]
+        9 => super::greek::read(before, text),
         _ => None,
     }
+}
+
+/// The module number of Arabic in `MODULE_NUMBERS` in the generator.
+pub(super) const ARABIC: u8 = 1;
+
+/// The module number of Hangul in `MODULE_NUMBERS` in the generator.
+pub(super) const HANGUL: u8 = 4;
+
+/// The module number of Indic in `MODULE_NUMBERS` in the generator.
+pub(super) const INDIC: u8 = 6;
+
+/// Writes consecutive Arabic letters (neutral profile) at the start of `text`
+/// straight into `out`, carrying backward context across letters. Returns the
+/// bytes written and the text after them, or `None` if nothing was consumed.
+#[cfg(feature = "script-arabic")]
+pub(super) fn arabic_run<'text>(
+    input: &str,
+    text: &'text str,
+    out: &mut [u8],
+) -> Option<(usize, &'text str)> {
+    arabic::write_run(input, text, out)
+}
+
+/// A build without Arabic has no Arabic run writer.
+#[cfg(not(feature = "script-arabic"))]
+pub(super) fn arabic_run<'text>(
+    _: &str,
+    _: &'text str,
+    _: &mut [u8],
+) -> Option<(usize, &'text str)> {
+    None
+}
+
+/// Writes one or more words of precomposed Hangul blocks at the start of
+/// `text` straight into `out`, for the fast loop. Returns the bytes written
+/// and the text after them, or `None` when the general module path is needed.
+#[cfg(feature = "script-hangul")]
+pub(super) fn hangul_run<'text>(
+    before: &str,
+    text: &'text str,
+    out: &mut [u8],
+) -> Option<(usize, &'text str)> {
+    hangul::write_run(before, text, out)
+}
+
+/// A build without Hangul has no Hangul run writer.
+#[cfg(not(feature = "script-hangul"))]
+pub(super) fn hangul_run<'text>(
+    _: &str,
+    _: &'text str,
+    _: &mut [u8],
+) -> Option<(usize, &'text str)> {
+    None
+}
+
+/// Writes consecutive Indic syllables at the start of `text` straight into
+/// `out`, carrying backward context and decoded lookahead across steps.
+/// Returns the bytes written and the text after them, or `None` if nothing
+/// was consumed.
+#[cfg(feature = "script-indic")]
+pub(super) fn indic_run<'text>(
+    input: &str,
+    text: &'text str,
+    out: &mut [u8],
+) -> Option<(usize, &'text str)> {
+    indic::write_run(input, text, out)
+}
+
+/// A build without Indic has no Indic run writer.
+#[cfg(not(feature = "script-indic"))]
+pub(super) fn indic_run<'text>(
+    _: &str,
+    _: &'text str,
+    _: &mut [u8],
+) -> Option<(usize, &'text str)> {
+    None
 }
 
 /// Reads the character at the start of `text` with the module of `script`.
@@ -502,6 +752,7 @@ pub(super) fn read_numbered<'text>(
 fn read_with<'text>(
     script: Script,
     standard: Standard,
+    names: bool,
     before: &str,
     text: &'text str,
 ) -> Reading<'text> {
@@ -512,18 +763,25 @@ fn read_with<'text>(
         Script::Hebrew => hebrew::read(before, text),
         #[cfg(feature = "script-armenian")]
         Script::Armenian => armenian::read(false, before, text),
+        #[cfg(feature = "script-greek")]
+        Script::Greek => super::greek::read(before, text),
         #[cfg(feature = "script-han")]
         Script::Han => match standard {
             // The mark repeats a kanji, which has no reading here.
             Standard::Japanese => return Reading::Unmapped,
             #[cfg(feature = "ko")]
-            Standard::Korean => hanja::read(before, text),
+            Standard::Korean => hanja::read(before, text, names),
             #[cfg(any(feature = "zh", feature = "yue"))]
             Standard::Cantonese => han::read_with(before, text, cantonese::spelling),
             _ => han::read(before, text),
         },
         #[cfg(feature = "script-hangul")]
-        Script::Hangul => hangul::read(before, text),
+        Script::Hangul => match standard {
+            // A Han character beside a syllable belongs to its word.
+            #[cfg(feature = "ko")]
+            Standard::Korean => hanja::read_hangul(before, text, names),
+            _ => hangul::read(before, text, names),
+        },
         #[cfg(feature = "script-indic")]
         Script::Indic => {
             let usage = match standard {
@@ -545,14 +803,16 @@ fn read_with<'text>(
 /// its own reading of Han characters. A character that the profile cannot
 /// read is unmapped: the Mandarin reading of the tables would look like a
 /// name, and be wrong.
-#[cfg_attr(
-    not(any(feature = "ko", feature = "zh", feature = "yue")),
-    allow(unused_variables)
-)]
-fn read_han<'text>(standard: Standard, before: &str, text: &'text str) -> Reading<'text> {
+#[cfg_attr(not(feature = "ko"), allow(unused_variables))]
+fn read_han<'text>(
+    standard: Standard,
+    names: bool,
+    before: &str,
+    text: &'text str,
+) -> Reading<'text> {
     let spelled = match standard {
         #[cfg(feature = "ko")]
-        Standard::Korean => hanja::read(before, text),
+        Standard::Korean => hanja::read(before, text, names),
         #[cfg(any(feature = "zh", feature = "yue"))]
         Standard::Cantonese => cantonese::read(before, text),
         // Japanese: no rule can tell which reading of a kanji a word uses.

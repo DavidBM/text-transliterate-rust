@@ -180,11 +180,73 @@ mod elot743 {
         for text in ["Müller, Жуков, 12½, 你好", "μ µm ; ·", "ἁγία ᾳ"] {
             assert_eq!(greek(text), neutral.transliterate(text), "{text}");
         }
-        // The neutral profile reads Greek one letter at a time.
+    }
+
+    /// Every profile reads Greek as the standard does: the neutral profile
+    /// and a locale of another language give what `el` gives.
+    #[cfg(feature = "all-scripts")]
+    #[test]
+    fn every_profile_reads_greek_as_the_locale_does() {
+        let neutral = Transliterator::default();
         assert_eq!(
             neutral.transliterate("Ευάγγελος Μπάμπης"),
-            "Eyaggelos Mpampis"
+            "Evangelos Bampis"
         );
+        let words = [
+            "Γεωργίου",
+            "Παπαδόπουλος",
+            "Σταύρος",
+            "ΓΕΩΡΓΙΟΥ ΑΥΓΗ",
+            "Αυτοκίνητο, Ευτυχία. Αχιλλεύς",
+            "αϋπνία άυλος όυ οϋ ού",
+            "Οὐρανός αὐτός εὖ αῦ",
+            "α υ, αυ αυα αυθ ευ. ευξ Ευ1",
+            "μπ Μπ ΜΠ μΠ αμπ α μπ μπέμπα Εμπορος",
+            "γγ αγγ γκ γξ γχ Σφίγξ Έγχρωμος",
+            "ηύρα ΗΥ ΕΥ οΥ Ου ΟΥ",
+            "Aυ aυ ςυ βυ Жυ 山υ",
+            "Τζον Ντίνος Θεοδωράκης Ξενάκης",
+            // In normalization form D.
+            "Σταυ\u{301}ρος α\u{301}υλος αυ\u{308}πνι\u{301}α Γεωργι\u{301}ου",
+            "Ευα\u{301}γγελος Μπα\u{301}μπης Αχιλλευ\u{301}ς ου\u{301} ο\u{301}υ ου\u{308}",
+        ];
+        for text in words {
+            assert_eq!(neutral.transliterate(text), greek(text), "{text}");
+        }
+        // Each character of the Greek block on its own, and every pair of
+        // two, also those that no table maps.
+        let locale = Transliterator::new("el").unwrap();
+        let letters: Vec<char> = ('\u{370}'..='\u{3ff}').collect();
+        for &first in &letters {
+            let alone = String::from(first);
+            assert_eq!(
+                neutral.transliterate(&alone),
+                locale.transliterate(&alone),
+                "{alone}"
+            );
+            for &second in &letters {
+                for text in [
+                    format!("{first}{second}"),
+                    format!("α{first}{second}α"),
+                    format!("{first}{second}τ"),
+                ] {
+                    assert_eq!(
+                        neutral.transliterate(&text),
+                        locale.transliterate(&text),
+                        "{text}"
+                    );
+                }
+            }
+        }
+        #[cfg(feature = "all-locales")]
+        for locale in ["de", "ru", "tr", "ja", "ko", "uk"] {
+            let other = Transliterator::new(locale).unwrap();
+            assert_eq!(
+                other.transliterate("Γεωργίου Σταύρος Μπάμπης"),
+                "Georgiou Stavros Bampis",
+                "{locale}"
+            );
+        }
     }
 
     #[test]

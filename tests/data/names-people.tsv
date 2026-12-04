@@ -49,7 +49,7 @@ uk	family	Згурський	Zghurskyi|Zhurskyi	Ukrainian: the table of ICAO pri
 -	family	やまだ	Yamada	no choice
 -	family	წერეთელი	Tsereteli	Georgian: a capital, and no apostrophes
 -	given	გიორგი	Giorgi	Georgian
--	family	Παπαδόπουλος	Papadopoylos	Greek keeps its capital
+-	family	Παπαδόπουλος	Papadopoulos	Greek keeps its capital, and `ου` is `ou` in every profile
 el	family	Παπαδόπουλος	Papadopoulos	Greek by ELOT 743
 ja	family	山田		a kanji has no reading
 -	family	김	Gim|Kim	Korean: the standard first, then what passports show
@@ -107,9 +107,27 @@ zh_HK	given	國榮	Kwok Wing	Hong Kong
 yue	family	張	Cheung	the locale yue is read like zh-HK
 -	given	สมชาย	Somchai	Thai: a capital for a script that has none
 -	family	จันทร์โอชา	Chanocha	Thai: the hyphen of the Royal Thai system is left out of a name
--	given	محمد	Mhmd	Arabic without vowel marks: the short vowels are not written
--	given	مُحَمَّد	Muhammad	Arabic with vowel marks
--	family	عبد الله	Bd Allah	Arabic: the mark for ayn is left out, and each word gets a capital
+-	given	محمد	Mohamed|Mohammed|Mohammad|Mohamad|Muhammad	Arabic without vowel marks: a common name has the spellings of its bearers, the most frequent first
+-	given	مُحَمَّد	Muhammad	Arabic with vowel marks: read as the marks say, and no other spelling
+-	family	حسين	Hussein|Hussain|Hocine|Husain|Hassine|Houssine	Arabic: the spellings of every country of the sample, Hocine from Algeria
+-	given	عبد الله	Abdullah|Abdulla|Abdallah|Abdellah|Abdalla|Abdala	Arabic: two words that are one name
+-	given	عبدالله	Abdullah|Abdulla|Abdallah|Abdellah|Abdalla|Abdala	Arabic: the same name typed as one word
+-	given	عبد الرحمن	Abdulrahman|Abderrahmane|Abdelrahman|Abdel Rahman|Abdul Rahman|Abdurahman|Abderahmane|Abderrahman	Arabic: some spellings of the two words are two words
+-	given	نور الدين	Noureddine|Nordine	Arabic: a word and the `الدين` after it are one name
+-	given	احمد	Ahmed|Ahmad	Arabic: typed without the hamza of أحمد, and found
+-	given	فاطمة	Fatima|Fatimah	Arabic: a woman's name
+-	given	علي رضا	Ali Reda|Ali Rida|Ali Redha|Ali Ridha|Ali Reza	Arabic: two names, each with its spellings
+-	family	نتنياهو	Ntnyahu	Arabic: a name that the table does not hold is spelled from its letters
+fa	given	محمد	Mohammad|Mohamad	Persian: the spelling of Iran
+fa	given	حسین	Hossein	Persian
+fa	given	علیرضا	Alireza	Persian: one word
+fa	given	علی رضا	Ali Reza	Persian: the same name written as two words is two words
+fa	family	احمدی	Ahmadi	Persian: a family name
+-	given	יוסף	Yosef|Yousef	Hebrew without points: a common name
+-	family	כהן	Cohen	Hebrew: not `Khn`, and the spelling that its bearers use
+-	family	לוי	Levi|Levy	Hebrew: two spellings in use
+-	given	דוד-משה	David-Moshe	Hebrew: each part of a name with a hyphen is looked up
+-	family	נתניהו	Ntnyhv	Hebrew: a name that the table does not hold is spelled from its letters
 -	given	שָׁלוֹם	Shalom	Hebrew with points
 -	family	शर्मा	Sharma	Devanagari
 -	given	विजय	Vijay	Devanagari

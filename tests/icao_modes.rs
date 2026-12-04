@@ -1719,14 +1719,14 @@ fn lenient_greek_reads_the_same_in_either_case() {
     };
     for language in ["el", "el_GR", "C"] {
         let mrz = lenient(language);
-        for (name, by_elot, neutral) in [
-            ("Οδυσσέας", "ODYSSEAS", "ODYSSEAS"),
-            ("Ευάγγελος", "EVANGELOS", "EYAGGELOS"),
-            ("Αχιλλεύς", "ACHILLEFS", "ACHILLEYS"),
-            ("Μπάμπης Σοφός", "BAMPIS<SOFOS", "MPAMPIS<SOFOS"),
-            ("Παύλος Ξενάκης", "PAVLOS<XENAKIS", "PAYLOS<XENAKIS"),
+        // The neutral profile reads the pairs of ELOT 743 as Greek does.
+        for (name, expected) in [
+            ("Οδυσσέας", "ODYSSEAS"),
+            ("Ευάγγελος", "EVANGELOS"),
+            ("Αχιλλεύς", "ACHILLEFS"),
+            ("Μπάμπης Σοφός", "BAMPIS<SOFOS"),
+            ("Παύλος Ξενάκης", "PAVLOS<XENAKIS"),
         ] {
-            let expected = if language == "C" { neutral } else { by_elot };
             let capitals = name.to_uppercase();
             let small = name.to_lowercase();
             for form in [

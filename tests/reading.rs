@@ -8,13 +8,14 @@
 use text_transliterate::Transliterator;
 
 /// Every data file, with its name for the messages.
-const FILES: [(&str, &str); 9] = [
+const FILES: [(&str, &str); 10] = [
     ("arabic", include_str!("data/reading-arabic.tsv")),
     ("hebrew", include_str!("data/reading-hebrew.tsv")),
     ("indic", include_str!("data/reading-indic.tsv")),
     ("caucasus", include_str!("data/reading-caucasus.tsv")),
     ("chinese", include_str!("data/reading-chinese.tsv")),
     ("cyrillic", include_str!("data/reading-cyrillic.tsv")),
+    ("greek", include_str!("data/reading-greek.tsv")),
     ("kana", include_str!("data/reading-kana.tsv")),
     ("korean", include_str!("data/reading-korean.tsv")),
     ("thai", include_str!("data/reading-thai.tsv")),

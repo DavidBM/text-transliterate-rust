@@ -1,11 +1,19 @@
 # Korean names and words with their official spelling in Latin letters, and
-# whether this crate gives the same letters. tests/korean.rs checks every line.
+# whether this crate gives the same letters. src/korean_tests.rs checks every
+# line. A name of a person (clause 3.4, family name, given name) is converted
+# by NameTransliterator, which reads each syllable on its own as the standard
+# says. Every other line is converted by Transliterator, as a word.
 #
 # Columns: input, official spelling, source, result.
 #   result  `same`: the output has the same letters. Capitals, spaces, and
-#           hyphens are not compared: the crate writes `HanBokNam` for
+#           hyphens are not compared: the crate writes `Hanboknam` for
 #           `Han Boknam`. Any other value: the output differs, and the value
-#           says which sound change of the standard the crate does not apply.
+#           says what the crate does not do:
+#           `n or l added`      a sound between the parts of a compound
+#           `aspiration`        `ㅎ` after `ㄱ ㅂ` in a verb, which is written in a noun
+#           `unit of an address` the hyphen before `면` or `리`, across which the
+#                               standard writes no sound change
+#           `letter by letter`  clause 3.8, a system of its own
 #
 # Sources:
 #   standard <clause>   국어의 로마자 표기법 (notice 2014-42), every example of
@@ -28,7 +36,7 @@
 광희문	Gwanghuimun	standard 2.1 note 1	same
 구미	Gumi	standard 2.2 note 1	same
 영동	Yeongdong	standard 2.2 note 1	same
-백암	Baegam	standard 2.2 note 1	final carried over to a vowel
+백암	Baegam	standard 2.2 note 1	same
 옥천	Okcheon	standard 2.2 note 1	same
 합덕	Hapdeok	standard 2.2 note 1	same
 호법	Hobeop	standard 2.2 note 1	same
@@ -36,26 +44,26 @@
 벚꽃	beotkkot	standard 2.2 note 1	same
 한밭	Hanbat	standard 2.2 note 1	same
 구리	Guri	standard 2.2 note 2	same
-설악	Seorak	standard 2.2 note 2	final carried over to a vowel
+설악	Seorak	standard 2.2 note 2	same
 칠곡	Chilgok	standard 2.2 note 2	same
 임실	Imsil	standard 2.2 note 2	same
-울릉	Ulleung	standard 2.2 note 2	assimilation
-대관령	Daegwallyeong	standard 2.2 note 2	assimilation
-백마	Baengma	standard 3.1.1	assimilation
-신문로	Sinmunno	standard 3.1.1	assimilation
-종로	Jongno	standard 3.1.1	assimilation
-왕십리	Wangsimni	standard 3.1.1	assimilation
-별내	Byeollae	standard 3.1.1	assimilation
-신라	Silla	standard 3.1.1	assimilation
+울릉	Ulleung	standard 2.2 note 2	same
+대관령	Daegwallyeong	standard 2.2 note 2	same
+백마	Baengma	standard 3.1.1	same
+신문로	Sinmunno	standard 3.1.1	same
+종로	Jongno	standard 3.1.1	same
+왕십리	Wangsimni	standard 3.1.1	same
+별내	Byeollae	standard 3.1.1	same
+신라	Silla	standard 3.1.1	same
 학여울	Hangnyeoul	standard 3.1.2	n or l added
 알약	allyak	standard 3.1.2	n or l added
-해돋이	haedoji	standard 3.1.3	palatalization
-같이	gachi	standard 3.1.3	palatalization
-굳히다	guchida	standard 3.1.3	palatalization
-좋고	joko	standard 3.1.4	aspiration
-놓다	nota	standard 3.1.4	aspiration
+해돋이	haedoji	standard 3.1.3	same
+같이	gachi	standard 3.1.3	same
+굳히다	guchida	standard 3.1.3	same
+좋고	joko	standard 3.1.4	same
+놓다	nota	standard 3.1.4	same
 잡혀	japyeo	standard 3.1.4	aspiration
-낳지	nachi	standard 3.1.4	aspiration
+낳지	nachi	standard 3.1.4	same
 묵호	Mukho	standard 3.1.4	same
 집현전	Jiphyeonjeon	standard 3.1.4	same
 압구정	Apgujeong	standard 3.1 note	same
@@ -82,8 +90,8 @@
 양주군	Yangju-gun	standard 3.5	same
 도봉구	Dobong-gu	standard 3.5	same
 신창읍	Sinchang-eup	standard 3.5	same
-삼죽면	Samjuk-myeon	standard 3.5	same
-인왕리	Inwang-ri	standard 3.5	same
+삼죽면	Samjuk-myeon	standard 3.5	unit of an address
+인왕리	Inwang-ri	standard 3.5	unit of an address
 당산동	Dangsan-dong	standard 3.5	same
 봉천	Bongcheon	standard 3.5	same
 퇴계로	Toegyero	standard 3.5	same
@@ -91,21 +99,21 @@
 함평	Hampyeong	standard 3.5 note	same
 순창	Sunchang	standard 3.5 note	same
 남산	Namsan	standard 3.6	same
-속리산	Songnisan	standard 3.6	assimilation
+속리산	Songnisan	standard 3.6	same
 금강	Geumgang	standard 3.6	same
 독도	Dokdo	standard 3.6	same
 경복궁	Gyeongbokgung	standard 3.6	same
 무량수전	Muryangsujeon	standard 3.6	same
 연화교	Yeonhwagyo	standard 3.6	same
-극락전	Geungnakjeon	standard 3.6	assimilation
+극락전	Geungnakjeon	standard 3.6	same
 안압지	Anapji	standard 3.6	same
 남한산성	Namhansanseong	standard 3.6	same
 화랑대	Hwarangdae	standard 3.6	same
 불국사	Bulguksa	standard 3.6	same
 현충사	Hyeonchungsa	standard 3.6	same
-독립문	Dongnimmun	standard 3.6	assimilation
+독립문	Dongnimmun	standard 3.6	same
 오죽헌	Ojukheon	standard 3.6	same
-촉석루	Chokseongnu	standard 3.6	assimilation
+촉석루	Chokseongnu	standard 3.6	same
 종묘	Jongmyo	standard 3.6	same
 다보탑	Dabotap	standard 3.6	same
 김	Gim	family name, NIKL 2009 table 1	same
@@ -362,7 +370,7 @@
 당진	Dangjin	city, Wikipedia list	same
 동두천	Dongducheon	city, Wikipedia list	same
 동해	Donghae	city, Wikipedia list	same
-강릉	Gangneung	city, Wikipedia list	assimilation
+강릉	Gangneung	city, Wikipedia list	same
 거제	Geoje	city, Wikipedia list	same
 김천	Gimcheon	city, Wikipedia list	same
 김해	Gimhae	city, Wikipedia list	same
@@ -395,7 +403,7 @@
 남양주	Namyangju	city, Wikipedia list	same
 남원	Namwon	city, Wikipedia list	same
 논산	Nonsan	city, Wikipedia list	same
-밀양	Miryang	city, Wikipedia list	final carried over to a vowel
+밀양	Miryang	city, Wikipedia list	same
 목포	Mokpo	city, Wikipedia list	same
 문경	Mungyeong	city, Wikipedia list	same
 오산	Osan	city, Wikipedia list	same
@@ -437,7 +445,7 @@
 가평	Gapyeong	county, Wikipedia list	same
 양평	Yangpyeong	county, Wikipedia list	same
 연천	Yeoncheon	county, Wikipedia list	same
-철원	Cheorwon	county, Wikipedia list	final carried over to a vowel
+철원	Cheorwon	county, Wikipedia list	same
 고성	Goseong	county, Wikipedia list	same
 횡성	Hoengseong	county, Wikipedia list	same
 홍천	Hongcheon	county, Wikipedia list	same
@@ -496,7 +504,7 @@
 성주	Seongju	county, Wikipedia list	same
 의성	Uiseong	county, Wikipedia list	same
 울진	Uljin	county, Wikipedia list	same
-울릉	Ulleung	county, Wikipedia list	assimilation
+울릉	Ulleung	county, Wikipedia list	same
 예천	Yecheon	county, Wikipedia list	same
 영덕	Yeongdeok	county, Wikipedia list	same
 영양	Yeongyang	county, Wikipedia list	same
@@ -510,11 +518,11 @@
 산청	Sancheong	county, Wikipedia list	same
 의령	Uiryeong	county, Wikipedia list	same
 단원	Danwon	district, Wikipedia list	same
-상록	Sangnok	district, Wikipedia list	assimilation
+상록	Sangnok	district, Wikipedia list	same
 동안	Dongan	district, Wikipedia list	same
 만안	Manan	district, Wikipedia list	same
 부산진	Busanjin	district, Wikipedia list	same
-동래	Dongnae	district, Wikipedia list	assimilation
+동래	Dongnae	district, Wikipedia list	same
 강서	Gangseo	district, Wikipedia list	same
 금정	Geumjeong	district, Wikipedia list	same
 해운대	Haeundae	district, Wikipedia list	same
@@ -538,7 +546,7 @@
 달서	Dalseo	district, Wikipedia list	same
 대덕	Daedeok	district, Wikipedia list	same
 유성	Yuseong	district, Wikipedia list	same
-덕양	Deogyang	district, Wikipedia list	final carried over to a vowel
+덕양	Deogyang	district, Wikipedia list	same
 일산동	Ilsandong	district, Wikipedia list	same
 일산서	Ilsanseo	district, Wikipedia list	same
 광산	Gwangsan	district, Wikipedia list	same
@@ -563,8 +571,8 @@
 구로	Guro	district, Wikipedia list	same
 관악	Gwanak	district, Wikipedia list	same
 광진	Gwangjin	district, Wikipedia list	same
-종로	Jongno	district, Wikipedia list	assimilation
-중랑	Jungnang	district, Wikipedia list	assimilation
+종로	Jongno	district, Wikipedia list	same
+중랑	Jungnang	district, Wikipedia list	same
 마포	Mapo	district, Wikipedia list	same
 노원	Nowon	district, Wikipedia list	same
 서초	Seocho	district, Wikipedia list	same

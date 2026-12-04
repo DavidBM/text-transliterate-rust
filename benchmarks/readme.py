@@ -23,7 +23,7 @@ SAMPLES = [("latin", "Latin"), ("cyrillic", "Cyrillic"), ("han", "Han"), ("kana"
 ROWS = [("english", "English prose")] + SAMPLES
 # Scripts that the crate reads by rules. They have a table of their own:
 # the crate is not the fastest there.
-READ = [("arabic", "Arabic"), ("devanagari", "Devanagari"), ("thai", "Thai")]
+READ = [("hangul", "Korean"), ("greek", "Greek"), ("arabic", "Arabic"), ("devanagari", "Devanagari"), ("thai", "Thai")]
 READ_LIBRARIES = [
     ("current", "text-transliterate"),
     ("AnyAscii", "AnyAscii"),
@@ -160,7 +160,7 @@ The neutral `transliterate` function was the fastest library on every sample. Ag
 
 English prose is plain text with typographic quotes and dashes, so nearly all of it is ASCII. A run of ASCII that goes on for long enough is copied to the output in one piece, which puts that row far ahead of the others. The charts show the five script samples.
 
-**Scripts that are read by rules are slower.** In Arabic, Hebrew, Thai, and the scripts of India, a character is spelled by its neighbours, and the crate reads each one with the rules of its script. A library that looks up one character at a time is faster there, and writes `smchay` for `สมชาย`. Most kana and Arabic consonants need no rule and take the fast way, which is why the Kana and Mixed rows above stay ahead.
+**Scripts that are read by rules are slower than the others.** In Korean, Greek, Arabic, Hebrew, Thai, and the scripts of India, a character is spelled by its neighbours, and the crate reads each one with the rules of its script. Greek is ahead of the other libraries all the same, and Korean and Arabic are near them. Devanagari and Thai take longer than in a library that looks up one character at a time, which writes `smchay` for `สมชาย` and `DogLibMun` for `독립문`. Most kana and Arabic consonants need no rule and take the fast way, which is why the Kana and Mixed rows above stay ahead.
 
 {chr(10).join(read_table)}
 

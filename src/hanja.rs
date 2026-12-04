@@ -21,15 +21,15 @@
 //!
 //! | Hanja | Hangul | Latin | Rule |
 //! | --- | --- | --- | --- |
-//! | `朴敏洙` | `박민수` | `BakMinSu` | one character, one syllable |
-//! | `女子` | `여자` | `YeoJa` | §10: `녀 뇨 뉴 니` are `여 요 유 이` at the start of a word |
-//! | `男女` | `남녀` | `NamNyeo` | and keep their sound inside one |
+//! | `朴敏洙` | `박민수` | `Bangminsu` | one character, one syllable. The syllables of a word are spelled as they sound together (the `hangul` module); the name API reads a name a syllable at a time, `Bakminsu` |
+//! | `女子` | `여자` | `Yeoja` | §10: `녀 뇨 뉴 니` are `여 요 유 이` at the start of a word |
+//! | `男女` | `남녀` | `Namnyeo` | and keep their sound inside one |
 //! | `李` `柳` `林` | `이` `유` `임` | `I` `Yu` `Im` | §11: `랴 려 례 료 류 리` are `야 여 예 요 유 이` at the start |
-//! | `盧` `羅` `來日` | `노` `나` `내일` | `No` `Na` `NaeIl` | §12: `라 래 로 뢰 루 르` are `나 내 노 뇌 누 느` at the start |
-//! | `羅列` `比率` | `나열` `비율` | `NaYeol` `BiYul` | §11: `렬` and `률` are `열` and `율` after a vowel or `ㄴ` |
-//! | `金敏俊` | `김민준` | `GimMinJun` | `金` is `김` at the start of a word, as the family name is |
-//! | `李金姬` | `이금희` | `IGeumHui` | and `금` inside one |
-//! | `年々` | `연년` | `YeonNyeon` | `々` repeats the character before it |
+//! | `盧` `羅` `來日` | `노` `나` `내일` | `No` `Na` `Naeil` | §12: `라 래 로 뢰 루 르` are `나 내 노 뇌 누 느` at the start |
+//! | `羅列` `比率` | `나열` `비율` | `Nayeol` `Biyul` | §11: `렬` and `률` are `열` and `율` after a vowel or `ㄴ` |
+//! | `金敏俊` | `김민준` | `Gimminjun` | `金` is `김` at the start of a word, as the family name is |
+//! | `李金姬` | `이금희` | `Igeumhui` | and `금` inside one |
+//! | `年々` | `연년` | `Yeonnyeon` | `々` repeats the character before it |
 //!
 //! A word starts at the start of the text, and after any character that is
 //! neither a Han character nor Hangul.
@@ -42,13 +42,13 @@
 //! What this module does not do:
 //!
 //! - It does not know words. `金融` (finance) is `금융` and comes out as
-//!   `GimYung`, and `沈默` (silence) is `침묵` and comes out as `SimMuk`.
+//!   `Gimyung`, and `沈默` (silence) is `침묵` and comes out as `Simmuk`.
 //!   A character with two readings always has the one in the table: `樂` is
-//!   `락`, so `音樂` (`음악`, music) comes out as `EumRak`.
+//!   `락`, so `音樂` (`음악`, music) comes out as `Eumnak`.
 //! - It does not know where a family name ends. Korean applies the initial
 //!   sound rule to a given name too: `李龍洙` is `이용수`. Here the name is
-//!   one word, and comes out as `IRyongSu`. Convert the two parts of a name
-//!   one at a time to get `I` and `YongSu`.
+//!   one word, and comes out as `Iryongsu`. Convert the two parts of a name
+//!   one at a time to get `I` and `Yongsu`.
 //! - It does not know the names that keep their old sound. Some families
 //!   write `柳` as `류` and `羅` as `라`, and the orthography allows it
 //!   (§11, note 2, for names such as `申砬` `신립`). Here they are `Yu`
@@ -57,8 +57,8 @@
 //!   counting word such as `年` in `十年` (`십 년`) or `里` (`몇 리`).
 //! - It does not know where a word starts inside a compound. `新女性` is
 //!   `신여성`, because `女性` is a word of its own, and comes out as
-//!   `SinNyeoSeong`. A number is read digit by digit in Korean, so
-//!   `六十六` is `육십육`, and comes out as `YukSipRyuk`.
+//!   `Sinnyeoseong`. A number is read digit by digit in Korean, so
+//!   `六十六` is `육십육`, and comes out as `Yuksimnyuk`.
 //! - A Han character without a Korean reading in the database has no
 //!   spelling: the simplified characters of China and most characters that
 //!   only Japan uses.
@@ -337,15 +337,15 @@ fn previous(before: &str) -> Option<char> {
     (is_ideograph(last) || is_iteration_mark(last) || hangul::is_hangul(last)).then_some(last)
 }
 
-/// Reads the Han character or the iteration mark at the start of `text`
-/// in Korean. `before` is the input up to `text`.
+/// The Hangul syllable of the Han character or the iteration mark at the
+/// start of `text`, by its place in the word. `before` is the input up to
+/// `text`.
 ///
 /// Returns `None` for a character without a Korean reading, and for an
 /// iteration mark with no such character in front of it.
-pub(super) fn read<'text>(before: &str, text: &'text str) -> Option<Spelled<'text>> {
-    let mut scalars = text.chars();
-    let first = scalars.next()?;
-    let syllable = match previous(before) {
+fn syllable_at(before: &str, text: &str) -> Option<char> {
+    let first = text.chars().next()?;
+    Some(match previous(before) {
         // The mark repeats a character, so it is never the start of a word.
         Some(repeated) if is_iteration_mark(first) => reading(repeated)?,
         None if is_iteration_mark(first) => return None,
@@ -357,10 +357,99 @@ pub(super) fn read<'text>(before: &str, text: &'text str) -> Option<Spelled<'tex
             inside(reading(first)?, last)
         }
         Some(_) => inside(reading(first)?, hangul::final_before(before)),
+    })
+}
+
+/// The final of the syllable that ends `before`, which is Hangul or a Han
+/// character: 0 for a syllable without one. `None` where no syllable of
+/// the same word stands there.
+fn final_behind(before: &str) -> Option<u32> {
+    match previous(before) {
+        Some(previous) if is_ideograph(previous) => {
+            let (_, _, last) = hangul::parts(reading(previous)?)?;
+            Some(last)
+        }
+        Some(_) => hangul::last_syllable(before).map(|(syllable, _)| syllable.last),
+        None => None,
+    }
+}
+
+/// The syllable at the start of `rest`, which is Hangul or a Han
+/// character, after a syllable with the final `last`. `None` where the
+/// word ends.
+fn syllable_ahead(rest: &str, last: u32) -> Option<hangul::Syllable> {
+    if let Some((syllable, _)) = hangul::first_syllable(rest) {
+        return Some(syllable);
+    }
+    let next = rest.chars().next().filter(|next| is_ideograph(*next))?;
+    hangul::Syllable::of(inside(reading(next)?, Some(last)))
+}
+
+/// Reads the Han character or the iteration mark at the start of `text`
+/// in Korean, as a part of its word. `before` is the input up to `text`.
+///
+/// With `alone` set, the character is read on its own, as the standard
+/// reads the syllables of a personal name. The word still has one capital,
+/// at its start.
+///
+/// Returns `None` for a character without a Korean reading, and for an
+/// iteration mark with no such character in front of it.
+pub(super) fn read<'text>(before: &str, text: &'text str, alone: bool) -> Option<Spelled<'text>> {
+    let syllable = hangul::Syllable::of(syllable_at(before, text)?)?;
+    let mut scalars = text.chars();
+    scalars.next()?;
+    let rest = scalars.as_str();
+    let spelling = if alone {
+        hangul::written_alone(syllable, final_behind(before).is_none())
+    } else {
+        hangul::written(
+            syllable,
+            final_behind(before),
+            syllable_ahead(rest, syllable.last),
+        )
     };
     Some(Spelled {
-        spelling: hangul::syllable(syllable)?,
+        spelling,
         shape: Shape::Plain,
-        rest: scalars.as_str(),
+        rest,
+    })
+}
+
+/// Reads the Hangul syllable at the start of `text` in the locale `ko`,
+/// where a Han character beside it is a syllable of the same word.
+/// `before` is the input up to `text`.
+///
+/// A word of Hangul alone is read by [`hangul::read`], which also knows
+/// the ending of a road.
+pub(super) fn read_hangul<'text>(
+    before: &str,
+    text: &'text str,
+    alone: bool,
+) -> Option<Spelled<'text>> {
+    let Some((syllable, rest)) = hangul::first_syllable(text) else {
+        return hangul::stray_final(before, text);
+    };
+    let behind = previous(before).filter(|previous| is_ideograph(*previous));
+    let ahead = rest.chars().next().filter(|next| is_ideograph(*next));
+    if alone && behind.is_some() && final_behind(before).is_some() {
+        // A Han character that is read stands before it, so the syllable
+        // does not start the word.
+        return Some(Spelled {
+            spelling: hangul::written_alone(syllable, false),
+            shape: Shape::Plain,
+            rest,
+        });
+    }
+    if alone || (behind.is_none() && ahead.is_none()) {
+        return hangul::read(before, text, alone);
+    }
+    Some(Spelled {
+        spelling: hangul::written(
+            syllable,
+            final_behind(before),
+            syllable_ahead(rest, syllable.last),
+        ),
+        shape: Shape::Plain,
+        rest,
     })
 }

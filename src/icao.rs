@@ -1573,6 +1573,7 @@ impl Icao9303 {
             Ok(profile) => Some(Transliterator {
                 profile,
                 unmapped: Unmapped::Drop,
+                names: true,
             }),
             // The tables of the standard are in every build, so the locale
             // is accepted. Its own rules are not in this one. A Cargo

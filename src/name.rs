@@ -30,6 +30,10 @@ mod chinese_names;
 #[rustfmt::skip]
 #[path = "generated_korean_names.rs"]
 mod korean_names;
+#[cfg(any(feature = "script-arabic", feature = "script-hebrew"))]
+#[rustfmt::skip]
+#[path = "generated_name_spellings.rs"]
+mod name_spellings;
 #[cfg(all(test, feature = "all-scripts", feature = "all-locales"))]
 #[path = "name_tests.rs"]
 mod name_tests;
@@ -215,19 +219,28 @@ fn is_georgian(scalar: char) -> bool {
     matches!(scalar, '\u{10d0}'..='\u{10ff}')
 }
 
-/// The script of a word.
+/// The script of a word, classified in a single pass.
 fn script(word: &str) -> Script {
-    let mut scalars = word.chars().filter(|scalar| context::is_letter(*scalar));
-    let cased = |scalar: char| {
-        context::is_uppercase(scalar) || (context::is_lowercase(scalar) && !is_georgian(scalar))
-    };
-    if scalars.clone().any(cased) {
-        Script::Cased
-    } else if scalars.clone().all(reading::is_han) {
+    let mut all_han = true;
+    let mut all_kana = true;
+    let mut all_hangul = true;
+    for scalar in word.chars() {
+        if !context::is_letter(scalar) {
+            continue;
+        }
+        if context::is_uppercase(scalar) || (context::is_lowercase(scalar) && !is_georgian(scalar))
+        {
+            return Script::Cased;
+        }
+        all_han &= reading::is_han(scalar);
+        all_kana &= is_kana(scalar);
+        all_hangul &= is_hangul(scalar);
+    }
+    if all_han {
         Script::Han
-    } else if scalars.clone().all(is_kana) {
+    } else if all_kana {
         Script::Kana
-    } else if scalars.all(is_hangul) {
+    } else if all_hangul {
         Script::Hangul
     } else {
         Script::Other
@@ -283,7 +296,12 @@ enum Part<'text> {
 /// Kana do not tell a long vowel from two vowels that meet, so `ou` in
 /// `Inoue` is a choice as well. A spelling too many does no harm in a
 /// search.
-fn japanese_parts(romaji: &str) -> Vec<Part<'_>> {
+///
+/// `marked` says that the name has a long vowel mark, as `サトー` has. The
+/// mark repeats the vowel before it, so every doubled vowel is a choice
+/// then: `Maaku` is also `Maku`. A long `o` and a long `e` from a mark are
+/// also given as hiragana write them, `Satou` and `Keiko`.
+fn japanese_parts(romaji: &str, marked: bool) -> Vec<Part<'_>> {
     let mut parts = Vec::new();
     let mut rest = romaji;
     // The start of the stretch that no choice has interrupted yet.
@@ -293,8 +311,12 @@ fn japanese_parts(romaji: &str) -> Vec<Part<'_>> {
         let (choice, taken): (&'static [&'static str], usize) = match (first, after.chars().next())
         {
             ('o', Some('u')) => (&["ou", "o", "oh"], 2),
+            ('o', Some('o')) if marked => (&["oo", "o", "oh", "ou"], 2),
             ('o', Some('o')) => (&["oo", "o", "oh"], 2),
             ('u', Some('u')) => (&["uu", "u"], 2),
+            ('a', Some('a')) if marked => (&["aa", "a"], 2),
+            ('i', Some('i')) if marked => (&["ii", "i"], 2),
+            ('e', Some('e')) if marked => (&["ee", "e", "ei"], 2),
             ('n', Some('b' | 'm' | 'p')) => (&["n", "m"], 1),
             _ => {
                 rest = after;
@@ -313,6 +335,98 @@ fn japanese_parts(romaji: &str) -> Vec<Part<'_>> {
         parts.push(Part::Same(same));
     }
     parts
+}
+
+/// A word after the custom rules whose replacement is not ASCII: text in
+/// another script, such as the kana of a kanji name, which is read like
+/// the rest of the word.
+#[derive(Debug)]
+struct Expanded<'word> {
+    /// The word with each such replacement in the place of what it
+    /// replaces.
+    text: Cow<'word, str>,
+    /// The part of `text` that no rule with an ASCII replacement takes.
+    /// The tables read it, so its script is the script of the word. It is
+    /// empty for a word that such rules take whole.
+    read: Cow<'word, str>,
+    /// Where each replacement stands: its start and its length in `text`,
+    /// and the start and the length of what it replaced in the word.
+    replaced: Vec<[usize; 4]>,
+}
+
+impl Expanded<'_> {
+    /// The byte offset in the word of the character that is at `offset`
+    /// in `text`. A character of a replacement has the offset of what was
+    /// replaced.
+    fn offset_in_word(&self, offset: usize) -> usize {
+        // How much longer `text` is than the word, up to the replacement
+        // at hand.
+        let mut longer: usize = 0;
+        let mut shorter: usize = 0;
+        for [start, length, from, taken] in self.replaced.iter().copied() {
+            if offset < start {
+                break;
+            }
+            if offset < start.saturating_add(length) {
+                return from;
+            }
+            longer = longer.saturating_add(length);
+            shorter = shorter.saturating_add(taken);
+        }
+        offset.saturating_add(shorter).saturating_sub(longer)
+    }
+}
+
+/// Applies the rules of `rules` whose replacement is not ASCII to `word`.
+/// The rules with an ASCII replacement are left to the conversion, and
+/// what they take is left out of [`Expanded::read`].
+///
+/// A rule matches as in [`Transliterator::with_rules`]: the longest input
+/// wins, and the first rule among those of one length.
+fn expanded<'word>(word: &'word str, rules: &[(&str, &str)]) -> Expanded<'word> {
+    let mut expanded = Expanded {
+        text: Cow::Borrowed(word),
+        read: Cow::Borrowed(word),
+        replaced: Vec::new(),
+    };
+    if rules.is_empty() {
+        return expanded;
+    }
+    let mut text = String::with_capacity(word.len());
+    let mut read = String::with_capacity(word.len());
+    let mut rest = word;
+    // Each pass goes on with a shorter `rest`: no rule has an empty input.
+    while let Some(first) = rest.chars().next() {
+        let at = word.len().saturating_sub(rest.len());
+        match super::matching_rule(rules, rest) {
+            Some((output, after)) if !output.is_ascii() => {
+                let taken = rest.len().saturating_sub(after.len());
+                expanded
+                    .replaced
+                    .push([text.len(), output.len(), at, taken]);
+                text.push_str(output);
+                read.push_str(output);
+                rest = after;
+            }
+            Some((_, after)) => {
+                let taken = rest.len().saturating_sub(after.len());
+                text.push_str(rest.get(..taken).unwrap_or_default());
+                rest = after;
+            }
+            None => {
+                text.push(first);
+                read.push(first);
+                rest = rest.get(first.len_utf8()..).unwrap_or_default();
+            }
+        }
+    }
+    if text != word {
+        expanded.text = Cow::Owned(text);
+    }
+    if read != word {
+        expanded.read = Cow::Owned(read);
+    }
+    expanded
 }
 
 /// Every way to choose one spelling at each choice of `parts`, joined, up
@@ -431,6 +545,88 @@ fn joined(syllables: &[&str], style: HanStyle) -> String {
     }
 }
 
+/// The form of an Arabic word that the table of names is searched with,
+/// or `None` for a word that the table cannot hold: one with a letter of
+/// another script, or with a vowel mark, which says how to read it.
+///
+/// One name is typed in several ways, and all of them have one key. The
+/// hamza of an alif is often left out (`احمد` for `أحمد`), Egypt writes a
+/// final `ي` without its dots (`على`), a final `ة` is typed as `ه`, and a
+/// Persian keyboard gives `ی` and `ک`. The lengthening stroke, the
+/// doubling mark, and the joiner that Persian writes inside a name are
+/// left out. `arabic_key` in `tools/name_spellings.py` makes the same key
+/// of the words of the table.
+#[cfg(feature = "script-arabic")]
+fn arabic_key(word: &str) -> Option<String> {
+    let mut key = String::with_capacity(word.len());
+    for scalar in word.chars() {
+        key.push(match scalar {
+            ARABIC_STROKE | ARABIC_DOUBLING | JOINER => continue,
+            'أ' | 'إ' | 'آ' | 'ٱ' => 'ا',
+            'ی' | 'ى' => 'ي',
+            'ک' => 'ك',
+            'ة' => 'ه',
+            'ء'..='غ' | 'ف'..='ي' | 'پ' | 'چ' | 'ژ' | 'گ' => scalar,
+            _ => return None,
+        });
+    }
+    Some(key).filter(|key| !key.is_empty())
+}
+
+/// The lengthening stroke of Arabic, U+0640, which stands for no sound.
+#[cfg(feature = "script-arabic")]
+const ARABIC_STROKE: char = '\u{640}';
+/// The doubling mark of Arabic, U+0651.
+#[cfg(feature = "script-arabic")]
+const ARABIC_DOUBLING: char = '\u{651}';
+/// The zero-width non-joiner, U+200C.
+#[cfg(feature = "script-arabic")]
+const JOINER: char = '\u{200c}';
+
+/// The spellings in use for `word`, if it is a common name in a script
+/// that does not write its vowels: Arabic or Hebrew, without vowel marks.
+/// A word with marks is read as its marks say. `persian` says that the
+/// locale reads the Arabic script as Persian, which has its own table.
+///
+/// `second` is the word after `word`, if the two can be one name: `عبد`
+/// and a second word (`عبد الله`, Abdullah), or a word and `الدين` (`نور
+/// الدين`, Noureddine). The table holds such a name under its two words
+/// without a space, as it is also typed.
+fn unvoweled(
+    word: &str,
+    second: Option<&str>,
+    persian: bool,
+) -> impl Iterator<Item = &'static str> {
+    #[cfg_attr(
+        not(any(feature = "script-arabic", feature = "script-hebrew")),
+        allow(unused_mut)
+    )]
+    let mut found = "".split('|');
+    #[cfg(feature = "script-arabic")]
+    if let Some(mut key) = arabic_key(word) {
+        let whole = match second.map(arabic_key) {
+            Some(Some(second)) if key == "عبد" || second == "الدين" => {
+                key.push_str(&second);
+                true
+            }
+            Some(_) => false,
+            None => true,
+        };
+        if whole {
+            found = name_spellings::arabic(&key, persian);
+        }
+    }
+    #[cfg(feature = "script-hebrew")]
+    if second.is_none() && word.chars().all(|scalar| ('א'..='ת').contains(&scalar)) {
+        found = name_spellings::hebrew(word);
+    }
+    #[cfg(not(feature = "script-arabic"))]
+    let _ = (second, persian);
+    #[cfg(not(any(feature = "script-arabic", feature = "script-hebrew")))]
+    let _ = word;
+    found.filter(|spelling| !spelling.is_empty())
+}
+
 /// Adds the spellings that the bearers of the Korean family name `hangul`
 /// use in their passports, most common first: `김` is `Kim` far more often
 /// than the `Gim` of the standard.
@@ -492,14 +688,52 @@ fn add_korean_family_names(hangul: &str, variants: &mut Variants) {
 ///
 /// | Names | Spellings |
 /// | --- | --- |
-/// | Japanese in kana | A long vowel in full, without its second letter, and `oh` for a long `o`: `Satou`, `Sato`, `Satoh`. `n` and `m` before `b`, `m`, `p`: `Nanba`, `Namba`. |
+/// | Japanese in kana | A long vowel in full, without its second letter, and `oh` for a long `o`: `Satou`, `Sato`, `Satoh`. `n` and `m` before `b`, `m`, `p`: `Nanba`, `Namba`. A name with the long vowel mark has the same spellings, and the one that hiragana would give: `サトー` is `Satoo`, `Sato`, `Satoh`, `Satou`. |
 /// | Cyrillic | The spelling of the locale, and the two of ICAO Doc 9303 that [`Icao9303`] writes: `Yuliya`, `Iuliia`. |
 /// | Chinese | A family name has the reading it has as a name: `曾` is `Zeng`, and `Ceng` in other words. `Lyu` is also `Lu`, as passports had it before 2012. A few family names have two readings in use, and both are given: `乐` is `Yue` and `Le`. |
 /// | Chinese, locale `zh-TW` | Wade-Giles as Taiwan's passports print it, with a hyphen in a name of two syllables, and then Hanyu Pinyin, which a citizen may choose: `Chang`, `Zhang`. |
 /// | Chinese, locales `zh-HK` and `yue` | Cantonese as the Hong Kong government spells it, one word per syllable, and then the other spellings in use for the same sound: `Cheung`, `Cheong`. |
 /// | Korean family names | The spelling by the Revised Romanization, and the ones that passports show, most common first: `Gim`, `Kim`. The standard leaves the spelling of family names open, and 99 of 100 people named `김` write `Kim`. The table has the 164 family names that nearly all Koreans bear. |
+/// | Arabic and Hebrew, without vowel marks | The spellings that the bearers of a common name use, most common first: `محمد` is `Mohamed`, `Mohammed`, `Mohammad`, `Mohamad`, `Muhammad`, and `יוסף` is `Yosef`, `Yousef`. The two scripts do not write their short vowels, so no rule can read `mhmd`. `عبد` and the word after it are one name: `عبد الله` is `Abdullah`. |
+/// | Persian, locale `fa` | The same for the names of Iranians: `محمد` is `Mohammad`, and `حسین` is `Hossein`. |
 ///
 /// Search with all of them. Store the first.
+///
+/// # Names without vowels
+///
+/// An Arabic or a Hebrew name is looked up in a table of common names,
+/// because its letters do not say how it is read. The first spelling is
+/// the one that most bearers of the name use among the people the table
+/// was counted from (`tests/data/arabic-name-spellings.tsv` and its
+/// neighbours say who they are). Know its limits:
+///
+/// - **The first spelling is the most common one, not this person's.** A
+///   Saudi `محمد` is more often `Mohammed`, and an Egyptian `Mohamed`. The
+///   table does not know the country. Search with the variants.
+/// - **A name that is not in the table is spelled from its letters**,
+///   without its short vowels: `نتنياهو` is `Ntnyahu`. The tables hold
+///   given names better than family names, which are many and rare.
+/// - **A word with vowel marks is read as the marks say**, and has that
+///   one spelling: `مُحَمَّد` is `Muhammad`.
+/// - **[`Transliterator`] does not use the tables.** In ordinary text a
+///   word such as `علي` is not always a name.
+///
+/// ```
+/// use text_transliterate::NameTransliterator;
+///
+/// # #[cfg(feature = "all-scripts")] {
+/// let names = NameTransliterator::default();
+/// assert_eq!(names.given("محمد")?, "Mohamed");
+/// assert!(names.given_variants("محمد")?.contains(&"Muhammad".to_string()));
+/// assert_eq!(names.given("عبد الله")?, "Abdullah");
+/// assert_eq!(names.given("דוד")?, "David");
+/// # }
+/// # #[cfg(all(feature = "all-scripts", feature = "fa"))] {
+/// let persian = NameTransliterator::new("fa")?;
+/// assert_eq!(persian.given("محمد")?, "Mohammad");
+/// # }
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
 #[derive(Clone, Copy, Debug, Default)]
 pub struct NameTransliterator<'rules> {
     base: Transliterator,
@@ -555,8 +789,17 @@ impl<'rules> NameTransliterator<'rules> {
 
     /// Adds your own rules, which take precedence over the bundled ones.
     ///
-    /// The rules work as those of [`Transliterator::with_rules`]. Use them
-    /// for names that no rule can read, such as Japanese names in kanji:
+    /// The rules match as those of [`Transliterator::with_rules`]. Use them
+    /// for names that no rule can read, such as Japanese names in kanji.
+    ///
+    /// A replacement is the reading of the name in another script, or its
+    /// spelling in ASCII:
+    ///
+    /// - **Text in another script** is read like the rest of the name, and
+    ///   has every spelling that such a name has. Give the kana of a kanji
+    ///   name, as a dictionary of names does. The other rules apply to the
+    ///   replacement too.
+    /// - **ASCII** is written as it is, with the capitals of a name.
     ///
     /// ```
     /// use text_transliterate::NameTransliterator;
@@ -564,25 +807,27 @@ impl<'rules> NameTransliterator<'rules> {
     /// # #[cfg(feature = "ja")] {
     /// let japanese = NameTransliterator::new("ja")?;
     /// // A kanji has several readings, and the crate does not guess.
-    /// assert_eq!(japanese.family("山田").unwrap_err().character, '山');
+    /// assert_eq!(japanese.family("佐藤").unwrap_err().character, '佐');
     ///
-    /// let readings = [("山田", "yamada"), ("太郎", "tarou")];
+    /// let readings = [("佐藤", "さとう"), ("山田", "yamada")];
     /// let japanese = japanese.with_rules(&readings)?;
+    /// assert_eq!(japanese.family("佐藤")?, "Satou");
+    /// assert_eq!(japanese.family_variants("佐藤")?, ["Satou", "Sato", "Satoh"]);
     /// assert_eq!(japanese.family("山田")?, "Yamada");
-    /// assert_eq!(japanese.given("太郎")?, "Tarou");
     /// # }
     /// # Ok::<(), Box<dyn std::error::Error>>(())
     /// ```
     ///
     /// # Errors
     ///
-    /// Returns the position of the first rule whose input is empty or whose
-    /// replacement is not ASCII.
+    /// Returns the position of the first rule whose input is empty.
     pub fn with_rules<'new>(
         self,
         rules: &'new [(&'new str, &'new str)],
     ) -> Result<NameTransliterator<'new>, CustomRuleError> {
-        self.base.with_rules(rules)?;
+        if let Some(index) = rules.iter().position(|(input, _)| input.is_empty()) {
+            return Err(CustomRuleError::EmptyInput(index));
+        }
         Ok(NameTransliterator {
             base: self.base,
             passport: self.passport,
@@ -689,11 +934,83 @@ impl<'rules> NameTransliterator<'rules> {
         self.all(name, Position::Given)
     }
 
+    /// The spellings of `word` from the table of names that are written
+    /// without their vowels, or of `word` and `second` as one name. Empty
+    /// for a word that the table does not hold. With `all` unset, only the
+    /// first is given.
+    fn unvoweled(&self, word: &str, second: Option<&str>, all: bool) -> Variants {
+        let persian = self.base.standard() == Standard::Persian;
+        let mut variants = Variants::default();
+        let most = if all { usize::MAX } else { 1 };
+        for spelling in unvoweled(word, second, persian).take(most) {
+            variants.add(String::from(spelling));
+        }
+        variants
+    }
+
+    /// The spellings of `word` and the word after it, if the two are one
+    /// name that the table of names holds: `عبد الله` is `Abdullah`. A
+    /// custom rule that takes a part of either word comes first.
+    fn pair(&self, word: Word<'_>, second: Option<&Word<'_>>, all: bool) -> Option<Variants> {
+        let second = second?;
+        // Two-word entries exist only in the Arabic block; avoid cleaning and
+        // expanding words of every other script.
+        let has_arabic = |text: &str| {
+            text.chars()
+                .any(|scalar| ('\u{600}'..='\u{6ff}').contains(&scalar))
+        };
+        if !has_arabic(word.text) || !has_arabic(second.text) {
+            return None;
+        }
+        let first = cleaned(word.text);
+        let second = cleaned(second.text);
+        if !self.rules.is_empty() {
+            let untouched = |text: &str| expanded(text, self.rules).read == text;
+            if !untouched(&first) || !untouched(&second) {
+                return None;
+            }
+        }
+        Some(self.unvoweled(&first, Some(&second), all))
+            .filter(|variants| !variants.spellings.is_empty())
+    }
+
+    /// The spellings of the word at the start of `words`, and how many
+    /// words they stand for: two where the first two are one name.
+    fn next<'text>(
+        &self,
+        words: &[Word<'text>],
+        position: Position,
+        all: bool,
+    ) -> Result<Option<(Variants, Word<'text>, usize)>, UnmappedCharacter> {
+        let Some(word) = words.first().copied() else {
+            return Ok(None);
+        };
+        if let Some(variants) = self.pair(word, words.get(1), all) {
+            return Ok(Some((variants, word, 2)));
+        }
+        Ok(Some((self.word(word, position, all)?, word, 1)))
+    }
+
     /// The one spelling of `name`.
     fn first(&self, name: &str, position: Position) -> Result<String, UnmappedCharacter> {
         let mut output = String::with_capacity(name.len());
-        for word in words(name) {
-            let variants = self.word(word, position, false)?;
+        let mut iter = words(name).peekable();
+        while let Some(word) = iter.next() {
+            // A pure ASCII-alphabetic word with no custom rules needs no
+            // cleaning, script scan, or temporary allocations.
+            if self.rules.is_empty() && word.text.bytes().all(|byte| byte.is_ascii_alphabetic()) {
+                if let Some(separator) = word.separator.filter(|_| !output.is_empty()) {
+                    output.push(separator.letter());
+                }
+                output.push_str(word.text);
+                continue;
+            }
+            let variants = if let Some(variants) = self.pair(word, iter.peek(), false) {
+                iter.next();
+                variants
+            } else {
+                self.word(word, position, false)?
+            };
             let Some(spelling) = variants.spellings.first() else {
                 continue;
             };
@@ -708,8 +1025,10 @@ impl<'rules> NameTransliterator<'rules> {
     /// Every spelling of `name`: each choice of one spelling per word.
     fn all(&self, name: &str, position: Position) -> Result<Vec<String>, UnmappedCharacter> {
         let mut names = alloc::vec![String::new()];
-        for word in words(name) {
-            let variants = self.word(word, position, true)?;
+        let words: Vec<Word<'_>> = words(name).collect();
+        let mut rest = words.as_slice();
+        while let Some((variants, word, taken)) = self.next(rest, position, true)? {
+            rest = rest.get(taken..).unwrap_or_default();
             if variants.spellings.is_empty() {
                 continue;
             }
@@ -741,10 +1060,45 @@ impl<'rules> NameTransliterator<'rules> {
         position: Position,
         all: bool,
     ) -> Result<Variants, UnmappedCharacter> {
-        let source = cleaned(word.text);
-        let script = script(&source);
-        if let (Script::Han, Some(style)) = (script, self.han_style()) {
-            return self.chinese_word(word, &source, position, style, all);
+        let cleaned = cleaned(word.text);
+        // The rules that write ASCII, which the conversion applies. A rule
+        // with any other replacement has been applied by then.
+        let written: Cow<'_, [(&str, &str)]> = if self.rules.iter().all(|(_, to)| to.is_ascii()) {
+            Cow::Borrowed(self.rules)
+        } else {
+            let ascii = self.rules.iter().filter(|(_, to)| to.is_ascii());
+            Cow::Owned(ascii.copied().collect())
+        };
+        let expanded = expanded(&cleaned, self.rules);
+        let source: &str = &expanded.text;
+        let unmapped = |error: UnmappedCharacter, covered: usize| UnmappedCharacter {
+            character: error.character,
+            byte_offset: word.offset.saturating_add(offset_in_word(
+                word.text,
+                expanded.offset_in_word(covered.saturating_add(error.byte_offset)),
+            )),
+        };
+        let source_script = script(source);
+        if let (Script::Han, Some(style)) = (source_script, self.han_style()) {
+            return self.chinese_word(source, &written, position, style, all, unmapped);
+        }
+        // The script of the part that the tables read. A word that the
+        // rules write whole has the script it is written in.
+        let script = if expanded.read == source {
+            source_script
+        } else if expanded.read.chars().any(context::is_letter) {
+            script(&expanded.read)
+        } else {
+            source_script
+        };
+        // A common name of Arabic or Hebrew, which is written without its
+        // vowels, has the spellings that its bearers use. A rule of the
+        // caller that spells a part of the word comes first.
+        if script == Script::Other && expanded.read == source {
+            let variants = self.unvoweled(source, None, all);
+            if !variants.spellings.is_empty() {
+                return Ok(variants);
+            }
         }
         let korean = self.base.standard() == Standard::Korean && script == Script::Han;
         // In Korean, the first character of a given name is read as at the
@@ -761,28 +1115,28 @@ impl<'rules> NameTransliterator<'rules> {
         };
         let converted = self
             .base
-            .convert_strict(given.as_deref().unwrap_or(&source), self.rules)
-            .map_err(|error| UnmappedCharacter {
-                character: error.character,
-                byte_offset: word
-                    .offset
-                    .saturating_add(offset_in_word(word.text, error.byte_offset)),
-            })?;
+            .for_names()
+            .convert_strict(given.as_deref().unwrap_or(source), &written)
+            .map_err(|error| unmapped(error, 0))?;
         let mut spelling = String::with_capacity(converted.len());
         letters(&converted, &mut spelling);
         let mut variants = Variants::default();
-        variants.add(Self::shaped(&spelling, script));
+        if all && script == Script::Kana {
+            variants.add(Self::shaped(&spelling, script));
+            let romaji = spelling.to_ascii_lowercase();
+            let marked = source.contains(['ー', '\u{ff70}']);
+            let parts = japanese_parts(&romaji, marked);
+            for romaji in combinations(&parts, Self::MAX_VARIANTS) {
+                variants.add(capitalized(&romaji));
+            }
+            return Ok(variants);
+        }
+        variants.add(Self::shape_owned(spelling, script));
         if all {
             match script {
-                Script::Kana => {
-                    let romaji = spelling.to_ascii_lowercase();
-                    for romaji in combinations(&japanese_parts(&romaji), Self::MAX_VARIANTS) {
-                        variants.add(capitalized(&romaji));
-                    }
-                }
-                Script::Cased => self.add_passport_spellings(&source, &mut variants),
+                Script::Cased => self.add_passport_spellings(source, &mut variants),
                 Script::Hangul if position == Position::Family => {
-                    add_korean_family_names(&source, &mut variants);
+                    add_korean_family_names(source, &mut variants);
                 }
                 Script::Han if korean && position == Position::Family => {
                     let hangul: Option<String> = source
@@ -799,7 +1153,7 @@ impl<'rules> NameTransliterator<'rules> {
                         .collect();
                     add_korean_family_names(&hangul.unwrap_or_default(), &mut variants);
                 }
-                Script::Han | Script::Hangul | Script::Other => {}
+                Script::Han | Script::Kana | Script::Hangul | Script::Other => {}
             }
         }
         Ok(variants)
@@ -823,11 +1177,12 @@ impl<'rules> NameTransliterator<'rules> {
     /// joins them.
     fn chinese_word(
         &self,
-        word: Word<'_>,
         source: &str,
+        rules: &[(&str, &str)],
         position: Position,
         style: HanStyle,
         all: bool,
+        unmapped: impl Fn(UnmappedCharacter, usize) -> UnmappedCharacter,
     ) -> Result<Variants, UnmappedCharacter> {
         // The reading of the family name, where it is not the reading that
         // its characters have in other words.
@@ -841,14 +1196,9 @@ impl<'rules> NameTransliterator<'rules> {
         let rest = source.get(covered..).unwrap_or_default();
         let converted = self
             .base
-            .convert_strict(rest, self.rules)
-            .map_err(|error| UnmappedCharacter {
-                character: error.character,
-                byte_offset: word.offset.saturating_add(offset_in_word(
-                    word.text,
-                    covered.saturating_add(error.byte_offset),
-                )),
-            })?;
+            .for_names()
+            .convert_strict(rest, rules)
+            .map_err(|error| unmapped(error, covered))?;
         let mut spelling = String::from(reading);
         letters(&converted, &mut spelling);
         let pinyin = syllables(&spelling);
@@ -930,6 +1280,21 @@ impl<'rules> NameTransliterator<'rules> {
     /// Gives the letters of a converted word the capitals of a name. A word
     /// of a script with capitals keeps its own. Any other word gets one
     /// capital, at its start.
+    /// Shapes an already-owned ASCII `spelling` in place to avoid a second
+    /// allocation when the caller no longer needs the unshaped letters.
+    fn shape_owned(mut spelling: String, script: Script) -> String {
+        match script {
+            Script::Cased => spelling,
+            Script::Han | Script::Kana | Script::Hangul | Script::Other => {
+                spelling.make_ascii_lowercase();
+                if let Some(first) = spelling.get_mut(..1) {
+                    first.make_ascii_uppercase();
+                }
+                spelling
+            }
+        }
+    }
+
     fn shaped(spelling: &str, script: Script) -> String {
         match script {
             Script::Cased => String::from(spelling),

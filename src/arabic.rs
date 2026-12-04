@@ -131,6 +131,7 @@
 
 use super::Spelled;
 use super::Spelling;
+use super::Word;
 use crate::engine::context::Shape;
 
 /// The stroke that stretches a word, as in `مـحـمـد`. It is not a letter, and
@@ -442,33 +443,40 @@ const fn consonant(letter: char, persian: bool) -> Option<&'static str> {
     })
 }
 
-/// Latin letters that are known when the crate is compiled, as text and as
-/// a spelling that is ready to be handed out.
+/// Latin letters that are known when the crate is compiled, packed into one
+/// machine word ([`Word`]).
 ///
-/// A spelling made here is finished when the crate is compiled, and is
-/// handed out as one block of 32 bytes. Nearly every letter of a text is
-/// spelled by one.
+/// Holding eight bytes instead of a `&str` and a full [`Spelling`] shrinks
+/// [`CONSONANTS`] sixfold (4 KB instead of 24 KB) and lets callers append a
+/// spelling in one shift via [`Spelling::push_word`].
 #[derive(Clone, Copy, Debug)]
-struct Latin {
-    text: &'static str,
-    /// `Spelling::of(text)`.
-    ready: Spelling,
-}
+struct Latin(Word);
 
 impl Latin {
-    /// Whether [`Self::of`] can hold `text`: it is ASCII, and not longer
-    /// than a spelling. Every use of `of` checks this when the crate is
-    /// compiled.
+    /// Whether [`Self::of`] can hold `text`: ASCII and at most seven bytes.
+    /// Every use of `of` checks this when the crate is compiled.
     const fn fits(text: &str) -> bool {
-        text.is_ascii() && text.len() <= Spelling::CAPACITY
+        Word::fits(text)
     }
 
     /// The letters `text`, which [`Self::fits`].
-    ///
-    /// The spelling is made when the crate is compiled.
     const fn of(text: &'static str) -> Self {
-        let ready = Spelling::of(text);
-        Self { text, ready }
+        Self(Word::of(text))
+    }
+
+    /// The packed word of these letters.
+    const fn word(self) -> Word {
+        self.0
+    }
+
+    /// These letters as a finished [`Spelling`].
+    const fn ready(self) -> Spelling {
+        self.0.spelling()
+    }
+
+    /// Whether there are no letters.
+    const fn is_empty(self) -> bool {
+        self.0.is_empty()
     }
 }
 
@@ -1043,7 +1051,7 @@ impl<'text> Letter<'text> {
     fn consonant(self, latin: &Latin) -> Spelling {
         if self.marks == Marks::NONE {
             // Most letters have no marks, and their spelling is ready.
-            return latin.ready;
+            return latin.ready();
         }
         self.marked(latin)
     }
@@ -1051,11 +1059,11 @@ impl<'text> Letter<'text> {
     /// [`Self::consonant`] for a letter with marks.
     #[inline]
     fn marked(self, latin: &Latin) -> Spelling {
-        let mut spelling = latin.ready;
+        let mut spelling = latin.ready();
         if self.marks.has(Marks::SHADDA) {
-            spelling.push(latin.text);
+            spelling.push_word(latin.word());
         }
-        spelling.push(self.vowel().text);
+        spelling.push_word(self.vowel().word());
         spelling
     }
 
@@ -1069,15 +1077,15 @@ impl<'text> Letter<'text> {
     /// the start of a word only.
     fn hamza_under_alif(self) -> (Spelling, &'text str) {
         if let Some(vowel) = self.marks.vowel() {
-            return (self.short(vowel).ready, self.rest);
+            return (self.short(vowel).ready(), self.rest);
         }
         match next(self.rest) {
             // `إيمان` is `iman`: the `ي` makes the `i` long.
             following @ Some(('ي' | 'ی', ..)) => match seated(following) {
-                Some((long, after)) => (long.ready, after),
-                None => (self.short(Vowel::I).ready, self.rest),
+                Some((long, after)) => (long.ready(), after),
+                None => (self.short(Vowel::I).ready(), self.rest),
             },
-            _ => (self.short(Vowel::I).ready, self.rest),
+            _ => (self.short(Vowel::I).ready(), self.rest),
         }
     }
 
@@ -1094,8 +1102,8 @@ impl<'text> Letter<'text> {
                     rest,
                     ..self
                 };
-                let mut spelling = latin!("llah").ready;
-                spelling.push(last.vowel().text);
+                let mut spelling = latin!("llah").ready();
+                spelling.push_word(last.vowel().word());
                 return (spelling, rest);
             }
             let assimilated = second.is_some_and(|(_, marks, _)| marks.has(Marks::SHADDA));
@@ -1177,7 +1185,7 @@ impl<'before, 'text> Place<'before, 'text> {
     /// An alif with nothing on it.
     fn alif(self) -> (Spelling, &'text str) {
         let letter = self.letter;
-        let spelling = |latin: &Latin| (latin.ready, letter.rest);
+        let spelling = |latin: &Latin| (latin.ready(), letter.rest);
         if letter.marks.has(Marks::NUNATION.with(Marks::VOWEL)) {
             // `شكراً`, with the mark on the alif. Or the alif seats a short
             // vowel: `اِسم`.
@@ -1188,7 +1196,7 @@ impl<'before, 'text> Place<'before, 'text> {
         }
         if letter.persian {
             if let Some((latin, after)) = persian_alif(self.before, letter.rest, self.first()) {
-                return (latin.ready, after);
+                return (latin.ready(), after);
             }
         }
         if self.first() {
@@ -1208,10 +1216,10 @@ impl<'before, 'text> Place<'before, 'text> {
             // At the start of a word the hamza is not written, and the
             // vowel is `a` unless a mark says otherwise.
             let vowel = self.letter.vowel();
-            return if vowel.text.is_empty() {
-                latin!("a").ready
+            return if vowel.is_empty() {
+                latin!("a").ready()
             } else {
-                vowel.ready
+                vowel.ready()
             };
         }
         self.letter.stop()
@@ -1236,7 +1244,7 @@ impl<'before, 'text> Place<'before, 'text> {
             // `مؤمن`, `فؤاد`: the `u` comes before.
             _ => latin!("u'"),
         };
-        latin.ready
+        latin.ready()
     }
 
     /// `ئ`: a hamza seated on a yeh. See [`Self::hamza_on_waw`].
@@ -1256,14 +1264,14 @@ impl<'before, 'text> Place<'before, 'text> {
             // `بئر`: the `i` comes before.
             _ => latin!("i'"),
         };
-        latin.ready
+        latin.ready()
     }
 
     /// `ء`: a hamza with no seat.
     fn hamza(self) -> Spelling {
         if self.first() && !self.letter.last() {
             // Not written at the start of a word.
-            return self.letter.vowel().ready;
+            return self.letter.vowel().ready();
         }
         self.letter.stop()
     }
@@ -1272,8 +1280,8 @@ impl<'before, 'text> Place<'before, 'text> {
     /// unless a vowel follows it.
     fn teh_marbuta(self) -> Spelling {
         if self.letter.marks.has(Marks::NUNATION.with(Marks::VOWEL)) {
-            let mut spelling = latin!("t").ready;
-            spelling.push(self.letter.vowel().text);
+            let mut spelling = latin!("t").ready();
+            spelling.push_word(self.letter.vowel().word());
             return spelling;
         }
         let previous = self.previous;
@@ -1284,7 +1292,7 @@ impl<'before, 'text> Place<'before, 'text> {
             (false, false) => latin!("ah"),
             (false, true) => latin!("eh"),
         };
-        latin.ready
+        latin.ready()
     }
 
     /// `ى`, the alif maqsura: a long `a` at the end of a word.
@@ -1299,7 +1307,7 @@ impl<'before, 'text> Place<'before, 'text> {
         } else {
             latin!("a")
         };
-        latin.ready
+        latin.ready()
     }
 
     /// `و` or `ي`.
@@ -1323,12 +1331,12 @@ impl<'before, 'text> Place<'before, 'text> {
             return match previous.marks.vowel() {
                 // `عَلِيّ`: the ending `iyy` is a long `i`.
                 Some(Vowel::I) if ending => Spelling::new(),
-                None if ending && !self.first() && !previous.marks.voiced() => latin!("i").ready,
+                None if ending && !self.first() && !previous.marks.voiced() => latin!("i").ready(),
                 _ => self.letter.marked(consonant),
             };
         }
         if self.first() {
-            return consonant.ready;
+            return consonant.ready();
         }
         let following = next(self.letter.rest);
         let leads = following.is_some_and(|(after, ..)| opens(after));
@@ -1351,7 +1359,7 @@ impl<'before, 'text> Place<'before, 'text> {
             None if self.leads_unpointed(following) => consonant,
             None => long,
         };
-        latin.ready
+        latin.ready()
     }
 
     /// Whether a `و` or `ي` in a word without vowel marks is a consonant by
@@ -1394,7 +1402,7 @@ impl<'before, 'text> Place<'before, 'text> {
             // `فاطمه`, `کاوه`.
             _ => latin!("eh"),
         };
-        latin.ready
+        latin.ready()
     }
 
     /// `ه`, as Persian reads it.
@@ -1410,7 +1418,7 @@ impl<'before, 'text> Place<'before, 'text> {
     fn ain(self) -> Spelling {
         if self.first() && !self.letter.last() {
             // Persian does not sound it at the start of a word.
-            return self.letter.vowel().ready;
+            return self.letter.vowel().ready();
         }
         self.letter.stop()
     }
@@ -1478,7 +1486,7 @@ fn plain<'text>(latin: &Latin, text: &'text str, persian: bool) -> Option<Spelle
     if mark(after).is_none() {
         // Most letters of a text are consonants without marks. Their
         // spelling is ready, and nothing around them is looked at.
-        return Some(spelled((latin.ready, after)));
+        return Some(spelled((latin.ready(), after)));
     }
     marked(latin, after, persian)
 }
@@ -1509,7 +1517,7 @@ fn alif<'text>(before: &str, text: &'text str, persian: bool) -> Option<Spelled<
 #[inline(never)]
 fn alif_with_madda<'text>(_: &str, text: &'text str, persian: bool) -> Option<Spelled<'text>> {
     let letter = Letter::at(text, persian)?;
-    Some(spelled((latin!("a").ready, letter.rest)))
+    Some(spelled((latin!("a").ready(), letter.rest)))
 }
 
 /// `إ`. See [`Letter::hamza_under_alif`].
@@ -1642,4 +1650,252 @@ pub(super) fn read<'text>(before: &str, text: &'text str, persian: bool) -> Opti
         return None;
     };
     rule(place(lead, trail), before, text, persian)
+}
+
+/// Copies a packed [`Word`] straight into `out` starting at `*used`, using an
+/// eight-byte store when `out` has room.
+fn write_word(out: &mut [u8], used: &mut usize, word: super::Word) {
+    let (bits, count) = word.parts();
+    if count == 0 {
+        return;
+    }
+    let at = *used;
+    if let Some(dst) = out.get_mut(at..).and_then(<[u8]>::first_chunk_mut::<8>) {
+        *dst = bits.to_le_bytes();
+        *used = at.saturating_add(count);
+    }
+}
+
+/// Copies the ASCII letters of `spelling` straight into `out` starting at
+/// `*used`, using eight-byte stores when `out` has room.
+fn write_spelling(out: &mut [u8], used: &mut usize, spelling: &Spelling) {
+    let (words, length) = spelling.words();
+    let mut written = 0;
+    for word in &words {
+        let count = length.saturating_sub(written).min(8);
+        if count == 0 {
+            break;
+        }
+        let at = *used;
+        if let Some(dst) = out.get_mut(at..).and_then(<[u8]>::first_chunk_mut::<8>) {
+            *dst = *word;
+            *used = at.saturating_add(count);
+        }
+        written = written.saturating_add(count);
+        if written >= length {
+            break;
+        }
+    }
+}
+
+/// Reads consecutive Arabic letters (neutral profile, not Persian) at the
+/// start of `text` straight into `out`, carrying [`Previous`] across letters
+/// and across single ASCII word separators. `input` is the whole input string
+/// of which `text` is a tail.
+///
+/// Returns the bytes written and the text after the last character read, or
+/// `None` if nothing was consumed.
+pub(super) fn write_run<'text>(
+    input: &str,
+    text: &'text str,
+    out: &mut [u8],
+) -> Option<(usize, &'text str)> {
+    let mut cur = text;
+    let mut used = 0;
+    let mut prev: Option<Previous> = None;
+
+    while out.len().saturating_sub(used) > Spelling::CAPACITY {
+        let (lead, trail) = match *cur.as_bytes() {
+            [lead @ 0xd8..=0xdb, trail, ..] => (lead, trail),
+            [ascii, lead @ 0xd8..=0xdb, trail, ..] if ascii.is_ascii() && used > 0 => {
+                let Some(slot) = out.get_mut(used) else {
+                    break;
+                };
+                *slot = ascii;
+                used = used.wrapping_add(1);
+                prev = Some(Previous::NONE);
+                let Some(rest) = cur.get(1..) else {
+                    break;
+                };
+                cur = rest;
+                (lead, trail)
+            }
+            _ => break,
+        };
+        let index = place(lead, trail);
+        let Some(sign) = SIGNS.get(index) else {
+            break;
+        };
+        let Some(consonant) = CONSONANTS.get(index) else {
+            break;
+        };
+        let Some(scalar) = char::from_u32(BLOCK.wrapping_add(index as u32)) else {
+            break;
+        };
+        let Some(after) = cur.get(2..) else {
+            break;
+        };
+        let next_prev = |marks: Marks, rest: &str| -> Option<Previous> {
+            // One or zero marks gives the same `Marks` forward and backward;
+            // multiple marks on one letter defer to `previous(before)`.
+            let consumed = after.len().saturating_sub(rest.len());
+            (consumed <= 2).then_some(Previous {
+                letter: Some(scalar),
+                marks,
+            })
+        };
+        match sign.kind {
+            Kind::Unread => break,
+            Kind::Consonant | Kind::Heh | Kind::Ain => {
+                if mark(after).is_none() {
+                    write_word(out, &mut used, consonant.neutral.word());
+                    prev = Some(Previous {
+                        letter: Some(scalar),
+                        marks: Marks::NONE,
+                    });
+                    cur = after;
+                } else {
+                    let (marks, rest) = all_marks(after);
+                    let letter = Letter {
+                        marks,
+                        rest,
+                        persian: false,
+                    };
+                    write_spelling(out, &mut used, &letter.marked(&consonant.neutral));
+                    prev = next_prev(marks, rest);
+                    cur = rest;
+                }
+            }
+            Kind::Alif => {
+                if mark(after).is_none() {
+                    let previous =
+                        prev.unwrap_or_else(|| previous(super::super::context::before(input, cur)));
+                    if !previous.marks.open() {
+                        if let Some(slot) = out.get_mut(used) {
+                            *slot = b'a';
+                            used = used.wrapping_add(1);
+                        }
+                    }
+                    prev = Some(Previous {
+                        letter: Some(scalar),
+                        marks: Marks::NONE,
+                    });
+                    cur = after;
+                } else {
+                    let (marks, rest) = all_marks(after);
+                    if marks.has(Marks::COMPOSING) {
+                        break;
+                    }
+                    let before = super::super::context::before(input, cur);
+                    let place = Place {
+                        letter: Letter {
+                            marks,
+                            rest,
+                            persian: false,
+                        },
+                        before,
+                        previous: prev.unwrap_or_else(|| previous(before)),
+                    };
+                    let (spelling, rest) = place.alif();
+                    write_spelling(out, &mut used, &spelling);
+                    prev = next_prev(marks, rest);
+                    cur = rest;
+                }
+            }
+            Kind::AlifWithMadda => {
+                let (marks, rest) = marks(after);
+                write_word(out, &mut used, latin!("a").word());
+                prev = next_prev(marks, rest);
+                cur = rest;
+            }
+            Kind::HamzaUnderAlif => {
+                let (marks, after_marks) = marks(after);
+                let letter = Letter {
+                    marks,
+                    rest: after_marks,
+                    persian: false,
+                };
+                let (spelling, rest) = letter.hamza_under_alif();
+                write_spelling(out, &mut used, &spelling);
+                prev = if rest.len() == after_marks.len() {
+                    next_prev(marks, rest)
+                } else {
+                    None
+                };
+                cur = rest;
+            }
+            Kind::Lam => {
+                let (marks, after_marks) = marks(after);
+                let before = super::super::context::before(input, cur);
+                let letter = Letter {
+                    marks,
+                    rest: after_marks,
+                    persian: false,
+                };
+                let (spelling, rest) = letter.lam(before);
+                write_spelling(out, &mut used, &spelling);
+                prev = if rest.len() == after_marks.len() {
+                    next_prev(marks, rest)
+                } else {
+                    None
+                };
+                cur = rest;
+            }
+            Kind::Waw | Kind::Yeh | Kind::AlifMaqsura => {
+                let (marks, rest) = marks(after);
+                if marks.has(Marks::COMPOSING) {
+                    break;
+                }
+                let before = super::super::context::before(input, cur);
+                let place = Place {
+                    letter: Letter {
+                        marks,
+                        rest,
+                        persian: false,
+                    },
+                    before,
+                    previous: prev.unwrap_or_else(|| previous(before)),
+                };
+                let spelling = match sign.kind {
+                    Kind::Waw => place.weak(Weak::Waw),
+                    Kind::Yeh => place.weak(Weak::Yeh),
+                    _ => place.alif_maqsura(),
+                };
+                write_spelling(out, &mut used, &spelling);
+                prev = next_prev(marks, rest);
+                cur = rest;
+            }
+            Kind::HamzaOnAlif
+            | Kind::HamzaOnWaw
+            | Kind::HamzaOnYeh
+            | Kind::Hamza
+            | Kind::TehMarbuta => {
+                let (marks, rest) = marks(after);
+                let before = super::super::context::before(input, cur);
+                let place = Place {
+                    letter: Letter {
+                        marks,
+                        rest,
+                        persian: false,
+                    },
+                    before,
+                    previous: prev.unwrap_or_else(|| previous(before)),
+                };
+                let spelling = match sign.kind {
+                    Kind::HamzaOnAlif => place.hamza_on_alif(),
+                    Kind::HamzaOnWaw => place.hamza_on_waw(),
+                    Kind::HamzaOnYeh => place.hamza_on_yeh(),
+                    Kind::Hamza => place.hamza(),
+                    _ => place.teh_marbuta(),
+                };
+                write_spelling(out, &mut used, &spelling);
+                prev = next_prev(marks, rest);
+                cur = rest;
+            }
+        }
+    }
+    if cur.len() == text.len() {
+        return None;
+    }
+    Some((used, cur))
 }

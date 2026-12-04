@@ -22,6 +22,121 @@ table, and fails when one moves.
 Releases are meant to be rare. Each is published from the commit that its
 tag `vX.Y.Z` names.
 
+## Unreleased
+
+These changes alter output, so the release that carries them is a major
+one. They change the spelling of Greek outside the locale `el`, of Korean,
+of katakana with the long vowel mark, and of Tamil, and what
+`NameTransliterator` writes for Arabic, Persian, and Hebrew names.
+Re-convert stored text in those scripts when you upgrade.
+
+### Output
+
+Every change below is in `tests/data/reading-*.tsv` or
+`tests/data/names-people.tsv` with examples.
+
+**In every profile**
+
+| Script | Before | Now | Rule |
+| --- | --- | --- | --- |
+| Greek | `Γεωργίου` `Georgioy`, `Σταύρος` `Stayros`, `Ευάγγελος` `Eyaggelos`, `Μπάμπης` `Mpampis` | `Georgiou`, `Stavros`, `Evangelos`, `Bampis` | The pairs of letters of ELOT 743 are read in every profile: `ου`, `αυ` `ευ` `ηυ`, `γγ` `γξ` `γχ`, and `μπ` at the start and the end of a word. Greek is the one language written in these letters, and the spelling letter by letter was right in none. The locale `el` is unchanged, and the other profiles now give what it gives |
+| Hangul | `종로구` `JongRoGu`, `신라` `SinRa`, `독립문` `DokRipMun`, `한국어` `HanGukEo` | `Jongnogu`, `Silla`, `Dongnimmun`, `Hangugeo` | A run of syllables is a word, and the sound changes between its syllables are written, as chapter 3, clause 1 of the Revised Romanization says: a final before a vowel moves to it, `k t p` before `ㄴ ㅁ` are `ng n m`, `ㄹ` after a consonant is `n`, `ㄴ` and `ㄹ` that meet are `ll`, and `ㄷ ㅌ` before `이` are `j ch`. 7.0 spelled every syllable on its own, which is the rule for the name of a person |
+| | `서울` `SeoUl`, `대한민국` `DaeHanMinGuk` | `Seoul`, `Daehanminguk` | A word has one capital, at its start |
+| | `박민수` `BakMinSu`, `한복남` `HanBokNam` | `Bangminsu`, `Hanbongnam` | The same rule reaches the name of a person where it goes through `Transliterator`, which cannot know that the text is a name. Tell it with the new `Content::Names`, and it reads a name a syllable at a time, with one capital: `Bakminsu`, `Hanboknam`. `NameTransliterator` and `Icao9303` do so as before: `Bakminsu`, `BAKMINSU` |
+| Japanese kana | `ユーコ` `yuko`, `サトー` `sato`, `ラーメン` `ramen`, `コーヒー` `kohi` | `yuuko`, `satoo`, `raamen`, `koohii` | The long vowel mark `ー` repeats the vowel before it, in katakana, hiragana, and the half-width forms. It was left out, so `ユーコ` and `ゆうこ` had two spellings. A mark with no vowel before it is still not written |
+| Tamil | `முருகன்` `murukan`, `ஆறுமுகம்` `arumukam`, `நாகராஜன்` `nakarajan` | `murugan`, `arumugam`, `nagarajan` | `க` between vowels is `g`. It stays `k` in Kumar, Krishnan, and Sekar inside a name, and is `h` in Maha and Mahe at the start of a word and in Mohan. Measured on 870 words of the names of Tamil politicians (`tests/data/measured-tamil.tsv`): 303 have their most frequent spelling, from 275 |
+
+**In a locale**
+
+| Locale | Before | Now | Rule |
+| --- | --- | --- | --- |
+| `ko` | `金敏俊` `GimMinJun`, `獨立門` `DokRipMun`, `서울特別市` `SeoUlTeukByeolSi` | `Gimminjun`, `Dongnimmun`, `Seoulteukbyeolsi` | Han characters and Hangul are syllables of one word, with its sound changes and one capital |
+
+**`NameTransliterator`**
+
+| Names | Before | Now | Rule |
+| --- | --- | --- | --- |
+| Arabic without vowel marks | `محمد` `Mhmd`, `حسين` `Hsin`, `يوسف` `Yusf`, `فاطمة` `Fatmah` | `Mohamed`, `Hussein`, `Youssef`, `Fatima` | A common name has the spelling that most of its bearers use, and the `_variants` methods give the others: `Mohamed`, `Mohammed`, `Mohammad`, `Mohamad`, `Muhammad`. The table has 537 names, counted in the names of 11,005 people from 18 Arab countries (`tests/data/arabic-name-spellings.tsv`). A name that is not in it is spelled from its letters, as before. So is a word with vowel marks: `مُحَمَّد` is `Muhammad` |
+| | `عبد الله` `Bd Allah`, `عبد الرحمن` `Bd Alrhmn`, `نور الدين` `Nur Aldin` | `Abdullah`, `Abdulrahman`, `Noureddine` | `عبد` with the word after it, and a word with `الدين` after it, are one name, also where they are typed as one word. Further spellings: `Abdulla`, `Abdallah`, `Abdel Rahman` |
+| Persian, locale `fa` | `محمد` `Mhmd`, `حسین` `Hsin`, `رضا` `Rza` | `Mohammad`, `Hossein`, `Reza` | The same for the names of Iranians, who spell the names they share with the Arabs in their own way. 152 names, from 2,512 people (`tests/data/persian-name-spellings.tsv`) |
+| Hebrew without points | `יוסף` `Yvsf`, `דוד כהן` `Dvd Khn`, `משה` `Mshh` | `Yosef`, `David Cohen`, `Moshe` | The same for Hebrew: 246 names, from the names of 3,279 Israelis (`tests/data/hebrew-name-spellings.tsv`) |
+| Japanese in kana | `サトー` `Sato` | `Satoo`, and further `Sato`, `Satoh`, `Satou` | A name with the long vowel mark has the spellings of a long vowel, and the one that hiragana would give |
+| A custom rule for a part of a name | `山田さとう` with the rule `山田` to `yamada`: `Yamadasatou` only | `Yamadasatou`, `Yamadasato`, `Yamadasatoh` | The part of the name that no rule spells keeps its spellings |
+
+**`Icao9303`, lenient**
+
+| Names | Before | Now | Rule |
+| --- | --- | --- | --- |
+| Greek, in a locale other than `el` | `Ευάγγελος` `EYAGGELOS`, `Παύλος` `PAYLOS` | `EVANGELOS`, `PAVLOS` | A lenient converter writes this crate's spelling for a letter outside the tables of the standard, and that spelling changed. `Icao9303::new("el")` is unchanged |
+| Kana, Tamil | `サトー` `SATO`, `முருகன்` `MURUKAN` | `SATOO`, `MURUGAN` | The same |
+
+The spelling of a single character on its own did not change, and neither
+did `tests/data/anyascii-differences.tsv`.
+
+### Added
+
+- **`Content` and `Transliterator::with_content`**: the caller says what
+  the text is. `Content::Text` is the default. With `Content::Names` the
+  plain converter reads Korean a syllable at a time, as the standard does
+  for the name of a person: `박민수` is `Bakminsu`, where text gives
+  `Bangminsu`. Nothing else changes: digits and punctuation stay, and no
+  other script depends on it. Use it for a field that holds a name where
+  `NameTransliterator` does too much, and keep the default for addresses.
+- **`NameTransliterator::with_rules` takes a reading in another script.**
+  The replacement of a rule can be kana, or any text the crate reads:
+  `("佐藤", "さとう")`. The reading is converted like the rest of the
+  name, with every spelling in use: `Satou`, `Sato`, `Satoh`. A dictionary
+  of name readings can be passed as it is. The rules of 7.0, with ASCII
+  replacements, work as before. `with_rules` no longer returns
+  `CustomRuleError::NonAsciiOutput`; `Transliterator::with_rules` still
+  does.
+- **Tables of Arabic, Persian, and Hebrew names** for `NameTransliterator`,
+  as listed above. `tools/wikipedia_names.py` counts the spellings and
+  `tools/name_spellings.py` chooses from the counts.
+- **The snapshot of the output** (`tests/snapshot.rs`) covers every pair of
+  Greek letters and the pairs of Hangul syllables that show each sound
+  change.
+- **The benchmark has a Korean and a Greek sample**, and the comparison
+  table of the README a Greek row.
+
+### Changed
+
+- **Korean and Greek text is slower than in 7.0.** Each Hangul syllable
+  and each Greek letter that can start or end a pair is now read in code,
+  where 7.0 took it from a table. On the benchmark's machine Korean converts
+  at about 630 MB/s and Greek at about 900, where one build of 7.0 measured
+  about 1,500 for both. The benchmark has a sample of each, and the README
+  lists them with the other scripts that are read by rules.
+- **Arabic and Devanagari text is faster**, with the same output: about
+  565 MB/s and 370 on the benchmark's machine, where 7.0 measured 264 and
+  222. Hebrew text without points converts about twice as fast, and so
+  does a name in Latin letters with `NameTransliterator`. Thai is as
+  before.
+- **A locale that only replaces some characters is faster.** `ru` converts
+  Russian text between two and three times as fast as in 7.0, and `de`
+  German text about a third faster. A locale that follows a standard of
+  its own, such as `uk` or `el`, is as before.
+- **The first spelling of an Arabic name is the most frequent one of the
+  sample**, which is of Wikipedia's articles: many footballers, and many
+  people of the Maghreb. `محمد` is `Mohamed` first and `Muhammad` fifth.
+  Search with all the spellings.
+
+### Known limits
+
+- Korean: no hyphen is written before the unit of an address. `종로구` is
+  `Jongnogu`, and the standard allows `Jongno-gu`. A sound that Korean
+  adds between the parts of a compound is not written: `학여울` is
+  `Hagyeoul`, and the standard has `Hangnyeoul`.
+- Tamil writes `k` and `g`, `t` and `d`, `p` and `b` with one letter each.
+  At the start of a word no rule can choose: `கணேசன்` is `kanesan`, and
+  the name is Ganesan.
+- An Arabic or Hebrew name that is not in the tables is still spelled
+  without its short vowels: `نتنياهو` is `Ntnyahu` and `נתניהו` is
+  `Ntnyhv`. The tables hold 62% of the words of the Arabic sample's own
+  names, 37% of the Persian, and 46% of the Hebrew.
+  `Transliterator` does not use the tables: in ordinary text a word such as
+  `علي` is not always a name.
+
 ## 7.0.0 (2026-12-01)
 
 This release changes the spelling of text in Japanese, Korean, Chinese,

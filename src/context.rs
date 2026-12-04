@@ -53,18 +53,36 @@ fn in_set(bits: &[u64], spans: &[(u32, u32)], scalar: char) -> bool {
 /// Whether `scalar` is a capital letter of a script that writes words in
 /// both cases.
 pub(super) fn is_uppercase(scalar: char) -> bool {
+    // Kana, Han, and Hangul syllables have no case; skip the binary search.
+    if matches!(scalar, '\u{3041}'..='\u{9fff}' | '\u{ac00}'..='\u{d7a3}') {
+        return false;
+    }
     in_set(&case::UPPERCASE_BITS, case::UPPERCASE, scalar)
 }
 
 /// Whether `scalar` is a small letter of a script that writes words in both
 /// cases.
 pub(super) fn is_lowercase(scalar: char) -> bool {
+    if matches!(scalar, '\u{3041}'..='\u{9fff}' | '\u{ac00}'..='\u{d7a3}') {
+        return false;
+    }
     in_set(&case::LOWERCASE_BITS, case::LOWERCASE, scalar)
 }
 
 /// Whether `scalar` is a letter of any script. The Roman numerals and the
 /// other letters that stand for numbers count, and digits do not.
 pub(super) fn is_letter(scalar: char) -> bool {
+    // Kana, CJK Unified Ideographs, and Hangul syllables are contiguous letter
+    // spans in `case::LETTER`; skip the binary search for them.
+    if matches!(
+        scalar,
+        '\u{3041}'..='\u{3096}'
+            | '\u{30a1}'..='\u{30fa}'
+            | '\u{4e00}'..='\u{9fff}'
+            | '\u{ac00}'..='\u{d7a3}'
+    ) {
+        return true;
+    }
     in_set(&case::LETTER_BITS, case::LETTER, scalar)
 }
 
@@ -139,7 +157,7 @@ pub(super) enum Shape {
 
 /// Letters of another script written in Latin letters, by a standard that
 /// the engine follows in code.
-#[cfg(any(feature = "el", feature = "uk"))]
+#[cfg(any(feature = "script-greek", feature = "uk"))]
 pub(super) struct Latin {
     /// The spelling, in small letters.
     pub(super) text: &'static str,
@@ -161,7 +179,13 @@ pub(super) enum Kind {
 /// first, because it is cheap and false for nearly every replacement.
 #[inline]
 pub(super) fn may_depend(replacement: &str) -> bool {
-    match replacement.as_bytes() {
+    may_depend_bytes(replacement.as_bytes())
+}
+
+/// [`may_depend`] for the bytes of a replacement, which a table entry holds.
+#[inline]
+pub(super) fn may_depend_bytes(replacement: &[u8]) -> bool {
+    match replacement {
         [first, _, ..] => first.is_ascii_uppercase() || first.is_ascii_digit(),
         _ => false,
     }
@@ -274,4 +298,33 @@ pub(super) fn word(replacement: &str, shape: Shape) -> Option<([u8; 8], usize)> 
         length = length.saturating_add(1);
     }
     Some((word, length))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Verifies that the CJK/Hangul/kana range shortcuts in `is_letter`,
+    /// `is_uppercase`, and `is_lowercase` match the generated sets for every
+    /// Unicode scalar.
+    #[test]
+    fn range_shortcuts_match_generated_sets_for_every_scalar() {
+        for scalar in (0..=0x10ffffu32).filter_map(char::from_u32) {
+            assert_eq!(
+                is_letter(scalar),
+                in_set(&case::LETTER_BITS, case::LETTER, scalar),
+                "is_letter({scalar:?})"
+            );
+            assert_eq!(
+                is_uppercase(scalar),
+                in_set(&case::UPPERCASE_BITS, case::UPPERCASE, scalar),
+                "is_uppercase({scalar:?})"
+            );
+            assert_eq!(
+                is_lowercase(scalar),
+                in_set(&case::LOWERCASE_BITS, case::LOWERCASE, scalar),
+                "is_lowercase({scalar:?})"
+            );
+        }
+    }
 }

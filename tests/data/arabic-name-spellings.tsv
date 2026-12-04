@@ -1,0 +1,5384 @@
+# How the people of the Arab countries spell their names in Latin letters: the words of names
+# in the Arabic script, each with the spellings of its bearers and how many bear each.
+# tools/name_spellings.py makes the table of the name API from these counts.
+#
+# Source: Wikipedia, fetched on 2026-12-04 through its API with tools/wikipedia_names.py. Each
+# count is of articles in 252 categories of the English Wikipedia: for each of Egyptian, Saudi
+# Arabian, Iraqi, Moroccan, Algerian, Tunisian, Syrian, Jordanian, Emirati, Kuwaiti, Qatari,
+# Bahraini, Omani, Yemeni, Libyan, Sudanese, Lebanese, and Palestinian, the categories "men's
+# footballers", "women's footballers", "politicians", "male film actors", "men's basketball
+# players", "generals", "diplomats", "businesspeople", "film actresses", "television
+# actresses", "women singers", "women writers", "women journalists", and "women activists".
+# 11,005 articles have a title in Arabic too (the interlanguage link). The English title is
+# the name as its bearer writes it, and the Arabic title the name in its own script.
+#
+# The two titles are cut into words. Two Arabic words are one name where the first is `عبد`
+# or the second is `الدين`: `عبد الله` is Abdullah, and `نور الدين` is Noureddine. Such a pair
+# is one line here, with a space in it, and where English writes it as two words the two
+# are counted on their own lines as well. A title is dropped when it has another number of
+# words in the two languages, which leaves 9,529 titles, and a word when it is an initial.
+# No line was chosen or removed by hand. Where a name is translated or left out in one
+# title, a word stands beside one that is not the same name: the generator keeps a spelling
+# only if two titles or more have it.
+#
+# The sample is not the population. Seven in ten articles are of footballers, and one in ten
+# is of a woman. One in three is of a person from Morocco, Algeria, or Tunisia, where names
+# are spelled in the French way, and one in eight from Egypt.
+#
+# Columns: the word, its most frequent spelling, the number of titles with the word, and
+# every spelling with its count, with a comma between two spellings.
+آتشي	Achi	1	Achi:1
+آثار	Athar	1	Athar:1
+آدامز	Adams	1	Adams:1
+آدم	Adam	27	Adam:21, Adem:4, Adame:1, Edem:1
+آرام	Aram	1	Aram:1
+آسر	Asser	1	Asser:1
+آسو	Aso	1	Aso:1
+آسيا	Assia	5	Assia:4, Asia:1
+آصف	Assef	1	Assef:1
+آل	Al	46	Al:44, Mubarak:1, Thabit:1
+آلاء	Alaa	2	Alaa:2
+آلان	Allan	2	Allan:1, Alan:1
+آمال	Amal	5	Amal:3, Amel:2
+آمنة	Amna	8	Amna:4, Emna:1, Amnah:1, Amina:1, Amneh:1
+آنا	Anna	1	Anna:1
+آيات	Ayat	1	Ayat:1
+آية	Aya	8	Aya:6, Ayah:2
+آيت	Ait	4	Ait:4
+أباتشي	Abaci	1	Abaci:1
+أباظة	Abaza	3	Abaza:3
+أبرامي	Abrami	1	Abrami:1
+أبراهام	Abraham	2	Abraham:2
+أبردين	Aberdin	1	Aberdin:1
+أبرهون	Abarhoun	1	Abarhoun:1
+أبروك	Abrouk	1	Abrouk:1
+أبعمران	Abaamran	1	Abaamran:1
+أبكر	Abakar	1	Abakar:1
+أبو	Abu	98	Abu:72, Abou:15, Abo:5, Aboul:1, Abol:1, Meguid:1, Abubakr:1, Muhammad:1, al:1
+أبوخلال	Aboukhlal	1	Aboukhlal:1
+أبوسهمين	Abusahmin	1	Abusahmin:1
+أبوشناف	Abushnaf	1	Abushnaf:1
+أبي	Abi	3	Abi:3
+أبيضار	Abidar	1	Abidar:1
+أتر	Ater	1	Ater:1
+أجدو	Ajeddou	1	Ajeddou:1
+أجراي	Ajaraie	1	Ajaraie:1
+أجرود	Ajroud	1	Ajroud:1
+أجوادي	Ajouadi	1	Ajouadi:1
+أحداد	Ahadad	1	Ahadad:1
+أحدمي	Ahadme	1	Ahadme:1
+أحرار	Ahrar	1	Ahrar:1
+أحرضان	Ahardane	1	Ahardane:1
+أحلام	Ahlem	4	Ahlem:1, Ahllam:1, Ahlaam:1, Ahlam:1
+أحمد	Ahmed	502	Ahmed:415, Ahmad:82, Tarik:1, Razzaq:1, Ahmet:1, Jaafar:1, El:1
+أحميدة	Ahmida	1	Ahmida:1
+أحناش	Ahannach	3	Ahannach:3
+أحنفوف	Ahanfouf	1	Ahanfouf:1
+أحيزون	Ahizoune	1	Ahizoune:1
+أخرباش	Akherbach	1	Akherbach:1
+أخريب	Akhrib	1	Akhrib:1
+أخريف	Akhrif	1	Akhrif:1
+أخنوش	Akhannouch	2	Akhannouch:2
+أخوماش	Akhomach	1	Akhomach:1
+أدرار	Adrar	1	Adrar:1
+أدري	Edery	1	Edery:1
+أدغيغ	Adghigh	1	Adghigh:1
+أدم	Adam	1	Adam:1
+أدن	Adan	1	Adan:1
+أدهم	Adham	3	Adham:3
+أدوغي	Idoughi	1	Idoughi:1
+أدوك	Adwok	1	Adwok:1
+أدي	Ady	1	Ady:1
+أديب	Adib	4	Adib:3, Adeeb:1
+أرتين	Artien	1	Artien:1
+أرزقي	Arezki	2	Arezki:1, Areski:1
+أرسلان	Arslane	2	Arslane:1, Arslan:1
+أرشد	Arshad	1	Arshad:1
+أركان	Arkan	2	Arkan:2
+أرماند	Armand	1	Armand:1
+أرمومن	Armoumen	1	Armoumen:1
+أرناؤوط	Arnaout	1	Arnaout:1
+أروى	Arwa	1	Arwa:1
+أرويسا	Arouaissa	1	Arouaissa:1
+أزارو	Azaro	1	Azaro:1
+أزاموم	Azamoum	1	Azamoum:1
+أزباج	Azbague	1	Azbague:1
+أزراف	Azraf	1	Azraf:1
+أزماني	Azmani	1	Azmani:1
+أزنو	Aznou	1	Aznou:1
+أزهري	Azhari	1	Azhari:1
+أسامة	Oussama	63	Oussama:31, Osama:27, Ossama:2, Osamah:1, Osame:1, Ousama:1
+أسامه	Osama	1	Osama:1
+أسامي	Assami	1	Assami:1
+أسد	Assad	2	Assad:1, Asad:1
+أسرار	Asrar	1	Asrar:1
+أسعد	Asaad	4	Asaad:3, Asad:1
+أسماء	Asma	6	Asma:2, Asmaa:2, Isma:1, Essma:1
+أسمر	Asmar	1	Asmar:1
+أسمهان	Asmahan	1	Asmahan:1
+أسمى	Asma	1	Asma:1
+أسود	Aswad	2	Aswad:2
+أسيفيدو	Acevedo	1	Acevedo:1
+أسيل	Assil	2	Assil:1, Aseel:1
+أشامي	Achami	1	Achami:1
+أشاوي	Achaoui	1	Achaoui:1
+أشرف	Ashraf	28	Ashraf:17, Achraf:8, Achref:3
+أشكناني	Ashkanani	2	Ashkanani:2
+أشنطيح	Achenteh	1	Achenteh:1
+أشهبار	Achahbar	1	Achahbar:1
+أشواق	Ashwaq	1	Ashwaq:1
+أصفري	Asfari	1	Asfari:1
+أصفهاني	Asfahani	1	Asfahani:1
+أطلس	Atlas	1	Atlas:1
+أطوار	Atwar	1	Atwar:1
+أعراب	Aarab	1	Aarab:1
+أعور	Awar	1	Awar:1
+أغا	Agha	2	Agha:2
+أغابكيان	Aghabekian	1	Aghabekian:1
+أغلالو	Rhlalou	1	Rhlalou:1
+أغوازي	Agouazi	1	Agouazi:1
+أغوستيني	Agustini	1	Agustini:1
+أفايكي	Afeaki	1	Afeaki:1
+أفتوش	Aftouche	1	Aftouche:1
+أفيلال	Afailal	1	Afailal:1
+أقدار	Akaddar	1	Akaddar:1
+أقشر	Akachar	1	Akachar:1
+أقصبي	Akesbi	1	Akesbi:1
+أقليدو	Aklidou	1	Aklidou:1
+أقومي	Agoumi	1	Agoumi:1
+أكام	Akam	1	Akam:1
+أكثم	Aktham	1	Aktham:1
+أكرام	Agourram	1	Agourram:1
+أكرد	Aguerd	1	Aguerd:1
+أكرم	Akram	16	Akram:15, Akrem:1
+أكرور	Akrour	1	Akrour:1
+أكساس	Aksas	1	Aksas:1
+أكعبون	Akaaboune	1	Akaaboune:1
+أكلي	Akli	2	Akli:1, Agab:1
+أكنيوان	Akniouene	1	Akniouene:1
+أكوب	Agop	1	Agop:1
+أكوت	Akuot	1	Akuot:1
+أكوجيل	Agougil	2	Agougil:2
+أكوزول	Agouzoul	1	Agouzoul:1
+أكوشي	Akkouche	1	Akkouche:1
+أكونور	Akonnor	1	Akonnor:1
+أكيم	Akim	1	Akim:1
+أكينوتشو	Akinocho	1	Akinocho:1
+أل	Al	3	Al:3
+ألاش	Allach	1	Allach:1
+ألامين	Alamien	1	Alamien:1
+ألبرت	Albert	2	Albert:2
+ألتونيان	Altounian	1	Altounian:1
+ألفا	Alpha	1	Alpha:1
+ألفة	Olfa	1	Olfa:1
+ألفتريادس	Elefteriades	1	Elefteriades:1
+ألفريدو	Alfredo	1	Alfredo:1
+ألكس	Alex	2	Alex:1, Alexis:1
+ألكسندر	Alexander	5	Alexander:3, Alexandre:2
+ألكسندرا	Alexandra	2	Alexandra:2
+ألكسيس	Alexis	1	Alexis:1
+ألو	Alo	1	Alo:1
+ألوزيان	Alozian	1	Alozian:1
+أليخاندرو	Alejandro	1	Alejandro:1
+أليس	Allice	2	Allice:1, Alice:1
+أليفة	Alifa	1	Alifa:1
+ألیكسيس	Alexis	1	Alexis:1
+أم	Umm	2	Umm:2
+أماشيبو	Amachaibou	1	Amachaibou:1
+أمامي	Amami	1	Amami:1
+أمان	Aman	5	Aman:4, Amaan:1
+أماني	Amani	5	Amani:4, Amany:1
+أماوري	Amauri	1	Amauri:1
+أمايموني	Amaimouni	1	Amaimouni:1
+أمبا	Ambah	1	Ambah:1
+أمجد	Amjad	8	Amjad:7, Amjhad:1
+أمرابط	Amrabat	2	Amrabat:2
+أمزيان	Meziane	1	Meziane:1
+أمزين	Amzine	1	Amzine:1
+أمسيف	Amsif	1	Amsif:1
+أمعنان	Amaanan	1	Amaanan:1
+أمعوش	Amaouche	1	Amaouche:1
+أمقران	Amokrane	3	Amokrane:3
+أمل	Amal	17	Amal:13, Amel:4
+أملاح	Amallah	1	Amallah:1
+أمنية	Omnia	2	Omnia:2
+أمور	Amor	1	Amor:1
+أموري	Amoori	1	Amoori:1
+أمية	Omaya	1	Omaya:1
+أمير	Amir	23	Amir:18, Ameer:2, Amiri:1, Bourahli:1, Emir:1
+أميرة	Amira	6	Amira:5, Ameera:1
+أميري	Amiri	1	Amiri:1
+أمين	Amine	77	Amine:44, Amin:29, Ameen:3, Amyn:1
+أميناتو	Aminatou	1	Aminatou:1
+أمينة	Amina	8	Amina:7, Mina:1
+أنابيل	Anabelle	1	Anabelle:1
+أناتوف	Anatouf	1	Anatouf:1
+أناهيد	Anahid	1	Anahid:1
+أنتوني	Anthony	3	Anthony:3
+أنجلو	Anglo	1	Anglo:1
+أندرو	Andrew	1	Andrew:1
+أندري	Andri	1	Andri:1
+أندريا	Andria	1	Andria:1
+أندي	Andy	1	Andy:1
+أنزور	Anzor	1	Anzor:1
+أنس	Anas	25	Anas:20, Anass:3, Anes:1, Anis:1
+أنسطاس	Anastas	1	Anastas:1
+أنسي	Onsi	1	Onsi:1
+أنطوان	Antoine	3	Antoine:3
+أنطون	Antun	3	Antun:1, Antoine:1, Antoun:1
+أنطوني	Anthony	1	Anthony:1
+أنطونيو	Antonio	1	Antonio:1
+أنطونيوس	Antonius	1	Antonius:1
+أنغام	Angham	1	Angham:1
+أنفال	Anafal	2	Anafal:1, Anfal:1
+أنمار	Anmar	1	Anmar:1
+أنهاري	Anhari	1	Anhari:1
+أنور	Anwar	14	Anwar:10, Anouar:3, Anuar:1
+أنوشكا	Anoushka	1	Anoushka:1
+أنيس	Anis	14	Anis:10, Aniss:1, Anice:1, Anisse:1, Enis:1
+أنيسة	Anissa	6	Anissa:5, Anisa:1
+أهلي	Ahli	1	Ahli:1
+أواسفان	Ouasfane	1	Ouasfane:1
+أوان	Iwan	1	Iwan:1
+أوباما	Obama	1	Obama:1
+أوتون	Autonne	1	Autonne:1
+أوجاني	Oudjani	1	Oudjani:1
+أوحقي	Ouhakki	1	Ouhakki:1
+أوخادا	Oukhadda	1	Oukhadda:1
+أودني	Oudni	1	Oudni:1
+أودهيري	Oudrhiri	1	Oudrhiri:1
+أوديشو	Odisho	1	Odisho:1
+أوراها	Aoraha	1	Aoraha:1
+أورحو	Ourahou	1	Ourahou:1
+أورخان	Ouarkhane	1	Ouarkhane:1
+أورفليان	Ourfalian	1	Ourfalian:1
+أورير	Aourir	1	Aourir:1
+أوزنادجي	Ouznadji	1	Ouznadji:1
+أوسات	Oussat	1	Oussat:1
+أوساك	Ouassak	1	Ouassak:1
+أوسلاتي	Ouslati	1	Ouslati:1
+أوسو	Ousou	1	Ousou:1
+أوسوريو	Sansur	1	Sansur:1
+أوسي	Aussi	1	Aussi:1
+أوصالح	Oussalah	2	Oussalah:2
+أوعمو	Ouammou	1	Ouammou:1
+أوغوستو	Augusto	1	Augusto:1
+أوفقير	Oufkir	3	Oufkir:3
+أوقاصي	Oukaci	1	Oukaci:1
+أوكاش	Oukach	1	Oukach:1
+أوكبير	Oukbir	1	Oukbir:1
+أوكتافيا	Octavia	1	Octavia:1
+أوكريف	Oukrif	1	Oukrif:1
+أوكسن	Oksen	1	Oksen:1
+أوكوونوان	Okwunwanne	1	Okwunwanne:1
+أوكيدجا	Oukidja	1	Oukidja:1
+أول	Awal	1	Awal:1
+أولمرس	Oulmers	1	Oulmers:1
+أولهيري	Oulehri	1	Oulehri:1
+أوليفيرا	Oliveira	2	Oliveira:2
+أومان	Ouamane	1	Ouamane:1
+أومري	Omri	2	Omri:1, Omari:1
+أوناجم	Ounajem	1	Ounajem:1
+أوناحي	Ounahi	1	Ounahi:1
+أوهاتي	Ouhatti	1	Ouhatti:1
+أووك	Aouk	1	Aouk:1
+أياز	Aias	1	Aias:1
+أياس	Ayass	1	Ayass:1
+أيان	Ayane	1	Ayane:1
+أيت	Ait	1	Ait:1
+أيتن	Ayten	1	Ayten:1
+أيمن	Ayman	52	Ayman:27, Aymen:19, Aymane:2, Aimen:1, Madi:1, Ayiman:1, Aiman:1
+أيهم	Ayham	3	Ayham:2, Aiham:1
+أيوب	Ayoub	25	Ayoub:21, Ayyoub:3, Ayoube:1
+أڤيرينو	Avierino	1	Avierino:1
+إبتسام	Ibtissam	1	Ibtissam:1
+إبراهام	Abraham	1	Abraham:1
+إبراهم	Braham	1	Braham:1
+إبراهيم	Ibrahim	158	Ibrahim:137, Brahim:16, Ebrahim:4, Ibraheem:1
+إبراهيما	Ibrahima	1	Ibrahima:1
+إبراهيمي	Brahimi	3	Brahimi:2, Ibrahimi:1
+إبرير	Ibrir	2	Ibrir:2
+إبوركا	Ibourka	1	Ibourka:1
+إجناوي	Ejenavi	1	Ejenavi:1
+إحسان	Ihsan	3	Ihsan:2, Ehsan:1
+إدريس	Driss	19	Driss:7, Idriss:5, Idrees:3, Idris:2, Dries:1, Driess:1
+إدريسي	Idrissi	4	Idrissi:4
+إدغار	Edgar	1	Edgar:1
+إدغاردو	Edgardo	1	Edgardo:1
+إدميلسون	Edmilson	1	Edmilson:1
+إدوارد	Edward	1	Edward:1
+إدي	Edhy	1	Edhy:1
+إدير	Idir	1	Idir:1
+إديسون	Edison	1	Edison:1
+إرمال	Irmal	1	Irmal:1
+إزازة	Idazza	1	Idazza:1
+إزيكييل	Ezequiel	1	Ezequiel:1
+إسبنيولي	Espanioly	1	Espanioly:1
+إستفان	Stephan	1	Stephan:1
+إسحاق	Ishak	7	Ishak:4, Isaak:1, Ishaq:1, Ishag:1
+إسراء	Israa	4	Israa:2, Isra:1, Esraa:1
+إسطنبلي	Istanbuli	1	Istanbuli:1
+إسكندر	Skander	6	Skander:3, Eskander:2, Iskandar:1
+إسلام	Islam	28	Islam:27, Eslam:1
+إسلامي	Islame	1	Islame:1
+إسماعيل	Ismail	59	Ismail:40, Ismael:14, Esmaeel:2, Smain:1, Ismaeel:1, Musa:1
+إسميك	Ismaik	1	Ismaik:1
+إسيكال	Essikal	1	Essikal:1
+إشعيا	Eshaya	1	Eshaya:1
+إصلاح	Islah	1	Islah:1
+إغراء	Ighraa	1	Ighraa:1
+إغناسيو	Ignacio	1	Ignacio:1
+إفتيسن	Ifticen	1	Ifticen:1
+إقبال	Iqbal	3	Iqbal:3
+إكرام	Ikram	1	Ikram:1
+إكرامي	Ekramy	2	Ekramy:2
+إكمان	Igamane	1	Igamane:1
+إل	El	6	El:6
+إلسا	Elsa	1	Elsa:1
+إلما	Elma	1	Elma:1
+إلمار	Elmar	1	Elmar:1
+إلهام	Elham	1	Elham:1
+إليابا	Eliaba	1	Eliaba:1
+إلياس	Elias	32	Elias:10, Ilyes:6, Ilias:5, Ilyas:3, Lyes:2, Eliesse:1, Elyess:1, Iliesse:1, Ellyes:1, Elyes:1, Hakim:1
+إليانا	Elyanna	1	Elyanna:1
+إليسا	Elissa	1	Elissa:1
+إمارات	Emarat	1	Emarat:1
+إمام	Emam	9	Emam:9
+إملول	Imloul	1	Imloul:1
+إميل	Emile	3	Emile:3
+إميلي	Emily	2	Emily:2
+إميليانو	Emiliano	1	Emiliano:1
+إميليو	Emilio	1	Emilio:1
+إنجي	Engy	4	Engy:2, Angie:1, Anjy:1
+إنزو	Enzo	1	Enzo:1
+إنصاف	Insaf	1	Insaf:1
+إنعام	Enaam	2	Enaam:1, Inam:1
+إنفر	Enver	1	Enver:1
+إياد	Ayad	11	Ayad:5, Iyad:4, Eyad:2
+إيتيل	Etel	1	Etel:1
+إيثار	Ethar	1	Ethar:1
+إيدر	Idir	1	Idir:1
+إيدير	Idir	2	Idir:2
+إيريس	Iris	1	Iris:1
+إيرينى	Irini	1	Irini:1
+إيزم	Izem	1	Izem:1
+إيسوفو	Issoufou	1	Issoufou:1
+إيغيل	Ighil	1	Ighil:1
+إيفا	Eva	1	Eva:1
+إيفان	Ivane	2	Ivane:1, Ivan:1
+إيكن	Ikene	1	Ikene:1
+إيلا	Ella	1	Ella:1
+إيلان	Ilan	1	Ilan:1
+إيلول	Illoul	1	Illoul:1
+إيلي	Elie	7	Elie:6, Ely:1
+إيليا	Elia	2	Elia:2
+إيلين	Elaine	1	Elaine:1
+إيما	Ema	1	Ema:1
+إيمار	Aimar	1	Aimar:1
+إيمان	Imane	8	Imane:3, Eman:2, Imen:1, Iman:1, Emanne:1
+إيمرسون	Emerson	1	Emerson:1
+إيمي	Amy	1	Amy:1
+إيناس	Enas	2	Enas:1, Einas:1
+إيهاب	Ehab	9	Ehab:3, Ihab:3, Iheb:2, Ihaab:1
+إیراندست	Irandust	1	Irandust:1
+ابتسام	Ibtissam	5	Ibtissam:2, Ibtissem:1, Ebtisam:1, Ibtisam:1
+ابتهال	Ibtihal	1	Ibtihal:1
+ابراهيمي	Brahimi	1	Brahimi:1
+ابن	Ibn	2	Ibn:2
+احسيسن	Hsissane	1	Hsissane:1
+اختيار	Ikhtiyar	1	Ikhtiyar:1
+ادريان	Adrien	1	Adrien:1
+ارحومة	Rahuma	1	Rahuma:1
+اريج	Areej	1	Areej:1
+استقلال	Istiqlal	1	Istiqlal:1
+استيتية	Steitieh	1	Steitieh:1
+اعسيلة	Amcharrat	1	Amcharrat:1
+افرام	Frem	1	Frem:1
+اكوزار	Akouzar	1	Akouzar:1
+الأبيض	Labyad	1	Labyad:1
+الأجنبية	leagues	1	leagues:1
+الأحمر	Lahmar	1	Lahmar:1
+الأرناؤوط	Larnaout	1	Larnaout:1
+الأشقر	Ashkar	1	Ashkar:1
+الأشهب	Lacheheb	1	Lacheheb:1
+الأصيل	Alaseel	1	Alaseel:1
+الأكتع	Aktaa	1	Aktaa:1
+الألفي	Elalfy	1	Elalfy:1
+الأمير	Amir	2	Amir:2
+الأمين	Lamine	3	Lamine:2, Ahmed:1
+الأندلسي	Landolsi	1	Landolsi:1
+الإدريسي	Idrissi	1	Idrissi:1
+الإدلبي	Idlibi	1	Idlibi:1
+الإله	Ilah	1	Ilah:1
+الإمام	Limam	1	Limam:1
+الباسط	Baset	1	Baset:1
+الباقر	Elbagir	1	Elbagir:1
+الباقي	Baqi	1	Baqi:1
+البتيري	Albutairi	1	Albutairi:1
+البجاوي	Bejaoui	1	Bejaoui:1
+البحارنة	Baharna	1	Baharna:1
+البحاري	Bahari	1	Bahari:1
+البحايري	Bhairi	1	Bhairi:1
+البحري	Bahri	1	Bahri:1
+البحوري	Bhouri	1	Bhouri:1
+البخاري	Boukhari	1	Boukhari:1
+البدري	Albadri	1	Albadri:1
+البدوي	Badaoui	3	Badaoui:1, Bedoui:1, Albadawi:1
+البراطلي	Baratli	1	Baratli:1
+البراك	Barrak	1	Barrak:1
+البراهيم	Ibrahim	1	Ibrahim:1
+البرغوثي	Barghouti	3	Barghouti:2, Barghouthi:1
+البرقاوي	Bargaoui	1	Bargaoui:1
+البركة	Baraka	1	Baraka:1
+البريقي	Brigui	1	Brigui:1
+البستاني	Boustany	1	Boustany:1
+البسطامي	Bostami	1	Bostami:1
+البشو	Albicho	1	Albicho:1
+البشير	Bechir	1	Bechir:1
+البطاينة	Batayneh	1	Batayneh:1
+البطران	Batran	1	Batran:1
+البغيلي	Mellor	1	Mellor:1
+البندري	Al	1	Al:1
+البنزرتي	Benzarti	1	Benzarti:1
+البنوني	Bnouni	1	Bnouni:1
+البهجة	Bahja	1	Bahja:1
+البهداري	Bahdari	1	Bahdari:1
+البهلول	Elbahlul	1	Elbahlul:1
+البواب	Bawab	1	Bawab:1
+البورصالي	Borsali	1	Borsali:1
+البوساتي	Boussati	1	Boussati:1
+البوسيفي	Boussefi	1	Boussefi:1
+البوعزيزي	Bouazizi	1	Bouazizi:1
+البويحياوي	Bouyahyaoui	1	Bouyahyaoui:1
+البيتي	Elbeiti	1	Elbeiti:1
+البيطار	Bitar	1	Bitar:1
+البيك	Albeik	1	Albeik:1
+البيه	Elbay	1	Elbay:1
+التراب	Terrab	1	Terrab:1
+التريكي	Triki	1	Triki:1
+التكناوتي	Tagnaouti	1	Tagnaouti:1
+التل	Tal	2	Tal:1, Attel:1
+التلمساني	Telmissany	1	Telmissany:1
+التلهوني	Talhouni	2	Talhouni:2
+التليلي	Tlili	2	Tlili:2
+التميمي	Tamimi	2	Tamimi:2
+التهامي	Tuhami	1	Tuhami:1
+التواتي	Touati	2	Touati:2
+التوزاني	Touzani	1	Touzani:1
+التيمورية	Taymur	1	Taymur:1
+التيمومي	Timoumi	1	Timoumi:1
+الجارودي	Jaroudi	1	Jaroudi:1
+الجاكي	Ejjaki	1	Ejjaki:1
+الجبار	Jabbar	1	Jabbar:1
+الجبالي	Jebali	4	Jebali:4
+الجبرين	Jebreen	1	Jebreen:1
+الجبوري	Jubouri	1	Jubouri:1
+الجديدي	Jedidi	1	Jedidi:1
+الجرمومي	Jermoumi	1	Jermoumi:1
+الجريتلي	Elgretly	1	Elgretly:1
+الجريدي	Jridi	1	Jridi:1
+الجريسي	Elgrissy	1	Elgrissy:1
+الجريف	Hassan	1	Hassan:1
+الجزائري	Jazairi	1	Jazairi:1
+الجزيري	Jaziri	3	Jaziri:3
+الجسمي	Jesmi	1	Jesmi:1
+الجلاصي	Jelassi	3	Jelassi:3
+الجلولي	Djellouli	1	Djellouli:1
+الجمل	Jemal	1	Jemal:1
+الجميعي	Jemai	1	Jemai:1
+الجميل	Gemayel	1	Gemayel:1
+الجناني	Jinani	1	Jinani:1
+الجندلي	Jendli	1	Jendli:1
+الجندوبي	Jendoubi	2	Jendoubi:2
+الجندي	Gendy	2	Gendy:1, ElGindy:1
+الجنيدي	Jounaidi	1	Jounaidi:1
+الجهيناوي	Jhinaoui	1	Jhinaoui:1
+الجواد	Jawad	1	Jawad:1
+الجواشي	Jaouachi	1	Jaouachi:1
+الجويني	Jouini	2	Jouini:2
+الجيزاوي	Aljizawi	1	Aljizawi:1
+الجيلالي	Jalili	2	Jalili:1, Djilali:1
+الحاج	Hadj	8	Hadj:3, Haj:2, Alhadj:1, Elhaj:1, AlHajj:1
+الحارثي	Alharthi	1	Alharthi:1
+الحافظ	Hafez	2	Hafez:2
+الحامدي	Hamdi	1	Hamdi:1
+الحايك	Hayek	1	Hayek:1
+الحباسي	Habbassi	1	Habbassi:1
+الحبوبي	Haboubi	1	Haboubi:1
+الحبيب	Habib	3	Habib:2, Elhabib:1
+الحجبي	Hajabi	1	Hajabi:1
+الحجري	Hajri	1	Hajri:1
+الحداد	Haddad	1	Haddad:1
+الحدادي	Haddadi	1	Haddadi:1
+الحديوي	Hadioui	1	Hadioui:1
+الحراسيس	Harasis	1	Harasis:1
+الحران	Harrane	1	Harrane:1
+الحرباوي	Harbaoui	2	Harbaoui:2
+الحرة	Alam	1	Alam:1
+الحرزي	Harzi	1	Harzi:1
+الحريري	Hariri	3	Hariri:3
+الحريشي	Lahrichi	1	Lahrichi:1
+الحزامي	Lahzami	1	Lahzami:1
+الحسن	Morocco	1	Morocco:1
+الحسين	Hussein	6	Hussein:3, Houcine:1, Lahoucine:1, Al:1
+الحسيني	Elhusseiny	6	Elhusseiny:2, Husseini:2, Elhussieny:1, Hsini:1
+الحضيف	Alhodaif	1	Alhodaif:1
+الحفيان	Hafiane	1	Hafiane:1
+الحفيظ	Hafeez	3	Hafeez:1, Al:1, Hafiz:1
+الحكيم	Hakim	2	Hakim:2
+الحلاوي	Hallaoui	1	Hallaoui:1
+الحلو	Helou	1	Helou:1
+الحليم	Halim	4	Halim:4
+الحماد	Hammad	1	Hammad:1
+الحمادي	Hamadi	1	Hamadi:1
+الحمروني	Hamrouni	2	Hamrouni:2
+الحموتي	Hammouti	1	Hammouti:1
+الحموني	Hamony	1	Hamony:1
+الحميد	Hamid	11	Hamid:11
+الحناشي	Hannachi	1	Hannachi:1
+الحنيطي	Huneiti	1	Huneiti:1
+الحنيني	Hanini	1	Hanini:1
+الحياري	Hayari	1	Hayari:1
+الخالدي	Khaldi	2	Khaldi:1, Khalidi:1
+الخالق	Khalek	3	Khalek:3
+الخرازي	Kharrazi	1	Kharrazi:1
+الخروبي	Kharoubi	1	Kharoubi:1
+الخزروني	Khazrouni	1	Khazrouni:1
+الخصاونة	Khasawneh	1	Khasawneh:1
+الخضري	Khoudary	1	Khoudary:1
+الخضيري	Khedairi	1	Khedairi:1
+الخطابي	Elkhattabi	1	Elkhattabi:1
+الخطيب	Khatib	4	Khatib:4
+الخلفاوي	Khalfaoui	1	Khalfaoui:1
+الخلوة	Khaloua	1	Khaloua:1
+الخلوفي	Khalloufi	1	Khalloufi:1
+الخليفي	Khlifi	2	Khlifi:1, Khalifi:1
+الخميري	Khmiri	2	Khmiri:1, Khemiri:1
+الخنيسي	Khenissi	1	Khenissi:1
+الدافي	Eddafi	1	Eddafi:1
+الداودي	Daoudi	3	Daoudi:3
+الداوود	Daoud	1	Daoud:1
+الدباشي	Dabbashi	1	Dabbashi:1
+الدباغ	Dabbagh	2	Dabbagh:2
+الدبشي	Debchi	1	Debchi:1
+الدبيبة	Dbeibeh	1	Dbeibeh:1
+الدجاني	Dajani	1	Dajani:1
+الدخيلي	Dkhili	1	Dkhili:1
+الدراجي	Darragi	2	Darragi:1, Aldarraji:1
+الدراوي	Draoui	1	Draoui:1
+الدربالي	Derbali	2	Derbali:2
+الدرة	Durra	1	Durra:1
+الدريدي	Dridi	3	Dridi:3
+الدزيري	Dziri	1	Dziri:1
+الدغمي	Doghmi	1	Doghmi:1
+الدكرمنجي	Dakramanji	1	Dakramanji:1
+الدليمي	Dlimi	1	Dlimi:1
+الدمراوي	Demraoui	1	Demraoui:1
+الدمعي	Demai	1	Demai:1
+الدميعي	Dmiai	1	Dmiai:1
+الدنكير	Danguir	1	Danguir:1
+الدنيبي	Dnibi	1	Dnibi:1
+الدهامشة	Dahamshi	1	Dahamshi:1
+الدهماني	Dahmani	1	Dahmani:1
+الدوريات	foreign	1	foreign:1
+الدويك	Douik	1	Douik:1
+الدويهي	Duihi	1	Duihi:1
+الديب	Aldeeb	1	Aldeeb:1
+الدين	Eddine	20	Eddine:5, Eldin:5, El:2, Aldeen:2, Eddin:2, Issa:1, Alden:1, Addin:1, Dine:1
+الذهب	Dahab	1	Dahab:1
+الذهيب	Dhib	1	Dhib:1
+الذوادي	Dhaouadi	2	Dhaouadi:2
+الرؤوف	Raouf	1	Raouf:1
+الرازق	Razek	1	Razek:1
+الراقد	Ragued	1	Ragued:1
+الراقي	Erraki	1	Erraki:1
+الرباج	Rabbaj	1	Rabbaj:1
+الرباح	Rabbah	1	Rabbah:1
+الرباطي	Erbati	1	Erbati:1
+الرباعي	Rebai	1	Rebai:1
+الرجباني	Rugibani	1	Rugibani:1
+الرحمن	Rahman	15	Rahman:14, Abdul:1
+الرحيم	Rahim	3	Rahim:2, Raheem:1
+الرزاق	Razzaq	5	Razzaq:3, Razak:1, Razzak:1
+الرسول	Rasul	1	Rasul:1
+الرشيد	Rashid	2	Rashid:1, Rachid:1
+الرشيدي	Rashidi	1	Rashidi:1
+الرضا	Alrida	1	Alrida:1
+الرفاعي	Rifai	3	Rifai:3
+الرقيق	Rekik	2	Rekik:2
+الركبي	Rokbi	2	Rokbi:2
+الركراكي	Regragui	3	Regragui:3
+الركن	marshal	1	marshal:1
+الركيك	Arguigue	1	Arguigue:1
+الرمضاني	Romdhani	1	Romdhani:1
+الرنتيسي	Rantisi	1	Rantisi:1
+الرواتبي	Rouatbi	1	Rouatbi:1
+الروخ	Roukhe	1	Roukhe:1
+الرويسي	Rouissi	1	Rouissi:1
+الري	Erray	1	Erray:1
+الرياحي	Riahi	3	Riahi:2, Ereyahi:1
+الرياضي	Ryadi	1	Ryadi:1
+الريحاني	Raihani	2	Raihani:1, Rihani:1
+الريسوني	Raissouni	1	Raissouni:1
+الريماوي	Rimawi	1	Rimawi:1
+الزاكي	Badou	1	Badou:1
+الزاوي	Zaoui	1	Zaoui:1
+الزايدي	Zaidi	1	Zaidi:1
+الزايري	Zairi	1	Zairi:1
+الزبيري	Zoubairi	2	Zoubairi:1, Zobiri:1
+الزديري	Zdiri	1	Zdiri:1
+الزرلي	Zrelly	1	Zrelly:1
+الزرهوني	Zerhouni	1	Zerhouni:1
+الزروالي	Zerouali	2	Zerouali:2
+الزروري	Zaroury	1	Zaroury:1
+الزروقي	Zerrouki	1	Zerrouki:1
+الزريبي	Zribi	1	Zribi:1
+الزعبي	Zabi	1	Zabi:1
+الزغلامي	Zoghlami	1	Zoghlami:1
+الزغلي	Zeghli	1	Zeghli:1
+الزغيدي	Zeghidi	1	Zeghidi:1
+الزلزولي	Ezzalzouli	1	Ezzalzouli:1
+الزمان	Zamen	1	Zamen:1
+الزمراوي	Zemraoui	1	Zemraoui:1
+الزموري	Zammouri	1	Zammouri:1
+الزناكي	Znagui	1	Znagui:1
+الزنيتي	Zniti	1	Zniti:1
+الزهار	Zehhar	1	Zehhar:1
+الزهراء	Zohra	2	Zohra:1, Zahra:1
+الزهراوي	Zahraoui	1	Zahraoui:1
+الزهرة	Zahra	2	Zahra:2
+الزهواني	Zahouani	1	Zahouani:1
+الزواري	Zouari	1	Zouari:1
+الزواغي	Zouaghi	1	Zouaghi:1
+الزواوي	Zouaoui	3	Zouaoui:3
+الزوي	Zuway	2	Zuway:2
+الزياتي	Ziyati	1	Ziyati:1
+الزيادي	Ziadi	1	Ziadi:1
+الزياني	Ziani	1	Ziani:1
+الزيتوني	Zitouni	2	Zitouni:2
+الزين	Zein	1	Zein:1
+السادس	VI	1	VI:1
+الساسي	Sassi	1	Sassi:1
+الساعدي	Saleh	2	Saleh:1, Sadi:1
+السالك	Belal	1	Belal:1
+السالمي	Salmi	1	Salmi:1
+السامرائي	Alsamari	1	Alsamari:1
+السايحي	Saihi	1	Saihi:1
+السباعي	Sebaie	2	Sebaie:1, Sibai:1
+السبع	Sabeh	1	Sabeh:1
+السبعوني	Sabaouni	1	Sabaouni:1
+الستار	Sattar	1	Sattar:1
+السحباني	Sahbani	1	Sahbani:1
+السحرتي	Elsaharty	1	Elsaharty:1
+السحيمات	Suheimat	2	Suheimat:2
+السديري	Essediri	1	Essediri:1
+السرسك	Sarsak	1	Sarsak:1
+السركال	Alserkal	1	Alserkal:1
+السعداوي	Sadaoui	2	Sadaoui:1, Saadawi:1
+السعفي	Boulbaba	1	Boulbaba:1
+السعودي	Saudi	1	Saudi:1
+السعيد	Elsaeed	1	Elsaeed:1
+السعيداني	Saidani	1	Saidani:1
+السعيدي	Saidi	5	Saidi:3, Assaidi:1, Essaiydy:1
+السفري	Safri	1	Safri:1
+السفياني	Soufiani	1	Soufiani:1
+السقاط	Saqqat	1	Saqqat:1
+السكتيوي	Sektioui	1	Sektioui:1
+السلام	Salam	3	Salam:3
+السلامي	Sellami	2	Sellami:2
+السليتي	Selliti	1	Selliti:1
+السليماني	Soulaimani	1	Soulaimani:1
+السليمي	Sellimi	2	Sellimi:2
+السمني	Elsamni	2	Elsamni:2
+السموأل	Samawal	1	Samawal:1
+السمومي	Semmoumy	1	Semmoumy:1
+السميراني	Smirani	1	Smirani:1
+السميري	Smiri	2	Smiri:1, Smeeri:1
+السناطي	Alsanati	1	Alsanati:1
+السنوسي	Snousi	1	Snousi:1
+السوسي	Soussi	1	Soussi:1
+السويح	Souayah	2	Souayah:2
+السويدي	Souaidy	1	Souaidy:1
+السويسي	Souissi	3	Souissi:3
+السياري	Sayari	1	Sayari:1
+الشاب	Cheb	2	Cheb:2
+الشابة	Chaba	1	Chaba:1
+الشابي	Chebbi	4	Chebbi:4
+الشاذلي	Chadili	6	Chadili:1, Chadli:1, Chedli:1, Chedly:1, Shathli:1, Shadli:1
+الشارف	Charef	1	Charef:1
+الشافي	Shafy	2	Shafy:2
+الشامخ	Chamakh	1	Chamakh:1
+الشاوش	Chaouch	2	Chaouch:2
+الشاوني	Chaouni	1	Chaouni:1
+الشباك	Chebbak	2	Chebbak:2
+الشبراوي	Shabrawy	1	Shabrawy:1
+الشبلي	Chebli	1	Chebli:1
+الشتالي	Chetali	1	Chetali:1
+الشخصي	Chakhsi	1	Chakhsi:1
+الشرفي	Charfi	1	Charfi:1
+الشرقي	Chargui	1	Chargui:1
+الشرميطي	Chermiti	1	Chermiti:1
+الشريف	Sharif	2	Sharif:1, Sharief:1
+الشطي	Chatty	1	Chatty:1
+الشطيبي	Chtibi	1	Chtibi:1
+الشعر	Shaer	1	Shaer:1
+الشعري	Chaari	1	Chaari:1
+الشعلالي	Chaalali	1	Chaalali:1
+الشقيري	Shukeiri	1	Shukeiri:1
+الشكماك	Shakmak	1	Shakmak:1
+الشماخ	Chamakh	1	Chamakh:1
+الشماخي	Chamakhi	1	Chamakhi:1
+الشماري	Chammari	1	Chammari:1
+الشماع	Chammah	1	Chammah:1
+الشمالي	Shamali	1	Shamali:1
+الشمري	Salman	2	Salman:1, Alshammari:1
+الشملتي	Shamalty	1	Shamalty:1
+الشنا	Chenna	1	Chenna:1
+الشنيحي	Chenihi	1	Chenihi:1
+الشهابي	Shehabi	1	Shehabi:1
+الشهال	Chahal	1	Chahal:1
+الشهايبي	Chehaibi	1	Chehaibi:1
+الشهودي	Chehoudi	1	Chehoudi:1
+الشهيري	Chhiri	1	Chhiri:1
+الشهيل	Shuhail	1	Shuhail:1
+الشوا	Shawwa	1	Shawwa:1
+الشواف	Chawaf	1	Chawaf:1
+الشويخ	Chouikh	1	Chouikh:1
+الشيباني	Shibani	2	Shibani:2
+الشيبي	Chibi	1	Chibi:1
+الشيحي	Chihi	1	Chihi:1
+الشيخ	Sheik	5	Sheik:1, Hamidi:1, Escheikh:1, Cheikh:1, Sheikh:1
+الشيخاوي	Chikhaoui	3	Chikhaoui:3
+الشيشاني	Shishani	1	Shishani:1
+الشيشكلي	Shishakli	1	Shishakli:1
+الصائغ	Sayegh	1	Sayegh:1
+الصائم	Elsaim	1	Elsaim:1
+الصابر	Essabr	1	Essabr:1
+الصاحل	Essahel	1	Essahel:1
+الصادق	Sadok	6	Sadok:2, Elsadig:2, Essadak:1, Elsadik:1
+الصالح	Saleh	1	Saleh:1
+الصالحي	Salhi	3	Salhi:2, Salhe:1
+الصايغ	Sayegh	1	Sayegh:1
+الصبار	Sabbar	1	Sabbar:1
+الصباغ	Sabbagh	1	Sabbagh:1
+الصبياني	Alsibyani	1	Alsibyani:1
+الصحراوي	Sahraoui	2	Sahraoui:2
+الصخيري	Skhiri	1	Skhiri:1
+الصدي	Saddi	1	Saddi:1
+الصديق	Seddik	1	Seddik:1
+الصديقي	Saddiki	1	Saddiki:1
+الصرارفي	Srarfi	1	Srarfi:1
+الصراف	Alsarraf	1	Alsarraf:1
+الصغير	Seghir	2	Seghir:1, Saghir:1
+الصفاقسي	Sfaxi	1	Sfaxi:1
+الصفدي	Safadi	1	Safadi:1
+الصفريوي	Sefrioui	1	Sefrioui:1
+الصقر	Sakr	1	Sakr:1
+الصلح	Solh	1	Solh:1
+الصلخدي	Alsalkhadi	1	Alsalkhadi:1
+الصمد	Samad	1	Samad:1
+الصناني	Esnany	1	Esnany:1
+الصنهاجي	Senhaji	2	Senhaji:1, Senhadji:1
+الصواري	Souari	1	Souari:1
+الصوان	Souane	1	Souane:1
+الصويري	Sabiri	1	Sabiri:1
+الصويعي	Khalifa	1	Khalifa:1
+الصيفي	Essifi	1	Essifi:1
+الضاوي	Dhaoui	1	Dhaoui:1
+الضحاك	Dahak	1	Dahak:1
+الضياف	Diyaf	1	Diyaf:1
+الضيفاوي	Dhifaoui	1	Dhifaoui:1
+الطابع	Ettabaa	1	Ettabaa:1
+الطالبي	Talbi	1	Talbi:1
+الطاهر	Tahar	5	Tahar:5
+الطاهري	Tahiri	2	Tahiri:2
+الطاوسي	Taoussi	1	Taoussi:1
+الطاير	Tayer	1	Tayer:1
+الطحاوي	Eltahawy	1	Eltahawy:1
+الطرابلسي	Trabelsi	8	Trabelsi:8
+الطراد	Altrad	1	Altrad:1
+الطرودي	Troudi	1	Troudi:1
+الطلحاوي	Talhaoui	1	Talhaoui:1
+الطمباري	Tombari	1	Tombari:1
+الطنيبر	Tnibar	1	Tnibar:1
+الطويل	Touil	4	Touil:2, Taouil:1, Tawil:1
+الطيب	Eltayeb	1	Eltayeb:1
+الظلمي	Dolmy	1	Dolmy:1
+العابد	Khalifa	1	Khalifa:1
+العابدي	Abdi	1	Abdi:1
+العاطي	Aati	1	Aati:1
+العال	Aal	2	Aal:2
+العامري	Ameri	1	Ameri:1
+العبد	Al	1	Al:1
+العبداللات	Abdallat	1	Abdallat:1
+العبدلي	Abdelli	3	Abdelli:3
+العبيد	Obeid	1	Obeid:1
+العبيدي	Labidi	7	Labidi:4, Obeidi:1, Abidi:1, Abaidy:1
+العتبي	Majid	1	Majid:1
+العتيبة	Otaiba	1	Otaiba:1
+العثامنة	Athamneh	1	Athamneh:1
+العجان	Ajan	1	Ajan:1
+العجب	Agab	1	Agab:1
+العجيلي	Ujayli	1	Ujayli:1
+العدواني	Adouani	1	Adouani:1
+العدوية	Basri	1	Basri:1
+العراقي	Iraqi	1	Iraqi:1
+العرايشي	Araichi	1	Araichi:1
+العربي	Larbi	14	Larbi:11, Arabi:1, Tabti:1, Arbi:1
+العرجون	Arjoune	1	Arjoune:1
+العرسان	Ersan	1	Ersan:1
+العرفاوي	Arfaoui	1	Arfaoui:1
+العريبي	Laribi	1	Laribi:1
+العريش	Arbeesh	1	Arbeesh:1
+العريف	Laarif	1	Laarif:1
+العزايزة	Azaizeh	1	Azaizeh:1
+العزوني	Azouni	1	Azouni:1
+العزيز	Aziz	19	Aziz:17, El:1, Hannan:1
+العزيزي	Lazizi	1	Lazizi:1
+العسعوسي	Essoussi	1	Essoussi:1
+العسكري	Askri	1	Askri:1
+العسلي	Duzdar	1	Duzdar:1
+العسيري	Assiri	1	Assiri:1
+العطار	Attar	1	Attar:1
+العظيم	Azim	1	Azim:1
+العقاد	Laakkad	2	Laakkad:1, Aggad:1
+العقبي	Ogbi	1	Ogbi:1
+العقريبي	Agrebi	1	Agrebi:1
+العكاري	Akkari	1	Akkari:1
+العكش	Aleikish	1	Aleikish:1
+العكوش	Alakouch	1	Alakouch:1
+العلا	Ela	1	Ela:1
+العلاقي	Allagui	1	Allagui:1
+العلاوي	Allaoui	2	Allaoui:1, Laalaoui:1
+العلمي	Alami	2	Alami:1, Elalamy:1
+العلودي	Alloudi	1	Alloudi:1
+العلوي	Alaoui	15	Alaoui:12, Aloui:2, Suroor:1
+العلي	Ali	1	Ali:1
+العليان	Alyan	1	Alyan:1
+العماري	Lamari	2	Lamari:2
+العمراني	Lamrani	4	Lamrani:2, Omrani:1, Alamrani:1
+العمري	Amri	6	Amri:2, Oumari:2, Lamri:1, Alomari:1
+العمير	Omaier	1	Omaier:1
+العميري	Laamiri	1	Laamiri:1
+العنابي	Annabi	1	Annabi:1
+العناني	Anani	1	Anani:1
+العنبري	Anbari	1	Anbari:1
+العواضي	Aouadhi	1	Aouadhi:1
+العواني	Aouani	1	Aouani:1
+العونلي	Ounalli	1	Ounalli:1
+العيادي	Ayadi	2	Ayadi:2
+العياري	Ayari	5	Ayari:5
+العياشي	Layachi	1	Layachi:1
+العيد	Laid	1	Laid:1
+العيدوني	Laidouni	1	Laidouni:1
+العيساتي	Aissati	1	Aissati:1
+العيساوي	Issaoui	1	Issaoui:1
+العيفة	Ifa	1	Ifa:1
+العيوني	Layouni	2	Layouni:1, Ayouni:1
+الغانم	Khalid	1	Khalid:1
+الغايب	Ghaeb	1	Ghaeb:1
+الغربي	Gharbi	3	Gharbi:3
+الغرزول	Gharzoul	1	Gharzoul:1
+الغرسلاوي	Gharsellaoui	1	Gharsellaoui:1
+الغرياني	Ghariani	1	Ghariani:1
+الغريسي	Laghrissi	3	Laghrissi:3
+الغزواني	Ghazouani	1	Ghazouani:1
+الغصين	Nuseibeh	1	Nuseibeh:1
+الغضبان	Elghadban	2	Elghadban:1, Ghodhbane:1
+الغطاس	Rhattas	1	Rhattas:1
+الغفور	Ghafoor	2	Ghafoor:1, Ghafour:1
+الغندري	Ghandri	1	Ghandri:1
+الغندور	Ghandour	1	Ghandour:1
+الغني	Ghani	3	Ghani:2, Ghany:1
+الغوزالي	Rhozali	1	Rhozali:1
+الغول	Alghoul	2	Alghoul:2
+الغياثي	Rhiati	1	Rhiati:1
+الغيطي	Elghety	1	Elghety:1
+الفادع	Fedaa	1	Fedaa:1
+الفادني	Elfadni	1	Elfadni:1
+الفاسي	Fessi	1	Fessi:1
+الفاضلي	Elfadli	1	Elfadli:1
+الفاضيلي	Fadili	1	Fadili:1
+الفالحي	Felhi	1	Felhi:1
+الفايد	Fayed	1	Fayed:1
+الفتاح	Fattah	6	Fattah:4, Fatah:2
+الفتاحي	Alfatahi	1	Alfatahi:1
+الفتحلي	Fathali	1	Fathali:1
+الفراتي	Fourati	1	Fourati:1
+الفردوسي	Ferdaoussi	1	Ferdaoussi:1
+الفريوي	Frioui	2	Frioui:2
+الفطيم	Futtaim	1	Futtaim:1
+الفقار	Pasha	2	Pasha:1, Zulficar:1
+الفقيه	Fakih	2	Fakih:1, Fekih:1
+الفيصل	Rahman	1	Rahman:1
+القابسي	Gabsi	2	Gabsi:2
+القادر	Kader	7	Kader:5, Qadir:2
+القاسمي	Gasmi	1	Gasmi:1
+القاضي	ElKady	3	ElKady:1, Cervera:1, Kadi:1
+القدم	football	1	football:1
+القديوي	Kaddioui	1	Kaddioui:1
+القذافي	Gaddafi	2	Gaddafi:2
+القربي	Korbi	1	Korbi:1
+القرقاوي	Gergawi	1	Gergawi:1
+القروي	Karoui	4	Karoui:3, Qarawi:1
+القصاص	Kassas	1	Kassas:1
+القصداوي	Kasdaoui	1	Kasdaoui:1
+القصراوي	Kasraoui	1	Kasraoui:1
+القطاوي	Kattawi	1	Kattawi:1
+القلالي	Guellali	1	Guellali:1
+القلماوي	Calamawy	1	Calamawy:1
+القمري	Gomri	1	Gomri:1
+القنطاري	Kantari	1	Kantari:1
+القنون	Mohammed	1	Mohammed:1
+القنوني	Gannouni	1	Gannouni:1
+القوي	Qawi	1	Qawi:1
+القيدري	Guedri	1	Guedri:1
+الكبير	Kebaier	1	Kebaier:1
+الكرد	Alkurd	2	Alkurd:1, Kord:1
+الكردي	Kurdi	1	Kurdi:1
+الكريم	Karim	4	Karim:4
+الكسندر	Alexander	1	Alexander:1
+الكعبي	Kaabi	1	Kaabi:1
+الكغاط	Kaghat	1	Kaghat:1
+الكندري	Alkandari	1	Alkandari:1
+الكنزاري	Kanzari	1	Kanzari:1
+الكوشة	Kousheh	1	Kousheh:1
+الكوكي	Kouki	1	Kouki:1
+اللافي	Ellafi	2	Ellafi:2
+اللبكي	Labaki	1	Labaki:1
+اللحام	Allaham	1	Allaham:1
+اللشهب	Lachheb	1	Lachheb:1
+اللطيف	Latif	2	Latif:2
+اللطيفي	Ltifi	1	Ltifi:1
+اللمطي	Lamti	2	Lamti:2
+الله	Allah	9	Allah:6, Abdullah:1, Alla:1, Dayfallah:1
+اللهيار	Allahyar	1	Allahyar:1
+اللواتي	Louati	2	Louati:2
+اللوزاني	Louzani	1	Louzani:1
+اللوزي	Ellouzi	1	Ellouzi:1
+اللومي	Elloumi	2	Elloumi:2
+اللوه	Ellouh	1	Ellouh:1
+اللويسي	Aloisio	2	Aloisio:1, Louissi:1
+الليثي	Ellethy	2	Ellethy:2
+المؤدب	Meddeb	2	Meddeb:2
+المؤيد	Almoayed	2	Almoayed:1, Almoayyed:1
+الماجد	Almadjed	1	Almadjed:1
+الماجدي	Majidi	1	Majidi:1
+الماجري	Mejri	3	Mejri:2, Majeri:1
+المادري	Madri	1	Madri:1
+المازري	Mezri	1	Mezri:1
+الماس	Almas	2	Almas:2
+الماطري	Matri	2	Matri:1, Materi:1
+المالح	Elmaleh	1	Elmaleh:1
+المالك	Malik	1	Malik:1
+المالكي	Malki	2	Malki:1, Melki:1
+المانش	Mansh	1	Mansh:1
+المبارك	Mubarak	1	Mubarak:1
+المباركي	Almubaraki	2	Almubaraki:1, Mbarki:1
+المبيض	Mobayed	1	Mobayed:1
+المتولي	Elmitwalli	1	Elmitwalli:1
+المثلوثي	Mathlouthi	2	Mathlouthi:2
+المجالي	Majali	3	Majali:3
+المجبري	Mejbri	1	Mejbri:1
+المجني	Majni	1	Majni:1
+المجيد	Meguid	2	Meguid:1, Mageed:1
+المحجوبي	Mahjoubi	1	Mahjoubi:1
+المحسن	Mohsin	1	Mohsin:1
+المحمدي	Mhamdi	3	Mhamdi:2, Elmohamady:1
+المحيرصي	Mhirsi	1	Mhirsi:1
+المختار	Mokhtar	2	Mokhtar:2
+المختاري	Mokhtari	2	Mokhtari:2
+المذبوح	Medbouh	1	Medbouh:1
+المر	Murr	1	Murr:1
+المرابط	Morabet	3	Morabet:1, Lmrabet:1, Merabet:1
+المرداسي	Merdassi	1	Merdassi:1
+المرزوقي	Marzouki	1	Marzouki:1
+المرناوي	Marnaoui	1	Marnaoui:1
+المرنيسي	Mernissi	1	Mernissi:1
+المريسي	Murisi	1	Murisi:1
+المزغني	Mezghanni	1	Mezghanni:1
+المزيني	Mazini	1	Mazini:1
+المساكني	Msakni	2	Msakni:2
+المستوري	Mastouri	1	Mastouri:1
+المستيري	Mestiri	1	Mestiri:1
+المسعدي	Messaadi	1	Messaadi:1
+المسعودي	Messoudi	1	Messoudi:1
+المسلاتي	Elmslaty	1	Elmslaty:1
+المسماري	Elmsmari	1	Elmsmari:1
+المسن	Lemsen	1	Lemsen:1
+المشاني	Machani	1	Machani:1
+المشخشخ	Mchakhchekh	1	Mchakhchekh:1
+المشرقي	Lamcharki	1	Lamcharki:1
+المشعان	Mashaan	1	Mashaan:1
+المصراتي	Misrati	1	Misrati:1
+المصري	Massri	3	Massri:2, Masri:1
+المصريين	players	1	players:1
+المصلي	Masli	1	Masli:1
+المصمودي	Masmoudi	1	Masmoudi:1
+المطوسي	Matoussi	1	Matoussi:1
+المعايطة	Maaytah	1	Maaytah:1
+المعتصم	Elmutasem	1	Elmutasem:1
+المعروفي	Maaroufi	2	Maaroufi:2
+المعز	Almoez	1	Almoez:1
+المعموري	Maamouri	1	Maamouri:1
+المغربي	Mughrabi	1	Mughrabi:1
+المغزاوي	Maghzaoui	1	Maghzaoui:1
+المغيربي	Mghirbi	1	Mghirbi:1
+المقدمي	Mkademi	1	Mkademi:1
+المقصود	Maqsoud	2	Maqsoud:1, Maksoud:1
+المقعدي	Mogaadi	1	Mogaadi:1
+المقني	Makni	1	Makni:1
+المكشر	Mkacher	1	Mkacher:1
+المكي	Mekki	2	Mekki:2
+الملك	Malek	1	Malek:1
+المليتي	Melliti	2	Melliti:2
+المليحان	Almellehan	1	Almellehan:1
+المليوي	Lamlioui	1	Lamlioui:1
+المناري	Mnari	1	Mnari:1
+المناصير	Manasir	1	Manasir:1
+المناعي	Mannai	2	Mannai:1, Manai:1
+المنتصر	Muntasser	1	Muntasser:1
+المنجي	Mongi	1	Mongi:1
+المنذر	Rabia	1	Rabia:1
+المنصف	Monsef	3	Monsef:2, Moncef:1
+المنصوري	Mansouri	1	Mansouri:1
+المنعم	Moneim	11	Moneim:6, Munim:3, Moneam:1, Meniem:1
+المنقاري	Mankari	1	Mankari:1
+المنقوش	Mangoush	1	Mangoush:1
+المنياوي	Meniaoui	1	Meniaoui:1
+المهدوي	Almhadoui	1	Almhadoui:1
+المهدي	Mehdi	8	Mehdi:6, Mahdi:1, Medhi:1
+المهذبي	Mhedhebi	1	Mhedhebi:1
+المهري	Mehri	1	Mehri:1
+الموحلي	Mouhli	2	Mouhli:2
+الموسى	Mussa	1	Mussa:1
+المولهي	Mouelhi	1	Mouelhi:1
+المولى	Mawla	1	Mawla:1
+المويهبي	Mouihbi	1	Mouihbi:1
+المياغري	Lamyaghri	1	Lamyaghri:1
+الميداني	Midani	1	Midani:1
+الميزوني	Mizouni	1	Mizouni:1
+الميكاري	Mikari	1	Mikari:1
+الميلادي	Miladi	1	Miladi:1
+الميموني	Mimouni	1	Mimouni:1
+النابلسي	Nabulsi	1	Nabulsi:1
+الناجي	Naji	1	Naji:1
+الناصر	Naceur	3	Naceur:2, Nasser:1
+الناصري	Naciri	2	Naciri:2
+الناكوع	Nakuaa	1	Nakuaa:1
+الناهيري	Nahiri	1	Nahiri:1
+النايض	Nayed	1	Nayed:1
+النايلي	Naili	1	Naili:1
+النبي	Nabi	2	Nabi:2
+النجا	Naga	1	Naga:1
+النجار	Najjar	3	Najjar:1, Alnajjar:1, Naggar:1
+النجاري	Nejjary	1	Nejjary:1
+النسور	Ensour	1	Ensour:1
+النصراوي	Nasraoui	3	Nasraoui:2, Nasrawe:1
+النظري	Nazari	1	Nazari:1
+النغمي	Naghmi	1	Naghmi:1
+النفاتي	Ennafati	1	Ennafati:1
+النفزي	Nefzi	1	Nefzi:1
+النفطي	Nafti	2	Nafti:2
+النقاز	Nagguez	1	Nagguez:1
+النقاش	Nakach	3	Nakach:1, Nekkach:1, Nakkach:1
+النقروز	Neqrouz	1	Neqrouz:1
+النمر	Alnemr	1	Alnemr:1
+النمساوي	Namsaoui	1	Namsaoui:1
+النملي	Namli	1	Namli:1
+النموشي	Namouchi	1	Namouchi:1
+النني	Elneny	1	Elneny:1
+النوالي	Naouali	1	Naouali:1
+النويوي	Nouioui	1	Nouioui:1
+النيبت	Naybet	1	Naybet:1
+النيل	Elneel	1	Elneel:1
+النيهوم	Neihoum	1	Neihoum:1
+الهادي	Hadi	4	Hadi:3, Elhadi:1
+الهاشمي	Hashimi	1	Hashimi:1
+الهبطي	Habti	1	Habti:1
+الهجهوج	Hajhouj	1	Hajhouj:1
+الهداوي	Haddaoui	1	Haddaoui:1
+الهذلي	Hedhli	1	Hedhli:1
+الهرقال	Hergal	1	Hergal:1
+الهريش	Alharaish	1	Alharaish:1
+الهزاز	Hazzaz	1	Hazzaz:1
+الهمامي	Hammami	1	Hammami:1
+الهنداوي	Hindawi	1	Hindawi:1
+الهوا	Lahoua	1	Lahoua:1
+الهواري	Houari	2	Houari:1, Lahouari:1
+الهوني	Elhouni	1	Elhouni:1
+الهويش	Abdulrahman	1	Abdulrahman:1
+الهيشري	Hicheri	2	Hicheri:1, Hichri:1
+الواحد	Wahed	3	Wahed:2, Wahid:1
+الوالي	Elouali	2	Elouali:1, Ouali:1
+الوراق	Louarak	1	Louarak:1
+الورتاني	Ouertani	1	Ouertani:1
+الورد	Alward	1	Alward:1
+الورغي	Ouarghi	2	Ouarghi:1, Ouerghi:1
+الورياغلي	Ouaraghli	1	Ouaraghli:1
+الوسلاتي	Oueslati	2	Oueslati:2
+الوكيلي	Ouakili	1	Ouakili:1
+الوليد	Loualid	1	Loualid:1
+الوهاب	Wahab	3	Wahab:3
+الوهابي	Elouahabi	2	Elouahabi:1, Ouahabi:1
+الياقوت	Alyaqout	1	Alyaqout:1
+اليحياوي	Yahyaoui	1	Yahyaoui:1
+اليعقوبي	Yacoubi	3	Yacoubi:2, Lyagoubi:1
+اليمين	Liamine	1	Liamine:1
+امتثال	Emtithal	1	Emtithal:1
+انتصار	Entisar	2	Entisar:1, Intisar:1
+انشراح	Enshirah	1	Enshirah:1
+ايرو	Iro	1	Iro:1
+با	Ba	1	Ba:1
+بابا	Baba	4	Baba:3, Papa:1
+بابكر	Babaker	3	Babaker:1, Ababacar:1, Babiker:1
+بابكين	Babken	1	Babken:1
+بابلو	Pablo	3	Pablo:3
+بابوش	Babouche	1	Babouche:1
+بابولي	Babouli	1	Babouli:1
+باتريسيو	Patricio	1	Patricio:1
+باتريك	Patrick	4	Patrick:4
+باتع	Bati	1	Bati:1
+باتنا	Batna	1	Batna:1
+باتوري	Battouri	1	Battouri:1
+باجندوح	Bajandouh	1	Bajandouh:1
+باجي	Badji	1	Badji:1
+باحسين	Bahusayn	1	Bahusayn:1
+باخشوين	Bakhashwain	2	Bakhashwain:1, Bakshween:1
+بادة	Badda	1	Badda:1
+بادو	Ezzaki	1	Ezzaki:1
+بادي	Buddy	1	Buddy:1
+باديس	Badis	1	Badis:1
+بارا	Bara	1	Bara:1
+بارزاني	Barzani	1	Barzani:1
+بارك	Bark	1	Bark:1
+باركي	Barki	1	Barki:1
+باروت	Baroot	1	Baroot:1
+بارود	Baroud	1	Baroud:1
+باري	Bari	2	Bari:2
+باريس	Paris	1	Paris:1
+باريغو	Barigou	1	Barigou:1
+باريك	Bareck	1	Bareck:1
+باس	Bass	1	Bass:1
+باسكال	Pascale	1	Pascale:1
+باسل	Basil	12	Basil:7, Bassel:3, Basel:2
+باسم	Basem	16	Basem:6, Bassem:6, Basim:2, Bassim:1, Rashid:1
+باسي	Bassi	1	Bassi:1
+باسيلي	Bassili	1	Bassili:1
+باش	Bach	2	Bach:2
+باشا	Pasha	17	Pasha:8, Basha:3, Egypt:1, Bacha:1, Coussa:1, Pacha:1, Mohamed:1, Rahma:1
+باشافعي	Bashafaay	1	Bashafaay:1
+باشانغ	Pashang	1	Pashang:1
+باشي	Bachi	1	Bachi:1
+باصهي	Basuhai	1	Basuhai:1
+باطما	Batma	1	Batma:1
+باطوق	Batook	1	Batook:1
+باعدي	Baadi	1	Baadi:1
+باعطيه	Baattiah	1	Baattiah:1
+باعوف	Baouf	1	Baouf:1
+باغوت	Bagot	1	Bagot:1
+باغي	Bagui	1	Bagui:1
+باقر	Baker	1	Baker:1
+باكستر	Baxter	1	Baxter:1
+باكير	Bakir	1	Bakir:1
+بالا	Bala	1	Bala:1
+بالاسيوس	Palacios	1	Palacios:1
+بالاش	Pallache	1	Pallache:1
+بالحاج	Belhadj	1	Belhadj:1
+بالخير	Belkhir	1	Belkhir:1
+بالرخيصة	Berkhissa	1	Berkhissa:1
+بالريش	Belraysh	1	Belraysh:1
+بالزين	Bezzine	1	Bezzine:1
+بالطيب	Bettaieb	1	Bettaieb:1
+بالعبيد	Balobaid	1	Balobaid:1
+بالعيد	Belaid	1	Belaid:1
+بالغ	Balegh	1	Balegh:1
+بالقاسمي	Belkasmi	1	Belkasmi:1
+بالله	El	1	El:1
+بامبو	Bambo	1	Bambo:1
+بامسعود	Bamsaud	1	Bamsaud:1
+بامسيله	Bamasila	1	Bamasila:1
+بامو	Bammou	1	Bammou:1
+باموس	Bamous	1	Bamous:1
+بانة	Bana	1	Bana:1
+بانجورا	Bangura	1	Bangura:1
+بانو	Pano	1	Pano:1
+بانوح	Banouh	1	Banouh:1
+بانون	Benoun	1	Benoun:1
+باها	Baha	2	Baha:2
+باهبري	Bahebri	1	Bahebri:1
+باول	Paul	1	Paul:1
+باولي	Paoli	1	Paoli:1
+باوية	Baouia	1	Baouia:1
+باي	Bey	2	Bey:1, Bay:1
+باية	Baya	1	Baya:1
+بايزيد	Bayazid	2	Bayazid:2
+بايش	Bayesh	1	Bayesh:1
+بايو	Bayou	1	Bayou:1
+بتحي	Bethi	1	Bethi:1
+بتشين	Betchine	1	Betchine:1
+بتقة	Betteka	1	Betteka:1
+بتول	Betool	1	Betool:1
+بثينة	Boutheina	3	Boutheina:1, Bouthayna:1, Buthaina:1
+بجاوي	Bedjaoui	1	Bedjaoui:1
+بحبوح	Bahbouh	1	Bahbouh:1
+بحر	Bahar	1	Bahar:1
+بحسون	Bahsoun	1	Bahsoun:1
+بخاتي	Bakhati	1	Bakhati:1
+بخاري	Bukhari	3	Bukhari:2, Boukhari:1
+بختي	Bakhti	1	Bakhti:1
+بخدة	Bekhedda	1	Bekhedda:1
+بخلوفي	Bekhloufi	1	Bekhloufi:1
+بخوشة	Bekhoucha	1	Bekhoucha:1
+بخيت	Bakheet	5	Bakheet:2, Bekhit:1, Saad:1, Bakhit:1
+بدار	Beddiar	1	Beddiar:1
+بداش	Badache	1	Badache:1
+بدر	Bader	43	Bader:20, Badr:18, Badar:5
+بدر الدين	Badreddine	4	Badreddine:1, Badredine:1, Badreldin:1, Bader Eldin:1
+بدرالدين	Badradine	1	Badradine:1
+بدران	Bedrane	2	Bedrane:1, Badran:1
+بدرة	Badra	1	Badra:1
+بدرو	Pedro	1	Pedro:1
+بدروش	Badrush	1	Badrush:1
+بدري	Badri	4	Badri:4
+بدرية	Badreya	3	Badreya:1, Badriya:1, Badriyya:1
+بدوي	Badawi	8	Badawi:6, Badaoui:1, Bedoui:1
+بدير	Bedier	1	Bedier:1
+بديع	Badie	1	Badie:1
+بديعة	Badia	1	Badia:1
+بديوي	Bdaiwi	1	Bdaiwi:1
+برابح	Berrabeh	1	Berrabeh:1
+براجة	Bradja	2	Bradja:1, Berradja:1
+برادة	Barrada	1	Barrada:1
+براندون	Brandon	1	Brandon:1
+برانسي	Branci	1	Branci:1
+براهام	Braham	2	Braham:2
+براهامي	Brahami	1	Brahami:1
+براهم	Braham	1	Braham:1
+براهمي	Brahmi	2	Brahmi:1, Brahimi:1
+براهمية	Brahmia	1	Brahmia:1
+براهيمي	Brahimi	4	Brahimi:4
+برايان	Brian	1	Brian:1
+برايس	Brice	1	Brice:1
+بربار	Berber	1	Berber:1
+بربير	Barbir	1	Barbir:1
+برج	Burj	1	Burj:1
+برجي	Borji	1	Borji:1
+بردغجي	Bardghji	1	Bardghji:1
+بررملة	Berramla	1	Berramla:1
+برزان	Barzan	1	Barzan:1
+برشم	Barsham	1	Barsham:1
+برشيش	Berchiche	1	Berchiche:1
+برع	Braa	1	Braa:1
+برغش	Bargash	1	Bargash:1
+برغيغ	Berguiga	1	Berguiga:1
+برفان	Berrefane	1	Berrefane:1
+برقوق	Barkok	1	Barkok:1
+برقيقة	Berguiga	1	Berguiga:1
+بركات	Barakat	12	Barakat:11, Barkat:1
+بركان	Berkane	1	Berkane:1
+بركاوي	Barkaoui	1	Barkaoui:1
+بركة	Baraka	1	Baraka:1
+بركديش	Bergdich	1	Bergdich:1
+برلنتي	Berlenti	1	Berlenti:1
+برمان	Barman	1	Barman:1
+برناوي	Barnawi	6	Barnawi:5, Bernaoui:1
+برنوصي	Bernoussi	1	Bernoussi:1
+برهان	Burhan	2	Burhan:2
+برهومي	Barhoumi	1	Barhoumi:1
+بروا	Brwa	1	Brwa:1
+برواري	Barwari	1	Barwari:1
+برودجي	Berroudji	1	Berroudji:1
+برور	Preure	1	Preure:1
+برون	Bronn	1	Bronn:1
+برونو	Bruno	1	Bruno:1
+بري	Berri	1	Berri:1
+بريجيت	Brigitte	1	Brigitte:1
+بريدجي	Bridji	1	Bridji:1
+بريسم	Brisam	1	Brisam:1
+بريش	Berriche	1	Berriche:1
+بريظ	Berrid	1	Berrid:1
+بريغا	Braiga	1	Braiga:1
+بريك	Braiek	1	Braiek:1
+بريمة	Berrima	1	Berrima:1
+بزاز	Bezzaz	3	Bezzaz:2, Bezaz:1
+بزاي	Bezzai	1	Bezzai:1
+بزغودي	Bezghoudi	1	Bezghoudi:1
+بزو	Bezzou	1	Bezzou:1
+بزي	Bazzi	1	Bazzi:1
+بزيون	Beziouen	1	Beziouen:1
+بساط	Bisat	1	Bisat:1
+بسام	Bassam	12	Bassam:11, Bassem:1
+بسبوسي	Basbousi	2	Basbousi:2
+بستاني	Boustany	1	Boustany:1
+بسطان	Bastan	1	Bastan:1
+بسمة	Basma	5	Basma:4, Basmah:1
+بسنت	Passant	1	Passant:1
+بسيسو	Bseiso	2	Bseiso:1, Bessiso:1
+بسيسي	Besisi	1	Besisi:1
+بسيكري	Besikri	1	Besikri:1
+بسيوني	Bassiouny	2	Bassiouny:2
+بشار	Bashar	7	Bashar:7
+بشارات	Bisharat	1	Bisharat:1
+بشارة	Bishara	6	Bishara:2, Bushara:2, Beshara:1, Bechara:1
+بشرى	Bushra	5	Bushra:4, Bochra:1
+بشمي	Bashmi	1	Bashmi:1
+بشو	Bechou	1	Bechou:1
+بشوش	Bechaouch	1	Bechaouch:1
+بشير	Bashir	26	Bashir:13, Bachir:4, Bechir:4, Besheer:1, Ahmed:1, Basher:1, Mohamed:1, Basheer:1
+بشيرة	Bchira	1	Bchira:1
+بشيري	Bachiri	1	Bachiri:1
+بصاص	Bassas	3	Bassas:3
+بصري	Basry	1	Basry:1
+بصغير	Besseghir	1	Besseghir:1
+بصير	Basser	2	Basser:1, Bassir:1
+بطاش	Bettache	1	Bettache:1
+بطاهر	Bettahar	1	Bettahar:1
+بطرس	Putros	1	Putros:1
+بطروني	Betrouni	1	Betrouni:1
+بطمة	Batma	1	Batma:1
+بطوش	Battush	1	Battush:1
+بعاصيري	Baassiri	1	Baassiri:1
+بعتور	Baatour	1	Baatour:1
+بعلبكي	Baalbaki	2	Baalbaki:2
+بعلوج	Baaloudj	1	Baaloudj:1
+بعوز	Baouz	1	Baouz:1
+بعيو	Baayou	1	Baayou:1
+بغداد	Baghdad	2	Baghdad:2
+بغدادي	Baghdadi	1	Baghdadi:1
+بقرار	Bakrar	1	Bakrar:1
+بقراوي	Begraoui	1	Begraoui:1
+بقشان	Boqshan	1	Boqshan:1
+بقوش	Baccouche	1	Baccouche:1
+بقير	Bguir	1	Bguir:1
+بك	Bey	2	Bey:2
+بكار	Bakkar	2	Bakkar:1, Baccar:1
+بكاكي	Bekakchi	1	Bekakchi:1
+بكاو	Bakaou	1	Bakaou:1
+بكجاني	Boukedjane	1	Boukedjane:1
+بكر	Bakr	13	Bakr:6, Baker:4, Bikr:1, Al:1, Yunis:1
+بكري	Bakri	9	Bakri:6, Bakry:1, Bokri:1, Bekri:1
+بكو	Bko	1	Bko:1
+بكور	Bakour	1	Bakour:1
+بلاري	Bellari	1	Bellari:1
+بلال	Bilal	49	Bilal:21, Bilel:11, Belal:8, Billel:5, Billal:3, Baallal:1
+بلالم	Belalem	1	Belalem:1
+بلان	Ballan	2	Ballan:2
+بلانكو	Blanco	1	Blanco:1
+بلاهويل	Belahouel	1	Belahouel:1
+بلباي	Belbey	2	Belbey:2
+بلبشير	Belbachir	1	Belbachir:1
+بلة	Bella	2	Bella:1, Balla:1
+بلجيلالي	Beldjilali	1	Beldjilali:1
+بلح	Balah	1	Balah:1
+بلحاج	Belhaj	5	Belhaj:2, Belhadji:1, Belhadj:1, Moussa:1
+بلحران	Belharrane	1	Belharrane:1
+بلحسن	Belhassen	3	Belhassen:3
+بلحسيني	Belhocini	1	Belhocini:1
+بلحمر	Belahmeur	1	Belahmeur:1
+بلحمري	Belhamri	1	Belhamri:1
+بلحوت	Belhout	1	Belhout:1
+بلحوس	Balhous	2	Balhous:2
+بلحيان	Belahyane	1	Belahyane:1
+بلخديم	Belkhdim	1	Belkhdim:1
+بلخضر	Bellakhder	1	Bellakhder:1
+بلخيتر	Belkhiter	2	Belkhiter:2
+بلخير	Belkheir	3	Belkheir:3
+بلدي	Beldi	2	Beldi:2
+بلص	Balas	1	Balas:1
+بلطرش	Bellatreche	1	Bellatreche:1
+بلعة	Balaa	1	Balaa:1
+بلعربي	Belarbi	1	Belarbi:1
+بلعروش	Bellaarouch	1	Bellaarouch:1
+بلعطوي	Belatoui	1	Belatoui:1
+بلعمري	Belammari	1	Belammari:1
+بلعود	Belaoued	1	Belaoued:1
+بلعيد	Baleid	1	Baleid:1
+بلغالي	Belghali	1	Belghali:1
+بلغربي	Belgherbi	1	Belgherbi:1
+بلغري	Belgherri	1	Belgherri:1
+بلغزواني	Belghazouani	1	Belghazouani:1
+بلغيث	Baalghyth	1	Baalghyth:1
+بلفضيل	Belfodil	1	Belfodil:1
+بلقاسم	Belkacem	5	Belkacem:5
+بلقاسمي	Belkacemi	2	Belkacemi:2
+بلقاضي	Belkadhi	1	Belkadhi:1
+بلقالم	Belkalem	1	Belkalem:1
+بلقبلة	Belkebla	1	Belkebla:1
+بلقدروسي	Belkedrouci	1	Belkedrouci:1
+بلقرشي	Belkorchi	1	Belkorchi:1
+بلقروي	Belkaroui	1	Belkaroui:1
+بلقري	Belbekri	1	Belbekri:1
+بلقيس	Balqees	1	Balqees:1
+بلماضي	Belmadi	1	Belmadi:1
+بلمحجوب	Mahjoub	1	Mahjoub:1
+بلمعلم	Belmaalem	1	Belmaalem:1
+بلملات	Belmellat	1	Belmellat:1
+بلند	Blnd	1	Blnd:1
+بلنك	Palangi	1	Palangi:1
+بله	Balah	1	Balah:1
+بلهامل	Belhamel	1	Belhamel:1
+بلهاني	Belhani	1	Belhani:1
+بلهندة	Belhanda	1	Belhanda:1
+بلهول	Belhoul	1	Belhoul:1
+بلور	Ballour	1	Ballour:1
+بلوشي	Ballouchy	1	Ballouchy:1
+بلوصيف	Belloucif	1	Belloucif:1
+بلوفة	Beloufa	1	Beloufa:1
+بلولة	Belloula	1	Belloula:1
+بلومو	Belloumou	1	Belloumou:1
+بلومي	Belloumi	2	Belloumi:2
+بليندة	Blinda	1	Blinda:1
+بمعمر	Bemammer	1	Bemammer:1
+بن	Ben	161	Ben:100, bin:43, ibn:8, ben:3, Bin:2, Bnou:1, of:1, Benhadj:1, Mohamed:1, Aziz:1
+بن الدين	Beneddine	1	Beneddine:1
+بنا	Banna	1	Banna:1
+بناس	Bnas	1	Bnas:1
+بناصر	Bennacer	1	Bennacer:1
+بناني	Bennani	2	Bennani:1, Bannani:1
+بناين	Benayen	1	Benayen:1
+بنت	bint	10	bint:8, Bandari:1, Bint:1
+بنتايك	Bentayg	1	Bentayg:1
+بنجديدة	Benjdida	1	Benjdida:1
+بنحليب	Benhalib	1	Benhalib:1
+بنحمو	Benhamou	1	Benhamou:1
+بنخريف	Benkhrif	1	Benkhrif:1
+بنخوجة	Benkhodja	1	Benkhodja:1
+بنداحة	Bendaha	1	Bendaha:1
+بندامو	Bendamou	1	Bendamou:1
+بندر	Bandar	6	Bandar:5, Bander:1
+بندريس	Bendriss	2	Bendriss:1, Bendris:1
+بنزوين	Benzouien	1	Benzouien:1
+بنزية	Benzia	1	Benzia:1
+بنزيغالا	Benzegala	1	Benzegala:1
+بنزينة	Benzina	1	Benzina:1
+بنسكرين	Bensekrane	1	Bensekrane:1
+بنسليمان	Benslimane	1	Benslimane:1
+بنشريفة	Bencherifa	2	Bencherifa:1, Benchrifa:1
+بنشقرون	Benchekroun	1	Benchekroun:1
+بنشهيدة	Benchehida	1	Benchehida:1
+بنعاشور	Benachour	1	Benachour:1
+بنعبيد	Benabid	1	Benabid:1
+بنعبيشة	Benabicha	1	Benabicha:1
+بنعدي	Benaddi	1	Benaddi:1
+بنعريف	Benarif	1	Benarif:1
+بنعطية	Benatia	1	Benatia:1
+بنعلي	Benali	1	Benali:1
+بنعمر	Benomar	1	Benomar:1
+بنغوزيل	Benrhozil	1	Benrhozil:1
+بنفضاح	Benfadah	1	Benfadah:1
+بنقسو	Benkassou	1	Benkassou:1
+بنكايد	Benkaid	1	Benkaid:1
+بنكتيب	Benktib	1	Benktib:1
+بنكوار	Benkouar	1	Benkouar:1
+بنمرة	Bennemra	1	Bennemra:1
+بنمغيت	Benmeghit	1	Benmeghit:1
+بنهاشم	Benhachem	1	Benhachem:1
+بنواس	Banouas	1	Banouas:1
+بنوان	Benwan	1	Benwan:1
+بني	Bani	5	Bani:5
+بنيامين	Benjamin	1	Benjamin:1
+بنيج	Bennij	1	Bennij:1
+بنيشو	Benyachou	1	Benyachou:1
+بنينة	Bnina	1	Bnina:1
+بهاء	Bahaa	5	Bahaa:4, Baha:1
+بهاء الدين	Bahaa Aldeen	1	Bahaa Aldeen:1
+بهادر	Bahader	1	Bahader:1
+بهجت	Bahjat	7	Bahjat:5, Bahgat:2
+بهزاد	Behzad	1	Behzad:1
+بهلول	Bahloul	1	Bahloul:1
+بهمن	Bahman	1	Bahman:1
+بهنام	Behnam	1	Behnam:1
+بهوان	Bahwan	1	Bahwan:1
+بهوي	Bahoui	1	Bahoui:1
+بهية	Bahia	1	Bahia:1
+بهيج	Baheeg	1	Baheeg:1
+بو	Bou	5	Bou:2, Bo:1, Abo:1, Abou:1
+بواب	Bouabe	2	Bouabe:1, Baouab:1
+بوالصوف	Boussouf	1	Boussouf:1
+بوبكر	Boubekeur	4	Boubekeur:2, Aboubaker:1, Boubaker:1
+بوتابوت	Boutabout	1	Boutabout:1
+بوتازوت	Boutazout	1	Boutazout:1
+بوتان	Botan	1	Botan:1
+بوتربيات	Bouterbiat	1	Bouterbiat:1
+بوتلة	Boutella	1	Boutella:1
+بوتناف	Boutnaf	1	Boutnaf:1
+بوتوتائو	Boutoutaou	1	Boutoutaou:1
+بوجدرة	Boujedra	1	Boujedra:1
+بوجقجي	Boudjakdji	1	Boudjakdji:1
+بوجلاب	Boujellab	1	Boujellab:1
+بوجلبان	Boujelbene	1	Boujelbene:1
+بوجلوف	Bujaloof	1	Bujaloof:1
+بوجمعة	Boudjemaa	5	Boudjemaa:3, Boujamaa:1, Boujemaa:1
+بوجي	Bawji	1	Bawji:1
+بوحدوز	Bouhaddouz	1	Bouhaddouz:1
+بوحرات	Bouharat	1	Bouharat:1
+بوحيزب	Bouhizeb	1	Bouhizeb:1
+بوحيمد	Buhimed	1	Buhimed:1
+بوخاطر	Bukhatir	2	Bukhatir:2
+بوخالفة	Boukhalfa	1	Boukhalfa:1
+بوخامي	Boukhami	1	Boukhami:1
+بوخريس	Boukhris	1	Boukhris:1
+بوخريص	Boukhriss	1	Boukhriss:1
+بوخلدة	Boukholda	1	Boukholda:1
+بوخلفة	Boukhalfa	1	Boukhalfa:1
+بوخلوف	Boukhlouf	1	Boukhlouf:1
+بوخنشوش	Boukhanchouche	1	Boukhanchouche:1
+بودادي	Boudadi	1	Boudadi:1
+بوداود	Boudaoud	1	Boudaoud:1
+بوداوي	Boudaoui	1	Boudaoui:1
+بودبس	Budebs	1	Budebs:1
+بودبودا	Boudebouda	1	Boudebouda:1
+بودبوز	Boudebouz	1	Boudebouz:1
+بودر	Booder	1	Booder:1
+بودرامة	Boudrama	1	Boudrama:1
+بودربال	Bouderbal	1	Bouderbal:1
+بودربالة	Bouderbala	1	Bouderbala:1
+بودشيشة	Boudechicha	1	Boudechicha:1
+بودلال	Boudlal	1	Boudlal:1
+بودن	Bouden	2	Bouden:2
+بودهوم	Bodahoom	1	Bodahoom:1
+بودواني	Boudouani	1	Boudouani:1
+بودي	Boodai	2	Boodai:2
+بوديب	Budib	1	Budib:1
+بوذراع	Boudraa	1	Boudraa:1
+بوراس	Bouras	1	Bouras:1
+بوربو	Bourebbou	1	Bourebbou:1
+بوربيعة	Bourabia	2	Bourabia:2
+بورجمان	Borgmann	1	Borgmann:1
+بورحلي	Bourahli	2	Bourahli:1, Mohamed:1
+بورديم	Bourdim	1	Bourdim:1
+بورسلي	Buressli	1	Buressli:1
+بورشيد	Burshid	1	Burshid:1
+بوركبة	Bourakba	1	Bourakba:1
+بورواس	Berouas	1	Berouas:1
+بوريكات	Bourequat	1	Bourequat:1
+بوزراد	Bouzerrade	1	Bouzerrade:1
+بوزوق	Bouzok	1	Bouzok:1
+بوزيان	Bouziane	4	Bouziane:3, Bouzaiene:1
+بوزيد	Bouzid	3	Bouzid:3
+بوزيدة	Bouzida	1	Bouzida:1
+بوزيدي	Bouzaidi	1	Bouzaidi:1
+بوساحة	Boussaha	1	Boussaha:1
+بوساها	Boussaha	1	Boussaha:1
+بوستة	Boussatta	1	Boussatta:1
+بوسدرة	Abusedra	1	Abusedra:1
+بوسري	Bousri	1	Bousri:1
+بوسطيلة	Boustila	1	Boustila:1
+بوسعد	Boussad	1	Boussad:1
+بوسفيان	Boussefiane	2	Boussefiane:2
+بوسليمي	Bouslimi	1	Bouslimi:1
+بوسليو	Bousseliou	1	Bousseliou:1
+بوسماحة	Bousmaha	1	Bousmaha:1
+بوسنينة	Bousnina	2	Bousnina:2
+بوسوف	Boussouf	1	Boussouf:1
+بوسي	Poussi	1	Poussi:1
+بوش	Baouche	2	Baouche:1, Puch:1
+بوشار	Bouchar	1	Bouchar:1
+بوشامة	Nassim	1	Nassim:1
+بوشتة	Boucheta	1	Boucheta:1
+بوشروان	Aboucherouane	1	Aboucherouane:1
+بوشريط	Boucherit	1	Boucherit:1
+بوشعيب	Bouchaib	2	Bouchaib:2
+بوشل	Boushal	1	Boushal:1
+بوشملال	Bouchemlal	1	Bouchemlal:1
+بوشناق	Bouchnak	1	Bouchnak:1
+بوشنيبة	Bouchniba	1	Bouchniba:1
+بوشوارب	Bouchouareb	1	Bouchouareb:1
+بوشواري	Bouchouari	1	Bouchouari:1
+بوشوشة	Bouchoucha	2	Bouchoucha:2
+بوشوك	Bouchouk	2	Bouchouk:2
+بوشينة	Bouchina	1	Bouchina:1
+بوشيوة	Bouchhioua	1	Bouchhioua:1
+بوصابون	Boussaboun	1	Boussaboun:1
+بوصافي	Boussafi	1	Boussafi:1
+بوصوفة	Boussoufa	1	Boussoufa:1
+بوضياف	Boudiaf	2	Boudiaf:2
+بوط	Bott	1	Bott:1
+بوطالب	Boutaleb	2	Boutaleb:2
+بوطقة	Boutagga	1	Boutagga:1
+بوطويل	Boutouil	1	Boutouil:1
+بوطيبي	Boutiebi	1	Boutiebi:1
+بوعافية	Bouafia	1	Bouafia:1
+بوعالية	Boualia	1	Boualia:1
+بوعبيد	Bouabid	1	Bouabid:1
+بوعجيلة	Bouajila	1	Bouajila:1
+بوعدلا	Bouadla	1	Bouadla:1
+بوعدي	Bouaddi	1	Bouaddi:1
+بوعزة	Bouazza	3	Bouazza:3
+بوعزي	Bouazzi	1	Bouazzi:1
+بوعشرة	Bouachra	1	Bouachra:1
+بوعكاز	Bouakaz	1	Bouakaz:1
+بوعلاق	Bouallak	2	Bouallak:1, Bouallegue:1
+بوعلام	Boualem	5	Boualem:4, Boualam:1
+بوعلي	Bouali	2	Bouali:2
+بوعناني	Bouanani	1	Bouanani:1
+بوعوزان	Bouaouzan	1	Bouaouzan:1
+بوعيار	Boayar	1	Boayar:1
+بوعيطة	Bouaita	1	Bouaita:1
+بوغازي	Boughazi	1	Boughazi:1
+بوغالي	Boughali	1	Boughali:1
+بوغانم	Boughanem	1	Boughanem:1
+بوغانمي	Boughanmi	1	Boughanmi:1
+بوغرارة	Bougherara	1	Bougherara:1
+بوغرين	Bougrine	1	Bougrine:1
+بوغطاس	Boughattas	1	Boughattas:1
+بوغمار	Bughammar	1	Bughammar:1
+بوغيرا	Bouguerra	1	Bouguerra:1
+بوف	Boof	1	Boof:1
+بوفار	Bovar	1	Bovar:1
+بوفال	Boufal	1	Boufal:1
+بوفتيني	Bouftini	2	Bouftini:2
+بوفدش	Boufedeche	1	Boufedeche:1
+بوفندار	Boufandar	1	Boufandar:1
+بوقديدة	Boukadida	1	Boukadida:1
+بوقرة	Bouguerra	3	Bouguerra:2, Bougherra:1
+بوقروة	Bougueroua	1	Bougueroua:1
+بوقعيقيص	Bughaighis	3	Bughaighis:2, Bugaighis:1
+بوكار	Boukar	1	Boukar:1
+بوكاسي	Boukassi	1	Boukassi:1
+بوكامير	Boukamir	1	Boukamir:1
+بوكرش	Bouguerch	1	Bouguerch:1
+بوكريا	Boukria	1	Boukria:1
+بوكساسة	Boukessassa	1	Boukessassa:1
+بوكيشو	Boukichou	1	Boukichou:1
+بول	Paul	1	Paul:1
+بولا	Paula	1	Paula:1
+بولاية	Boulaya	1	Boulaya:1
+بولبابة	Saafi	1	Saafi:1
+بولبدة	Boulebda	1	Boulebda:1
+بولبينة	Boulbina	1	Boulbina:1
+بولحية	Boulahia	1	Boulahia:1
+بولديني	Bouldini	1	Bouldini:1
+بولس	Boulos	2	Boulos:2
+بولطيف	Boultif	1	Boultif:1
+بولعويدات	Boulaouidet	1	Boulaouidet:1
+بولكسوت	Boulacsoute	1	Boulacsoute:1
+بولهرود	Boulahroud	1	Boulahroud:1
+بولهندي	Boulhendi	1	Boulhendi:1
+بولي	Poli	1	Poli:1
+بولينا	Paulina	1	Paulina:1
+بولينز	Polenz	1	Polenz:1
+بومرار	Boumrar	1	Boumrar:1
+بومسعودي	Boumassaoudi	1	Boumassaoudi:1
+بومشرا	Boumechra	1	Boumechra:1
+بومشرة	Boumechra	1	Boumechra:1
+بوملاحة	Boumelaha	1	Boumelaha:1
+بومنيجل	Boumnijel	1	Boumnijel:1
+بومهدي	Boumehdi	1	Boumehdi:1
+بوموس	Boumous	1	Boumous:1
+بوناب	Bounab	1	Bounab:1
+بوناصر	Bounacer	1	Bounacer:1
+بونجاح	Bounedjah	1	Bounedjah:1
+بونقجة	Bounekdja	1	Bounekdja:1
+بونو	Bounou	1	Bounou:1
+بونوة	Bounoua	2	Bounoua:2
+بوني	Boney	1	Boney:1
+بونيدا	Bounida	1	Bounida:1
+بوهاني	Bouhani	1	Bouhani:1
+بوهرة	Bouhra	1	Bouhra:1
+بوهلال	Bouhlal	1	Bouhlal:1
+بوهنة	Bouhna	2	Bouhna:1, Bouhenna:1
+بوهودان	Bouhoudane	1	Bouhoudane:1
+بوهيمن	Bohemen	1	Bohemen:1
+بويبوض	Bouyboud	1	Bouyboud:1
+بويحي	Bouyahi	1	Bouyahi:1
+بويش	Bouiche	1	Bouiche:1
+بويصير	Busir	1	Busir:1
+بيار	Byar	2	Byar:1, Pierre:1
+بيازيد	Bayazid	1	Bayazid:1
+بيان	Bayan	1	Bayan:1
+بيبو	Bebo	2	Bebo:1, Bibo:1
+بيبي	Bibi	1	Bibi:1
+بيبيتو	Pepito	1	Pepito:1
+بية	Baya	1	Baya:1
+بيت	Bait	1	Bait:1
+بيتر	Peter	2	Peter:2
+بيتي	Betty	1	Betty:1
+بيدان	Bidane	1	Bidane:1
+بيدرو	Pedro	1	Pedro:1
+بيردوينا	Berdouni	1	Berdouni:1
+بيرسي	Percy	1	Percy:1
+بيرقدار	Berakdar	2	Berakdar:1, Bayrakdar:1
+بيرقداريان	Bayrakdarian	1	Bayrakdarian:1
+بيروتي	Bairouti	1	Bairouti:1
+بيسكي	Pesce	1	Pesce:1
+بيسو	Beso	2	Beso:2
+بيشة	Beasha	1	Beasha:1
+بيشراو	Peshraw	1	Peshraw:1
+بيضاوي	Bidaoui	1	Bidaoui:1
+بيضوضان	Bidoudane	1	Bidoudane:1
+بيضون	Baidoun	1	Baidoun:1
+بيطار	Bitar	3	Bitar:2, Bittar:1
+بيطام	Bitam	1	Bitam:1
+بيغا	Begga	1	Begga:1
+بيق	Bique	1	Bique:1
+بيك	Peake	1	Peake:1
+بيكستر	Bexter	1	Bexter:1
+بيكو	Beko	1	Beko:1
+بيلابدي	Belabde	1	Belabde:1
+بيلار	Pilar	1	Pilar:1
+بيلاسين	Bellahcene	1	Bellahcene:1
+بيلاش	Bellache	1	Bellache:1
+بيلومو	Belloumou	1	Belloumou:1
+بيلي	Billy	1	Billy:1
+بيليه	Pelle	1	Pelle:1
+بيمنتا	Pimenta	1	Pimenta:1
+بين	Ben	5	Ben:5
+بينسون	Benson	1	Benson:1
+بيهم	Bayham	1	Bayham:1
+بيوس	Pius	1	Pius:1
+بيومي	Bayoumi	1	Bayoumi:1
+بيونة	Biyouna	1	Biyouna:1
+تاباتا	Tabata	1	Tabata:1
+تابيت	Tabet	3	Tabet:3
+تاج الدين	Tajeddine	1	Tajeddine:1
+تاجوارت	Tajaouart	1	Tajaouart:1
+تاحيف	Tahif	1	Tahif:1
+تادرس	Tadrus	1	Tadrus:1
+تارا	Tara	2	Tara:2
+تازي	Tazi	1	Tazi:1
+تاسفاوت	Tasfaout	1	Tasfaout:1
+تاعرابت	Taarabt	1	Taarabt:1
+تاغلمينت	Taguelmint	1	Taguelmint:1
+تافر	Tafer	1	Tafer:1
+تاكر	Tucker	1	Tucker:1
+تاكنينت	Takenint	1	Takenint:1
+تالا	Tala	1	Tala:1
+تالة	Talah	1	Talah:1
+تامبوريني	Tamburrini	1	Tamburrini:1
+تامر	Tamer	9	Tamer:9
+تانغي	Tanguy	1	Tanguy:1
+تانيا	Tania	1	Tania:1
+تاهرات	Tahrat	1	Tahrat:1
+تايم	Tayem	1	Tayem:1
+تايه	Tayeh	2	Tayeh:2
+تبي	Tebbi	1	Tebbi:1
+تجار	Tedjar	1	Tedjar:1
+تحسين	Tahseen	3	Tahseen:2, Tahsin:1
+تحية	Taheyya	1	Taheyya:1
+ترابي	Tourabi	1	Tourabi:1
+تراوي	Traoui	1	Traoui:1
+ترغلين	Targhalline	1	Targhalline:1
+تركي	Turki	8	Turki:6, Turky:1, Terki:1
+ترمانيني	Termanini	1	Termanini:1
+ترودي	Troudi	1	Troudi:1
+تري	Trey	2	Trey:2
+تريكي	Triki	2	Triki:2
+تريم	Taryam	3	Taryam:3
+تسكت	Tiskat	1	Tiskat:1
+تشاباريان	Tchaparian	1	Tchaparian:1
+تشارتوني	Chartouny	1	Chartouny:1
+تشاك	Chuck	1	Chuck:1
+تشالابي	Tchalabi	1	Tchalabi:1
+تشانغبينج	Changpeng	1	Changpeng:1
+تشاو	Zhao	1	Zhao:1
+تشايليان	Tchaylian	1	Tchaylian:1
+تشوتا	Chota	1	Chota:1
+تشيسم	Chism	1	Chism:1
+تشيكو	Tchikou	1	Tchikou:1
+تغريد	Taghrid	2	Taghrid:2
+تقا	Tka	2	Tka:1, Teka:1
+تقلا	Takla	1	Takla:1
+تقي	Taqi	3	Taqi:3
+تقي الدين	Takieddine	1	Takieddine:1
+تكتوك	Taktouk	1	Taktouk:1
+تكر	Tukar	1	Tukar:1
+تكروني	Takrouni	1	Takrouni:1
+تلمساني	Tlemcani	1	Tlemcani:1
+تماف	Mother	1	Mother:1
+تمبكتي	Tombakti	1	Tombakti:1
+تمرز	Tamraz	1	Tamraz:1
+تمساح	Temsah	1	Temsah:1
+تميم	Tamim	5	Tamim:3, Temim:1, Tameem:1
+تهامة	Tuhama	1	Tuhama:1
+تهامي	Touhami	1	Touhami:1
+تواتي	Touati	5	Touati:5
+توبة	Tobah	3	Tobah:1, Touba:1, Tawbe:1
+توتل	Taoutel	1	Taoutel:1
+توجان	Toujan	1	Toujan:1
+توجو	Togo	1	Togo:1
+توحيدة	Tewhida	1	Tewhida:1
+تورية	Touria	1	Touria:1
+توريس	Torres	1	Torres:1
+تورين	Tourraine	1	Tourraine:1
+توزغار	Touzghar	2	Touzghar:2
+توغاي	Tougai	1	Tougai:1
+توفيق	Tawfiq	28	Tawfiq:8, Tawfik:6, Toufik:4, Taoufik:4, Tewfik:3, Toufic:2, Tawfeeq:1
+توفيقي	Toufiqui	1	Toufiqui:1
+توكل	Tawakol	2	Tawakol:1, Tawakkol:1
+توما	Toma	1	Toma:1
+توماس	Thomas	1	Thomas:1
+تومي	Toumi	2	Toumi:2
+توناكتي	Tounekti	1	Tounekti:1
+توني	Tony	1	Tony:1
+توهامى	Touhami	1	Touhami:1
+تويزي	Touaizi	1	Touaizi:1
+تياغو	Thiago	1	Thiago:1
+تيانا	Tiana	1	Tiana:1
+تيانغكام	Thiangkham	1	Thiangkham:1
+تيبركانين	Tiberkanine	1	Tiberkanine:1
+تيبوتين	Tiboutine	1	Tiboutine:1
+تيجاني	Tijany	2	Tijany:1, Tijani:1
+تيدي	Teddy	1	Teddy:1
+تيرمينا	Termina	1	Termina:1
+تيري	Teiri	1	Teiri:1
+تيزاني	Tizani	1	Tizani:1
+تيزي	Tizi	1	Tizi:1
+تيسودالي	Tissoudali	1	Tissoudali:1
+تيسير	Taisir	4	Taisir:1, Taiseer:1, Taysir:1, Tayseer:1
+تيطراوي	Titraoui	1	Titraoui:1
+تيغدويني	Tighadouini	1	Tighadouini:1
+تيما	Tima	1	Tima:1
+تيمور	Timoor	1	Timoor:1
+ثائر	Thair	2	Thair:1, Thaer:1
+ثابت	Thabet	5	Thabet:3, Sabet:1, Thabit:1
+ثابتى	Larbi	1	Larbi:1
+ثابتي	Tabti	1	Tabti:1
+ثامر	Thamer	7	Thamer:7
+ثاني	Thani	3	Thani:3
+ثجيل	Thajil	1	Thajil:1
+ثروت	Tharwat	2	Tharwat:2
+ثريا	Soraya	6	Soraya:2, Thuraya:1, Touria:1, Touriya:1, Thouria:1
+ثلجي	Thalji	1	Thalji:1
+ثنيان	Thunayan	1	Thunayan:1
+ثوابتة	Thawabteh	1	Thawabteh:1
+جابر	Jaber	25	Jaber:17, Gaber:4, Jabir:3, Jabeur:1
+جابري	Djabri	1	Djabri:1
+جابلخير	Djabelkheir	1	Djabelkheir:1
+جابو	Djabou	1	Djabou:1
+جاد	Jad	9	Jad:6, Gad:2, Jade:1
+جادير	Jadir	1	Jadir:1
+جارد	Jed	1	Jed:1
+جاردنر	Gardner	1	Gardner:1
+جارفيس	Jarvis	1	Jarvis:1
+جاريد	Jarrid	1	Jarrid:1
+جاسر	Jasser	3	Jasser:2, Jacir:1
+جاسم	Jassim	43	Jassim:20, Jassem:11, Jasem:7, Jasim:5
+جاسمي	Jasimi	1	Jasimi:1
+جاكا	Jaka	1	Jaka:1
+جاكر	JaKarr	1	JaKarr:1
+جاكسون	Jackson	2	Jackson:2
+جاكلين	Jacqueline	1	Jacqueline:1
+جاكي	Jacky	2	Jacky:1, Jackie:1
+جالا	Jala	1	Jala:1
+جالين	Jalen	1	Jalen:1
+جامع	Jameh	2	Jameh:2
+جاموس	Jamous	2	Jamous:2
+جان	Jean	3	Jean:3
+جبابدي	Jbabdi	1	Jbabdi:1
+جبار	Jabbar	6	Jabbar:5, Djebar:1
+جبارات	Djebarat	1	Djebarat:1
+جبارة	Jbara	2	Jbara:1, Jbarah:1
+جباري	Jabbari	1	Jabbari:1
+جبارين	Jebreen	1	Jebreen:1
+جبان	Jabban	1	Jabban:1
+جبايلي	Djebaili	1	Djebaili:1
+جبر	Jaber	4	Jaber:2, Gabr:1, Jabur:1
+جبران	Jabrane	5	Jabrane:3, Goubran:1, Jubran:1
+جبراني	Jobrani	1	Jobrani:1
+جبرتي	Jaberti	1	Jaberti:1
+جبريل	Jibril	3	Jibril:1, Djibril:1, Gibril:1
+جبرين	Jebreen	1	Jebreen:1
+جبل	Gabal	2	Gabal:1, Jabal:1
+جبنون	Jabnoun	1	Jabnoun:1
+جبور	Jebbour	2	Jebbour:1, Djebbour:1
+جبيع	Jubaya	1	Jubaya:1
+جثير	Chathir	1	Chathir:1
+جحا	Joha	1	Joha:1
+جحفلي	Jahfali	1	Jahfali:1
+جحمون	Djahmoune	1	Djahmoune:1
+جحنيط	Djahnit	2	Djahnit:2
+جحنين	Djahnine	1	Djahnine:1
+جحوح	Jahouh	1	Jahouh:1
+جداوي	Djaadaoui	1	Djaadaoui:1
+جدران	Jadrane	1	Jadrane:1
+جدعان	Jadaan	1	Jadaan:1
+جدو	Gedo	1	Gedo:1
+جدوع	Jadoua	3	Jadoua:2, Ali:1
+جدي	Jeddi	1	Jeddi:1
+جديات	Djediat	1	Djediat:1
+جديد	Jadid	2	Jadid:2
+جديدي	Jedidi	1	Jedidi:1
+جرادات	Jaradat	1	Jaradat:1
+جرادي	Jradi	1	Jradi:1
+جرار	Jarrar	3	Jarrar:2, Djerrar:1
+جراغ	Jarragh	1	Jarragh:1
+جرموني	Jarmouni	1	Jarmouni:1
+جرير	Jarir	1	Jarir:1
+جريس	Jeris	1	Jeris:1
+جريشة	Gresha	2	Gresha:2
+جريندو	Grendo	2	Grendo:1, Jrindou:1
+جزر	Jazar	1	Jazar:1
+جزيري	Jaziri	1	Jaziri:1
+جسام	Jassam	3	Jassam:3
+جستن	Justin	1	Justin:1
+جسوس	Guessous	1	Guessous:1
+جسيم	Yassine	1	Yassine:1
+جعاز	Jeahze	1	Jeahze:1
+جعدي	Jaadi	2	Jaadi:2
+جعرون	Jarun	1	Jarun:1
+جعفر	Jaafar	18	Jaafar:5, Gaafar:4, Jafar:4, Jaafer:2, Jaffar:1, Ahmed:1, Jaffer:1
+جعفري	Jaafari	2	Jaafari:1, Jafri:1
+جعير	Jeayer	1	Jeayer:1
+جعيم	Juaim	1	Juaim:1
+جغام	Jegham	1	Jegham:1
+جغبالة	Djeghbala	1	Djeghbala:1
+جفافية	Djefaflia	1	Djefaflia:1
+جفري	Jefry	1	Jefry:1
+جفين	Jufain	1	Jufain:1
+جقلان	Jakalan	1	Jakalan:1
+جكو	Chico	1	Chico:1
+جلاديس	Gladys	1	Gladys:1
+جلال	Jalal	21	Jalal:12, Galal:7, Jilal:1, Djallal:1
+جلايدي	Jlaidi	1	Jlaidi:1
+جلباط	Jelbat	1	Jelbat:1
+جلبوش	Jalboush	1	Jalboush:1
+جلنكريان	Gilinguirian	1	Gilinguirian:1
+جلوب	Jaloub	1	Jaloub:1
+جلول	Galloul	3	Galloul:1, Djelloul:1, Jalloul:1
+جليط	Djallit	1	Djallit:1
+جليل	Jalil	6	Jalil:6
+جليلاهين	Djellilahine	1	Djellilahine:1
+جليلة	Jalila	3	Jalila:3
+جماد	Joumad	1	Joumad:1
+جمال	Jamal	62	Jamal:28, Gamal:15, Djamel:12, Jamel:5, Jameleddine:1, Jammal:1
+جمال الدين	Jamal Eddine	1	Jamal Eddine:1
+جمالي	Jemmali	1	Jemmali:1
+جمانة	Jumana	2	Jumana:1, Joumana:1
+جمشيد	Jamshid	1	Jamshid:1
+جمشير	Jamshir	1	Jamshir:1
+جمعان	Jamaan	2	Jamaan:2
+جمعة	Jumaa	35	Jumaa:16, Juma:9, Gomaa:7, Jumma:1, Jumah:1, Gumaa:1
+جمعوني	Djemaouni	1	Djemaouni:1
+جمل	Jemal	1	Jemal:1
+جميل	Jamil	18	Jamil:9, Gamil:5, Jameel:4
+جميلة	Djamila	5	Djamila:3, Jamila:1, Gameela:1
+جميلي	Houari	1	Houari:1
+جنات	Jannat	1	Jannat:1
+جنادي	Gunady	2	Gunady:1, Djenadi:1
+جنان	Jenan	1	Jenan:1
+جندي	Gendi	2	Gendi:1, Genedy:1
+جندية	Jendeya	1	Jendeya:1
+جنش	Genish	1	Genish:1
+جنى	Jana	2	Jana:1, Janna:1
+جنيات	Jenyat	2	Jenyat:2
+جنيدي	Guenidi	1	Guenidi:1
+جهاد	Jehad	10	Jehad:4, Jihad:4, Jay:1, Gehad:1
+جو	Joe	1	Joe:1
+جواب	Jaouab	1	Jaouab:1
+جواد	Jawad	7	Jawad:5, Jaouad:2
+جوان	Jwan	2	Jwan:1, Joan:1
+جوانا	Jouana	1	Jouana:1
+جواني	Jwani	1	Jwani:1
+جواهر	Jawaher	1	Jawaher:1
+جوخة	Jokha	1	Jokha:1
+جوخدار	Joukhadar	1	Joukhadar:1
+جودار	Joudar	2	Joudar:1, Jawdar:1
+جودة	Gouda	4	Gouda:2, Jawda:1, Jouda:1
+جودت	Gawdat	3	Gawdat:2, Jawdat:1
+جودي	Djoudi	2	Djoudi:2
+جورج	George	9	George:7, Georges:2
+جورجسون	Georgeson	1	Georgeson:1
+جورجيت	Georgette	1	Georgette:1
+جوردان	Jordan	2	Jordan:2
+جوري	Joury	1	Joury:1
+جوزاف	Joseph	1	Joseph:1
+جوزف	Joseph	1	Joseph:1
+جوزيف	Joseph	8	Joseph:6, Giuseppe:1, Joe:1
+جولي	Julie	1	Julie:1
+جوليا	Julia	1	Julia:1
+جوليان	Julian	3	Julian:2, Julien:1
+جومانا	Jumana	1	Jumana:1
+جون	John	6	John:6
+جوناتاس	Jonatas	1	Jonatas:1
+جوناتان	Jonathan	1	Jonathan:1
+جوناثان	Jonathan	2	Jonathan:2
+جونسون	Johnson	1	Johnson:1
+جونينيو	Juninho	1	Juninho:1
+جونيور	Junior	2	Junior:2
+جوهر	Jawhar	5	Jawhar:4, Jouhar:1
+جوهري	Jouhari	1	Jouhari:1
+جوي	Joey	2	Joey:1, Jowy:1
+جويد	Jwayed	2	Jwayed:2
+جويدة	Gouaida	1	Gouaida:1
+جوين	Jaouen	1	Jaouen:1
+جياب	Jiab	1	Jiab:1
+جيانين	Jeannin	1	Jeannin:1
+جيجو	Jejo	1	Jejo:1
+جيرار	Jerard	1	Jerard:1
+جيردي	Gerdi	1	Gerdi:1
+جيريمي	Jeremy	1	Jeremy:1
+جيزال	Giselle	1	Giselle:1
+جيزاني	Guizani	1	Guizani:1
+جيزاوي	Jaizawi	1	Jaizawi:1
+جيسي	Jaycee	1	Jaycee:1
+جيف	Jeff	1	Jeff:1
+جيلابي	Djellabi	1	Djellabi:1
+جيلالي	Djilali	2	Djilali:2
+جيلوان	Jiloan	1	Jiloan:1
+جيمس	James	1	James:1
+جيمي	Jimmy	3	Jimmy:2, Jaime:1
+جينارو	Genaro	1	Genaro:1
+جيندي	Gindi	1	Gindi:1
+جيهان	Gigi	2	Gigi:1, Jehan:1
+حابس	Habes	2	Habes:1, Habis:1
+حاتم	Hatem	13	Hatem:8, Hatim:5
+حاج	Hadj	12	Hadj:5, Haj:5, Djillali:1, Si:1
+حاجة	Hajja	1	Hajja:1
+حاجم	Hajim	1	Hajim:1
+حاجو	Hajo	1	Hajo:1
+حاجي	Haji	2	Haji:1, Ali:1
+حارب	Harib	3	Harib:2, Hareb:1
+حارث	Harit	1	Harit:1
+حارس	Haris	1	Haris:1
+حارك	Harek	1	Harek:1
+حازم	Hazem	10	Hazem:9, Hazim:1
+حافظ	Hafez	5	Hafez:5
+حاكم	Hakem	1	Hakem:1
+حاليي	Haleyi	1	Haleyi:1
+حامد	Hamed	27	Hamed:18, Hamid:6, Heamed:1, Hadi:1, Majid:1
+حانبة	Hamba	1	Hamba:1
+حايك	Hayek	4	Hayek:3, Hayik:1
+حباجة	Habaga	1	Habaga:1
+حباشة	Habacha	1	Habacha:1
+حبكور	Habkor	1	Habkor:1
+حبوس	Hebous	1	Hebous:1
+حبوش	Haboush	3	Haboush:2, Habbush:1
+حبيب	Habib	18	Habib:18
+حبيبة	Habiba	5	Habiba:5
+حبيشة	Ihbeisheh	1	Ihbeisheh:1
+حبيل	Hubail	2	Hubail:2
+حتاملة	Hatamleh	1	Hatamleh:1
+حترش	Hatrash	2	Hatrash:2
+حجاج	Haggag	4	Haggag:2, Hadjadj:2
+حجار	Hadjar	1	Hadjar:1
+حجازي	Hijazi	9	Hijazi:6, Hegazi:3
+حجام	Hadjam	1	Hadjam:1
+حجاوي	Hadjaoui	2	Hadjaoui:1, Hijjawi:1
+حجري	Redouane	1	Redouane:1
+حجي	Hadji	7	Hadji:3, Haji:2, Hijah:1, Hajji:1
+حجيج	Hojeij	1	Hojeij:1
+حدا	Hadda	1	Hadda:1
+حداد	Haddad	10	Haddad:8, Hadded:2
+حدراف	Hadraf	1	Hadraf:1
+حدرب	Hadrab	1	Hadrab:1
+حدو	Haddou	4	Haddou:4
+حدوش	Haddouche	1	Haddouche:1
+حديثة	Haditha	1	Haditha:1
+حديد	Hadid	4	Hadid:3, Hadeed:1
+حديدان	Hedidane	3	Hedidane:1, Hadidane:1, Hdidane:1
+حديود	Hdiouad	1	Hdiouad:1
+حذوة	Jadue	1	Jadue:1
+حر	Horr	1	Horr:1
+حرات	Harat	1	Harat:1
+حراق	Harrag	1	Harrag:1
+حراوي	Haraoui	1	Haraoui:1
+حرب	Harb	2	Harb:1, Harp:1
+حربا	Harba	1	Harba:1
+حربي	Harbi	1	Harbi:1
+حرزان	Harzan	1	Harzan:1
+حرش	Harhash	1	Harhash:1
+حرفوش	Harfouch	1	Harfouch:1
+حركات	Harkat	1	Harkat:1
+حركاس	Harkass	1	Harkass:1
+حركوك	Harkouk	1	Harkouk:1
+حرم	Haram	1	Haram:1
+حريات	Heriat	1	Heriat:1
+حريب	Harib	1	Harib:1
+حريري	Harari	2	Harari:1, Hariri:1
+حريزي	Harizi	1	Harizi:1
+حريم	Harim	1	Harim:1
+حزيل	Hezil	1	Hezil:1
+حسام	Hossam	39	Hossam:17, Houssem:8, Houssam:6, Hussam:5, Husam:2, Hosam:1
+حسام الدين	Houssam	3	Houssam:1, Houssem:1, Houssem Eddine:1
+حسان	Hassan	9	Hassan:6, Hassen:3
+حساني	Hassani	2	Hassani:2
+حسب	Hassb	1	Hassb:1
+حسبو	Hasabu	1	Hasabu:1
+حسن	Hassan	166	Hassan:150, Hasan:11, Hassen:2, Hassane:1, Hessen:1, Darwish:1
+حسناوي	Hasnaoui	1	Hasnaoui:1
+حسني	Hosny	17	Hosny:9, Housni:3, Hosni:2, Hassani:1, Hasni:1, Husni:1
+حسنين	Hassanein	3	Hassanein:2, Hassanin:1
+حسو	Hesso	2	Hesso:2
+حسون	Hassoun	5	Hassoun:4, Hassun:1
+حسونة	Hassouneh	1	Hassouneh:1
+حسيب	Hasib	1	Hasib:1
+حسيبة	Hassiba	1	Hassiba:1
+حسين	Hussein	141	Hussein:78, Hussain:38, Hocine:10, Husain:3, Houssine:2, Hassine:2, Housain:1, Houcine:1, Houssin:1, Housseyn:1, Hussayn:1, Kheir:1, Houssein:1, Husseyn:1
+حسيني	Husseini	1	Husseini:1
+حشاد	Hachad	1	Hachad:1
+حشادي	Hachadi	1	Hachadi:1
+حشر	Hasher	1	Hasher:1
+حشود	Hachoud	1	Hachoud:1
+حشوف	Hachouf	1	Hachouf:1
+حشيش	Hashish	1	Hashish:1
+حصار	Hesar	1	Hesar:1
+حصة	Hessa	4	Hessa:3, Hissa:1
+حصني	Husni	1	Husni:1
+حضرية	Hadhria	1	Hadhria:1
+حضريتي	Hadhereti	1	Hadhereti:1
+حطاب	Hattab	1	Hattab:1
+حطب	Hatab	1	Hatab:1
+حطيط	Hoteit	1	Hoteit:1
+حفتر	Haftar	2	Haftar:2
+حفصة	Hafsa	1	Hafsa:1
+حفصي	Hafsi	1	Hafsi:1
+حفصية	Hafsia	1	Hafsia:1
+حفني	Hefny	1	Hefny:1
+حفيظ	Hafid	4	Hafid:3, Hafeedh:1
+حفيظة	Hafida	1	Hafida:1
+حفيظي	Hafidi	2	Hafidi:2
+حق	Haq	1	Haq:1
+حقوي	Haqawi	2	Haqawi:1, Hagawi:1
+حقي	Haggui	1	Haggui:1
+حكمت	Hikmat	1	Hikmat:1
+حكيم	Hakim	10	Hakim:7, Hakeem:2, Hikem:1
+حكيمي	Hakimi	1	Hakimi:1
+حلاق	Hallaq	1	Hallaq:1
+حلاوة	Halawa	2	Halawa:1, Halaweh:1
+حلاوي	Halawi	1	Halawi:1
+حلبوني	Halbouni	1	Halbouni:1
+حلحال	Halhal	1	Halhal:1
+حلمي	Helmy	8	Helmy:3, Hilmi:3, Helmi:2
+حلواني	Halawani	1	Halawani:1
+حليش	Halliche	1	Halliche:1
+حليلة	Hulileh	1	Hulileh:1
+حليم	Halim	2	Halim:2
+حليمة	Halima	1	Halima:1
+حماد	Hammad	3	Hammad:2, Hamad:1
+حمادة	Hamada	9	Hamada:7, Hamadeh:2
+حماده	Hamada	1	Hamada:1
+حمادو	Hammadou	1	Hammadou:1
+حمادي	Hamadi	6	Hamadi:4, Hammadi:2
+حمار	Hammar	1	Hammar:1
+حمارشة	Hamarsheh	1	Hamarsheh:1
+حماش	Hamache	1	Hamache:1
+حماقي	Hamaki	1	Hamaki:1
+حمام	Hamam	1	Hamam:1
+حمامة	Hamama	1	Hamama:1
+حمد	Hamad	48	Hamad:41, Hamed:5, Himad:1, Al:1
+حمدان	Hamdan	12	Hamdan:12
+حمداني	Hamdani	3	Hamdani:2, Hemdani:1
+حمداوي	Hamdaoui	1	Hamdaoui:1
+حمدة	Hamda	1	Hamda:1
+حمدو	Hamdou	1	Hamdou:1
+حمدود	Hamdoud	1	Hamdoud:1
+حمدوني	Hamdouni	1	Hamdouni:1
+حمدي	Hamdi	30	Hamdi:17, Hamdy:13
+حمراني	Hamrani	1	Hamrani:1
+حمراوي	Hamraoui	1	Hamraoui:1
+حمرة	Hamra	1	Hamra:1
+حمرون	Hamroun	2	Hamroun:1, Hamroune:1
+حمزاوي	Hamzaoui	1	Hamzaoui:1
+حمزة	Hamza	61	Hamza:50, Hamzah:6, Hamze:3, Hemza:1, Hamzeh:1
+حمزي	Hamzi	1	Hamzi:1
+حمسل	Hamsal	2	Hamsal:2
+حمصان	Hamsan	1	Hamsan:1
+حمصي	Homsi	1	Homsi:1
+حمليوي	Hamlaoui	1	Hamlaoui:1
+حمند	Hamenad	1	Hamenad:1
+حمو	Hamou	1	Hamou:1
+حمود	Hammoud	17	Hammoud:7, Humoud:3, Hamoud:3, Hamood:2, Hammood:1, Himoud:1
+حمودان	Hammoudan	1	Hammoudan:1
+حمودة	Hamouda	3	Hamouda:1, Hammouda:1, Hammuda:1
+حمودي	Hamoudi	2	Hamoudi:1, Hammoudi:1
+حموشي	Hammouchi	1	Hammouchi:1
+حموية	Hamwiah	1	Hamwiah:1
+حمية	Hamieh	1	Hamieh:1
+حميتي	Hamiti	1	Hamiti:1
+حميد	Hamid	25	Hamid:9, Hameed:7, Humaid:5, Mohammed:1, Hmied:1, Ahmed:1, Al:1
+حميدان	Humadan	1	Humadan:1
+حميدة	Hamida	5	Hamida:3, Hemida:1, Hmida:1
+حميدو	Hamidou	1	Hamidou:1
+حميدي	Hamidi	5	Hamidi:2, Homaidi:1, Cheikh:1, Hemidi:1
+حميشة	Hmeisheh	1	Hmeisheh:1
+حنا	Hanna	3	Hanna:3
+حناشي	Hannachi	2	Hannachi:2
+حنان	Hanan	7	Hanan:6, Hanane:1
+حنانيا	Hanania	1	Hanania:1
+حنبعل	Hannibal	1	Hannibal:1
+حنظل	Handal	1	Handal:1
+حنفي	Hanafy	3	Hanafy:2, Hanafi:1
+حنكوش	Henkouche	1	Henkouche:1
+حنون	Hanoon	3	Hanoon:3
+حنيش	Haniched	1	Haniched:1
+حنيفي	Hanifi	1	Hanifi:1
+حنين	Henin	2	Henin:1, Hanin:1
+حنيني	Hanini	2	Hanini:1, Honeine:1
+حوا	Hawa	1	Hawa:1
+حواس	Hawwas	1	Hawwas:1
+حوحو	Houhou	1	Houhou:1
+حودة	Houda	1	Houda:1
+حوده	Houda	1	Houda:1
+حوراني	Hourani	1	Hourani:1
+حورية	Huriyyah	2	Huriyyah:1, Houria:1
+حوش	Houche	1	Houche:1
+حوفاني	Houfani	1	Houfani:1
+حومان	Houmane	1	Houmane:1
+حويج	Houij	1	Houij:1
+حويطي	Hwaiti	1	Hwaiti:1
+حياة	Hayat	4	Hayat:4
+حياصات	Hyasat	1	Hyasat:1
+حيدر	Haidar	23	Haidar:15, Haider:4, Haydar:3, Hayder:1
+حيدرة	Haidarah	1	Haidarah:1
+حيدوري	Hidouri	1	Hidouri:1
+حيرام	Hiram	1	Hiram:1
+حيزم	Hizem	1	Hizem:1
+حيماني	Hemani	1	Hemani:1
+حيمود	Haimoud	1	Haimoud:1
+خابا	Khabba	1	Khabba:1
+خاسف	Khacef	1	Khacef:1
+خاشقجي	Khashoggi	4	Khashoggi:4
+خاطر	Khater	2	Khater:1, Khatir:1
+خافي	Khafi	1	Khafi:1
+خالد	Khaled	172	Khaled:100, Khalid:67, Kaled:1, Khalled:1, Khald:1, Bin:1, Halid:1
+خالدي	Khaldi	1	Khaldi:1
+خالص	Khalis	1	Khalis:1
+خالف	Khalif	2	Khalif:1, Khalef:1
+خالى	Khali	1	Khali:1
+خان	Khan	1	Khan:1
+خانجيان	Khanjian	1	Khanjian:1
+خانكان	Khankan	1	Khankan:1
+خاوي	Khaoui	1	Khaoui:1
+خباز	Khabbaz	1	Khabbaz:1
+خباطو	Khabatou	1	Khabatou:1
+خبير	Khabir	1	Khabir:1
+ختك	Khtek	1	Khtek:1
+خدالي	Khedali	1	Khedali:1
+خديجة	Khadija	5	Khadija:5
+خدير	Khadir	1	Khadir:1
+خديس	Khedis	2	Khedis:2
+خذايرية	Khedairia	1	Khedairia:1
+خربوش	Kharbouch	1	Kharbouch:1
+خربوشة	Kharbusha	1	Kharbusha:1
+خربوشي	Kharbouchi	1	Kharbouchi:1
+خربين	Khribin	1	Khribin:1
+خرجة	Kharja	1	Kharja:1
+خرخاش	Kherkhache	1	Kherkhache:1
+خرمي	Kharmi	2	Kharmi:2
+خروب	Kharoub	2	Kharoub:2
+خروبي	Kharroubi	1	Kharroubi:1
+خريس	Kherris	2	Kherris:1, Khrais:1
+خريسات	Khraisat	1	Khraisat:1
+خريص	Khrees	1	Khrees:1
+خريفي	Khrayfi	1	Khrayfi:1
+خزاقة	Khazzaka	1	Khazzaka:1
+خزامي	Khezami	1	Khezami:1
+خزري	Khazri	1	Khazri:1
+خزعل	Khazal	1	Khazal:1
+خسرو	Khesro	1	Khesro:1
+خشبة	Khashaba	1	Khashaba:1
+خصيب	Khasib	1	Khasib:1
+خصيف	Khasif	1	Khasif:1
+خضر	Khader	14	Khader:3, Khedr:2, Khodr:2, Khudhor:1, Khedher:1, Khadr:1, Kheder:1, Khoder:1, Khidir:1, Khudr:1
+خضرة	Khadra	1	Khadra:1
+خضروف	Khadrouf	1	Khadrouf:1
+خضري	Khoudary	2	Khoudary:1, Khoudri:1
+خضير	Khudhair	3	Khudhair:2, Khudair:1
+خضيرة	Khedira	1	Khedira:1
+خضيري	Khodayari	2	Khodayari:1, Khadheri:1
+خطاب	Khattab	4	Khattab:4
+خفيف	Khafif	1	Khafif:1
+خفيفي	Khafifi	2	Khafifi:1, Khefifi:1
+خلات	Khalat	1	Khalat:1
+خلاط	Khlat	1	Khlat:1
+خلدون	Khaldoun	5	Khaldoun:4, Khaldoon:1
+خلف	Khalaf	13	Khalaf:13
+خلفان	Khalfan	14	Khalfan:14
+خلفاوي	Khalfaoui	1	Khalfaoui:1
+خلفة	Khalfa	1	Khalfa:1
+خلفي	Khalfi	1	Khalfi:1
+خلوتي	Khailoti	1	Khailoti:1
+خلود	Kholoud	1	Kholoud:1
+خلوفي	Kheloufi	1	Kheloufi:1
+خليد	Khalid	1	Khalid:1
+خليدة	Khalida	2	Khalida:2
+خليدي	Khelidi	1	Khelidi:1
+خليف	Khelif	3	Khelif:1, Khelifi:1, Khelaif:1
+خليفة	Khalifa	39	Khalifa:29, Khalifah:3, Khelifa:2, Labid:1, Al:1, Asswai:1, Khalefa:1, Khalife:1
+خليل	Khalil	45	Khalil:42, Khaleel:2, Jalil:1
+خليلي	Khelili	2	Khelili:1, Khalili:1
+خمار	Khammar	1	Khammar:1
+خماس	Khammas	1	Khammas:1
+خماش	Khammash	1	Khammash:1
+خميس	Khamis	36	Khamis:24, Khamees:7, Khemais:3, Khemaies:1, Kames:1
+خميسية	Khemaissia	1	Khemaissia:1
+خناتة	Khanatha	1	Khanatha:1
+خنان	Khennane	1	Khennane:1
+خنشيل	Khenchil	1	Khenchil:1
+خنيش	Khenniche	1	Khenniche:1
+خوالد	Khoualed	1	Khoualed:1
+خوام	Khawam	1	Khawam:1
+خوتير	Khoutir	1	Khoutir:1
+خوجة	Khouja	1	Khouja:1
+خوخي	Khoukhi	1	Khoukhi:1
+خوذي	Khoudi	1	Khoudi:1
+خورسة	Khorsa	1	Khorsa:1
+خورشيد	Khorshid	3	Khorshid:2, Khorsheed:1
+خوري	Khoury	15	Khoury:10, Khouri:5
+خوشابا	Khoshaba	1	Khoshaba:1
+خولاني	Khoulani	1	Khoulani:1
+خولة	Khawla	3	Khawla:3
+خولي	Khauli	1	Khauli:1
+خياط	Khayat	3	Khayat:2, Khaiat:1
+خيتر	Khiter	1	Khiter:1
+خير	Khair	6	Khair:3, Khayr:1, El:1, Kheir:1
+خير الدين	Kheireddine	6	Kheireddine:4, Khayreddine:1, El Dine:1
+خيرات	Khairat	1	Khairat:1
+خيرازي	Kherrazi	1	Kherrazi:1
+خيراوي	Kheiraoui	1	Kheiraoui:1
+خيربك	Kheirbek	1	Kheirbek:1
+خيرت	Khairat	1	Khairat:1
+خيري	Khairi	4	Khairi:2, Khairy:1, Khiri:1
+خيزران	Khizaran	1	Khizaran:1
+دا	da	1	da:1
+دابانكا	Dabanka	1	Dabanka:1
+دابو	Dabo	1	Dabo:1
+داداس	Dadas	1	Dadas:1
+دار	Dar	1	Dar:1
+دارا	Dara	1	Dara:1
+دارسي	Darisi	2	Darisi:2
+داري	Dari	1	Dari:1
+داريان	Darian	1	Darian:1
+دارين	Darine	1	Darine:1
+داريو	Dario	1	Dario:1
+داغر	Dagher	1	Dagher:1
+داغستاني	Daghistani	1	Daghistani:1
+دافور	Dafeur	1	Dafeur:1
+داقو	Dagou	1	Dagou:1
+داليا	Daliah	2	Daliah:1, Dalia:1
+داليدا	Dalida	2	Dalida:2
+دالیهو	Daleho	1	Daleho:1
+دام	Dame	1	Dame:1
+داميان	Damien	1	Damien:1
+دانا	Dana	2	Dana:2
+دانة	Dana	2	Dana:2
+دانيال	Daniel	8	Daniel:6, Danial:1, Danielle:1
+دانيان	Daniane	1	Daniane:1
+دانية	Danya	2	Danya:1, Dania:1
+دانيل	Daniel	1	Daniel:1
+دانيلو	Danilo	1	Danilo:1
+دانييل	Daniel	1	Daniel:1
+داو	Dao	1	Dao:1
+داود	Dawoud	13	Dawoud:5, Daoud:5, Dawood:3
+داودي	Daoudi	1	Daoudi:1
+داوود	Daoud	9	Daoud:3, Dawood:2, Dawod:1, Dahoud:1, Dawoud:1, Daood:1
+داوودا	Dawouda	1	Dawouda:1
+دايكس	Dykes	1	Dykes:1
+دباح	Debbah	1	Debbah:1
+دباري	Debbari	1	Debbari:1
+دبوز	Debbouze	1	Debbouze:1
+دبوق	Dbouk	1	Dbouk:1
+دبيس	Dubais	1	Dubais:1
+دجاهنين	Djahnine	1	Djahnine:1
+دحام	Daham	2	Daham:2
+دحان	Dahane	2	Dahane:2
+دحبور	Dahbour	1	Dahbour:1
+دحروج	Dahrouj	1	Dahrouj:1
+دحلاب	Dahleb	1	Dahleb:1
+دحلب	Dahleb	2	Dahleb:1, Dahlab:1
+دحمان	Dahmane	4	Dahmane:3, Dahmen:1
+دحماني	Dahmani	1	Dahmani:1
+دحوش	Dehouche	1	Dehouche:1
+دخان	Dukhan	1	Dukhan:1
+درار	Dirar	1	Dirar:1
+درارجة	Derrardja	1	Derrardja:1
+دراق	Derrag	1	Derrag:1
+دراوة	Draoua	1	Draoua:1
+دربال	Derbal	1	Derbal:1
+درة	Dora	1	Dora:1
+درجال	Dirjal	1	Dirjal:1
+دردير	Dardir	1	Dardir:1
+درزاده	Dorzadeh	1	Dorzadeh:1
+درغام	Dergham	1	Dergham:1
+درفلو	Darfalou	2	Darfalou:2
+درميش	Dermech	1	Dermech:1
+درواز	Derouaz	1	Derouaz:1
+دروزة	Darwazah	2	Darwazah:2
+درويش	Darwish	13	Darwish:10, Drioueche:1, Darwich:1, Darweesh:1
+درية	Doria	2	Doria:2
+دريد	Drid	2	Drid:1, Duraid:1
+دريسي	Drici	1	Drici:1
+دريوش	Driouech	1	Driouech:1
+دزيري	Dziri	1	Dziri:1
+دسوقي	Desoky	2	Desoky:1, Dasuqi:1
+دشتي	Dashti	3	Dashti:3
+دعاجنة	Daajna	1	Daajna:1
+دعاس	Daas	1	Daas:1
+دعبول	Daaboul	1	Daaboul:1
+دعيج	Duaij	1	Duaij:1
+دعيس	Adais	1	Adais:1
+دغاي	Dghay	1	Dghay:1
+دغريري	Dagriri	3	Dagriri:2, Daghriri:1
+دغفوس	Daghfous	1	Daghfous:1
+دغلس	Daghles	1	Daghles:1
+دغماني	Deghmani	1	Deghmani:1
+دغموم	Deghmoum	1	Deghmoum:1
+دغيش	Deghiche	2	Deghiche:2
+دغيم	Daghim	1	Daghim:1
+دفنون	Defnoun	1	Defnoun:1
+دقدوق	Dagdoug	1	Dagdoug:1
+دقلو	Dagalo	1	Dagalo:1
+دقماق	Dokmak	1	Dokmak:1
+دقيق	Dakik	1	Dakik:1
+دكاش	Daccache	1	Daccache:1
+دكة	Dakka	1	Dakka:1
+دكسن	Dixon	1	Dixon:1
+دكيداك	Dkidak	1	Dkidak:1
+دكيش	Dekkiche	1	Dekkiche:1
+دلال	Dalal	6	Dalal:6
+دلح	Dalah	1	Dalah:1
+دلدوم	Daldoum	1	Daldoum:1
+دلندة	Dalenda	2	Dalenda:2
+دلهوم	Delhoum	2	Delhoum:2
+دليج	Dellidj	1	Dellidj:1
+دليلة	Dalila	3	Dalila:2, Dalilah:1
+دمبري	Dembri	1	Dembri:1
+دمدم	Damdam	1	Damdam:1
+دمو	Demmou	1	Demmou:1
+دمياطي	Doumiati	1	Doumiati:1
+دنداني	Dendani	1	Dendani:1
+دندش	Dandach	1	Dandach:1
+دنيا	Donia	9	Donia:3, Dounia:3, Dunya:2, Dunia:1
+دهار	Dahar	1	Dahar:1
+دهام	Daham	3	Daham:2, Dahham:1
+دهشان	Dahshan	1	Dahshan:1
+دهقاني	Dahqani	1	Dahqani:1
+دهمان	Dahman	1	Dahman:1
+دهماني	Dahmani	1	Dahmani:1
+دهيري	Dehiri	1	Dehiri:1
+دوادي	Douadi	1	Douadi:1
+دوار	Douar	1	Douar:1
+دواس	Dawwas	1	Dawwas:1
+دوان	Douane	1	Douane:1
+دوب	Dob	1	Dob:1
+دوبا	Duba	1	Duba:1
+دوخة	Doukha	1	Doukha:1
+دودزياك	Dudziak	1	Dudziak:1
+دودو	Dudu	1	Dudu:1
+دودي	Dodi	1	Dodi:1
+دودين	Dudin	2	Dudin:1, Dodin:1
+دوران	Dawran	1	Dawran:1
+دوربين	Durbin	1	Durbin:1
+دورفال	Dorval	1	Dorval:1
+دوسكي	Doski	2	Doski:2
+دوش	Dawsh	1	Dawsh:1
+دوكلص	Douglas	1	Douglas:1
+دوللي	Dolly	1	Dolly:1
+دومار	Dhomar	1	Dhomar:1
+دومينيك	Dominique	1	Dominique:1
+دونابيديان	Donabidian	1	Donabidian:1
+دونتي	Donte	1	Donte:1
+دويدار	Dowidar	1	Dowidar:1
+دويشر	Douicher	1	Douicher:1
+دي	de	3	de:2, De:1
+دياب	Diab	5	Diab:3, Dyab:1, Diyab:1
+دياكي	Diaky	1	Diaky:1
+ديالا	Diala	1	Diala:1
+ديامان	Diamand	1	Diamand:1
+ديان	Diane	2	Diane:1, Dejan:1
+ديانا	Diana	4	Diana:4
+ديب	Dib	3	Dib:2, Deeb:1
+ديبا	Diba	1	Diba:1
+ديدريك	Dedric	1	Dedric:1
+ديرين	Direen	1	Direen:1
+ديس	Diss	1	Diss:1
+ديشيلدز	DeShields	1	DeShields:1
+ديفد	David	1	David:1
+ديفيد	David	1	David:1
+ديكو	Dicko	1	Dicko:1
+ديلان	Dylan	1	Dylan:1
+ديلم	Daylam	1	Daylam:1
+ديلور	Delort	1	Delort:1
+ديما	Dima	2	Dima:1, Deema:1
+ديمة	Dima	3	Dima:3
+ديمه	Deema	1	Deema:1
+دين	Den	1	Den:1
+دينا	Dina	5	Dina:4, Deena:1
+دينار	Dinar	1	Dinar:1
+دينيش	Daineche	1	Daineche:1
+ديهار	Dehar	1	Dehar:1
+ديوب	Diop	3	Diop:2, Dayoub:1
+ديوة	Diwa	1	Diwa:1
+ديوري	Dioury	1	Dioury:1
+ذبيح	Debbih	1	Debbih:1
+ذعار	Thaar	1	Thaar:1
+ذكرى	Dhekra	2	Dhekra:2
+ذكري	Zekri	2	Zekri:1, Thakri:1
+ذنون	Dhanuun	1	Dhanuun:1
+ذو	Zulficar	1	Zulficar:1
+ذوقان	Thouqan	1	Thouqan:1
+ذويب	Dhouieb	2	Dhouieb:1, Dhouib:1
+ذياب	Dhiab	5	Dhiab:2, Theab:1, Theyab:1, Dheyab:1
+ذيب	Deeb	5	Deeb:3, Dib:1, Dheeb:1
+رأفت	Raafat	6	Raafat:4, Rafaat:1, Rafit:1
+رؤوف	Raouf	6	Raouf:5, Rauf:1
+رئيس	Raeis	1	Raeis:1
+رائد	Raed	13	Raed:13
+رابح	Rabah	8	Rabah:5, Rabeh:1, Mohamed:1, Rabh:1
+رابط	Rabet	1	Rabet:1
+رابعة	Rabia	1	Rabia:1
+راتب	Rateb	5	Rateb:4, Ratib:1
+راجح	Rajeh	2	Rajeh:1, Rageh:1
+راجحة	Rajiha	1	Rajiha:1
+راجي	Raji	1	Raji:1
+راسل	Rassil	1	Rassil:1
+راشد	Rashed	33	Rashed:17, Rashid:14, Rached:1, Rashd:1
+راشدي	Rachedi	1	Rachedi:1
+راشيم	Rasheim	1	Rasheim:1
+راضي	Radhi	10	Radhi:8, Radhy:1, Radi:1
+راضية	Radhia	4	Radhia:3, Radia:1
+راغب	Ragheb	4	Ragheb:2, Raghab:1, Raghib:1
+راغد	Raghed	1	Raghed:1
+راغدة	Raghida	1	Raghida:1
+راغوبي	Ragoubi	1	Ragoubi:1
+راغون	Ragoun	1	Ragoun:1
+رافد	Rafid	1	Rafid:1
+رافع	Rafea	3	Rafea:2, Rafe:1
+رافو	Raffo	1	Raffo:1
+رافيل	Ravil	1	Ravil:1
+راقي	Raki	1	Raki:1
+راكان	Rakan	3	Rakan:3
+راكع	Rakea	1	Rakea:1
+رالف	Ralph	1	Ralph:1
+رامز	Ramez	4	Ramez:3, Ramiz:1
+راموس	Ramos	1	Ramos:1
+رامون	Ramon	1	Ramon:1
+رامونية	Ramounieh	1	Ramounieh:1
+رامي	Rami	21	Rami:12, Ramy:8, Raymond:1
+راني	Rani	1	Rani:1
+رانيا	Rania	10	Rania:9, Ranya:1
+رانية	Rania	1	Rania:1
+راوية	Rawya	1	Rawya:1
+رايان	Rayan	1	Rayan:1
+رايت	Rait	2	Rait:1, Wright:1
+رباب	Rabab	2	Rabab:2
+رباح	Rabah	3	Rabah:3
+رباش	Rebbach	1	Rebbach:1
+ربه	Rabo	2	Rabo:1, Rabbo:1
+ربيح	Rebih	2	Rebih:2
+ربيع	Rabee	20	Rabee:7, Rabie:6, Rabih:3, Rabii:1, Rabea:1, Rabei:1, Rabia:1
+ربيعة	Rabia	2	Rabia:1, Rabieh:1
+رجا	Raja	4	Raja:4
+رجاء	Ragaa	4	Ragaa:1, Rajae:1, Rajaa:1, Raja:1
+رجائي	Rajaei	1	Rajaei:1
+رجب	Ragab	8	Ragab:4, Rajab:3, Ragap:1
+رجحي	Rajhi	1	Rajhi:1
+رجيمي	Redjehimi	1	Redjehimi:1
+رحال	Rahal	3	Rahal:3
+رحمان	Rahman	2	Rahman:2
+رحماني	Rahmani	2	Rahmani:2
+رحمة	Rahma	6	Rahma:4, Mansur:1, Rahmat:1
+رحموني	Rahmouni	3	Rahmouni:3
+رحو	Raho	1	Raho:1
+رحوي	Rahoui	1	Rahoui:1
+رحيل	Raheel	3	Raheel:2, Rahil:1
+رحيلي	Rhaili	1	Rhaili:1
+رحيم	Rahim	12	Rahim:10, Rahem:1, Rhaiem:1
+رحيمي	Rahimi	3	Rahimi:2, Rhalimi:1
+رخا	Rakha	1	Rakha:1
+رديف	Radif	1	Radif:1
+رزاق	Razzaq	4	Razzaq:2, Rezzak:1, Razak:1
+رزان	Razan	4	Razan:3, Razane:1
+رزق	Rizk	8	Rizk:4, Risk:1, Reziq:1, Rizik:1, Rezk:1
+رزقي	Rezki	3	Rezki:2, Rezgui:1
+رزوقي	Razouki	1	Razouki:1
+رزيق	Rezig	2	Rezig:1, Rzig:1
+رساسي	Rhissassi	1	Rhissassi:1
+رستم	Rostom	10	Rostom:3, Rustom:3, Rostam:2, Rustum:2
+رسلان	Ruslan	1	Ruslan:1
+رسمية	Rasmea	1	Rasmea:1
+رسن	Resan	1	Resan:1
+رشا	Racha	2	Racha:1, Rasha:1
+رشاد	Rashad	5	Rashad:3, Rachad:1, Rached:1
+رشان	Rachane	1	Rachane:1
+رشدان	Rashdan	1	Rashdan:1
+رشدي	Rochdi	6	Rochdi:2, Roshdi:1, Rushdy:1, Rushdi:1, Roch:1
+رشك	Rashak	1	Rashak:1
+رشوان	Rashwan	1	Rashwan:1
+رشيد	Rachid	52	Rachid:40, Rashid:10, Rasheed:2
+رشيدة	Rashida	1	Rashida:1
+رضا	Reda	34	Reda:20, Rida:5, Redha:3, Ridha:3, Reza:2, Roda:1
+رضوان	Redouane	19	Redouane:9, Radwan:4, Radhouane:3, Redwan:1, Hajry:1, Radhwan:1
+رضواني	Redouani	2	Redouani:1, Radouani:1
+رضى	Reda	3	Reda:3
+رعد	Raad	6	Raad:5, Raed:1
+رغد	Raghad	1	Raghad:1
+رغدة	Raghda	1	Raghda:1
+رغفاوي	Raghfawi	1	Raghfawi:1
+رغيب	Raghib	1	Raghib:1
+رفاعي	Refaie	2	Refaie:1, Rafai:1
+رفعت	Rifaat	8	Rifaat:5, Raofat:2, Refaat:1
+رفقي	Refki	1	Refki:1
+رفيعة	Rafia	2	Rafia:2
+رفيف	Rafeef	1	Rafeef:1
+رفيق	Rafik	17	Rafik:15, Rafiq:2
+رقية	Rkia	2	Rkia:1, Ruqaya:1
+ركان	Rakan	1	Rakan:1
+ركين	Rakeen	1	Rakeen:1
+رماش	Remache	1	Remache:1
+رمزي	Ramzi	13	Ramzi:8, Ramzy:5
+رمضان	Ramadan	24	Ramadan:16, Romdhane:5, Ramdane:2, Romdhan:1
+رمضاني	Ramdani	2	Ramdani:2
+رميلي	Remili	1	Remili:1
+رنا	Rana	3	Rana:3
+رنان	Ranene	1	Ranene:1
+رندة	Randa	1	Randa:1
+رندلى	Rindala	1	Rindala:1
+رهام	Reham	1	Reham:1
+رهانم	Rhanem	1	Rhanem:1
+رهف	Rahaf	2	Rahaf:2
+رواد	Rawad	1	Rawad:1
+روان	Rawan	1	Rawan:1
+رواني	Rouani	1	Rouani:1
+روبرت	Robert	1	Robert:1
+روبرتو	Roberto	2	Roberto:2
+روبنسون	Robinson	1	Robinson:1
+روبي	Ruby	1	Ruby:1
+روجيه	Roger	1	Roger:1
+رودريغ	Rodrigue	1	Rodrigue:1
+رودريغو	Rodrigo	1	Rodrigo:1
+رودولف	Rodolphe	1	Rodolphe:1
+رودي	Roddy	1	Roddy:1
+روز	Rose	1	Rose:1
+روزا	Rosa	1	Rosa:1
+روزالين	Rosaline	1	Rosaline:1
+روزبهان	Rouzbahan	1	Rouzbahan:1
+روزيلا	Rosella	1	Rosella:1
+روزين	Rozin	1	Rozin:1
+روستي	Rosti	1	Rosti:1
+روسي	Rossi	1	Rossi:1
+روضة	Rawda	2	Rawda:2
+روقا	Roqa	1	Roqa:1
+روكز	Roukoz	1	Roukoz:1
+روكي	Rokki	1	Rokki:1
+رول	Roll	1	Roll:1
+رولا	Rula	3	Rula:2, Roula:1
+رومان	Romain	1	Romain:1
+روماني	Roumani	1	Roumani:1
+رونالد	Ronald	1	Ronald:1
+روند	Rawand	1	Rawand:1
+روني	Rony	4	Rony:3, Roony:1
+روي	Roy	1	Roy:1
+رويدا	Rouwaida	2	Rouwaida:1, Ruwaida:1
+رويسي	Rouissi	1	Rouissi:1
+رويشد	Rouiched	1	Rouiched:1
+ري	Rey	1	Rey:1
+رياح	Raiah	1	Raiah:1
+رياحنة	Rayahneh	1	Rayahneh:1
+رياض	Riad	29	Riad:11, Riyadh:7, Riadh:6, Ryad:2, Reyadh:1, Riyad:1, Reyed:1
+ريال	Rial	1	Rial:1
+ريان	Rayan	22	Rayan:10, Ryan:5, Rayane:5, Rayyan:2
+ريبال	Ribal	2	Ribal:1, Reebal:1
+ريبين	Rebin	2	Rebin:2
+ريتا	Rita	1	Rita:1
+ريتشارد	Richard	2	Richard:2
+ريتشاردسون	Richardson	1	Richardson:1
+ريجاتين	Regattin	1	Regattin:1
+ريحان	Raihan	1	Raihan:1
+ريحانية	Rihanieh	1	Rihanieh:1
+ريحاوي	Rihawi	1	Rihawi:1
+ريدوان	RedOne	1	RedOne:1
+ريشاني	Rishani	1	Rishani:1
+ريشة	Risha	1	Risha:1
+ريكو	Atef	1	Atef:1
+ريم	Reem	13	Reem:9, Rim:3, Rym:1
+ريما	Rima	7	Rima:4, Reema:2, Rema:1
+ريمان	Reeman	1	Reeman:1
+ريمون	Raymond	2	Raymond:2
+ريموندا	Raymonda	1	Raymonda:1
+رينان	Renan	1	Renan:1
+رينيه	Renee	1	Renee:1
+ريهام	Reham	2	Reham:1, Riham:1
+ريوان	Rewan	1	Rewan:1
+زازا	Zaza	1	Zaza:1
+زازو	Zazou	1	Zazou:1
+زازي	Zazi	1	Zazi:1
+زافور	Zafour	1	Zafour:1
+زامل	Zamil	1	Zamil:1
+زامورا	Zamora	1	Zamora:1
+زانا	Zana	1	Zana:1
+زاهر	Zaher	5	Zaher:4, Zahir:1
+زاهي	Zahi	1	Zahi:1
+زاهية	Zahia	1	Zahia:1
+زاوش	Zaouche	1	Zaouche:1
+زاوي	Zaoui	1	Zaoui:1
+زايد	Zayed	15	Zayed:11, Zaid:3, Zayid:1
+زايدي	Zaidi	1	Zaidi:1
+زباني	Zabani	1	Zabani:1
+زبيدة	Zbida	2	Zbida:1, Zubaida:1
+زبير	Zoubir	4	Zoubir:3, Zoubeir:1
+زبيري	Zabiri	1	Zabiri:1
+زحزوح	Zahzouh	1	Zahzouh:1
+زحل	Zuhal	1	Zuhal:1
+زدام	Zeddam	2	Zeddam:1, Zaddem:1
+زرابي	Zarabi	2	Zarabi:2
+زرارة	Zerara	1	Zerara:1
+زراعي	Zeraei	1	Zeraei:1
+زرداب	Zerdab	1	Zerdab:1
+زردوم	Zerdoum	1	Zerdoum:1
+زرقا	Zerka	1	Zerka:1
+زرقان	Zorgane	3	Zorgane:2, Zerkane:1
+زرقة	Zurga	1	Zurga:1
+زروقي	Zerrouki	4	Zerrouki:3, Zerrougui:1
+زريدة	Zrida	1	Zrida:1
+زريق	Zrayq	2	Zrayq:1, Zreik:1
+زريقات	Zureiqat	2	Zureiqat:1, Zureikat:1
+زطشي	Zetchi	1	Zetchi:1
+زعبوب	Zaaboub	1	Zaaboub:1
+زعبية	Zubya	1	Zubya:1
+زعترة	Zatara	1	Zatara:1
+زعرور	Zarour	1	Zarour:1
+زعلوك	Zaalouk	1	Zaalouk:1
+زعيتر	Zeaiter	1	Zeaiter:1
+زعيم	Zaiem	1	Zaiem:1
+زغب	Zaghab	1	Zaghab:1
+زغبة	Zeghba	1	Zeghba:1
+زغدان	Zeghdane	1	Zeghdane:1
+زغدود	Zeghdoud	1	Zeghdoud:1
+زغيب	Zgheib	1	Zgheib:1
+زغير	Zguir	2	Zguir:1, Zaghir:1
+زفان	Zeffane	1	Zeffane:1
+زقلام	Zaqlam	1	Zaqlam:1
+زكار	Zakar	1	Zakar:1
+زكال	Zekkal	1	Zekkal:1
+زكري	Zekri	5	Zekri:3, Zekry:1, Zikri:1
+زكريا	Zakaria	20	Zakaria:19, Zakria:1
+زكرياء	Zakaria	9	Zakaria:8, Zakarya:1
+زكي	Zaki	22	Zaki:19, Zaky:2, Zak:1
+زكية	Zakya	3	Zakya:1, Zakia:1, Zakiya:1
+زليخة	Zoulikha	2	Zoulikha:1, Zulaikha:1
+زمامة	Zemmama	1	Zemmama:1
+زماموش	Zemmamouche	1	Zemmamouche:1
+زمزم	Zemzem	1	Zemzem:1
+زمزمي	Zemzemi	1	Zemzemi:1
+زمع	Zema	1	Zema:1
+زموري	Zamouri	1	Zamouri:1
+زموشي	Zemmouchi	1	Zemmouchi:1
+زميت	Zmit	1	Zmit:1
+زناسي	Zenasni	1	Zenasni:1
+زنجا	Zenga	1	Zenga:1
+زنقول	Zankoul	1	Zankoul:1
+زنكنة	Zangana	1	Zangana:1
+زنكي	Zanki	1	Zanki:1
+زنيبر	Zniber	1	Zniber:1
+زها	Zaha	1	Zaha:1
+زهر	Zahr	1	Zahr:1
+زهر الدين	Zahreddine	2	Zahreddine:1, Zahr Eddine:1
+زهراء	Zahraa	2	Zahraa:2
+زهران	Zahran	3	Zahran:3
+زهرة	Zahra	3	Zahra:3
+زهو	Zahou	1	Zahou:1
+زهود	Zahoud	1	Zahoud:1
+زهور	Zohoor	2	Zohoor:1, Zuhur:1
+زهير	Zouhair	13	Zouhair:5, Zouhir:2, Zuhair:2, Zahir:1, Zhir:1, Zouhaier:1, Zouheir:1
+زهيرة	Zehira	1	Zehira:1
+زواتي	Zawati	1	Zawati:1
+زواري	Zouari	1	Zouari:1
+زواغي	Zouaghi	1	Zouaghi:1
+زواني	Zouani	1	Zouani:1
+زواوي	Zouaoui	1	Zouaoui:1
+زوبا	Zouba	1	Zouba:1
+زوخ	Zoukh	1	Zoukh:1
+زوقش	Zoqash	1	Zoqash:1
+زوكيت	Zoukit	1	Zoukit:1
+زولياني	Zuliani	1	Zuliani:1
+زوية	Mahmoud	1	Mahmoud:1
+زويتة	Zouita	1	Zouita:1
+زوير	Zuwair	1	Zuwair:1
+زيا	Zia	1	Zia:1
+زياد	Ziad	31	Ziad:12, Ziyad:9, Zied:8, Ziyed:1, Zyad:1
+زيادة	Ziadeh	2	Ziadeh:1, Ziadah:1
+زياش	Ziyech	1	Ziyech:1
+زيان	Zayan	1	Zayan:1
+زياني	Ziani	2	Ziani:2
+زياية	Ziaya	1	Ziaya:1
+زيباري	Zebari	1	Zebari:1
+زيتوت	Zitout	1	Zitout:1
+زيتون	Zaitoun	2	Zaitoun:2
+زيتونة	Zetuna	3	Zetuna:2, Zaitouneh:1
+زيتوني	Zitouni	3	Zitouni:3
+زيتي	Ziti	1	Ziti:1
+زيد	Zaid	17	Zaid:13, Zeid:3, Zed:1
+زيدادكا	Zedadka	1	Zedadka:1
+زيدان	Zidane	14	Zidane:6, Zidan:3, Zaidan:3, Zedan:1, Zeidan:1
+زيدون	Zidoune	1	Zidoune:1
+زيري	Ziri	1	Ziri:1
+زيكو	Ziko	1	Ziko:1
+زيلا	Zila	1	Zila:1
+زين	Zein	8	Zein:4, Zayn:2, Zain:1, Zine:1
+زين الدين	Zinedine	7	Zinedine:3, Zineddine:3, Zeineddine:1
+زينات	Zeinat	1	Zeinat:1
+زينب	Zainab	13	Zainab:4, Zeinab:4, Zineb:3, Zeyneb:1, Zaynab:1
+زينبي	Zinebi	1	Zinebi:1
+زينة	Zeina	7	Zeina:4, Zaina:2, Zina:1
+زينو	Zeino	1	Zeino:1
+سابا	Saba	2	Saba:2
+ساجد	Sajid	1	Sajid:1
+ساجر	Sajar	1	Sajar:1
+ساحلي	Sahli	2	Sahli:2
+ساخي	Sakhi	1	Sakhi:1
+سادو	Sadou	2	Sadou:2
+سارة	Sara	16	Sara:10, Sarah:6
+ساري	Sary	2	Sary:1, Sari:1
+ساسي	Sassi	14	Sassi:13, Saci:1
+ساطع	Satea	1	Satea:1
+سافيدرا	Saavedra	1	Saavedra:1
+سالتو	Saltou	1	Saltou:1
+سالم	Salem	68	Salem:61, Salim:7
+سالمان	Salman	1	Salman:1
+سالمة	Salima	1	Salima:1
+سالمي	Selmi	1	Selmi:1
+سالمين	Salmeen	4	Salmeen:3, Salmin:1
+سالوم	Salom	1	Salom:1
+ساليم	Salim	1	Salim:1
+سام	Sam	5	Sam:5
+سامال	Samal	1	Samal:1
+سامبسون	Sampson	1	Sampson:1
+سامح	Sameh	5	Sameh:5
+سامر	Samer	9	Samer:8, Sameur:1
+سامى	Samy	1	Samy:1
+سامي	Sami	38	Sami:27, Samy:9, Sammy:1, Trabelsi:1
+سامية	Samia	8	Samia:7, Samya:1
+سانتوس	Santos	3	Santos:3
+ساهر	Saher	1	Saher:1
+ساويرس	Sawiris	5	Sawiris:5
+سبأ	Saba	1	Saba:1
+سباح	Sebbah	1	Sebbah:1
+سباداسيو	Spadacio	1	Spadacio:1
+سبانو	Spano	1	Spano:1
+سبت	Sabit	2	Sabit:1, Sabt:1
+سبعاوي	Sebaoui	1	Sebaoui:1
+سبعه	Sabah	1	Sabah:1
+سبكار	Sabkar	1	Sabkar:1
+سبلمان	Spellman	1	Spellman:1
+سبليني	Siblini	1	Siblini:1
+سبول	Souboul	1	Souboul:1
+سبيت	Subait	2	Subait:2
+سبيعى	Sebie	1	Sebie:1
+سبيل	Sabeel	6	Sabeel:5, Sebil:1
+ستار	Sattar	1	Sattar:1
+ستاكوزا	Stakoza	1	Stakoza:1
+ستامبولي	Stambouli	1	Stambouli:1
+ستانلي	Stanley	1	Stanley:1
+ستيفان	Stephan	1	Stephan:1
+ستيفاني	Stephanie	2	Stephanie:2
+سجاد	Sajjad	3	Sajjad:2, Sajad:1
+سجى	Saja	1	Saja:1
+سحر	Sahar	5	Sahar:5
+سحيتيت	Shaitit	1	Shaitit:1
+سداد	Sadad	1	Sadad:1
+سدير	Sadir	1	Sadir:1
+سديري	Sdiri	1	Sdiri:1
+سراج	Siraj	9	Siraj:4, Seraj:2, Serag:1, Serraj:1, Surag:1
+سراج الدين	Sirajeddine	1	Sirajeddine:1
+سرار	Serrar	1	Serrar:1
+سرايا	Saraya	1	Saraya:1
+سرباح	Cerbah	1	Cerbah:1
+سرحان	Sarhan	2	Sarhan:2
+سرسار	Sarsare	1	Sarsare:1
+سرغات	Serrhat	1	Serrhat:1
+سركيس	Sarkis	2	Sarkis:2
+سرمد	Sarmad	2	Sarmad:1, Lewis:1
+سرهنك	Sarhang	1	Sarhang:1
+سرواش	Serwash	1	Serwash:1
+سرور	Suroor	10	Suroor:4, Srour:3, Surour:2, Surur:1
+سريدي	Seridi	1	Seridi:1
+سريوة	Israiwah	1	Israiwah:1
+سعاد	Souad	12	Souad:7, Suad:4, Soad:1
+سعادة	Saada	2	Saada:1, Sadeh:1
+سعد	Saad	63	Saad:60, Saed:1, Bakheet:1, Al:1
+سعد الدين	Saad	3	Saad:2, Saad Eddin:1
+سعدون	Saadoon	4	Saadoon:2, Saadoun:1, Sadoun:1
+سعدي	Saadi	4	Saadi:4
+سعفان	Saafan	1	Saafan:1
+سعود	Saoud	25	Saoud:12, Saud:11, Saod:1, Soud:1
+سعيد	Saeed	84	Saeed:49, Said:32, Beg:1, Al:1, Souaid:1
+سعيدة	Saida	1	Saida:1
+سعيدي	Saidi	1	Saidi:1
+سعيود	Sayoud	2	Sayoud:2
+سفيان	Sofiane	50	Sofiane:27, Soufiane:11, Sofian:5, Sofiene:2, Sofyan:1, Sophian:1, Sofyane:1, Sophiane:1, Sofien:1
+سفياني	Sufyani	3	Sufyani:2, Sofyani:1
+سفير	Saphir	1	Saphir:1
+سقاط	Sekkat	1	Sekkat:1
+سكاف	Skaf	3	Skaf:2, Skaff:1
+سكاكيني	Sakakini	1	Sakakini:1
+سكر	Sukkar	1	Sukkar:1
+سكوان	Sekouane	1	Sekouane:1
+سكوم	Skouma	1	Skouma:1
+سكين	Sakeen	1	Sakeen:1
+سكينة	Sakina	1	Sakina:1
+سلاف	Sulaf	2	Sulaf:2
+سلافة	Sulafa	1	Sulafa:1
+سلال	Sellal	1	Sellal:1
+سلام	Salam	6	Salam:5, Sallam:1
+سلامة	Salama	16	Salama:8, Salameh:4, Salema:1, Slama:1, Salammah:1, Salame:1
+سلامي	Sellami	1	Sellami:1
+سلباج	Sabbag	1	Sabbag:1
+سلطان	Sultan	45	Sultan:43, Soltan:2
+سلطاني	Soltani	4	Soltani:2, Slatni:2
+سلمان	Salman	23	Salman:22, Selman:1
+سلمى	Salma	12	Salma:10, Selma:2
+سلمي	Selmi	1	Selmi:1
+سلوان	Selwan	1	Selwan:1
+سلوم	Sloum	1	Sloum:1
+سلوى	Salwa	4	Salwa:4
+سليتي	Sliti	1	Sliti:1
+سليس	Salis	1	Salis:1
+سليم	Salim	36	Salim:18, Selim:9, Slim:6, Saleem:2, Sleem:1
+سليمان	Suleiman	48	Suleiman:14, Sulaiman:11, Soliman:8, Slimane:6, Suliman:4, Soulaiman:1, Shlimon:1, Sliman:1, Sleiman:1, Souleimane:1
+سليماني	Slimani	3	Slimani:2, Souleimani:1
+سليمة	Salima	6	Salima:6
+سليمي	Slimi	2	Slimi:1, Salimi:1
+سماتي	Smati	1	Smati:1
+سماح	Samah	2	Samah:2
+سماحة	Samaha	3	Samaha:3
+سماحي	Smahi	1	Smahi:1
+سمادي	Samadi	1	Samadi:1
+سمار	Siamar	1	Siamar:1
+سمارا	Samara	1	Samara:1
+سمارة	Samara	3	Samara:3
+سماكة	Samaka	1	Samaka:1
+سمتر	Samater	1	Samater:1
+سمحان	Samhan	1	Samhan:1
+سمر	Samar	5	Samar:4, Summer:1
+سمرين	Simreen	2	Simreen:1, Semreen:1
+سمعان	Semaan	1	Semaan:1
+سمنة	Samna	1	Samna:1
+سمية	Soumaya	7	Soumaya:4, Sumaya:2, Soumia:1
+سميح	Samih	3	Samih:3
+سميحان	Sumayhan	1	Sumayhan:1
+سميحة	Samiha	2	Samiha:2
+سمير	Samir	48	Samir:44, Sameer:2, Mohand:1, Sam:1
+سميرة	Samira	11	Samira:9, Smaira:1, Sameera:1
+سناء	Sana	11	Sana:6, Sanaa:5
+سنادي	Sannadi	1	Sannadi:1
+سنان	Senan	1	Senan:1
+سنانة	Snana	1	Snana:1
+سنبل	Sunbul	1	Sunbul:1
+سنجاق	Sandjak	2	Sandjak:2
+سنحاريب	Sanharib	1	Sanharib:1
+سند	Sanad	2	Sanad:2
+سندة	Sandah	1	Sandah:1
+سندي	Sindi	1	Sindi:1
+سنقرط	Sinokrot	1	Sinokrot:1
+سنهوري	Sanhouri	1	Sanhouri:1
+سنوسي	Sanousi	1	Sanousi:1
+سني	Sani	1	Sani:1
+سنية	Sonia	2	Sonia:2
+سنيور	Sunyur	1	Sunyur:1
+سها	Soha	1	Soha:1
+سهام	Siham	4	Siham:3, Seham:1
+سهير	Suhair	7	Suhair:2, Soheir:2, Suhayr:1, Souhir:1, Souhayr:1
+سهيل	Suhail	10	Suhail:8, Sahil:1, Suhayl:1
+سهيلة	Souhila	1	Souhila:1
+سوادي	Swadi	1	Swadi:1
+سوار	Swar	1	Swar:1
+سواهر	Sawaher	1	Sawaher:1
+سوبزوكوف	Soobzokov	1	Soobzokov:1
+سوتون	Sutton	1	Sutton:1
+سوخان	Soukhane	2	Soukhane:2
+سوداني	Soudani	1	Soudani:1
+سوريا	Soria	1	Soria:1
+سوزان	Susanne	1	Susanne:1
+سوزانا	Suzannah	1	Suzannah:1
+سوسن	Sawsan	3	Sawsan:3
+سوسو	Sosu	1	Sosu:1
+سوغناليان	Soghanalian	1	Soghanalian:1
+سوفي	Soufi	1	Soufi:1
+سوقار	Seguer	1	Seguer:1
+سولا	Soula	1	Soula:1
+سولاقا	Sulaka	1	Sulaka:1
+سولومون	Solomon	1	Solomon:1
+سومر	Sumar	1	Sumar:1
+سومي	Somi	1	Somi:1
+سوني	Sonny	2	Sonny:1, Soony:1
+سويد	Suwayed	3	Suwayed:1, Suwaid:1, Souaid:1
+سويدان	Suwaidan	1	Suwaidan:1
+سويسي	Souissi	1	Souissi:1
+سويف	Soueif	1	Soueif:1
+سويلم	Souilem	2	Souilem:1, Sweilem:1
+سي	Si	4	Si:2, Mohammed:1, Samir:1
+سيابوترا	Syahputra	1	Syahputra:1
+سياج	Siaj	1	Siaj:1
+سياح	Sayah	1	Sayah:1
+سيار	Sayyar	2	Sayyar:2
+سياف	Sayaf	2	Sayaf:2
+سيالة	Siala	1	Siala:1
+سيامند	Siamand	2	Siamand:2
+سيباستيان	Sebastian	1	Sebastian:1
+سيحا	Seha	1	Seha:1
+سيد	Sayed	39	Sayed:27, Sid:10, Said:1, Sayyid:1
+سيدة	Sayedeh	1	Sayedeh:1
+سيدني	Sidney	1	Sidney:1
+سيدهم	Sidhoum	3	Sidhoum:2, Sidhom:1
+سيدي	Mohammed	1	Mohammed:1
+سيرج	Serge	1	Serge:1
+سيري	Serry	1	Serry:1
+سيريسيو	Siricio	1	Siricio:1
+سيرين	Cyrine	1	Cyrine:1
+سيزا	Saiza	1	Saiza:1
+سيساني	Sissani	1	Sissani:1
+سيطايل	Sitail	1	Sitail:1
+سيغيري	Seghiri	1	Seghiri:1
+سيف	Saif	23	Saif:14, Seif:8, Aziz:1
+سيف الدين	Saifeddine	5	Saifeddine:2, Seifeddine:2, Seif:1
+سيفور	Sifour	1	Sifour:1
+سيفين	Sifeen	1	Sifeen:1
+سيكور	Sekour	1	Sekour:1
+سيلع	Sailaa	1	Sailaa:1
+سيلفا	Silva	2	Silva:2
+سيليا	Sylia	1	Sylia:1
+سيمو	Simo	2	Simo:2
+سيمون	Simon	2	Simon:1, Simone:1
+سيمير	Semir	1	Semir:1
+سينتيا	Syntia	2	Syntia:1, Cynthya:1
+سيندي	Sindi	1	Sindi:1
+سينوح	Sinouh	1	Sinouh:1
+شاؤول	Shaoul	1	Shaoul:1
+شابيل	Chapelle	1	Chapelle:1
+شادلي	Amri	1	Amri:1
+شادي	Chadi	11	Chadi:4, Shady:3, Shadi:3, Sheddy:1
+شادية	Shadia	2	Shadia:2
+شاذلي	Chadli	1	Chadli:1
+شارلوت	Charlotte	1	Charlotte:1
+شاعر	Chair	1	Chair:1
+شاغو	Chagou	1	Chagou:1
+شافني	Chafni	1	Chafni:1
+شافي	Shafi	2	Shafi:2
+شافية	Chafia	1	Chafia:1
+شاقوري	Chakouri	1	Chakouri:1
+شاكر	Shaker	17	Shaker:12, Chaker:3, Shakir:2
+شاكلا	Chakla	1	Chakla:1
+شاكوش	Shakosh	1	Shakosh:1
+شاكير	Achchakir	1	Achchakir:1
+شامبيه	Shambih	1	Shambih:1
+شامة	Chama	1	Chama:1
+شامل	Shamil	4	Shamil:3, Chamel:1
+شامي	Shami	3	Shami:3
+شانا	Shana	2	Shana:2
+شاه	Shah	1	Shah:1
+شاهد	Chahed	1	Chahed:1
+شاهر	Shaher	1	Shaher:1
+شاهيري	Chahiri	1	Chahiri:1
+شاهين	Shaheen	14	Shaheen:6, Shahin:5, Chahine:2, Shahine:1
+شاوة	Chaoua	1	Chaoua:1
+شاوش	Chaouch	1	Chaouch:1
+شاوشي	Chaouchi	1	Chaouchi:1
+شايات	Chaiat	1	Chaiat:1
+شايع	Shaye	2	Shaye:2
+شبار	Chabbar	1	Chabbar:1
+شباك	Chebake	1	Chebake:1
+شبال	Chebel	1	Chebel:1
+شبانة	Shabana	3	Shabana:2, Chebana:1
+شباني	Shebbani	1	Shebbani:1
+شبر	Shubbar	1	Shubbar:1
+شبطيني	Shabtini	1	Shabtini:1
+شبل	Chebel	1	Chebel:1
+شبلي	Chebli	2	Chebli:1, Chibli:1
+شبوكي	Chbouki	1	Chbouki:1
+شبيب	Shabib	2	Shabib:1, Shabaib:1
+شبير	Shbair	1	Shbair:1
+شبيرة	Chebira	1	Chebira:1
+شبيطة	Shebeita	1	Shebeita:1
+شتات	Shatat	2	Shatat:2
+شتاكليف	Schtakleff	1	Schtakleff:1
+شتال	Chettal	1	Chettal:1
+شتي	Chetti	1	Chetti:1
+شجون	Shujoun	1	Shujoun:1
+شحات	Shahat	2	Shahat:1, Chahat:1
+شحاتة	Shehata	8	Shehata:8
+شحادة	Shahadah	3	Shahadah:1, Shehadeh:1, Chihadeh:1
+شحدة	Shehdeh	1	Shehdeh:1
+شحرور	Chahrour	3	Chahrour:2, Shahrour:1
+شحشوح	Chahechouhe	1	Chahechouhe:1
+شحود	Chahoud	1	Chahoud:1
+شحيمة	Cheheima	1	Cheheima:1
+شخبوط	Shakhbut	1	Shakhbut:1
+شداد	Shaddad	1	Shaddad:1
+شدراك	Shidrak	1	Shidrak:1
+شدياق	Chidiac	1	Chidiac:1
+شديد	Shedid	1	Shedid:1
+شديرة	Cheddira	1	Cheddira:1
+شذى	Shatha	1	Shatha:1
+شراب	Shurrab	1	Shurrab:1
+شراحيلي	Sharahili	8	Sharahili:8
+شراد	Cherrad	1	Cherrad:1
+شرادي	Cherradi	1	Cherradi:1
+شرار	Sharar	1	Sharar:1
+شرارة	Sharara	4	Sharara:2, Shararah:1, Charara:1
+شربل	Charbel	2	Charbel:2
+شرشار	Cherchar	1	Cherchar:1
+شرف	Sharaf	6	Sharaf:6
+شرف الدين	Charfeddine	2	Charfeddine:1, Sharaf Eldin:1
+شرفاوى	Cheurfaoui	1	Cheurfaoui:1
+شرفة	Cherfa	2	Cherfa:2
+شرفي	Charfi	1	Charfi:1
+شرقي	Chergui	2	Chergui:2
+شرم	Shurm	1	Shurm:1
+شرني	Cherni	1	Cherni:1
+شرودة	Chrouda	1	Chrouda:1
+شروق	Shorooq	2	Shorooq:1, Shrouk:1
+شرويدة	Sherweda	1	Sherweda:1
+شرياط	Cheriet	1	Cheriet:1
+شريان	Sherian	2	Sherian:1, Sharyan:1
+شريتح	Chreiteh	1	Chreiteh:1
+شريدة	Sharida	1	Sharida:1
+شريستي	Christer	1	Christer:1
+شريف	Sherif	28	Sherif:18, Sharif:5, Shareef:3, Cherif:2
+شريفة	Sharifa	1	Sharifa:1
+شريفي	Sharify	3	Sharify:1, Sharifi:1, Cherifi:1
+شريفية	Cherifia	1	Cherifia:1
+شريهان	Sherihan	1	Sherihan:1
+ششة	Shesha	1	Shesha:1
+شطا	Chatta	1	Chatta:1
+شطاوي	Chattaoui	1	Chattaoui:1
+شطناوي	Shatnawi	1	Shatnawi:1
+شطيبة	Chtiba	1	Chtiba:1
+شعبان	Shaaban	14	Shaaban:6, Shaban:3, Chabane:2, Chaban:1, Bugiel:1, Chaabane:1
+شعبو	Chaabo	1	Chaabo:1
+شعث	Shaath	1	Shaath:1
+شعلالي	Chalali	1	Chalali:1
+شعلان	Shaalan	1	Shaalan:1
+شعيب	Chouaib	2	Chouaib:1, Shuaib:1
+شعيتو	Shaitou	2	Shaitou:1, Chaito:1
+شعيرة	Chaira	2	Chaira:1, Shaireh:1
+شعيطة	Najim	1	Najim:1
+شغاتي	Shaghati	1	Shaghati:1
+شفاء	Shifa	1	Shifa:1
+شفشق	Shafshak	1	Shafshak:1
+شفيع	Shafi	1	Shafi:1
+شفيق	Shafiq	5	Shafiq:2, Chafik:2, Shafik:1
+شفيقة	Shafiqa	1	Shafiqa:1
+شكرون	Chakroun	1	Chakroun:1
+شكري	Shoukry	7	Shoukry:3, Shokry:2, Choukri:2
+شكلام	Cheklam	1	Cheklam:1
+شكوحي	Shakuhi	1	Shakuhi:1
+شكور	Shakor	2	Shakor:1, Shakkur:1
+شكوكو	Shokoko	1	Shokoko:1
+شكيب	Chakib	2	Chakib:2
+شكيليط	Chkilit	1	Chkilit:1
+شلاح	Shalah	1	Shalah:1
+شلال	Shallal	1	Shallal:1
+شلباية	Shelbaieh	2	Shelbaieh:2
+شلبي	Shalaby	3	Shalaby:2, Shalabi:1
+شلبية	Shalabiya	1	Shalabiya:1
+شلق	Chalak	1	Chalak:1
+شلهوب	Chalhoub	1	Chalhoub:1
+شلوف	Challouf	1	Challouf:1
+شماريخ	Shamarikh	1	Shamarikh:1
+شمالي	Chemali	1	Chemali:1
+شمام	Chemmam	1	Chemmam:1
+شمامة	Shamama	1	Shamama:1
+شمايل	Shemayel	1	Shemayel:1
+شمة	Shamma	2	Shamma:2
+شمس	Chemcedine	2	Chemcedine:1, Shams:1
+شمس الدين	Chamseddine	7	Chamseddine:3, Chemseddine:2, Chemcedine El:1, Chemsdine:1
+شمسين	Chamsine	1	Chamsine:1
+شمص	Chamass	2	Chamass:1, Chamas:1
+شمعون	Shamoon	3	Shamoon:1, Shamoun:1, Chamoun:1
+شنا	Shenna	1	Shenna:1
+شنب	Shanab	1	Shanab:1
+شنبيه	Shanbih	1	Shanbih:1
+شندل	Shandal	1	Shandal:1
+شندي	Shendi	1	Shendi:1
+شنشل	Shanshal	1	Shanshal:1
+شنقب	Shanqab	1	Shanqab:1
+شنقريحة	Chengriha	1	Chengriha:1
+شنك	Shannak	1	Shannak:1
+شنكو	Chanko	1	Chanko:1
+شنوفي	Chennoufi	1	Chennoufi:1
+شنيب	Shennib	2	Shennib:2
+شنيشل	Shenaishil	2	Shenaishil:2
+شنين	Shnaiyn	1	Shnaiyn:1
+شهاب	Shehab	16	Shehab:8, Shihab:3, Chihab:3, Chiheb:2
+شهاب الدين	Shihab Eldin	1	Shihab Eldin:1
+شهابي	Shihabi	1	Shihabi:1
+شهد	Shahad	3	Shahad:2, Shahd:1
+شهداد	Shahdad	1	Shahdad:1
+شهر الدين	Chahreddine	1	Chahreddine:1
+شهرزاد	Chahrazed	1	Chahrazed:1
+شهلا	Shahla	1	Shahla:1
+شهيد	Chahid	1	Chahid:1
+شهير	Chahir	2	Chahir:1, Chaher:1
+شهيرة	Shahira	1	Shahira:1
+شهيناز	Shahnaz	1	Shahnaz:1
+شوا	Choua	1	Choua:1
+شواط	Chaouat	1	Chaouat:1
+شوان	Shwan	2	Shwan:2
+شوبير	Shobair	2	Shobair:1, Shobeir:1
+شوخان	Shokhan	1	Shokhan:1
+شور	Shour	1	Shour:1
+شوشان	Chouchane	3	Chouchane:3
+شوشة	Aboushousha	1	Aboushousha:1
+شوشرة	Shoshara	1	Shoshara:1
+شوفاني	Choufani	1	Choufani:1
+شوقي	Shawky	11	Shawky:5, Shawki:2, Chaouki:2, Shawqi:1, Chawki:1
+شوكان	Shokan	1	Shokan:1
+شوكت	Shawkat	3	Shawkat:3
+شوكي	Chaouki	1	Chaouki:1
+شومان	Shouman	2	Shouman:1, Chouman:1
+شويح	Chouih	1	Chouih:1
+شويري	Shwery	1	Shwery:1
+شويعر	Chouiar	1	Chouiar:1
+شويكار	Shwikar	1	Shwikar:1
+شيا	Shaya	1	Shaya:1
+شياخة	Chiakha	1	Chiakha:1
+شيبا	Chiba	1	Chiba:1
+شيبان	Chibane	2	Chibane:2
+شيبو	Chippo	1	Chippo:1
+شيبوب	Shiboub	1	Shiboub:1
+شيبوط	Chibout	1	Chibout:1
+شيت	Sheet	1	Sheet:1
+شيتة	Chita	1	Chita:1
+شيجرا	Chegra	1	Chegra:1
+شيحة	Shiha	1	Shiha:1
+شيحي	Chihi	1	Chihi:1
+شيخ	Cheikh	2	Cheikh:1, Sheik:1
+شيخة	Shaikha	3	Shaikha:2, Shaykha:1
+شير	Sher	1	Sher:1
+شيرا	Chera	1	Chera:1
+شيراني	Chirani	1	Chirani:1
+شيركو	Sherko	1	Sherko:1
+شيري	Shery	1	Shery:1
+شيرين	Chirine	6	Chirine:2, Sherin:2, Shereen:2
+شيكا	Shika	1	Shika:1
+شيكابالا	Shikabala	1	Shikabala:1
+شيلاء	Shaila	1	Shaila:1
+شيلي	Shili	1	Shili:1
+شيماء	Chaima	5	Chaima:3, Chaymaa:1, Shayma:1
+صائب	Saeb	2	Saeb:2
+صابر	Saber	15	Saber:12, Sabir:2, Sabeur:1
+صابرين	Sabrine	3	Sabrine:1, Sabreen:1, Sabrin:1
+صابونجي	Sabounghi	1	Sabounghi:1
+صابوني	Sabouni	1	Sabouni:1
+صاحب	Sahib	3	Sahib:2, Saheb:1
+صادق	Sadek	7	Sadek:4, Sadeq:1, Sadiq:1, Sadok:1
+صادمي	Sadmi	1	Sadmi:1
+صاروفيم	Sarofim	1	Sarofim:1
+صافي	Safi	1	Safi:1
+صالح	Saleh	79	Saleh:60, Salah:10, Salih:9
+صالحاني	Salhani	1	Salhani:1
+صالحة	Salha	3	Salha:3
+صالحي	Salhi	5	Salhi:5
+صبا	Seba	3	Seba:1, Saba:1, Cyba:1
+صباح	Sabah	18	Sabah:17, Sabbah:1
+صبار	Sebbar	1	Sebbar:1
+صباغ	Sabagh	1	Sabagh:1
+صبح	Sobh	1	Sobh:1
+صبحي	Sobhi	7	Sobhi:4, Sobhy:2, Subhi:1
+صبرا	Sabra	1	Sabra:1
+صبرة	Sabra	2	Sabra:2
+صبري	Sabri	18	Sabri:12, Sabry:6
+صبرينة	Sabrina	3	Sabrina:3
+صبو	Sabbou	1	Sabbou:1
+صبيح	Sabeeh	1	Sabeeh:1
+صحناوي	Sehnaoui	2	Sehnaoui:2
+صخر	El	1	El:1
+صدام	Saddam	4	Saddam:4
+صدقاوي	Sedkaoui	1	Sedkaoui:1
+صدقة	Sadagah	1	Sadagah:1
+صدقي	Sedki	6	Sedki:4, Sedky:1, Sidqi:1
+صديق	Sedik	6	Sedik:2, Siddiq:2, Sadik:1, Seddik:1
+صديقة	Saddikah	1	Saddikah:1
+صديقي	Siddiki	1	Siddiki:1
+صراف	Sarraf	1	Sarraf:1
+صعصع	Sassa	1	Sassa:1
+صغير	Seghir	2	Seghir:2
+صفاء	Safaa	4	Safaa:3, Safa:1
+صفر	Sfar	3	Sfar:2, Safar:1
+صفوان	Safwan	2	Safwan:2
+صقر	Saqr	11	Saqr:6, Saqer:3, Sakr:2
+صلاح	Salah	49	Salah:47, Slah:1, Salaah:1
+صلاح الدين	Salaheddine	13	Salaheddine:7, Slaheddine:2, Salah Eddine:1, Salahdine:1, Salahiddine:1, Salahaldeen:1
+صلح	Solh	1	Solh:1
+صليل	Slil	1	Slil:1
+صمدي	Samadi	1	Samadi:1
+صندوقة	Sandouka	1	Sandouka:1
+صنقور	Sanqour	1	Sanqour:1
+صنهاجي	Sanhaji	1	Sanhaji:1
+صهيب	Couhaib	2	Couhaib:1, Sohaib:1
+صهيوني	Sahyouni	1	Sahyouni:1
+صوافطة	Sawafta	1	Sawafta:1
+صوايا	Sawaya	2	Sawaya:2
+صوبر	Soubar	1	Soubar:1
+صوفان	Soufan	1	Soufan:1
+صوفي	Soufi	1	Soufi:1
+صوفيا	Sofia	6	Sofia:6
+صولان	Solan	1	Solan:1
+صولة	Soulah	1	Soulah:1
+صوليت	Soleit	1	Soleit:1
+صونيا	Sonia	1	Sonia:1
+صويد	Soueid	1	Soueid:1
+صويس	Saoues	1	Saoues:1
+صويلح	Swelah	1	Swelah:1
+صياح	Sayah	1	Sayah:1
+صياد	Sayad	1	Sayad:1
+صيام	Syam	4	Syam:2, Siam:1, Seyam:1
+صيباري	Saibari	1	Saibari:1
+صيقلي	Seikaly	1	Seikaly:1
+ضاحي	Dhahi	2	Dhahi:2
+ضاري	Dhari	2	Dhari:2
+ضاهر	Daher	4	Daher:4
+ضاوي	Daoui	1	Daoui:1
+ضبعان	Dhabaan	1	Dhabaan:1
+ضحى	Doha	1	Doha:1
+ضرغام	Dhurgham	2	Dhurgham:1, Durgham:1
+ضميدي	Demaidi	1	Demaidi:1
+ضو	Dhaou	3	Dhaou:1, Dhou:1, Dawo:1
+ضياء	Diaa	7	Diaa:3, Dhiya:2, Dhaya:1, Diyae:1
+ضياء الدين	Diyaeddine	3	Diyaeddine:1, Diaa Eddine:1, Dhiaeddine:1
+ضياف	Dhiaf	1	Dhiaf:1
+ضيف	Daif	4	Daif:1, Latif:1, Deif:1, Dhaif:1
+طارق	Tarek	66	Tarek:33, Tariq:13, Tareq:11, Tarik:6, Tarak:2, Oraby:1
+طافش	Tafesh	1	Tafesh:1
+طالب	Taleb	12	Taleb:7, Talib:3, Telib:1, Rasheed:1
+طالباني	Talabani	1	Talabani:1
+طالبي	Talbi	2	Talbi:2
+طاليس	Talis	1	Talis:1
+طاهر	Taher	10	Taher:6, Tahir:2, Tahar:1, Tagir:1
+طاوي	Taoui	1	Taoui:1
+طايع	Tayeh	1	Tayeh:1
+طبارة	Tabbara	1	Tabbara:1
+طبر	Tabar	1	Tabar:1
+طبرة	Tabra	2	Tabra:2
+طبنجة	Tabanja	1	Tabanja:1
+طحان	Tahan	2	Tahan:2
+طحنون	Tahnoon	2	Tahnoon:1, Tahnoun:1
+طراب	Tarab	1	Tarab:1
+طرابيك	Tarabeek	1	Tarabeek:1
+طراد	Helou	1	Helou:1
+طرب	Tarab	1	Tarab:1
+طريقات	Tarikat	1	Tarikat:1
+طلاس	Tlass	1	Tlass:1
+طلال	Talal	23	Talal:22, Tallal:1
+طلبة	Tolba	2	Tolba:2
+طلعت	Talaat	6	Talaat:5, Talat:1
+طمبل	Tambal	1	Tambal:1
+طنان	Tannane	1	Tannane:1
+طنوس	Tannous	1	Tannous:1
+طنيش	Tneich	1	Tneich:1
+طه	Taha	20	Taha:20
+طهبوب	Tahboub	1	Tahboub:1
+طهراوي	Tahraoui	1	Tahraoui:1
+طواطحة	Tawatha	1	Tawatha:1
+طوال	Toual	2	Toual:2
+طواهري	Touahri	1	Touahri:1
+طوبي	Tubi	1	Tubi:1
+طوق	Touk	1	Touk:1
+طولان	Toulan	1	Toulan:1
+طوليدانو	Toledano	1	Toledano:1
+طويل	Touil	1	Touil:1
+طيارة	Tayarah	1	Tayarah:1
+طيب	Tayeb	4	Tayeb:3, Taib:1
+طيبة	Tiba	1	Tiba:1
+طيفور	Tifour	2	Tifour:1, Taifour:1
+ظافر	Dhafir	2	Dhafir:1, Dhaffer:1
+ظاهري	Zahiri	1	Zahiri:1
+ظبيان	Dhabyan	1	Dhabyan:1
+عائشة	Aisha	5	Aisha:3, Aicha:2
+عائل	Ayel	1	Ayel:1
+عائلة	Qatawi	1	Qatawi:1
+عابد	Abed	4	Abed:3, Aabid:1
+عابدي	Abdi	1	Abdi:1
+عابدين	Abdeen	3	Abdeen:2, Abdin:1
+عادل	Adel	83	Adel:64, Adil:18, Jadoua:1
+عارف	Aref	7	Aref:4, Arif:3
+عازار	Azar	1	Azar:1
+عاشور	Achour	12	Achour:6, Ashour:3, Ashoor:3
+عاشوري	Achouri	1	Achouri:1
+عاصم	Assem	2	Assem:1, Assim:1
+عاصي	Assi	2	Assi:1, Assy:1
+عاصيمي	Acimi	1	Acimi:1
+عاطف	Atef	11	Atef:8, Aatif:1, Aatef:1, Atief:1
+عاقلة	Akleh	1	Akleh:1
+عاقولة	Aqoleh	1	Aqoleh:1
+عاكف	Akef	1	Akef:1
+عالمة	Alma	1	Alma:1
+عالمي	Alami	1	Alami:1
+عالية	Alia	3	Alia:2, Alieh:1
+عامر	Amer	40	Amer:31, Ameur:3, Mohamed:1, Aamer:1, Hamer:1, Hameur:1, Amar:1, Aamir:1
+عايد	Ayed	1	Ayed:1
+عايدة	Aida	3	Aida:3
+عايش	Aiesh	2	Aiesh:1, Aaish:1
+عايض	Aiedh	3	Aiedh:2, Ayed:1
+عبادة	Abada	2	Abada:2
+عبادي	Ibadi	3	Ibadi:1, Obbadi:1, Abadi:1
+عباس	Abbas	54	Abbas:51, Abbes:1, Abas:1, Abbass:1
+عباسي	Abbassi	2	Abbassi:2
+عبد	Abdel	171	Abdel:90, Abdul:58, Abd:13, Abed:5, Abid:4, bint:1
+عبد أل	Abd Al	1	Abd Al:1
+عبد الأحد	Abdelahad	1	Abdelahad:1
+عبد الأمير	Abdul Amir	5	Abdul Amir:4, Abdel Amir:1
+عبد الإله	Abdulelah	21	Abdulelah:8, Abdelilah:6, Abdulellah:4, Abdelillah:1, Abdel Ilah:1, Abdul Ilah:1
+عبد الباسط	Abdulbasit	3	Abdulbasit:2, Abdul Baset:1
+عبد الباقي	Abdel Baqi	2	Abdel Baqi:1, Pasha:1
+عبد الجبار	Abdul Jabar	6	Abdul Jabar:2, Abdul Jabbar:2, Abdeljabar:1, Abduljabbar:1
+عبد الجليل	Abdeljalil	5	Abdeljalil:2, Abdel Galil:1, Abdul Jalil:1, Abdeldjelil:1
+عبد الجواد	Abdul Jawad	2	Abdul Jawad:1, Abdel Jawad:1
+عبد الحافظ	Abdel Hafez	3	Abdel Hafez:2, Abdul Hafez:1
+عبد الحسين	Abdul Hussein	6	Abdul Hussein:5, Abdulhussain:1
+عبد الحفيظ	Abdelhafid	8	Abdelhafid:3, Abdel Hafeez:1, Abdelhafiz:1, Abdel Al:1, Abdul Hafeedh:1, Abdel Hafiz:1
+عبد الحق	Abdelhak	6	Abdelhak:4, Abdelhaq:1, Rabah:1
+عبد الحكيم	Abdelhakim	11	Abdelhakim:9, Abdel Hakim:1, Abdul Hakim:1
+عبد الحليم	Abdel Halim	10	Abdel Halim:5, Halim:1, Abdulhaleem:1, Abdelhalim:1, Abdel Haleem:1, Abdelhaleem:1
+عبد الحميد	Abdelhamid	36	Abdelhamid:16, Abdel Hamid:8, Abdul Hamid:4, Abdulhamid:2, Abdul Hameed:2, Hamid:2, Abdulhameed:1, Abdelhameed:1
+عبد الحي	Abdelhay	1	Abdelhay:1
+عبد الخالق	Abdel Khalek	6	Abdel Khalek:3, Abdulkhaleq:1, Abdelkhalek:1, Abdulkhalek:1
+عبد الدايم	Abduldaim	1	Abduldaim:1
+عبد الرؤوف	Abderraouf	9	Abderraouf:4, Abderaouf:2, Abdel Raouf:1, Abdulraouf:1, Abdel:1
+عبد الرازق	Abderrazek	3	Abderrazek:1, Abdulrazek:1, Abdel Razek:1
+عبد الرب	Abdulrab	2	Abdulrab:1, Abdul Rab:1
+عبد الرحمان	Abderrahmane	7	Abderrahmane:6, Abderrahman:1
+عبد الرحمن	Abdulrahman	111	Abdulrahman:57, Abderrahmane:12, Abdelrahman:10, Abdel Rahman:9, Abdul Rahman:7, Abdurahman:6, Abderahmane:2, Abderrahman:2, Abdel:1, Abde:1, Abder:1, Abderahman:1, Abdurrahman:1, bint Abdul:1
+عبد الرحيم	Abderrahim	17	Abderrahim:8, Abdulrahim:3, Abdel Rahim:2, Abdul Raheem:2, Abdellah:1, Abdul Rahim:1
+عبد الرزاق	Abderrazak	23	Abderrazak:5, Abdul Razzaq:4, Abdulrazzaq:2, Abderrazzak:2, Abdulrazaq:2, Abdulrazak:1, Abdul:1, Abderrezak:1, Abdelrazaq:1, Abdulrazzak:1, Abdul Razak:1, Abdurisag:1, Abdul Razzak:1
+عبد الرسول	Abdul Rasul	1	Abdul Rasul:1
+عبد الرشيد	Abdul Rashid	2	Abdul Rashid:1, Abdulrasheed:1
+عبد الرضا	Abdul Ridha	3	Abdul Ridha:1, Asel:1, Abdulredha:1
+عبد الرفيق	Abdelrafik	1	Abdelrafik:1
+عبد الزهرة	Abdul Zahra	4	Abdul Zahra:4
+عبد الستار	Abdel Sattar	2	Abdel Sattar:2
+عبد السلام	Abdeslam	23	Abdeslam:8, Abdusalam:3, Abdel Salam:2, Abdelsalam:2, Abdelsalem:1, Abdesselem:1, Abdessalam:1, Abdesslem:1, Abdessalem:1, Abdulsalam:1, Abdul Salam:1, Abdesalam:1
+عبد الشافي	Abdel Shafy	2	Abdel Shafy:2
+عبد الشكور	Abdulshaker	1	Abdulshaker:1
+عبد الصاحب	Abdul Sahib	1	Abdul Sahib:1
+عبد الصادق	Abdessadek	1	Abdessadek:1
+عبد الصادقي	Abdessadki	1	Abdessadki:1
+عبد الصمد	Abdessamad	8	Abdessamad:5, Abdel Samad:1, Abde:1, Abdessamed:1
+عبد الظاهر	Abdel Zaher	1	Abdel Zaher:1
+عبد العاطي	Abdel Aati	2	Abdel Aati:2
+عبد العال	Abdel Aal	2	Abdel Aal:2
+عبد العالي	Abdelali	4	Abdelali:3, Abdelhali:1
+عبد العباس	Abdul Abbas	1	Abdul Abbas:1
+عبد العزيز	Abdulaziz	97	Abdulaziz:57, Abdelaziz:15, Abdel Aziz:14, Abdul Aziz:5, Mohamed:1, Abd El:1, Abdullaziz:1, Abdul Hannan:1, Aziz:1, Abdul:1
+عبد العظيم	Abdel Azim	5	Abdel Azim:3, Abdeladim:1, Abdul Adeem:1
+عبد الغفور	Abdulghafour	5	Abdulghafour:2, Abdelghafour:1, Abdul Ghafoor:1, Abdel Ghafour:1
+عبد الغني	Abdelghani	15	Abdelghani:5, Abdulghani:3, Abdul Ghani:3, Abdel Ghani:2, Abdel Ghany:1, Abdel:1
+عبد الـ	Abdel	1	Abdel:1
+عبد الفتاح	Abdel Fattah	15	Abdel Fattah:4, Abdelfettah:3, Abdelfattah:2, Abdulfattah:2, Abdel:1, Abdul Fattah:1, Abdul Fatah:1, Abdel Fatah:1
+عبد الفضيل	Abdel Fadil	1	Abdel Fadil:1
+عبد القادر	Abdelkader	38	Abdelkader:22, Abdel Kader:4, Abdul Qadir:3, Abdul Kader:2, Abdulkader:2, Kader:1, Abdel Qader:1, Abdulqader:1, Abdulqadir:1, Abdelqader:1
+عبد القدوس	Abdulquddus	2	Abdulquddus:1, Abdulqoddus:1
+عبد القهار	Abdelkahar	1	Abdelkahar:1
+عبد القوي	Abdel Qawi	1	Abdel Qawi:1
+عبد الكاظم	Abdul Kadhim	2	Abdul Kadhim:2
+عبد الكبير	Abdel	2	Abdel:1, Abdelkebir:1
+عبد الكريم	Abdelkrim	32	Abdelkrim:11, Abdelkarim:5, Abdulkareem:5, Abdul Karim:5, Abdulkarim:4, Abdel Karim:1, Karim:1
+عبد اللاوي	Abdellaoui	1	Abdellaoui:1
+عبد اللطيف	Abdullatif	18	Abdullatif:4, Abdellatif:4, Abdel Latif:3, Abdelatif:3, Abdul Latif:2, Abdulatif:1, Abdul:1
+عبد الله	Abdullah	225	Abdullah:143, Abdulla:28, Abdallah:27, Abdellah:15, Abdalla:4, Abdala:3, Abduallah:1, Abde:1, Jamil:1, Al Ameri:1, Al:1
+عبد المؤمن	Abdelmoumen	2	Abdelmoumen:1, Abdelmoumene:1
+عبد الماجد	Abdul	1	Abdul:1
+عبد المالك	Abdelmalek	10	Abdelmalek:9, Abdel Malik:1
+عبد المجيد	Abdelmajid	22	Abdelmajid:8, Abdulmajeed:6, Abdel Majeed:1, Abdelmaguid:1, Megeed:1, Abdel Meguid:1, Abdel:1, Abdel Mageed:1, Abdelmadjid:1, Abdulmajid:1
+عبد المحسن	Abdulmohsen	6	Abdulmohsen:4, Abdul Mohsen:1, Abdel Mohsin:1
+عبد المسيح	Abdelmassih	1	Abdelmassih:1
+عبد المطلب	Abdulmutalib	1	Abdulmutalib:1
+عبد المقصود	Abdul Maqsoud	2	Abdul Maqsoud:1, Abdel Maksoud:1
+عبد الملك	Abdulmalek	5	Abdulmalek:2, Abdulmalik:2, Abdel Malek:1
+عبد المنصف	Abdel Monsef	2	Abdel Monsef:2
+عبد المنعم	Abdel Moneim	18	Abdel Moneim:7, Abdul Munim:3, Abdelmonem:2, Abdel Moneam:1, Abdul Meniem:1, Abdelmounaim:1, Abdul Munam:1, Abdelmunim:1, Abdelmoneim:1
+عبد المهدي	Abdul Mahdi	1	Abdul Mahdi:1
+عبد المولى	Abdel Mawla	1	Abdel Mawla:1
+عبد الناصر	Abdelnasser	5	Abdelnasser:2, Abdulnasser:1, Abdulnaser:1, Abdel Nasser:1
+عبد النبي	Abdelnaby	3	Abdelnaby:1, Abdel:1, Abdul Nabi:1
+عبد النظيف	Abdel Nadief	1	Abdel Nadief:1
+عبد النور	Abdenour	9	Abdenour:4, Abdennour:3, Abdelnour:2
+عبد الهادي	Abdulhadi	15	Abdulhadi:6, Abdul Hadi:3, Abdel Hadi:2, Abdel Hady:1, Abdelhadi:1, Abdalhadi:1, Abd Elhadi:1
+عبد الواحد	Abdel Wahed	8	Abdel Wahed:3, Abdul Wahid:2, Abdel Wahid:1, Abdelouahed:1, Abdelwahed:1
+عبد الواسع	Abdulwasea	1	Abdulwasea:1
+عبد الوليد	Abdel	1	Abdel:1
+عبد الوهاب	Abdulwahab	14	Abdulwahab:7, Abdul Wahab:3, Abdel Wahab:2, Abdelwahab:1, Abdelouahab:1
+عبد حاجم	Abed Hajim	1	Abed Hajim:1
+عبد ربه	Abd Rabo	2	Abd Rabo:1, Abd Rabbo:1
+عبد سليم	Abed Saleem	1	Abed Saleem:1
+عبد علي	Abed Ali	2	Abed Ali:2
+عبد فرحان	Abd Farhan	1	Abd Farhan:1
+عبد كاظم	Abid Kadhim	1	Abid Kadhim:1
+عبد ياسين	Abed Yassin	1	Abed Yassin:1
+عبداللطيف	Abdullatif	1	Abdullatif:1
+عبدل	Abdel	1	Abdel:1
+عبدلي	Abdelli	1	Abdelli:1
+عبده	Abdou	11	Abdou:4, Abdo:3, Abdoh:3, Abdu:1
+عبدو	Abdou	6	Abdou:2, Abdo:2, Abeddou:1, Abadou:1
+عبدون	Abdoun	1	Abdoun:1
+عبدوني	Abdouni	1	Abdouni:1
+عبدي	Abdi	2	Abdi:2
+عبزي	Abzi	1	Abzi:1
+عبقار	Abqar	1	Abqar:1
+عبلة	Abla	1	Abla:1
+عبلو	Ablo	1	Ablo:1
+عبوب	Aboub	1	Aboub:1
+عبود	Abboud	12	Abboud:7, Aboud:4, Abbood:1
+عبودة	Abouba	1	Abouba:1
+عبودي	Aboodi	1	Aboodi:1
+عبيد	Obaid	20	Obaid:12, Obeid:4, Abeid:1, Abid:1, Abdulla:1, Ebeid:1
+عبيدة	Abaida	3	Abaida:1, Obaida:1, Obieda:1
+عبير	Abeer	2	Abeer:2
+عتال	Attal	1	Attal:1
+عتيق	Atiq	3	Atiq:2, Atik:1
+عتين	Otain	1	Otain:1
+عثمان	Othman	36	Othman:15, Osman:14, Uthman:1, Othmane:1, Osmane:1, Athmane:1, Otman:1, Aosman:1, Ousmane:1
+عثماني	Othmani	1	Othmani:1
+عجابي	Adjabi	1	Adjabi:1
+عجاس	Adjas	1	Adjas:1
+عجالي	Adjali	1	Adjali:1
+عجب	Ajab	3	Ajab:2, Agab:1
+عجة	Ojjeh	3	Ojjeh:3
+عجرم	Ajram	1	Ajram:1
+عجرمة	Agrama	1	Agrama:1
+عجم	Ajam	1	Ajam:1
+عجمي	Ajami	1	Ajami:1
+عجيل	Ajail	1	Ajail:1
+عجيميان	Ajemian	1	Ajemian:1
+عدادي	Addadi	1	Addadi:1
+عدامي	Addami	1	Addami:1
+عدة	Adda	1	Adda:1
+عدلان	Adlen	1	Adlen:1
+عدلي	Adli	7	Adli:4, Adly:3
+عدنان	Adnan	23	Adnan:21, Adnane:2
+عدوس	Adous	1	Adous:1
+عدي	Oday	10	Oday:5, Odai:2, Uday:1, Adi:1, Ouday:1
+عرابي	Orabi	1	Orabi:1
+عراسي	Arrassi	1	Arrassi:1
+عراش	Arrache	1	Arrache:1
+عرب	Arab	2	Arab:2
+عربشة	Harbasha	1	Harbasha:1
+عربي	Arbi	1	Arbi:1
+عربيد	Arbid	1	Arbid:1
+عرجون	Ardjoune	1	Ardjoune:1
+عرجي	Ardji	1	Ardji:1
+عرفات	Arafat	3	Arafat:3
+عرفان	Irfan	1	Irfan:1
+عرفاوي	Arfaoui	1	Arfaoui:1
+عرفة	Arafah	2	Arafah:1, Arafa:1
+عرفه	Arafa	1	Arafa:1
+عرقجي	Arakji	1	Arakji:1
+عرمة	Arma	1	Arma:1
+عروب	Arroub	1	Arroub:1
+عروة	Orwa	1	Orwa:1
+عروري	Arouri	1	Arouri:1
+عروس	Arous	2	Arous:2
+عريبي	Aribi	4	Aribi:2, Oraibi:1, Arribi:1
+عريقات	Erakat	1	Erakat:1
+عز	Izz	7	Izz:4, Ezz:3
+عز الدين	Azzedine	19	Azzedine:7, Azzeddine:2, Ezzeldin:1, Ezz:1, Ezzeddine:1, Izz Alden:1, Izzeldin:1, Barglan:1, Ezeddine:1, Ezz Eldin:1, Ez Eldin:1, Izzidien:1
+عزاقة	Azzaqa	1	Azzaqa:1
+عزام	Azzam	2	Azzam:2
+عزان	Azzan	2	Azzan:1, Azan:1
+عزة	Azza	3	Azza:2, Ezza:1
+عزت	Ezzat	3	Ezzat:2, Izzat:1
+عزمي	Azmi	3	Azmi:3
+عزوزي	Azzouzi	1	Azzouzi:1
+عزي	Azzi	3	Azzi:3
+عزيز	Aziz	19	Aziz:18, Azziz:1
+عزيزة	Aziza	9	Aziza:9
+عزيزو	Azizou	1	Azizou:1
+عزيزي	Azizi	2	Azizi:2
+عساف	Assaf	7	Assaf:7
+عسال	Assal	1	Assal:1
+عسكر	Askar	1	Askar:1
+عسله	Asselah	1	Asselah:1
+عسولي	Assouli	1	Assouli:1
+عسيران	Osseiran	1	Osseiran:1
+عسيري	Assiri	11	Assiri:6, Asiri:4, Asseri:1
+عشاب	Achab	1	Achab:1
+عشراوي	Ashrawi	1	Ashrawi:1
+عشري	Ashry	2	Ashry:2
+عشرين	Eshrein	1	Eshrein:1
+عشيو	Achiou	1	Achiou:1
+عصاد	Assad	1	Assad:1
+عصام	Essam	36	Essam:18, Issam:15, Essameldin:1, Isam:1, Esam:1
+عصام الدين	Essam	1	Essam:1
+عصفور	Asfour	3	Asfour:3
+عصمان	Osman	1	Osman:1
+عصماني	Osmani	1	Osmani:1
+عصمت	Esmat	1	Esmat:1
+عطاء	Ataa	1	Ataa:1
+عطاالله	Attalah	1	Attalah:1
+عطاسي	Atassi	1	Atassi:1
+عطاف	Attaf	2	Attaf:1, Etaf:1
+عطال	Atal	1	Atal:1
+عطالله	Atallah	3	Atallah:2, Attallah:1
+عطايا	Ataya	1	Ataya:1
+عطفان	Attafen	1	Attafen:1
+عطو	Attou	1	Attou:1
+عطوان	Attwan	1	Attwan:1
+عطوة	Atwa	1	Atwa:1
+عطورة	Atura	1	Atura:1
+عطوشي	Atouchi	1	Atouchi:1
+عطوي	Atwi	4	Atwi:3, Attoui:1
+عطية	Attia	19	Attia:6, Attiya:3, Ateya:2, Attiyah:2, Attiah:2, Atiah:1, Attiyat:1, Atiya:1, Attieh:1
+عطيف	Otaif	5	Otaif:3, Otayf:2
+عظيمة	Azima	1	Azima:1
+عفارة	Afarah	1	Afarah:1
+عفاك	Affak	1	Affak:1
+عفانة	Afaneh	2	Afaneh:2
+عفت	Effat	1	Effat:1
+عفروتو	Afroto	1	Afroto:1
+عفش	Afash	2	Afash:2
+عفيف	Afif	3	Afif:3
+عفيفة	Afifa	2	Afifa:2
+عفيفي	Afifi	1	Afifi:1
+عقال	Aqqal	1	Aqqal:1
+عقبة	Okba	1	Okba:1
+عقبي	Okbi	1	Okbi:1
+عقراوي	Akrawi	1	Akrawi:1
+عقصة	Oqsa	1	Oqsa:1
+عقل	Aqel	2	Aqel:1, Akl:1
+عقيد	Aguid	1	Aguid:1
+عقيقي	Akiki	1	Akiki:1
+عقيل	Aqeel	2	Aqeel:1, Akil:1
+عكاري	Akkari	2	Akkari:2
+عكاش	Akash	1	Akash:1
+عكاشة	Okasha	2	Okasha:1, Okacha:1
+عكرة	Akra	1	Akra:1
+عكيل	Okail	1	Okail:1
+علا	Alla	2	Alla:1, Ola:1
+علاء	Alaa	43	Alaa:39, Ala:3, Kinani:1
+علاء الدين	Alaeddine	14	Alaeddine:5, Alaaeldin:3, Alaaeddine:1, Ala:1, Aladdin:1, Ala Addin:1, Aladeen:1, Alaa Aldeen:1
+علاطي	Allati	1	Allati:1
+علاق	Allag	1	Allag:1
+علامة	Alama	3	Alama:2, Alamah:1
+علاوي	Allawi	1	Allawi:1
+علبة	Elba	1	Elba:1
+علة	Benalla	1	Benalla:1
+علمي	Alami	1	Alami:1
+علواش	Alouache	1	Alouache:1
+علوان	Alwan	5	Alwan:4, Olwan:1
+علوش	Alloush	2	Alloush:2
+علولو	Aloulou	1	Aloulou:1
+علوي	Alaoui	6	Alaoui:2, Alawi:2, Elwi:1, Olwi:1
+علوية	Alwiya	2	Alwiya:1, Alawiya:1
+علي	Ali	324	Ali:317, Aly:3, of:1, Karim:1, Ben:1, Adel:1
+عليا	Alya	1	Alya:1
+علياء	Aliaa	1	Aliaa:1
+عليان	Aliane	2	Aliane:1, Alyan:1
+عليبك	Alibek	1	Alibek:1
+علية	Alaya	1	Alaya:1
+عليق	Allik	1	Allik:1
+عليلات	Alilet	1	Alilet:1
+عليوي	Alioui	4	Alioui:3, Alaiwi:1
+عماد	Emad	33	Emad:22, Imad:5, Imed:4, General:1, Amad:1
+عماد الدين	Imadeddine	1	Imadeddine:1
+عمار	Ammar	25	Ammar:20, Amar:5
+عمارة	Amara	8	Amara:5, Emara:2, Amarah:1
+عمارو	Umaru	1	Umaru:1
+عماري	Ammari	2	Ammari:1, Amarri:1
+عمامو	Amamou	2	Amamou:2
+عمانوئيل	Emmanuel	1	Emmanuel:1
+عماني	Amani	1	Amani:1
+عمبر	Amber	2	Amber:2
+عمر	Omar	119	Omar:104, Amor:5, Omer:3, Amr:1, Amar:1, Ouamar:1, Oumar:1, Umar:1, Elfaitory:1, Ismail:1
+عمران	Omran	13	Omran:8, Imran:2, Amran:2, Amrane:1
+عمراني	Omrani	3	Omrani:3
+عمراوي	Amraoui	1	Amraoui:1
+عمرو	Amr	25	Amr:18, Amro:6, Amrou:1
+عمروش	Amrouche	2	Amrouche:2
+عمرون	Amroune	1	Amroune:1
+عمري	Amri	4	Amri:2, Chadli:1, Omari:1
+عمريوي	Amrioui	1	Amrioui:1
+عمو	Ammo	2	Ammo:2
+عموتة	Ammouta	1	Ammouta:1
+عمور	Amor	4	Amor:2, Ammor:1, Ammour:1
+عموري	Ammoury	1	Ammoury:1
+عمي	Ammi	1	Ammi:1
+عميد	Ameed	2	Ameed:2
+عميروش	Amirouche	1	Amirouche:1
+عناب	Annab	2	Annab:2
+عنابي	Annabi	1	Annabi:1
+عناد	Anad	4	Anad:3, Enad:1
+عنان	Anane	2	Anane:2
+عنبر	Anbar	4	Anbar:3, Anber:1
+عنبرة	Anbara	1	Anbara:1
+عنتر	Antar	8	Antar:8
+عنز	Anez	1	Anez:1
+عنكبة	Ankaba	1	Ankaba:1
+عنكور	Aankour	1	Aankour:1
+عنيبة	Aaneba	1	Aaneba:1
+عهد	Ahd	2	Ahd:1, Ahed:1
+عواج	Aouadj	1	Aouadj:1
+عواجي	Awaji	3	Awaji:3
+عواد	Awad	4	Awad:3, Aouad:1
+عوار	Aouar	1	Aouar:1
+عواشرية	Aouachria	1	Aouachria:1
+عواض	Awad	1	Awad:1
+عواضة	Awada	3	Awada:3
+عواطة	Awata	1	Awata:1
+عواطف	Awatef	1	Awatef:1
+عوامري	Aouamri	1	Aouamri:1
+عوانة	Awana	2	Awana:2
+عودة	Odeh	11	Odeh:4, Audi:2, Ouda:1, Aoda:1, Ouadah:1, Aouda:1, Aodi:1
+عوشيش	Aouchiche	1	Aouchiche:1
+عوض	Awad	21	Awad:16, Awadh:4, Nabi:1
+عوف	Ouf	1	Ouf:1
+عون	Aoun	4	Aoun:2, Awn:1, Aon:1
+عوني	Awni	2	Awni:1, Aouni:1
+عويشاوي	Aouichaoui	1	Aouichaoui:1
+عويضة	Awidhah	1	Awidhah:1
+عوينة	Aouina	1	Aouina:1
+عياد	Ayad	7	Ayad:2, Ayed:2, Ayyad:2, Eyad:1
+عيادي	Ayadi	2	Ayadi:2
+عياري	Ayari	1	Ayari:1
+عياش	Ayash	4	Ayash:2, Ayache:1, Ayyash:1
+عياض	Yadh	1	Yadh:1
+عيان	Ayan	1	Ayan:1
+عيبود	Aiboud	1	Aiboud:1
+عيتاني	Itani	2	Itani:2
+عيد	Eid	20	Eid:20
+عيدان	Adan	1	Adan:1
+عيساوي	Aissaoui	1	Aissaoui:1
+عيسى	Issa	35	Issa:16, Eisa:7, Essa:5, Isa:5, Eissa:1, Easa:1
+عيش	Aich	1	Aich:1
+عين	Ein	1	Ein:1
+عيني	Ainy	1	Ainy:1
+عيوش	Ayouch	1	Ayouch:1
+غابرييل	Gabriel	2	Gabriel:2
+غابش	Ghabish	1	Ghabish:1
+غادة	Ghada	7	Ghada:7
+غاربي	Gharbi	1	Gharbi:1
+غارس	Ghars	1	Ghars:1
+غازاريان	Ghazaryan	1	Ghazaryan:1
+غازي	Ghazi	11	Ghazi:11
+غالب	Ghaleb	4	Ghaleb:3, Ghalib:1
+غالم	Ghalem	1	Ghalem:1
+غالواي	Galloway	2	Galloway:2
+غالي	Ghaly	1	Ghaly:1
+غالية	Ghaliah	2	Ghaliah:1, Ghalia:1
+غاليدي	Ghalidi	1	Ghalidi:1
+غاندي	Ghandi	2	Ghandi:2
+غانم	Ghanem	19	Ghanem:13, Ghanim:4, Ghannem:1, Rhanem:1
+غانمي	Ghanimi	1	Ghanimi:1
+غانية	Ghania	1	Ghania:1
+غايا	Gaya	1	Gaya:1
+غباش	Ghobash	2	Ghobash:1, Ghubash:1
+غبش	Ghabach	1	Ghabach:1
+غدار	Ghaddar	1	Ghaddar:1
+غدارين	Gaddarine	1	Gaddarine:1
+غدير	Ghadeer	1	Ghadeer:1
+غراب	Ghorab	2	Ghorab:2
+غراس	Rherras	1	Rherras:1
+غرام	Ghram	1	Ghram:1
+غرانثام	Grantham	1	Grantham:1
+غرايبة	Gharaibeh	1	Gharaibeh:1
+غربي	Gharbi	1	Gharbi:1
+غرقود	Gharqoud	1	Gharqoud:1
+غريب	Gharib	9	Gharib:3, Ghorayeb:2, Gharieb:1, Ghareeb:1, Ghrib:1, Ghrieb:1
+غزال	Ghazal	5	Ghazal:2, Ghezzal:2, Ghezal:1
+غزالة	Ghazaleh	4	Ghazaleh:2, Ghezala:1, Ghazalla:1
+غزالي	Ghezali	4	Ghezali:3, Ghazali:1
+غزاوي	Ghazzawi	1	Ghazzawi:1
+غزلان	Ghizlane	3	Ghizlane:2, Ghozlan:1
+غزواني	Ghazoini	1	Ghazoini:1
+غزول	Ghezzoul	1	Ghezzoul:1
+غسان	Ghassan	6	Ghassan:5, Gassan:1
+غشة	Ghacha	1	Ghacha:1
+غصن	Ghosn	3	Ghosn:2, Ghosson:1
+غصوب	Ghoussoub	1	Ghoussoub:1
+غطاس	Ghattas	1	Ghattas:1
+غطاشة	Ghatasha	1	Ghatasha:1
+غفاري	Ghafari	1	Ghafari:1
+غفة	Ghaffa	1	Ghaffa:1
+غفران	Ghofran	1	Ghofran:1
+غلاب	Ghallab	1	Ghallab:1
+غلام	Ghoulam	3	Ghoulam:1, Gholam:1, Ghulam:1
+غلبون	Ghalbon	2	Ghalbon:2
+غلوب	Glubb	1	Glubb:1
+غلول	Gaaloul	1	Gaaloul:1
+غلوم	Ghuloum	2	Ghuloum:1, Ghuloom:1
+غليوم	Ghalioum	1	Ghalioum:1
+غميض	Ghommidh	1	Ghommidh:1
+غنام	Ghanam	1	Ghanam:1
+غندور	Ghandour	4	Ghandour:4
+غنما	Ghanma	1	Ghanma:1
+غنيمات	Ghunaimat	1	Ghunaimat:1
+غنيمان	Ghunaiman	1	Ghunaiman:1
+غوايي	Quaye	1	Quaye:1
+غوتيا	Ghoutia	1	Ghoutia:1
+غودوين	Goodwin	1	Goodwin:1
+غورمي	Gourmi	1	Gourmi:1
+غوستافو	Gustavo	1	Gustavo:1
+غوش	Ghosh	1	Ghosh:1
+غوطي	Ghouti	1	Ghouti:1
+غول	Ghoul	2	Ghoul:2
+غومة	Ghouma	1	Ghouma:1
+غومو	Goumou	1	Goumou:1
+غويتان	Guitane	1	Guitane:1
+غويري	Gouiri	1	Gouiri:1
+غويليرم	Guilherme	1	Guilherme:1
+غويليرمي	Guilherme	1	Guilherme:1
+غيا	Ghiya	1	Ghiya:1
+غيازة	Ghyaza	1	Ghyaza:1
+غية	Kehiha	2	Kehiha:2
+غيث	Ghaith	4	Ghaith:3, Gaith:1
+غيدا	Ghida	1	Ghida:1
+غيدان	Ghaidan	1	Ghaidan:1
+غيرتي	Guerti	1	Guerti:1
+غيلاتي	Guellati	1	Guellati:1
+غيلاس	Ghilas	2	Ghilas:2
+غيلان	Ghailan	2	Ghailan:1, Ghailene:1
+غيلب	Ghileb	1	Ghileb:1
+غيماري	Guemari	1	Guemari:1
+فؤاد	Fouad	28	Fouad:22, Foued:3, Fuad:2, Fuaad:1
+فائق	Faiek	2	Faiek:1, Faiq:1
+فابر	Fabre	1	Fabre:1
+فابيان	Fabien	1	Fabien:1
+فابيولا	Fabyula	1	Fabyula:1
+فاتح	Fateh	2	Fateh:2
+فاتن	Faten	5	Faten:3, Fatin:2
+فاتي	Fati	1	Fati:1
+فاخر	Fakhir	2	Fakhir:1, Fakher:1
+فاخوري	Fakhouri	1	Fakhouri:1
+فادي	Fadi	15	Fadi:12, Fady:2, Fedi:1
+فادية	Fadia	1	Fadia:1
+فار	Far	1	Far:1
+فارس	Fares	23	Fares:14, Faris:8, Pharis:1
+فارسي	Farsi	1	Farsi:1
+فارسين	Varsen	1	Varsen:1
+فاروق	Farouk	14	Farouk:13, Frank:1
+فاشتالي	Fachtali	1	Fachtali:1
+فاضل	Fadel	18	Fadel:7, Fadhel:6, Fadhil:3, Fadil:2
+فاطمة	Fatima	18	Fatima:13, Fatimah:3, Fatma:1, Fatema:1
+فاعور	Faour	1	Faour:1
+فاكوندو	Facundo	2	Facundo:2
+فالح	Faleh	4	Faleh:4
+فالنتينا	Valantina	1	Valantina:1
+فاليري	Valery	1	Valery:1
+فان	van	2	van:1, Van:1
+فاهم	Feham	2	Feham:1, Fahem:1
+فايا	Faia	1	Faia:1
+فايد	Fayed	2	Fayed:2
+فايز	Fayez	16	Fayez:12, Faiz:2, Fayz:1, Faez:1
+فايزة	Fayza	4	Fayza:3, Faiza:1
+فايق	Fayek	1	Fayek:1
+فتاح	Fatah	2	Fatah:1, Fettah:1
+فتال	Fettal	1	Fettal:1
+فتح	Fatah	2	Fatah:1, Fath:1
+فتحي	Fathi	21	Fathi:11, Fathy:8, Fahti:1, Fethi:1
+فتحية	Fethia	2	Fethia:1, Fathia:1
+فتو	Fettou	1	Fettou:1
+فتوحي	Fettouhi	1	Fettouhi:1
+فتوي	Fetoui	1	Fetoui:1
+فتيحة	Fatiha	2	Fatiha:2
+فتيني	Ftayni	1	Ftayni:1
+فجر	Fajr	3	Fajr:2, Fajer:1
+فحص	Fahs	1	Fahs:1
+فخر	Fakhr	5	Fakhr:5
+فخر الدين	Fakhreddine	8	Fakhreddine:5, Fakhr Eddine:2, Fakhereddin:1
+فخرو	Fakhro	5	Fakhro:5
+فخري	Fakhri	4	Fakhri:3, Fakhry:1
+فداوي	Fidawi	1	Fidawi:1
+فدعق	Fadaaq	1	Fadaaq:1
+فدوى	Fadwa	3	Fadwa:2, Fedwa:1
+فراج	Farrag	3	Farrag:2, Faraj:1
+فراجي	Ferradj	1	Ferradj:1
+فراح	Ferrah	2	Ferrah:1, Farah:1
+فراحي	Ferrahi	1	Ferrahi:1
+فراس	Firas	10	Firas:6, Feras:4
+فراش	Farash	1	Farash:1
+فران	Farran	1	Farran:1
+فرانس	Frans	1	Frans:1
+فرانسيلودو	Francileudo	1	Francileudo:1
+فرانشيسكو	Francisco	1	Francisco:1
+فرانشيسكي	Franceschi	1	Franceschi:1
+فرتوت	Fertout	1	Fertout:1
+فرتول	Fertoul	1	Fertoul:1
+فرج	Faraj	19	Faraj:10, Farag:4, Farji:1, Fraj:1, Fredj:1, Frej:1, Al:1
+فرجاني	Ferjani	1	Ferjani:1
+فرح	Farah	8	Farah:8
+فرحات	Farhat	5	Farhat:4, Ferhat:1
+فرحان	Farhan	12	Farhan:11, Farhane:1
+فرحاني	Ferhani	1	Ferhani:1
+فرحاوي	Ferhaoui	2	Ferhaoui:2
+فرحة	Farhah	1	Farhah:1
+فردريك	Frederick	1	Frederick:1
+فردوس	Ferdoos	2	Ferdoos:1, Fardous:1
+فرس	Faras	1	Faras:1
+فرساني	Farasani	1	Farasani:1
+فرطوس	Fartoos	2	Fartoos:1, Fartous:1
+فرعون	Pharaon	2	Pharaon:2
+فرقاني	Fergani	1	Fergani:1
+فرنانديز	Fernandes	1	Fernandes:1
+فرنجية	Frangieh	1	Frangieh:1
+فرنكو	Franko	1	Franko:1
+فرومان	Vroman	1	Vroman:1
+فريال	Ferial	3	Ferial:2, Faryal:1
+فريج	Fraij	4	Fraij:3, Freije:1
+فريجي	Freije	1	Freije:1
+فريح	Freeh	2	Freeh:1, Frieh:1
+فريحات	Freihat	1	Freihat:1
+فريحة	Freiha	1	Freiha:1
+فريد	Farid	26	Farid:20, Fareed:2, Ferid:2, Fred:1, Fared:1
+فريدة	Farida	1	Farida:1
+فريدون	Ferydoon	1	Ferydoon:1
+فريدي	Freddy	1	Freddy:1
+فريكش	Frikeche	1	Frikeche:1
+فرينة	Frainah	1	Frainah:1
+فريوي	Frioui	1	Frioui:1
+فضال	Feddal	1	Feddal:1
+فضالي	Fadali	1	Fadali:1
+فضة	Fatha	1	Fatha:1
+فضل	Fadl	5	Fadl:2, Fadel:2, Fadhl:1
+فضول	Fedoul	1	Fedoul:1
+فضيل	Fodil	2	Fodil:2
+فضيلة	Fadela	1	Fadela:1
+فطار	Fatar	1	Fatar:1
+فطيمة	Fatima	1	Fatima:1
+فطين	Fatin	1	Fatin:1
+فغولي	Feghouli	1	Feghouli:1
+فقا	Faqa	1	Faqa:1
+فقيه	Fekih	2	Fekih:1, Fakih:1
+فقيهي	Faqeehi	2	Faqeehi:1, Faqihi:1
+فكتور	Victor	1	Victor:1
+فكروش	Fegrouche	1	Fegrouche:1
+فكرون	Fakroun	1	Fakroun:1
+فكري	Fikri	3	Fikri:2, Fekri:1
+فلاتة	Fallatah	2	Fallatah:2
+فلاته	Fallatah	7	Fallatah:7
+فلاح	Falah	8	Falah:6, Fellah:2
+فلاحي	Fellahi	2	Fellahi:2
+فلافيا	Flavia	1	Flavia:1
+فلوح	Falouh	1	Falouh:1
+فلوران	Florian	1	Florian:1
+فلورنسيا	Florencia	1	Florencia:1
+فلوكا	Felukah	1	Felukah:1
+فليح	Flayeh	1	Flayeh:1
+فلين	Flynn	1	Flynn:1
+فنان	Fanan	1	Fanan:1
+فنجان	Funjan	1	Funjan:1
+فنر	Fanar	1	Fanar:1
+فنسنت	Vincent	1	Vincent:1
+فنوش	Fennouche	1	Fennouche:1
+فنير	Fenier	1	Fenier:1
+فهاد	Fahad	1	Fahad:1
+فهد	Fahad	61	Fahad:44, Fahd:11, Fahed:6
+فهمي	Fahmy	12	Fahmy:7, Fahmi:5
+فهيد	Fuhaid	1	Fuhaid:1
+فهيم	Fahim	3	Fahim:3
+فواخرجي	Fawakherji	1	Fawakherji:1
+فواز	Fawaz	15	Fawaz:14, Fawwaz:1
+فوز	Foz	1	Foz:1
+فوزي	Fawzi	31	Fawzi:14, Faouzi:10, Fawzy:3, Fouzi:3, Fozi:1
+فوزية	Fawzia	8	Fawzia:2, Fawziya:2, Fouzia:2, Faouzia:1, Fawziyya:1
+فوزير	Fouzair	1	Fouzair:1
+فوشر	Faucher	1	Faucher:1
+فوغل	Vogel	1	Vogel:1
+فولر	Fuller	1	Fuller:1
+فوهامي	Fouhami	1	Fouhami:1
+في	in	1	in:1
+فياض	Fayad	6	Fayad:4, Fayyadh:1, Fayadh:1
+فيبي	Phoebe	2	Phoebe:2
+فيدادي	Fidadi	1	Fidadi:1
+فيرنون	Vernon	1	Vernon:1
+فيرود	Firoud	1	Firoud:1
+فيروز	Fairouz	2	Fairouz:1, Feyrouz:1
+فيصل	Faisal	35	Faisal:26, Faisel:5, Faycal:1, Faissal:1, Faysal:1, Fayssal:1
+فيغولي	Feghouli	1	Feghouli:1
+فيليب	Philippe	2	Philippe:1, Philip:1
+فيليبس	Phillips	1	Phillips:1
+فيليبي	Felipe	1	Felipe:1
+فيليكس	Felix	1	Felix:1
+فيمس	Famous	1	Famous:1
+فينوس	Venus	1	Venus:1
+قائمة	List	1	List:1
+قابادو	Qabadu	1	Qabadu:1
+قابل	Qabel	2	Qabel:1, Qabil:1
+قابوس	Kabous	1	Kabous:1
+قابيل	Kabil	3	Kabil:2, Qabeel:1
+قادر	Kadir	2	Kadir:2
+قادري	Kadri	5	Kadri:4, Qadry:1
+قادير	Kadir	1	Kadir:1
+قازان	Kazan	1	Kazan:1
+قاسم	Qasim	37	Qasim:15, Qassem:8, Qasem:5, Kassem:3, Kacem:2, Kasem:1, Kasim:1, Qassim:1, Kassim:1
+قاسمي	Qasmi	3	Qasmi:1, Gasmi:1, Gacemi:1
+قاسي	Kaci	4	Kaci:3, Kassi:1
+قاسيمي	Kacemi	1	Kacemi:1
+قاشوش	Kashosh	1	Kashosh:1
+قاصد	Gassid	1	Gassid:1
+قاضي	Kadi	1	Kadi:1
+قاطرجي	Katerji	1	Katerji:1
+قاعود	Kaoud	1	Kaoud:1
+قاقرين	Gagarin	1	Gagarin:1
+قاهر	Qaher	1	Qaher:1
+قايد	Gaid	1	Gaid:1
+قباج	Kabbaj	1	Kabbaj:1
+قبازرد	Qabazard	1	Qabazard:1
+قبال	Kebbal	1	Kebbal:1
+قباني	Qabbani	1	Qabbani:1
+قبلى	Guebli	1	Guebli:1
+قبلي	Kabli	1	Kabli:1
+قبوات	Kabawat	1	Kabawat:1
+قتيبة	Qutaiba	1	Qutaiba:1
+قحطان	Qahtan	1	Qahtan:1
+قدانة	Gueddana	1	Gueddana:1
+قدجيميس	Ghedjemis	1	Ghedjemis:1
+قدر	Gader	1	Gader:1
+قدسية	Qudsiyeh	1	Qudsiyeh:1
+قدوح	Kdouh	2	Kdouh:2
+قدور	Kaddour	5	Kaddour:4, Gaddour:1
+قدورة	Kaddoura	1	Kaddoura:1
+قديح	Kodeih	1	Kodeih:1
+قديورة	Guedioura	2	Guedioura:2
+قذاف	Gaddaf	2	Gaddaf:2
+قراع	Karaa	1	Karaa:1
+قرامي	Grami	1	Grami:1
+قرداحي	Cordahi	1	Cordahi:1
+قردة	Guerda	1	Guerda:1
+قرقاش	Gargash	1	Gargash:1
+قرهاني	Korhani	1	Korhani:1
+قروابي	Guerouabi	1	Guerouabi:1
+قروي	Karaoui	1	Karaoui:1
+قريش	Quraish	2	Quraish:1, Griche:1
+قريشي	Kourichi	1	Kourichi:1
+قريطم	Keraitam	1	Keraitam:1
+قزاز	Gazzaz	1	Gazzaz:1
+قزمير	Guezmir	1	Guezmir:1
+قزوح	Khazzouh	1	Khazzouh:1
+قسطنطين	Constantin	1	Constantin:1
+قسنطيني	Ksentini	1	Ksentini:1
+قسيس	Qassis	1	Qassis:1
+قشرة	Kechra	1	Kechra:1
+قشي	Guechi	2	Guechi:1, Qashi:1
+قشير	Guechir	1	Guechir:1
+قشيش	Qasheesh	1	Qasheesh:1
+قصاب	Qessab	3	Qessab:1, Qassab:1, Kassab:1
+قصار	Kassar	1	Kassar:1
+قصاص	Kassas	2	Kassas:2
+قصرة	Qasra	1	Qasra:1
+قصري	Kasri	1	Kasri:1
+قصي	Qusay	8	Qusay:4, Gusay:1, Koussay:1, Kosai:1, Qusai:1
+قطان	Kattan	1	Kattan:1
+قطاوي	family	1	family:1
+قطة	Otta	1	Otta:1
+قطن	Qatan	1	Qatan:1
+قفايتي	Gafaiti	1	Gafaiti:1
+قفة	Ouffa	1	Ouffa:1
+قلال	Guellal	2	Guellal:1, Kallel:1
+قلبي	Galbi	1	Galbi:1
+قلعجي	Kalaji	1	Kalaji:1
+قلعي	Klai	1	Klai:1
+قلفا	Kalfa	1	Kalfa:1
+قلق	Galag	1	Galag:1
+قليلات	Kulaylat	2	Kulaylat:1, Koleilat:1
+قليني	Kellini	1	Kellini:1
+قمامدية	Guemamdia	1	Guemamdia:1
+قمبر	Qambar	1	Qambar:1
+قمر	Kamar	2	Kamar:1, Amar:1
+قمري	Qamari	1	Qamari:1
+قمصان	Komsan	1	Komsan:1
+قموح	Gamouh	1	Gamouh:1
+قناوي	Qenawi	2	Qenawi:1, Gnaoui:1
+قنايزية	Guenaizia	1	Guenaizia:1
+قنبر	Qunbar	4	Qunbar:2, Qanbar:1, Qanber:1
+قندلفت	Kandalaft	1	Kandalaft:1
+قندوز	Guendouz	2	Guendouz:2
+قندوس	Kandouss	1	Kandouss:1
+قندوسي	Kendouci	2	Kendouci:1, Kandouci:1
+قنديل	Kandel	4	Kandel:1, Kandil:1, Knaidil:1, Qindil:1
+قنطاسي	Gontassi	1	Gontassi:1
+قنوش	Guenouche	1	Guenouche:1
+قهوجي	Gahwji	2	Gahwji:1, Kahwaji:1
+قواس	Kawas	1	Kawas:1
+قواوي	Gaouaoui	1	Gaouaoui:1
+قوش	Gosh	1	Gosh:1
+قويدر	Kouider	2	Kouider:1, Qwaider:1
+قويض	Kwid	1	Kwid:1
+قيس	Kais	8	Kais:3, Qais:3, Kaies:2
+قيسي	Qissi	4	Qissi:2, Qaisi:1, Kissi:1
+قيصر	Qaisar	1	Qaisar:1
+قيقة	Guiga	1	Guiga:1
+قيلوزي	Guilouzi	1	Guilouzi:1
+كابتن	Captain	1	Captain:1
+كابوا	Kabou	1	Kabou:1
+كابوريا	Kabouria	1	Kabouria:1
+كاتافاجو	Catafago	1	Catafago:1
+كاتلون	Kettlun	1	Kettlun:1
+كادش	Kadesh	1	Kadesh:1
+كارازيوان	Karaziwan	1	Karaziwan:1
+كارسيلا	Carcela	1	Carcela:1
+كارل	Carl	2	Carl:1, Karl:1
+كارلوس	Carlos	2	Carlos:2
+كارم	Karem	1	Karem:1
+كارمن	Carmen	1	Carmen:1
+كاروخ	Karoj	1	Karoj:1
+كاروف	Karouf	1	Karouf:1
+كارول	Carole	2	Carole:2
+كارولينا	Carolina	1	Carolina:1
+كاريس	Karess	1	Karess:1
+كاريش	Kareche	1	Kareche:1
+كاريوكا	Kariokka	1	Kariokka:1
+كاسب	Kasseb	1	Kasseb:1
+كاسبي	Casspi	1	Casspi:1
+كاسولا	Kasola	1	Kasola:1
+كاشف	Kashif	1	Kashif:1
+كاصد	Gassid	1	Gassid:1
+كاطع	Gatea	1	Gatea:1
+كاظم	Kadhim	15	Kadhim:14, Kazim:1
+كافون	Kafon	1	Kafon:1
+كاكون	Kakon	1	Kakon:1
+كالام	Kalem	1	Kalem:1
+كالوشا	Kalosha	1	Kalosha:1
+كالي	Kali	1	Kali:1
+كاليل	Calil	1	Calil:1
+كامارا	Camara	1	Camara:1
+كامل	Kamel	27	Kamel:19, Kamil:7, Camil:1
+كاموس	Camus	1	Camus:1
+كاميلو	Camilo	1	Camilo:1
+كاميليا	Camelia	1	Camelia:1
+كانتيانا	Cantillana	1	Cantillana:1
+كانو	Kanoo	6	Kanoo:5, Kano:1
+كانيدو	Canedo	2	Canedo:2
+كانيس	Kanis	1	Kanis:1
+كاهانوف	Kahanoff	1	Kahanoff:1
+كاهنة	Kahina	1	Kahina:1
+كاوا	Kawa	1	Kawa:1
+كاوان	Kaouane	2	Kaouane:1, Kauan:1
+كايد	Kaied	1	Kaied:1
+كايري	Cayre	1	Cayre:1
+كايو	Caio	1	Caio:1
+كبيدة	Kbida	1	Kbida:1
+كبير	Kabeer	2	Kabeer:1, Kabair:1
+كبيري	Kbiri	1	Kbiri:1
+كجك	Kojok	2	Kojok:2
+كجو	Kajjo	1	Kajjo:1
+كداد	Keddad	1	Keddad:1
+كداري	Keddari	1	Keddari:1
+كدو	Keddou	1	Keddou:1
+كرار	Karrar	5	Karrar:5
+كرارة	Karara	1	Karara:1
+كراوش	Kraouche	1	Kraouche:1
+كرايم	Krayem	1	Krayem:1
+كرة	Egyptian	1	Egyptian:1
+كرجمي	Karjimi	1	Karjimi:1
+كردغلي	Kardaghli	3	Kardaghli:1, Kurdughli:1, Kourdoghli:1
+كردي	Kurdi	2	Kurdi:2
+كرزون	Karazon	1	Karazon:1
+كرشوم	Karshoum	1	Karshoum:1
+كرشوني	Karchouni	1	Karchouni:1
+كركار	Kerkar	1	Kerkar:1
+كركاش	Karkache	1	Karkache:1
+كركر	Kerkar	2	Kerkar:1, Karkar:1
+كركور	Kerkour	1	Kerkour:1
+كركي	Karaki	1	Karaki:1
+كرم	Karam	8	Karam:8
+كرمالي	Kermali	1	Kermali:1
+كرمان	Karman	2	Karman:2
+كرموش	Guermouche	1	Guermouche:1
+كرنشي	Karenshi	1	Karenshi:1
+كرنيب	Karnib	1	Karnib:1
+كروسبزكي	Kruspzky	1	Kruspzky:1
+كروش	Krouch	2	Krouch:1, Kerrouche:1
+كروشي	Karrouchy	1	Karrouchy:1
+كروم	Kerroum	2	Kerroum:2
+كروما	Krouma	1	Krouma:1
+كريب	Karib	1	Karib:1
+كريت	Kerrit	1	Kerrit:1
+كريري	Kariri	2	Kariri:2
+كريستوفر	Christopher	1	Christopher:1
+كريستي	Christy	1	Christy:1
+كريستينا	Christina	1	Christina:1
+كريكور	Krikor	1	Krikor:1
+كريم	Karim	68	Karim:66, Kreim:1, Hadji:1
+كريمان	Kariman	1	Kariman:1
+كريمة	Karima	2	Karima:2
+كريمو	Krimo	1	Krimo:1
+كريمي	Karimi	1	Karimi:1
+كساب	Kassab	2	Kassab:2
+كسار	Kassar	1	Kassar:1
+كسحي	Kashi	1	Kashi:1
+كسرى	Kesra	1	Kesra:1
+كسيب	Kasseb	1	Kasseb:1
+كسيلة	Koceila	3	Koceila:1, Kouceila:1, Ksila:1
+كشاملي	Kechamli	1	Kechamli:1
+كشريد	Kechrid	2	Kechrid:2
+كشريدة	Kechrida	1	Kechrida:1
+كشك	Kchouk	2	Kchouk:1, Keshek:1
+كشكش	Keshkesh	1	Keshkesh:1
+كشلول	Kachloul	1	Kachloul:1
+كشوط	Kechout	1	Kechout:1
+كشيش	Kechiche	1	Kechiche:1
+كعباشي	Kaabachi	1	Kaabachi:1
+كعبي	Kaabi	4	Kaabi:2, Kabie:1, Kabi:1
+كعيب	Kaib	1	Kaib:1
+كفاح	Kifah	1	Kifah:1
+كفوري	Kfoury	1	Kfoury:1
+كفى	Kafa	1	Kafa:1
+كلا	Kala	1	Kala:1
+كلارا	Clara	1	Clara:1
+كلاس	Kallas	1	Kallas:1
+كلاسي	Kalasi	1	Kalasi:1
+كلايتون	Clayton	1	Clayton:1
+كلبونة	Kalbouneh	1	Kalbouneh:1
+كلثم	Kulthum	2	Kulthum:1, Kaltham:1
+كلثوم	Kelthoum	2	Kelthoum:1, Kulthum:1
+كلزي	Kalzi	1	Kalzi:1
+كلف	Kalaf	1	Kalaf:1
+كليب	Klaib	1	Klaib:1
+كليف	Kaylif	1	Kaylif:1
+كمارا	Camara	1	Camara:1
+كماس	Kemas	1	Kemas:1
+كمال	Kamal	35	Kamal:18, Kamel:16, Larbi:1
+كمال الدين	Kamaluddin	1	Kamaluddin:1
+كمر	Gomar	1	Gomar:1
+كمون	Kamoun	1	Kamoun:1
+كمونة	Kamouna	2	Kamouna:2
+كميخ	Komaikh	1	Komaikh:1
+كميل	Kumel	6	Kumel:1, Camiel:1, Marzouq:1, Kameel:1, Kamil:1, Camille:1
+كميليا	Kamilya	1	Kamilya:1
+كنا	Kanna	1	Kanna:1
+كنبه	Kanabah	1	Kanabah:1
+كنجو	Kanjo	1	Kanjo:1
+كندة	Kinda	1	Kinda:1
+كندريك	Kendrick	1	Kendrick:1
+كنز	Kenz	1	Kenz:1
+كنزة	Kenza	4	Kenza:4
+كنعان	Kanaan	4	Kanaan:3, Kenaan:1
+كنكوني	Kankouni	1	Kankouni:1
+كنو	Kanno	2	Kanno:2
+كنيش	Kenniche	1	Kenniche:1
+كنيوة	Knioua	1	Knioua:1
+كهربا	Kahraba	1	Kahraba:1
+كوارع	Kaware	1	Kaware:1
+كوامي	Kouame	1	Kouame:1
+كوتون	Koutoune	1	Koutoune:1
+كوثر	Kautar	2	Kautar:1, Kawther:1
+كوثراني	Kawtharani	1	Kawtharani:1
+كوحا	Kouha	1	Kouha:1
+كودري	Koudri	1	Koudri:1
+كور	Kour	1	Kour:1
+كوراني	Kourani	1	Kourani:1
+كوراي	Courail	1	Courail:1
+كوردو	Kourdou	1	Kourdou:1
+كوركن	Gurgen	1	Gurgen:1
+كوركيس	Gorgis	3	Gorgis:2, Gwargis:1
+كوسا	Kousa	1	Kousa:1
+كوستا	Costa	1	Costa:1
+كوسيم	Koussim	1	Koussim:1
+كوشان	Cochin	1	Cochin:1
+كوشيم	Kushim	1	Kushim:1
+كوكا	Koka	1	Koka:1
+كوكش	Kokash	1	Kokash:1
+كوكو	Kuku	3	Kuku:2, Koko:1
+كولا	Kola	1	Kola:1
+كوليبالي	Coulibaly	1	Coulibaly:1
+كوندا	Kounda	1	Kounda:1
+كوني	Koni	1	Koni:1
+كونيا	Kounia	1	Kounia:1
+كوهن	Cohen	1	Cohen:1
+كوي	Koui	1	Koui:1
+كويرات	Kouiret	1	Kouiret:1
+كويسي	Kouici	1	Kouici:1
+كويني	Queeny	1	Queeny:1
+كيال	Kial	1	Kial:1
+كيجو	Kejo	1	Kejo:1
+كيدي	Kaidi	1	Kaidi:1
+كيرخوف	Kerkhof	1	Kerkhof:1
+كيرون	Keron	1	Keron:1
+كيشتا	Kechta	1	Kechta:1
+كيفن	Kevin	4	Kevin:4
+كيفورك	Kevork	1	Kevork:1
+كيل	Kell	1	Kell:1
+كيلاني	Kilani	1	Kilani:1
+كيلوني	Kailouni	1	Kailouni:1
+كيليان	Kylian	1	Kylian:1
+كيم	Kim	1	Kim:1
+كيندال	Kyndall	1	Kyndall:1
+كيين	Kiyine	1	Kiyine:1
+لؤي	Louay	8	Louay:4, Luay:2, Louey:1, Loay:1
+لاتيتيا	Laetitia	1	Laetitia:1
+لاجامي	Lajami	2	Lajami:2
+لاجون	Laggoun	1	Laggoun:1
+لاحج	Lahej	1	Lahej:1
+لادن	Laden	4	Laden:3, Ladin:1
+لارا	Lara	2	Lara:2
+لاركيط	Larguet	1	Larguet:1
+لاري	Larry	2	Larry:1, Lary:1
+لاريني	Larini	1	Larini:1
+لازيري	Laziri	1	Laziri:1
+لاش	Lash	1	Lash:1
+لاشاف	Lashaf	1	Lashaf:1
+لاشين	Lasheen	1	Lasheen:1
+لاعبي	of	1	of:1
+لاغا	Lagha	1	Lagha:1
+لاغموشي	Laghmouchi	1	Laghmouchi:1
+لافي	Lafi	1	Lafi:1
+لاكدار	Lakdar	1	Lakdar:1
+لاكروم	Lakroum	1	Lakroum:1
+لالماس	Lalmas	1	Lalmas:1
+لامسين	Lemsine	1	Lemsine:1
+لامي	Lami	1	Lami:1
+لاميتا	Lamitta	1	Lamitta:1
+لامين	Lamine	3	Lamine:2, Lamin:1
+لانا	Lana	5	Lana:5
+لاندور	Landor	1	Landor:1
+لانسور	Lanseur	1	Lanseur:1
+لاورانس	Lawrence	1	Lawrence:1
+لاي	Laye	1	Laye:1
+لايسنس	Licence	1	Licence:1
+لبس	Lebbos	1	Lebbos:1
+لبكي	Labaki	1	Labaki:1
+لبلبة	Lebleba	1	Lebleba:1
+لبن	Laban	1	Laban:1
+لبنى	Loubna	3	Loubna:2, Lobna:1
+لبهيج	Lebhij	1	Lebhij:1
+لبيب	Labib	2	Labib:2
+لبيبة	Labiba	2	Labiba:2
+لبيض	Labied	2	Labied:1, Labyad:1
+لبيود	Labiod	1	Labiod:1
+لحام	Lahham	1	Lahham:1
+لحبال	Hablal	1	Hablal:1
+لحتمي	Lahtimi	1	Lahtimi:1
+لحسن	Lahcen	4	Lahcen:3, Lacen:1
+لحلو	Lahlou	2	Lahlou:2
+لحماري	Lahmari	1	Lahmari:1
+لحمر	Lahmar	2	Lahmar:2
+لحود	Lahoud	3	Lahoud:2, Lajud:1
+لحياني	Lahyani	1	Lahyani:1
+لخضارى	Lakhdari	1	Lakhdari:1
+لخضر	Lakhdar	3	Lakhdar:3
+لركيش	Larkeche	1	Larkeche:1
+لزعر	Lazaar	1	Lazaar:1
+لزهر	Lazhar	1	Lazhar:1
+لسعد	Lassaad	3	Lassaad:2, Lassad:1
+لشهب	Lecheheb	2	Lecheheb:1, Lachhab:1
+لطفي	Lotfi	15	Lotfi:10, Lotfy:2, Lutfi:2, Lofti:1
+لطفية	Lutfiya	1	Lutfiya:1
+لطيف	Latif	3	Latif:3
+لطيفة	Latifa	5	Latifa:4, Latefa:1
+لعبود	Labiod	1	Labiod:1
+لعربي	Kamel	2	Kamel:1, Larbi:1
+لعرف	Laref	1	Laref:1
+لعروبي	Laaroubi	1	Laaroubi:1
+لعروسي	Larouci	1	Larouci:1
+لعريبي	Laribi	2	Laribi:2
+لعزازي	Lazazi	1	Lazazi:1
+لعشي	Laachi	1	Laachi:1
+لعلامة	Lalama	1	Lalama:1
+لعمارة	Lamara	2	Lamara:2
+لعمري	Lamri	1	Lamri:1
+لعموري	Lamouri	2	Lamouri:2
+لعميرات	Lamirat	1	Lamirat:1
+لعنيكري	Laanigri	1	Laanigri:1
+لعوافي	Laouafi	1	Laouafi:1
+لعوج	Louadj	1	Louadj:1
+لعودي	Laouadi	1	Laouadi:1
+لعيبي	Luaibi	1	Luaibi:1
+لغنج	Laghnej	1	Laghnej:1
+لغواطي	Laghouati	1	Laghouati:1
+لفريد	Lafrid	1	Lafrid:1
+لقاك	Lekkak	1	Lekkak:1
+لقجع	Lekjaa	1	Lekjaa:1
+لكح	Lakah	1	Lakah:1
+لكحل	Lakhal	3	Lakhal:2, Lekhal:1
+لكناوي	Leknaoui	1	Leknaoui:1
+لماني	Lamani	1	Lamani:1
+لمجد	Lamjed	2	Lamjed:2
+لمجرد	Lamjarred	1	Lamjarred:1
+لمرابط	Lamrabet	1	Lamrabet:1
+لمراني	Mrani	1	Mrani:1
+لمريس	Lamriss	1	Lamriss:1
+لمنور	Lamnawar	1	Lamnawar:1
+لمهان	Lamhene	1	Lamhene:1
+لموشية	Lemmouchia	1	Lemmouchia:1
+لموي	Lemoui	1	Lemoui:1
+لمى	Lama	1	Lama:1
+لمياء	Lamia	3	Lamia:3
+لميس	Lamees	2	Lamees:1, Lamis:1
+لمين	Lyamine	1	Lyamine:1
+لنا	Lana	1	Lana:1
+لهواري	Lahouari	1	Lahouari:1
+لهيب	Laheeb	1	Laheeb:1
+لوانزينيو	Luanzinho	1	Luanzinho:1
+لوانشي	Louanchi	1	Louanchi:1
+لوباني	Lubany	2	Lubany:2
+لودني	Louadni	1	Louadni:1
+لور	Laure	1	Laure:1
+لورا	Laura	1	Laura:1
+لوران	Laurent	1	Laurent:1
+لورين	Loren	1	Loren:1
+لوزة	Louza	1	Louza:1
+لوسايف	Loussaief	1	Loussaief:1
+لوسون	Lawson	1	Lawson:1
+لوصيف	Loucif	1	Loucif:1
+لوقا	Louka	1	Louka:1
+لوكا	Luca	1	Luca:1
+لوكاس	Lucas	3	Lucas:3
+لوكيلي	Loukili	2	Loukili:2
+لولو	Lulu	2	Lulu:2
+لولوة	Lolwah	1	Lolwah:1
+لون	Loune	1	Loune:1
+لونة	Luna	1	Luna:1
+لونيس	Lounis	3	Lounis:3
+لونيسي	Lounici	1	Lounici:1
+لويجي	Luigi	1	Luigi:1
+لويس	Luis	2	Luis:2
+لي	Lee	1	Lee:1
+ليال	Layal	1	Layal:1
+ليان	Layan	2	Layan:2
+لياندرو	Leandro	1	Leandro:1
+ليبيهي	Lebbihi	1	Lebbihi:1
+ليتيم	Litim	1	Litim:1
+ليث	Laith	5	Laith:4, Layth:1
+ليثيري	Lithierry	1	Lithierry:1
+ليجين	Legion	1	Legion:1
+ليديا	Lydia	3	Lydia:3
+ليفرانك	Lefrancq	1	Lefrancq:1
+ليكومت	Lecomte	1	Lecomte:1
+ليلى	Laila	23	Laila:11, Leila:7, Layla:5
+ليلي	Lili	1	Lili:1
+ليليا	Lilia	3	Lilia:2, Leleya:1
+ليليان	Liliane	2	Liliane:2
+ليم	Leem	1	Leem:1
+ليما	Lima	1	Lima:1
+ليمام	Limam	1	Limam:1
+ليمان	Limane	1	Limane:1
+لين	Leen	2	Leen:2
+لينا	Lina	13	Lina:12, Lyna:1
+ليندة	Lynda	1	Lynda:1
+لينزديل	Lynsdale	1	Lynsdale:1
+لينغانزي	Linganzi	1	Linganzi:1
+ليوجيون	Liegeon	1	Liegeon:1
+ليون	Levon	1	Levon:1
+ليوناردو	Leonardo	2	Leonardo:2
+مأمون	Mamoun	3	Mamoun:3
+مأموني	Mamouni	1	Mamouni:1
+مؤدب	Moadab	1	Moadab:1
+مؤمن	Moamen	5	Moamen:3, Momen:2
+مؤيد	Moayad	7	Moayad:3, Muayad:2, Muaid:1, Moaiad:1
+مات	Matt	1	Matt:1
+ماتام	Matem	1	Matem:1
+ماتر	Mater	1	Mater:1
+ماتياس	Matijas	1	Matijas:1
+ماتيس	Mathys	1	Mathys:1
+ماجد	Majed	34	Majed:26, Majid:5, Maged:1, Madjed:1, Magid:1
+ماجدولين	Majdouline	1	Majdouline:1
+ماجر	Madjer	2	Madjer:2
+ماجرى	Magri	1	Magri:1
+ماجري	Majeri	2	Majeri:1, Majri:1
+ماجوك	Majok	1	Majok:1
+ماجي	Majji	1	Majji:1
+ماحي	Mahi	2	Mahi:2
+ماخوس	Makhous	1	Makhous:1
+مادبو	Madibo	1	Madibo:1
+مادلين	Madeleine	1	Madeleine:1
+مادو	Madu	2	Madu:2
+مادي	Aymen	1	Aymen:1
+مارتن	Martin	2	Martin:2
+مارتو	Marto	1	Marto:1
+مارتيني	Martini	1	Martini:1
+مارتينيز	Martinez	1	Martinez:1
+مارديك	Mardik	2	Mardik:2
+مارديكيان	Mardikian	2	Mardikian:2
+مارديني	Mardini	1	Mardini:1
+مارك	Marc	2	Marc:2
+ماركو	Marko	1	Marko:1
+ماركوس	Marcus	1	Marcus:1
+ماروك	Maroc	1	Maroc:1
+ماري	Mary	3	Mary:3
+ماريا	Maria	1	Maria:1
+ماريك	Marek	2	Marek:2
+مارين	Marine	1	Marine:1
+ماريو	Mario	1	Mario:1
+مازة	Maza	1	Maza:1
+مازن	Mazen	9	Mazen:6, Mazin:3
+مازير	Mazire	1	Mazire:1
+ماستيل	Mastil	1	Mastil:1
+ماسون	Mason	1	Mason:1
+ماسياس	Masies	1	Masies:1
+ماسينا	Masina	1	Masina:1
+ماسينسا	Massinissa	1	Massinissa:1
+ماسينيسا	Massinissa	1	Massinissa:1
+ماشاش	Machach	1	Machach:1
+ماضي	Madi	1	Madi:1
+ماطة	Mata	1	Mata:1
+ماطر	Mater	1	Mater:1
+ماغي	Maguy	2	Maguy:2
+ماكنزي	Mackenzie	1	Mackenzie:1
+مال	Mal	1	Mal:1
+مالح	Maleh	1	Maleh:1
+مالزي	Malzi	1	Malzi:1
+مالك	Malek	17	Malek:12, Malik:4, Malick:1
+مالويان	Maloyan	1	Maloyan:1
+ماليكيان	Melikyan	1	Melikyan:1
+مامادو	Mamadou	1	Mamadou:1
+مامكغ	Mamkegh	1	Mamkegh:1
+مامي	Mami	2	Mami:2
+ماندريا	Mandrea	1	Mandrea:1
+ماندي	Mandi	1	Mandi:1
+مانع	Mana	4	Mana:2, Manea:1, Manaa:1
+ماهر	Maher	23	Maher:21, Mahir:2
+ماهية	Mahia	1	Mahia:1
+ماهينور	Mahienour	1	Mahienour:1
+ماي	Mmaee	2	Mmaee:2
+مايا	Maya	5	Maya:5
+مايك	Mike	1	Mike:1
+مايكل	Michael	1	Michael:1
+مايي	Mmaee	1	Mmaee:1
+مباراكو	Mebarakou	1	Mebarakou:1
+مبارك	Mubarak	36	Mubarak:32, Mobarak:2, Mbark:1, Embarek:1
+مباركة	Mubarkh	1	Mubarkh:1
+مبخوت	Mabkhout	1	Mabkhout:1
+مبدر	Mubdar	1	Mubdar:1
+مبروك	Mabrouk	6	Mabrouk:6
+مبيض	Mubayed	1	Mubayed:1
+مبيضين	Mubaideen	1	Mubaideen:1
+متحزم	Methazem	1	Methazem:1
+مترجي	Moutaraji	1	Moutaraji:1
+مترف	Metref	1	Metref:1
+متري	Mitri	1	Mitri:1
+متعب	Mutab	8	Mutab:3, Muteb:3, Moteab:1, Moteb:1
+متولي	Metwalli	6	Metwalli:2, Mitwali:2, El:1, Moutouali:1
+متيرك	Mteirek	2	Mteirek:1, Mtairek:1
+متيل	Matiel	1	Matiel:1
+مثلوثي	Mathlouthi	1	Mathlouthi:1
+مثناني	Mothnani	1	Mothnani:1
+مثنى	Muthana	2	Muthana:1, Mothanna:1
+مجادل	Medjadel	1	Medjadel:1
+مجاني	Medjani	1	Medjani:1
+مجاهد	Mojahed	2	Mojahed:1, Moujahid:1
+مجاور	Megawer	1	Megawer:1
+مجبل	Mejbel	3	Mejbel:2, Mejbil:1
+مجتبى	Mujtaba	1	Mujtaba:1
+مجد	Majd	6	Majd:5, Magd:1
+مجدوب	Majdoub	1	Majdoub:1
+مجدي	Magdy	18	Magdy:10, Majdi:6, Magdi:1, Mejdi:1
+مجرشي	Majrashi	9	Majrashi:9
+مجرمش	Mjarmesh	1	Mjarmesh:1
+مجيد	Majeed	6	Majeed:3, Madjid:2, Majid:1
+محاجنة	Mahajna	1	Mahajna:1
+محادين	Mahadeen	2	Mahadeen:1, Mahadin:1
+محارب	Mohareb	1	Mohareb:1
+محاسن	Mahassine	1	Mahassine:1
+محاميد	Mahamid	2	Mahamid:1, Mahameed:1
+محب	Moheb	1	Moheb:1
+محبوب	Mahboob	2	Mahboob:1, Mahboub:1
+محجوب	Mahjoub	3	Mahjoub:3
+محرز	Mahrez	1	Mahrez:1
+محرم	Muharram	2	Muharram:1, Moharram:1
+محروز	Mahrouz	1	Mahrouz:1
+محروس	Mahrous	2	Mahrous:2
+محزري	Mahzari	1	Mahzari:1
+محساتو	Mehssatou	1	Mehssatou:1
+محساس	Mahsas	1	Mahsas:1
+محسن	Mohsen	32	Mohsen:17, Mohsin:5, Muhsin:3, Mouhcine:2, Medhat:1, Mohsine:1, Mohcine:1, Muhsen:1, Mohssen:1
+محسني	Mohsni	1	Mohsni:1
+محفوظ	Mahfoudh	6	Mahfoudh:2, Mahfouz:2, Mahfoud:1, Mahfood:1
+محفوظي	Mahfoudhi	1	Mahfoudhi:1
+محمد	Mohamed	824	Mohamed:412, Mohammed:275, Mohammad:72, Mohamad:28, Muhammad:14, El:3, Muhammed:2, Mouhamad:2, Muhamed:2, Gamil:1, Abdul:1, Pasha:1, Mahammad:1, Mo:1, Mehmet:1, Moha:1, Abdelhak:1, Amir:1, Mouhamed:1, Mhamed:1, Sakher:1, Mohed:1, Al:1
+محمدي	Mohamedi	3	Mohamedi:2, Mhamdi:1
+محمدين	Mohamedein	1	Mohamedein:1
+محمدينا	Mohamadina	1	Mohamadina:1
+محمصاني	Mahmasani	1	Mahmasani:1
+محمود	Mahmoud	119	Mahmoud:111, Mahmood:4, Mahmud:3, Al:1
+محمودي	Mahmoudi	1	Mahmoudi:1
+محند	Mohand	2	Mohand:1, Hadj:1
+محنشي	Mahnashi	1	Mahnashi:1
+محوبي	Mihoubi	1	Mihoubi:1
+محي الدين	Muhieddine	4	Muhieddine:2, Mohideen:1, Mahieddine:1
+محيدلي	Mhiedly	1	Mhiedly:1
+محيسن	Mohaisen	1	Mohaisen:1
+محين	Muhain	1	Muhain:1
+محيوز	Mahiouz	1	Mahiouz:1
+محيوس	Mahious	1	Mahious:1
+محيي الدين	Mahieddine	2	Mahieddine:1, Mohyaden:1
+مختار	Mokhtar	23	Mokhtar:17, Mukhtar:4, Moukhtar:1, Moktar:1
+مختطف	Moukhtatif	1	Moukhtatif:1
+مختفي	Mokhtefi	1	Mokhtefi:1
+مخجوف	Makhedjouf	1	Makhedjouf:1
+مخزومي	Makzoumi	1	Makzoumi:1
+مخلص	Moukhliss	1	Moukhliss:1
+مخلوف	Makhlouf	4	Makhlouf:3, Maklouf:1
+مخلوفي	Makhloufi	2	Makhloufi:1, Mekhloufi:1
+مخير	Mukhair	1	Mukhair:1
+مخيزن	Mukhayzin	1	Mukhayzin:1
+مخيون	Makhyoun	1	Makhyoun:1
+مداح	Meddah	1	Meddah:1
+مداسي	Medaci	1	Medaci:1
+مدان	Medane	1	Medane:1
+مدبولي	Madbouly	2	Madbouly:2
+مدثر	Muddather	1	Muddather:1
+مدحت	Medhat	5	Medhat:4, Mohsen:1
+مدحي	Medhi	1	Medhi:1
+مدخلي	Madkhali	2	Madkhali:2
+مدراتي	Madarati	1	Madarati:1
+مدريد	Madrid	1	Madrid:1
+مدن	Madan	1	Madan:1
+مدني	Madani	2	Madani:1, Medani:1
+مدنية	Madania	1	Madania:1
+مدوني	Madouni	1	Madouni:1
+مديح	Madih	1	Madih:1
+مديحة	Madiha	3	Madiha:2, Madeha:1
+مديحي	Madihi	1	Madihi:1
+مدير	Mudir	1	Mudir:1
+مدين	Madyen	1	Madyen:1
+مدينة	Madina	1	Madina:1
+مذكر	Moudakkar	1	Moudakkar:1
+مذكور	Madkour	1	Madkour:1
+مرابط	Mrabet	3	Mrabet:3
+مراحيل	Maraheel	1	Maraheel:1
+مراد	Mourad	46	Mourad:28, Murad:10, Morad:4, Mrad:4
+مرار	Marar	1	Marar:1
+مراعبة	Maraaba	1	Maraaba:1
+مراكشي	Merakchi	1	Merakchi:1
+مرام	Maram	2	Maram:2
+مران	Maran	1	Maran:1
+مرباح	Merbah	3	Merbah:3
+مرتجي	Mourtaji	1	Mourtaji:1
+مرتضى	Murtadha	2	Murtadha:1, Mortadha:1
+مرجان	Marjan	3	Marjan:2, Murjan:1
+مرجانة	Morjana	1	Morjana:1
+مرجي	Merdji	1	Merdji:1
+مرح	Marah	1	Marah:1
+مرحوم	Marhoum	1	Marhoum:1
+مردنلي	Mardanli	1	Mardanli:1
+مرزاقة	Merzagua	1	Merzagua:1
+مرزق	Merzaq	1	Merzaq:1
+مرزقان	Merzekane	1	Merzekane:1
+مرزوق	Marzouk	6	Marzouk:3, Marzouq:2, Marzooq:1
+مرزوقي	Merzougui	1	Merzougui:1
+مرسال	Mrsal	1	Mrsal:1
+مرسلي	Morcely	1	Morcely:1
+مرسي	Morsy	3	Morsy:2, Morsi:1
+مرشاد	Mirshad	1	Mirshad:1
+مرشد	Morchid	1	Morchid:1
+مرعشلي	Maraachli	1	Maraachli:1
+مرعي	Marei	10	Marei:7, Marey:1, Marai:1, Mrie:1
+مرغم	Merghem	1	Merghem:1
+مرقباوي	Markabawi	1	Markabawi:1
+مرقس	Murkus	1	Murkus:1
+مركس	Merkes	1	Merkes:1
+مرمر	Marmar	1	Marmar:1
+مرموش	Marmoush	1	Marmoush:1
+مرموق	Marmouk	1	Marmouk:1
+مرهج	Merheg	1	Merheg:1
+مرهف	Murhaf	1	Murhaf:1
+مرهون	Marhoon	1	Marhoon:1
+مروازي	Marouazi	2	Marouazi:2
+مروان	Marwan	48	Marwan:22, Marouane:10, Merouane:7, Marouan:2, Manuel:1, Maroan:1, Marwane:1, Marwann:1, Maroine:1, Marouene:1, Marouen:1
+مرواني	Merouani	1	Merouani:1
+مروة	Marwa	1	Marwa:1
+مروسي	Maroci	1	Maroci:1
+مروش	Merrouche	1	Merrouche:1
+مروى	Maroua	2	Maroua:1, Marwa:1
+مروي	Marwi	1	Marwi:1
+مرويس	Mirwais	1	Mirwais:1
+مرياح	Meriah	2	Meriah:2
+مريانة	Meriana	1	Meriana:1
+مريد	Mourid	1	Mourid:1
+مريلي	Merili	1	Merili:1
+مريم	Mariam	19	Mariam:6, Meriem:3, Maryam:3, Mariem:2, Maryame:1, Meryem:1, Myriem:1, Miriam:1, Meriam:1
+مزاري	Mazari	2	Mazari:2
+مزراحي	Mizrahi	1	Mizrahi:1
+مزراوي	Mazraoui	2	Mazraoui:1, Mazrouai:1
+مزروقي	Marzouki	1	Marzouki:1
+مزريش	Mezriche	1	Mezriche:1
+مزغراني	Mezghrani	1	Mezghrani:1
+مزغوتي	Mazgouti	1	Mazgouti:1
+مزكور	Mezgour	1	Mezgour:1
+مزمل	Muzamel	1	Muzamel:1
+مزهر	Mezher	5	Mezher:5
+مزهود	Mazhoud	1	Mazhoud:1
+مزوار	Mezouar	1	Mezouar:1
+مزوغي	Mzoughi	1	Mzoughi:1
+مزون	Muzoon	1	Muzoon:1
+مزيان	Meziane	5	Meziane:5
+مزياني	Meziani	2	Meziani:2
+مزيد	Mazyad	2	Mazyad:2
+مساسي	Mssassi	1	Mssassi:1
+مساعد	Musaed	3	Musaed:3
+مساعدية	Messadia	1	Messadia:1
+مسالي	Messali	1	Messali:1
+مسامح	Musameh	1	Musameh:1
+مساود	Messaoud	1	Messaoud:1
+مستظرف	Moustadraf	1	Moustadraf:1
+مستهيل	Mustahil	1	Mustahil:1
+مستودع	Moustawdae	1	Moustawdae:1
+مستور	Mastour	1	Mastour:1
+مستورة	Mastoura	1	Mastoura:1
+مسرحي	Masrahi	2	Masrahi:2
+مسرور	Masrour	1	Masrour:1
+مسري	Msarri	1	Msarri:1
+مسعد	Mosaad	9	Mosaad:2, Massad:2, Mesaad:2, Mussad:1, Masad:1, Massaad:1
+مسعدة	Misda	1	Misda:1
+مسعود	Masoud	25	Masoud:12, Messaoud:9, Massoud:3, Massaoud:1
+مسعودي	Messaoudi	2	Messaoudi:2
+مسفر	Mesfer	2	Mesfer:1, Misfer:1
+مسك	Misk	1	Misk:1
+مسلم	Moslem	6	Moslem:3, Muslim:2, Musallem:1
+مسلوب	Mesloub	1	Mesloub:1
+مسودي	Mssoudy	1	Mssoudy:1
+مسوسة	Messoussa	1	Messoussa:1
+مسوني	Moussouni	1	Moussouni:1
+مشاري	Meshari	5	Meshari:2, Mashari:1, Messari:1, Moshari:1
+مشتالي	Mechtaly	1	Mechtaly:1
+مشرف	Musharraf	2	Musharraf:1, Mushraf:1
+مشري	Mecheri	1	Mecheri:1
+مشعل	Meshal	17	Meshal:9, Meshaal:5, Mishaal:1, Mishal:1, Nawaf:1
+مشعلاني	Machaalani	1	Machaalani:1
+مشقي	Meshqi	1	Meshqi:1
+مشموم	Machmoum	1	Machmoum:1
+مشنتف	Mechantaf	1	Mechantaf:1
+مشهور	Mashour	1	Mashour:1
+مشوش	Machouche	1	Machouche:1
+مشيد	Mechid	1	Mechid:1
+مشير	Mushir	1	Mushir:1
+مشيري	Mecheri	2	Mecheri:2
+مشيلح	Msheleh	1	Msheleh:1
+مشيمع	Mushaima	1	Mushaima:1
+مصابني	Masabni	1	Masabni:1
+مصالي	Messali	1	Messali:1
+مصباح	Mesbah	5	Mesbah:3, Musabah:1, Al:1
+مصباحي	Mesbahi	3	Mesbahi:2, Masbahi:1
+مصبح	Mesbeh	3	Mesbeh:2, Musabah:1
+مصراتي	Mosrati	1	Mosrati:1
+مصطفى	Mustafa	120	Mustafa:39, Mustapha:33, Mostafa:31, Moustafa:13, Moustapha:2, Mostefa:1, Mostapha:1
+مصعب	Musab	12	Musab:6, Mosaab:3, Mosab:1, Mussab:1, Musaab:1
+مصفار	Mesfar	1	Mesfar:1
+مصمودي	Mesmoudi	1	Mesmoudi:1
+مصنوم	Masnoum	1	Masnoum:1
+مضر	Modher	1	Modher:1
+مضوي	Madoui	2	Madoui:2
+مطالقة	Matalqa	1	Matalqa:1
+مطر	Matar	10	Matar:9, Mattar:1
+مطرود	Matrud	2	Matrud:2
+مطشر	Mutashar	2	Mutashar:2
+مطلق	Mutlaq	1	Mutlaq:1
+مطمور	Matmour	1	Matmour:1
+مطير	Mutair	1	Mutair:1
+مظفر	Mudhafar	2	Mudhafar:1, Muzaffar:1
+مظلوم	Mazloum	1	Mazloum:1
+مظهر	Mazhar	4	Mazhar:4
+معاد	Mouaad	2	Mouaad:1, Mouad:1
+معاذ	Muaaz	13	Muaaz:5, Muath:3, Moaaz:1, Mouath:1, Maad:1, Mouad:1, Muaadh:1
+معاوي	Mouaoui	2	Mouaoui:1, Maaoui:1
+معاوية	Mouaauya	2	Mouaauya:1, Mowaia:1
+معتز	Moataz	22	Moataz:11, Motaz:3, Mutaz:3, Mootez:1, Moutaz:1, Mataz:1, Motazz:1, Mootaz:1
+معتصم	Moatasem	2	Moatasem:1, Motasem:1
+معتوق	Maatouk	4	Maatouk:3, Matuq:1
+معدنلي	Madanly	1	Madanly:1
+معذب	Mouaddib	1	Mouaddib:1
+معرفي	Marafie	1	Marafie:1
+معروف	Marouf	2	Marouf:1, Maarouf:1
+معز	Moez	3	Moez:2, Mouez:1
+معزوز	Mazouz	1	Mazouz:1
+معزوزي	Mazouzi	1	Mazouzi:1
+معزيز	Maziz	1	Maziz:1
+معسكري	Maaskri	1	Maaskri:1
+معشة	Maacha	1	Maacha:1
+معضد	Moadhed	1	Moadhed:1
+معلم	Mallem	1	Mallem:1
+معلوف	Maalouf	2	Maalouf:2
+معما	Maamma	1	Maamma:1
+معمار	Memar	1	Memar:1
+معمر	Maamar	4	Maamar:3, Muamer:1
+معمري	Mameri	1	Mameri:1
+معمرية	Maamria	1	Maamria:1
+معن	Maan	3	Maan:3
+معوة	Maoua	1	Maoua:1
+معوش	Maouche	2	Maouche:2
+معوض	Moawad	4	Moawad:4
+معوضة	Maodah	2	Maodah:2
+معيتيق	Maiteeq	1	Maiteeq:1
+معيط	Maait	1	Maait:1
+معين	Mouin	3	Mouin:1, Moein:1, Maeen:1
+معيوف	Mayouf	2	Mayouf:1, Maayouf:1
+مغارية	Megharia	1	Megharia:1
+مغربي	Moghrabi	4	Moghrabi:2, Megherbi:1, Moughrabi:1
+مغنم	Mogannam	1	Mogannam:1
+مغني	Meghni	1	Meghni:1
+مغنية	Moghnieh	1	Moghnieh:1
+مغيزرات	Mghizrat	1	Mghizrat:1
+مغيشي	Meghichi	1	Meghichi:1
+مفتاح	Meftah	11	Meftah:7, Muftah:3, Miftah:1
+مفتاحي	Meftahi	1	Meftahi:1
+مفلح	Mefleh	2	Mefleh:1, Meflah:1
+مفيد	Moufid	1	Moufid:1
+مقاتلي	Megateli	1	Megateli:1
+مقبول	Maqbol	1	Maqbol:1
+مقبولة	Mqboola	1	Mqboola:1
+مقداد	Mokdad	1	Mokdad:1
+مقدسي	Maqdisi	3	Maqdisi:1, Makdissi:1, Makdessy:1
+مقدم	Mokadem	1	Mokadem:1
+مقران	Makran	1	Makran:1
+مقرون	Magroun	1	Magroun:1
+مقصيد	Maqseed	1	Maqseed:1
+مقلد	Moukalled	2	Moukalled:1, Mokalled:1
+مقني	Megueni	1	Megueni:1
+مقولة	Maqula	1	Maqula:1
+مكاوي	Mekkaoui	2	Mekkaoui:2
+مكتبي	Maktabi	1	Maktabi:1
+مكتوم	Maktoum	8	Maktoum:8
+مكحوت	Mekehout	1	Mekehout:1
+مكرم	Moukrim	2	Moukrim:1, Makrem:1
+مكسيم	Maxime	4	Maxime:2, Maksim:1, Maxim:1
+مكلوش	Meklouche	1	Meklouche:1
+مكنزي	Maknzi	1	Maknzi:1
+مكنون	Maknoun	1	Maknoun:1
+مكوار	Mekouar	1	Mekouar:1
+مكي	Mekki	9	Mekki:4, Mekky:2, Makki:2, Mackie:1
+مكين	Makin	1	Makin:1
+ملا	Mulla	3	Mulla:3
+ملائكة	Malayekah	1	Malayekah:1
+ملاط	Mallat	1	Mallat:1
+ملحس	Malhas	1	Malhas:1
+ملحم	Moulhem	2	Moulhem:1, Melhem:1
+ملحيس	Malhees	1	Malhees:1
+ملعب	Mlaab	1	Mlaab:1
+ملفين	Melvin	1	Melvin:1
+ملك	Malak	4	Malak:4
+ملكة	Malaka	1	Malaka:1
+ملكي	Malki	1	Malki:1
+مللي	Melli	1	Melli:1
+ملهم	Molham	1	Molham:1
+ملوك	Moluk	2	Moluk:1, Malakh:1
+ملولي	Mellouli	1	Mellouli:1
+مليحة	Malihah	1	Malihah:1
+مليك	Malik	3	Malik:3
+مليكة	Malika	3	Malika:3
+ممدوح	Mamdouh	7	Mamdouh:7
+مملوك	Mamlouk	1	Mamlouk:1
+مناجد	Mnajed	1	Mnajed:1
+مناد	Menad	2	Menad:2
+منار	Manar	2	Manar:2
+مناف	Manaf	3	Manaf:2, Munaf:1
+منافج	Mnafeg	1	Mnafeg:1
+منة	Menna	2	Menna:2
+منتصر	Montassar	5	Montassar:2, Montassir:1, Montasser:1, Muntasser:1
+منتظر	Montader	3	Montader:2, Muntadher:1
+منجي	Mongi	1	Mongi:1
+مندش	Mandash	1	Mandash:1
+مندو	Mando	3	Mando:3
+مندور	Mandour	1	Mandour:1
+منديل	Mendyl	2	Mendyl:1, Mendil:1
+منذر	Munther	8	Munther:3, Mondher:2, Monzer:2, Munthir:1
+منزول	Manzul	1	Manzul:1
+منسي	Mansi	1	Mansi:1
+منشاري	Menchari	1	Menchari:1
+منشي	Munshi	1	Munshi:1
+منصر	Moncer	1	Moncer:1
+منصف	Moncef	6	Moncef:4, Monsef:2
+منصور	Mansour	36	Mansour:27, Mansoor:6, Mansor:2, Abdulla:1
+منصورة	Mansoura	1	Mansoura:1
+منصوري	Mansouri	4	Mansouri:4
+منظور	Manzur	1	Manzur:1
+منعم	Munaim	1	Munaim:1
+منعوت	Manaout	1	Manaout:1
+منقذ	Monkez	1	Monkez:1
+منوبي	Manoubi	1	Manoubi:1
+منى	Mona	20	Mona:12, Mouna:5, Muna:3
+منيب	Mounib	1	Mounib:1
+منير	Mounir	25	Mounir:18, Munir:4, Muneer:3
+منيرة	Munira	6	Munira:3, Munirah:1, Mounira:1, Muneera:1
+منيمنة	Mneimneh	1	Mneimneh:1
+مها	Maha	5	Maha:5
+مهاب	Mohab	3	Mohab:3
+مهاديبي	Mhadhebi	1	Mhadhebi:1
+مهاوي	Mhawi	1	Mhawi:1
+مهداوي	Mehdaoui	1	Mehdaoui:1
+مهدوفي	Mahdoufi	1	Mahdoufi:1
+مهدي	Mehdi	64	Mehdi:42, Mahdi:22
+مهذبي	Mehedhebi	1	Mehedhebi:1
+مهران	Mahran	1	Mahran:1
+مهري	Mehri	1	Mehri:1
+مهنا	Mohanna	5	Mohanna:3, Mehanna:2
+مهند	Mohannad	23	Mohannad:10, Muhannad:6, Mohanad:5, Mouhanad:1, Muhanad:1
+مهني	Mehenni	2	Mehenni:1, Mhenni:1
+مهيب	Field	3	Field:1, Mouhib:1, Muheeb:1
+مهيبة	Moheba	1	Moheba:1
+مهير	Muhayer	1	Muhayer:1
+مو	Mo	1	Mo:1
+موالي	Mouali	1	Mouali:1
+موج	Mawj	1	Mawj:1
+موحان	Mohan	1	Mohan:1
+موحوتي	Mouhouti	1	Mouhouti:1
+موحى	Moha	1	Moha:1
+موداني	Mouddani	1	Mouddani:1
+مودي	Moudi	1	Moudi:1
+مورغان	Morgane	2	Morgane:2
+مورغنسترن	Morgenstern	1	Morgenstern:1
+مورو	Mooro	1	Mooro:1
+مورير	Maurer	1	Maurer:1
+موريس	Maurice	2	Maurice:2
+موزاكي	Mouzaki	1	Mouzaki:1
+موزة	Mouza	1	Mouza:1
+موزيان	Mouziane	1	Mouziane:1
+موساوي	Moussaoui	2	Moussaoui:2
+موسى	Moussa	42	Moussa:18, Mousa:13, Musa:9, Moussi:1, Mosa:1
+موضي	Mody	1	Mody:1
+موفق	Muwafaq	3	Muwafaq:1, Moueffek:1, Mouafak:1
+موفي	Moufi	1	Moufi:1
+مولاي	Moulay	5	Moulay:5
+مولدي	Mouldi	1	Mouldi:1
+مولر	Muller	1	Muller:1
+مولود	Mouloud	3	Mouloud:3
+مولى	Muwla	1	Muwla:1
+مومن	Moumen	1	Moumen:1
+مومنة	Moumina	1	Moumina:1
+مونتاري	Muntari	1	Muntari:1
+مونك	Munch	1	Munch:1
+مونيكا	Monika	1	Monika:1
+موها	Moha	1	Moha:1
+موهو	Mouhou	1	Mouhou:1
+موهوب	Maouhoub	1	Maouhoub:1
+مويسي	Mouissi	1	Mouissi:1
+مي	May	17	May:11, Mai:6
+ميا	Maia	1	Maia:1
+ميادة	Mayada	1	Mayada:1
+ميتشل	Mitchell	1	Mitchell:1
+ميثم	Maitham	1	Maitham:1
+ميخائيل	Michael	2	Michael:1, Mikhail:1
+ميداني	Midani	1	Midani:1
+ميدو	Mido	6	Mido:6
+ميديوب	Medioub	1	Medioub:1
+مير	Meer	2	Meer:2
+ميرا	Mira	1	Mira:1
+ميرازيق	Mrezigue	1	Mrezigue:1
+ميرال	Miral	2	Miral:2
+ميرام	Meram	1	Meram:1
+ميران	Miran	1	Miran:1
+ميراوي	Miraoui	1	Miraoui:1
+ميراي	Mireille	1	Mireille:1
+ميرخاس	Merchas	1	Merchas:1
+ميرزا	Mirza	2	Mirza:1, Merza:1
+ميرسي	Mercy	1	Mercy:1
+ميرغني	Merghani	2	Merghani:1, Mirghani:1
+ميرفت	Mervat	1	Mervat:1
+ميرنا	Mirna	2	Mirna:1, Myrna:1
+ميري	Merry	1	Merry:1
+ميريام	Myriam	3	Myriam:3
+ميزو	Mizo	1	Mizo:1
+ميزوري	Mizouri	1	Mizouri:1
+ميس	Mais	2	Mais:2
+ميساء	Maysa	4	Maysa:3, Maisa:1
+ميسالا	Messala	1	Messala:1
+ميشال	Michel	2	Michel:2
+ميشيل	Michel	7	Michel:5, Michael:1, Michelle:1
+ميغيل	Miguel	2	Miguel:2
+ميكايلا	Mikaella	1	Mikaella:1
+ميكلسون	Michelsson	1	Michelsson:1
+ميلاد	Milad	1	Milad:1
+ميلادي	Miladi	1	Miladi:1
+ميلود	Miloud	4	Miloud:4
+ميلوني	Meloni	1	Meloni:1
+ميم	Mime	1	Mime:1
+ميمون	Mimoun	4	Mimoun:3, Mimun:1
+ميمي	Mimi	5	Mimi:5
+مينديز	Mendes	1	Mendes:1
+ميهامها	Mehamha	1	Mehamha:1
+ميهوب	Mayhoub	1	Mayhoub:1
+ميهوبي	Mihoubi	2	Mihoubi:2
+نائلة	Nayla	1	Nayla:1
+نابتي	Nebti	1	Nebti:1
+نابلسي	Naboulse	1	Naboulse:1
+ناتاشا	Natasha	1	Natasha:1
+ناتالي	Nathalie	3	Nathalie:1, Nathaline:1, Natali:1
+ناتر	Nater	1	Nater:1
+ناتوري	Natouri	1	Natouri:1
+ناثر	Nather	1	Nather:1
+ناجح	Najeh	5	Najeh:3, Najih:1, Najah:1
+ناجي	Naji	10	Naji:8, Nadji:1, Neji:1
+نادر	Nader	16	Nader:12, Nadir:3, Nadhir:1
+نادية	Nadia	13	Nadia:12, Nadiyah:1
+نادين	Nadine	6	Nadine:6
+ناربونا	Narbona	1	Narbona:1
+نازك	Nazik	2	Nazik:1, Nazek:1
+ناسك	Nassik	1	Nassik:1
+ناسي	Nassi	1	Nassi:1
+ناشد	Nashid	1	Nashid:1
+ناشف	Nashef	1	Nashef:1
+ناصر	Nasser	72	Nasser:49, Nacer:8, Naser:7, Nassir:4, Nasir:2, Naseer:1, Naceur:1
+ناصر الدين	Nasseredine	1	Nasseredine:1
+ناصف	Nasef	3	Nasef:1, Nassef:1, Nacef:1
+ناصيف	Nasif	1	Nasif:1
+ناطر	Nater	1	Nater:1
+ناطق	Natiq	2	Natiq:2
+ناظر	Nader	1	Nader:1
+ناظم	Nadhim	3	Nadhim:2, Nazem:1
+ناعوت	Naoot	1	Naoot:1
+ناعوم	Naoum	1	Naoum:1
+ناغي	Nagy	1	Nagy:1
+ناكر	Naker	1	Naker:1
+نامي	Nami	1	Nami:1
+نان	Nunn	1	Nunn:1
+نانسى	Nancy	1	Nancy:1
+نانسي	Nancy	2	Nancy:2
+نانو	Nano	1	Nano:1
+ناهد	Nahed	2	Nahed:2
+ناهية	Nahyeh	1	Nahyeh:1
+نايت	Nait	1	Nait:1
+نايف	Naif	14	Naif:11, Nayef:3
+نايل	Nayel	2	Nayel:1, Niall:1
+نايلي	Naili	1	Naili:1
+نبال	Nibal	1	Nibal:1
+نبراوي	Nabarawi	1	Nabarawi:1
+نبهان	Nabhan	2	Nabhan:2
+نبيل	Nabil	43	Nabil:37, Nabeel:5, Nabyl:1
+نبيلة	Nabila	5	Nabila:5
+نبيه	Nabieh	1	Nabieh:1
+نبيهة	Nabiha	3	Nabiha:2, Nebiha:1
+نتاشا	Natasha	2	Natasha:1, Natacha:1
+نتالي	Nathalie	1	Nathalie:1
+نجاة	Najat	3	Najat:1, Nadjet:1, Nagat:1
+نجاح	Najah	8	Najah:7, Nagah:1
+نجار	Najjar	1	Najjar:1
+نجارين	Najjarine	1	Najjarine:1
+نجد	Najd	1	Najd:1
+نجدي	Najdi	3	Najdi:3
+نجلاء	Naglaa	3	Naglaa:2, Najla:1
+نجم	Negm	4	Negm:2, Najim:1, Najm:1
+نجم الدين	Nejmeddin	1	Nejmeddin:1
+نجمة	Najma	1	Najma:1
+نجمي	Najmi	2	Najmi:1, Nejmi:1
+نجود	Nejoud	1	Nejoud:1
+نجوى	Najwa	3	Najwa:3
+نجيب	Naguib	15	Naguib:4, Nadjib:3, Najib:3, Najeeb:2, Nejib:2, Nagib:1
+نجيبة	Najiba	2	Najiba:1, Nejiba:1
+نجيم	Noujaim	2	Noujaim:1, Njeim:1
+نجيمة	Najima	1	Najima:1
+نحيلي	Nouhaili	1	Nouhaili:1
+نخلة	Nakhla	1	Nakhla:1
+ندا	Nadda	2	Nadda:1, Neda:1
+نداي	Nadiya	1	Nadiya:1
+ندى	Nada	1	Nada:1
+ندياي	Ndiaye	1	Ndiaye:1
+نديم	Nadim	4	Nadim:4
+نذير	Nadir	4	Nadir:2, Nadhir:2
+نرمة	Nerma	1	Nerma:1
+نرمين	Nermin	1	Nermin:1
+نزار	Nizar	13	Nizar:10, Nazar:2, Nezzar:1
+نزال	Nazzal	1	Nazzal:1
+نزلة	Nezla	1	Nezla:1
+نزهة	Nezha	4	Nezha:2, Nazha:1, Nuzha:1
+نزوزي	Nzuzi	1	Nzuzi:1
+نزيه	Nazih	2	Nazih:2
+نزيهة	Naziha	1	Naziha:1
+نساخ	Nessakh	1	Nessakh:1
+نسرين	Nesreen	4	Nesreen:1, Nesrine:1, Nisreen:1, Nasrin:1
+نسيب	Nassib	1	Nassib:1
+نسيبة	Nassiba	2	Nassiba:1, Nuseibeh:1
+نسيم	Nassim	24	Nassim:19, Nacim:2, Nessim:1, Bouchema:1, Naseim:1
+نسيمة	Nassima	3	Nassima:3
+نشأت	Nashat	1	Nashat:1
+نشاط	Nechat	1	Nechat:1
+نشنوش	Nashnoush	2	Nashnoush:1, Nashnush:1
+نشوة	Nashwa	1	Nashwa:1
+نشوى	Nashwa	1	Nashwa:1
+نشيدة	Nachida	1	Nachida:1
+نصار	Nassar	5	Nassar:4, Nssar:1
+نصاري	Nasari	1	Nasari:1
+نصحي	Noshi	1	Noshi:1
+نصر	Nasr	7	Nasr:6, Nasereddine:1
+نصر الدين	Nasreddine	7	Nasreddine:3, Nacerdine:1, Nacereddine:1, Nasereddine El:1, Nasr Eddin:1
+نصراوي	Nasraoui	1	Nasraoui:1
+نصراوين	Nasrawin	1	Nasrawin:1
+نصرة	Nasra	1	Nasra:1
+نصرو	Nasro	1	Nasro:1
+نصري	Nasri	2	Nasri:2
+نصوح	Nassoh	1	Nassoh:1
+نصيب	Nasib	2	Nasib:2
+نصير	Noseir	6	Noseir:2, Nosair:1, Noussir:1, Noussair:1, Naseer:1
+نصيرة	Nassira	2	Nassira:2
+نصيف	Nsaief	1	Nsaief:1
+نضال	Nidhal	2	Nidhal:1, Nedal:1
+نظمي	Nazmi	3	Nazmi:2, Nazmy:1
+نعمات	Niemat	1	Niemat:1
+نعمان	Nuaman	3	Nuaman:1, Noman:1, Naamane:1
+نعماني	Namani	1	Namani:1
+نعمة	Nima	4	Nima:2, Nimah:1, Neemat:1
+نعمو	Naamo	1	Naamo:1
+نعنع	Nana	1	Nana:1
+نعوم	Naoum	1	Naoum:1
+نعيجي	Naidji	1	Naidji:1
+نعيم	Naeem	6	Naeem:3, Naim:3
+نعيمة	Naima	5	Naima:3, Naeema:1, Neaimeh:1
+نغومبو	Ngombo	1	Ngombo:1
+نفاتي	Neffati	1	Neffati:1
+نفاد	Nafad	1	Nafad:1
+نفتي	Nafti	1	Nafti:1
+نفخة	Nafkha	1	Nafkha:1
+نفش	Nafash	1	Nafash:1
+نفيسة	Noufissa	1	Noufissa:1
+نقاش	Nekkache	2	Nekkache:1, Nakash:1
+نقل	Nuqul	1	Nuqul:1
+نكاز	Nekkaz	1	Nekkaz:1
+نلبنديان	Nalbandian	1	Nalbandian:1
+نماء	Namaa	1	Namaa:1
+نمازي	Nammazi	1	Nammazi:1
+نمديل	Nemdil	1	Nemdil:1
+نمر	Nemer	2	Nemer:1, Nimr:1
+نمري	Nemri	1	Nemri:1
+نهاد	Nihad	2	Nihad:1, Nihed:1
+نهار	Nahar	1	Nahar:1
+نهرا	Nohra	1	Nohra:1
+نهلة	Nahla	2	Nahla:2
+نهى	Menna	2	Menna:1, Nuha:1
+نهيان	Nahyan	9	Nahyan:9
+نهير	Nohair	1	Nohair:1
+نهيلة	Nouhaila	2	Nouhaila:2
+نوار	Nowar	2	Nowar:1, Nuwar:1
+نوارة	Nawara	1	Nawara:1
+نواف	Nawaf	20	Nawaf:20
+نوال	Nawal	2	Nawal:2
+نواه	Noah	1	Noah:1
+نوبة	Nouba	1	Nouba:1
+نوح	Noah	6	Noah:3, Nouh:2, Nooh:1
+نور	Nour	30	Nour:14, Noor:11, Nur:3, Nor:1, Noureddin:1
+نور الدين	Noureddine	27	Noureddine:19, Nordine:2, Salihi:1, Nordin:1, Nourdin:1, Dino:1, Noureddin Issa:1, Nooruddin:1
+نورا	Noura	6	Noura:3, Nora:2, Nura:1
+نورالدين	Noureddine	3	Noureddine:2, Nordine:1
+نورامبوينا	Norambuena	1	Norambuena:1
+نورة	Noura	6	Noura:4, Nora:1, Nura:1
+نوردين	Nordine	1	Nordine:1
+نورس	Nawras	1	Nawras:1
+نورفيل	Norvel	1	Norvel:1
+نورما	Norma	1	Norma:1
+نورمان	Norman	1	Norman:1
+نوروز	Nayrouz	1	Nayrouz:1
+نوري	Nouri	10	Nouri:9, Noori:1
+نوزاد	Nozad	1	Nozad:1
+نوفل	Nofal	6	Nofal:2, Nawfal:2, Nawfel:1, Naoufel:1
+نوي	Noui	1	Noui:1
+نويد	Navid	1	Navid:1
+نويرة	Nowaira	1	Nowaira:1
+نيدفيد	Walid	1	Walid:1
+نيربية	Nyrabia	1	Nyrabia:1
+نيغلي	Neghli	1	Neghli:1
+نيفين	Neven	2	Neven:1, Nivine:1
+نيكول	Nicole	2	Nicole:2
+نيكولاس	Nicholas	1	Nicholas:1
+نيللي	Nelly	4	Nelly:4
+نيمار	Abdallah	1	Abdallah:1
+نينا	Nina	1	Nina:1
+نيني	Nini	1	Nini:1
+هابيل	Abel	1	Abel:1
+هاتشي	Hachi	1	Hachi:1
+هاجر	Hajar	4	Hajar:3, Hajer:1
+هاجري	Hajri	1	Hajri:1
+هادي	Hadi	16	Hadi:11, Hady:3, Hedi:2
+هاديوش	Hadiouche	1	Hadiouche:1
+هاردي	Hardy	1	Hardy:1
+هارون	Haroon	7	Haroon:4, Haroune:1, Harwan:1, Haroun:1
+هاريس	Haris	2	Haris:1, Harris:1
+هاز	Haaz	1	Haaz:1
+هاشم	Hashim	24	Hashim:14, Hashem:5, Hachem:3, Hachim:2
+هاشمي	Hachemi	1	Hachemi:1
+هالة	Hala	7	Hala:7
+هام	Ham	1	Ham:1
+هانو	Henenu	1	Henenu:1
+هاني	Hani	24	Hani:13, Hany:9, Hanni:1, Abujabarah:1
+هانيبال	Hannibal	1	Hannibal:1
+هانيتسر	Hanitser	1	Hanitser:1
+هايدي	Haidy	1	Haidy:1
+هايز	Hayes	1	Hayes:1
+هايل	Hayel	1	Hayel:1
+هباني	Habani	1	Habani:1
+هبة	Heba	4	Heba:2, Hebah:1, Hiba:1
+هبري	Habri	1	Habri:1
+هبه	Hebh	1	Hebh:1
+هتان	Hattan	2	Hattan:1, Hatten:1
+هتون	Hatoon	1	Hatoon:1
+هجرس	Hejres	1	Hejres:1
+هداف	Haddaf	2	Haddaf:2
+هدايا	Hadaya	1	Hadaya:1
+هدة	Hadda	1	Hadda:1
+هدفي	Hadefi	1	Hadefi:1
+هدل	Hadl	1	Hadl:1
+هدهودي	Hadhoudi	1	Hadhoudi:1
+هدى	Huda	10	Huda:6, Hoda:4
+هديب	Hudaib	1	Hudaib:1
+هديل	Hadeel	2	Hadeel:2
+هرانت	Hrant	1	Hrant:1
+هراندي	Hernadi	1	Hernadi:1
+هرباش	Herbache	1	Herbache:1
+هردي	Hardi	1	Hardi:1
+هرماسي	Hermassi	1	Hermassi:1
+هرماش	Hermach	1	Hermach:1
+هرمز	Hirmez	2	Hirmez:1, Hermez:1
+هروي	Harroui	1	Harroui:1
+هريس	Hariss	1	Hariss:1
+هزازي	Hazazi	8	Hazazi:7, Hazzazi:1
+هزاع	Hazza	4	Hazza:2, Hazaa:1, Hazzaa:1
+هشام	Hicham	51	Hicham:18, Hisham:12, Hesham:9, Hichem:8, Husham:1, Hashim:1, Icham:1, Ichem:1
+هلا	Hala	3	Hala:3
+هلال	Helal	13	Helal:7, Hilal:5, Hillal:1
+هلالي	Helali	1	Helali:1
+هلكورد	Halgurd	1	Halgurd:1
+همام	Hammam	6	Hammam:4, Humam:1, Homam:1
+هماني	Hmani	1	Hmani:1
+هميل	Homail	1	Homail:1
+هميلي	Hmili	1	Hmili:1
+هنا	Hana	2	Hana:2
+هناء	Hanna	4	Hanna:1, Hannah:1, Hana:1, Hanaa:1
+هنائي	Hanaey	1	Hanaey:1
+هنادي	Hanadi	1	Hanadi:1
+هنت	Hunt	1	Hunt:1
+هند	Hind	13	Hind:11, Hend:2
+هنداوي	Hendawy	1	Hendawy:1
+هندو	Hendou	1	Hendou:1
+هندي	Hindi	1	Hindi:1
+هنري	Henri	1	Henri:1
+هنيد	Hnid	1	Hnid:1
+هنيدي	Henedi	1	Henedi:1
+هوادي	Hawadi	1	Hawadi:1
+هوار	Hawar	1	Hawar:1
+هواري	Houari	5	Houari:2, Houary:1, Djemili:1, Haouari:1
+هوبير	Hawbir	1	Hawbir:1
+هوبيس	Hobais	1	Hobais:1
+هورن	Horn	1	Horn:1
+هوزان	Hozan	1	Hozan:1
+هوساوي	Hawsawi	13	Hawsawi:13
+هوغو	Hugo	1	Hugo:1
+هوياني	Hawyani	1	Hawyani:1
+هيا	Haya	3	Haya:3
+هيام	Hiam	1	Hiam:1
+هيثم	Haitham	28	Haitham:11, Haytham:7, Haithem:3, Haythem:3, Haissem:1, Haitam:1, Haytam:1, Hayssam:1
+هيدي	Hedi	1	Hedi:1
+هيران	Hiran	1	Hiran:1
+هيردي	Herdi	2	Herdi:2
+هيفاء	Haifa	6	Haifa:5, Hayfa:1
+هيفي	Hifi	1	Hifi:1
+هيكل	Hekal	5	Hekal:1, Haykel:1, Haykeul:1, Haikal:1, Haykal:1
+هيلدا	Hilda	1	Hilda:1
+هيما	Hima	1	Hima:1
+هينتون	Hinton	1	Hinton:1
+وائل	Wael	13	Wael:13
+واتسون	Watson	1	Watson:1
+واثق	Wathiq	2	Wathiq:2
+واحد	Wahid	1	Wahid:1
+وادو	Ouaddou	1	Ouaddou:1
+وادوش	Ouaddouch	1	Ouaddouch:1
+وادي	Wadi	2	Wadi:2
+واردة	Ouarda	1	Ouarda:1
+وارطان	Vardan	1	Vardan:1
+واسر	Ousser	1	Ousser:1
+واسرير	Ousserir	1	Ousserir:1
+واسطي	Ouasti	1	Ouasti:1
+واشي	Ouahchi	1	Ouahchi:1
+واصف	Wassef	1	Wassef:1
+واصل	Wassel	1	Wassel:1
+واصلي	Waseli	1	Waseli:1
+واضح	Ouadah	1	Ouadah:1
+واعلي	Ouali	1	Ouali:1
+واعمر	Ouaamar	1	Ouaamar:1
+واقص	Waqes	1	Waqes:1
+واكد	Waked	1	Waked:1
+واكيم	Wakim	1	Wakim:1
+والي الدين	Walieldin	1	Walieldin:1
+واني	Wani	1	Wani:1
+وايس	Weiss	1	Weiss:1
+واين	Wayne	1	Wayne:1
+وبران	Wabran	1	Wabran:1
+وجاني	Oudjani	1	Oudjani:1
+وجدان	Wijdan	2	Wijdan:1, Wagdan:1
+وجدي	Wajdi	8	Wajdi:7, Wagdi:1
+وجديد	Ouejdide	1	Ouejdide:1
+وجيه	Wagih	3	Wagih:2, Wajih:1
+وجيهة	Wajeha	2	Wajeha:1, Wajiha:1
+وحيد	Waheed	3	Waheed:2, Wahid:1
+وحيدة	Wahida	1	Wahida:1
+وداد	Widad	4	Widad:3, Ouidad:1
+وداني	Ouadani	1	Ouadani:1
+ودود	Wadud	1	Wadud:1
+وراب	Ouarab	1	Ouarab:1
+ورتاني	Ouertani	1	Ouertani:1
+وردة	Warda	3	Warda:3
+وريدات	Wridat	1	Wridat:1
+وريكات	Wrikat	1	Wrikat:1
+وزان	Ouazane	1	Ouazane:1
+وزير	Wazir	2	Wazir:2
+وسام	Wissam	14	Wissam:6, Wesam:5, Wissem:2, Wessam:1
+وسوف	Wassouf	1	Wassouf:1
+وسيلة	Wassila	1	Wassila:1
+وسيم	Wassim	8	Wassim:5, Waseem:2, Wasim:1
+وصفي	Wasfi	3	Wasfi:3
+وصل	Wasl	1	Wasl:1
+وضاح	Ouadah	1	Ouadah:1
+وعد	Waad	5	Waad:3, Waed:2
+وعشراف	Ouacharaf	1	Ouacharaf:1
+وعل	Waal	1	Waal:1
+وعمر	Ouamar	1	Ouamar:1
+وفا	Wafa	1	Wafa:1
+وفاء	Ouafae	4	Ouafae:1, Wafe:1, Wafaa:1, Wafa:1
+وفيق	Wafiq	1	Wafiq:1
+وكاع	Wakaa	1	Wakaa:1
+وكيلي	Oukili	1	Oukili:1
+ولاء	Walaa	2	Walaa:2
+ولاء الدين	Walaa Eldin	1	Walaa Eldin:1
+ولد	Ould	3	Ould:3
+وليد	Walid	70	Walid:35, Waleed:28, Oualid:6, Wahid:1
+وليكان	Oualiken	1	Oualiken:1
+وميض	Wamidh	2	Wamidh:2
+وناس	Ounas	3	Ounas:1, Ounnas:1, Ouanes:1
+ونيس	Waniss	1	Waniss:1
+وهابي	Ouahabi	1	Ouahabi:1
+وهبة	Wahba	1	Wahba:1
+وهبي	Wahbi	4	Wahbi:3, Wahby:1
+وهيب	Wahib	3	Wahib:2, Wahaib:1
+وهيم	Ouahim	1	Ouahim:1
+وودز	Woods	1	Woods:1
+ويشاوي	Ouichaoui	1	Ouichaoui:1
+ويلكنز	Wilkins	1	Wilkins:1
+ياجور	Iajour	1	Iajour:1
+ياحي	Yahi	2	Yahi:2
+يارا	Yara	4	Yara:4
+يازجي	Yazigi	1	Yazigi:1
+ياس	Yas	1	Yas:1
+ياسا	Yassa	1	Yassa:1
+ياسر	Yasser	42	Yasser:28, Yaser:7, Yassir:5, Yasir:1, Yashir:1
+ياسف	Yacef	1	Yacef:1
+ياسمين	Yasmine	13	Yasmine:5, Yasmeen:3, Yasmin:3, Jasmine:1, Jasmina:1
+ياسمينا	Yasmina	1	Yasmina:1
+ياسمينة	Yasmina	1	Yasmina:1
+ياسين	Yassine	72	Yassine:23, Yassin:19, Yacine:14, Yaseen:9, Yasin:3, Yaisien:2, Yasseen:1, Gessime:1
+ياغي	Yaghi	2	Yaghi:2
+ياقوت	Yacout	2	Yacout:1, Yaqoot:1
+ياكر	Yaker	1	Yaker:1
+ياكوبسن	Jakobsen	1	Jakobsen:1
+يامن	Yamen	1	Yamen:1
+يامين	Yameen	1	Yameen:1
+يان	Yan	1	Yan:1
+يانيس	Yanis	9	Yanis:8, Yannis:1
+يانيف	Yaniv	1	Yaniv:1
+يايا	Yaya	1	Yaya:1
+يبدة	Yebda	1	Yebda:1
+يحي	Yahia	2	Yahia:2
+يحياوي	Yahiaoui	1	Yahiaoui:1
+يحيى	Yahya	38	Yahya:21, Yehia:8, Yahia:8, Yehya:1
+يزبك	Yazbek	1	Yazbek:1
+يزة	Yezza	1	Yezza:1
+يزن	Yazan	5	Yazan:5
+يزيد	Yazid	6	Yazid:4, Yazeed:1, Lyazid:1
+يسرا	Yousra	2	Yousra:2
+يسري	Yousri	6	Yousri:3, Yusri:2, Yousry:1
+يسلم	Yaslam	3	Yaslam:2, Yeslam:1
+يسلي	Yesli	1	Yesli:1
+يشوع	Easho	1	Easho:1
+يشير	Yachir	1	Yachir:1
+يطو	Yattou	1	Yattou:1
+يعقوب	Yaqoub	17	Yaqoub:8, Yaqoob:4, Yakob:1, Yakoub:1, Yagoub:1, Raouf:1, Yaakoub:1
+يعقوبي	Yaakoubi	1	Yaakoubi:1
+يعقوبيان	Yacoubian	1	Yacoubian:1
+يعيش	Yaiche	1	Yaiche:1
+يغشا	Yaghcha	1	Yaghcha:1
+يغيشه	Yeghishe	1	Yeghishe:1
+يكن	Yakan	4	Yakan:3, Yaken:1
+يمنى	Yumna	1	Yumna:1
+ينار	Yanar	1	Yanar:1
+ينال	Yanal	1	Yanal:1
+ينكيباريان	Engibaryan	1	Engibaryan:1
+يهوشوا	Yehoshua	1	Yehoshua:1
+يوبا	Juba	2	Juba:2
+يورا	Youra	1	Youra:1
+يوري	Yuri	1	Yuri:1
+يوسف	Youssef	166	Youssef:73, Yousef:44, Yousif:14, Youcef:12, Yousuf:8, Yusuf:7, Yussef:2, Jusuf:1, Josef:1, Jussef:1, Youssouf:1, Ouinekh:1, Jusif:1
+يوسفي	Yousfi	1	Yousfi:1
+يوغرطة	Jugurtha	2	Jugurtha:2
+يولاند	Yoland	1	Yoland:1
+يوليوس	Yuliwes	1	Yuliwes:1
+يومير	Youmir	1	Youmir:1
+يونان	Yonan	2	Yonan:1, Younan:1
+يونس	Younes	35	Younes:17, Younis:10, Youness:4, Jones:1, Yunis:1, Yunss:1, Jabr:1
+يونغ	Young	1	Young:1
+يوهان	Yohan	2	Yohan:1, Yoann:1
